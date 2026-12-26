@@ -12,8 +12,8 @@ import dev.justinsmith.interval.ui.ExerciseRep
 // left); the ones that come up off the mat stand on the near foot, and the sit-out leans on the near hand.
 
 /** Lying on the back, the knees bent and the feet flat: the shins and thighs the shoulder bridge lies with. */
-private const val BENT_SHIN = -38.3f
-private const val BENT_THIGH = -123f
+private const val BENT_SHIN = -22.2f
+private const val BENT_THIGH = -142.4f
 
 /** Lying flat, the head and the hips both on the mat. */
 private const val FLAT = -87f
@@ -73,20 +73,41 @@ val SpinalRockDemo: ExerciseRep = run {
  * whatever of it is on the mat, so it tumbles over on the spot.
  */
 val ShoulderRollDemo: ExerciseRep = run {
-    // The chin tucked and the lead arm reaching on round ahead, so the arm and the back meet the mat, never the head.
-    val ball = tucked.copy(torso = 15f, upperArm = 165f, forearm = 195f, farUpperArm = 50f, farForearm = 65f)
-    val stood = Pose(shin = 0f, thigh = 0f, torso = 0f, upperArm = 0f, forearm = 8f).tipped(FULL_TURN)
+    // The chin tucked and the lead arm reaching on round, so the arm and the back meet the mat, never the head; then
+    // both arms in to the shins.
+    val crouch = Pose(
+        shin = 38f,
+        thigh = 246f,
+        torso = 58f,
+        upperArm = 32f,
+        forearm = 40f,
+        farUpperArm = 24f,
+        farForearm = 30f,
+        spine = 20f,
+    )
+    val over = tucked.copy(
+        torso = 15f,
+        upperArm = 165f,
+        forearm = 195f,
+        farUpperArm = 60f,
+        farForearm = 75f,
+        spine = 30f,
+    )
+    val ball = tucked.copy(torso = 15f, spine = 30f)
+    // The thighs go on round from where they are drawn in, forward and down.
+    val stood = Pose(shin = 0f, thigh = FULL_TURN, torso = 0f, upperArm = 0f, forearm = 8f).tipped(FULL_TURN)
+    val up = crouch.tipped(FULL_TURN)
     onTheMat(
         listOf(
-            0f to ball.tipped(60f),
-            0.1f to ball.tipped(60f),
-            0.24f to ball.tipped(150f),
+            0f to crouch,
+            0.1f to crouch,
+            0.24f to over.tipped(145f),
             0.38f to ball.tipped(240f),
-            0.52f to ball.tipped(330f),
-            0.62f to ball.tipped(420f),
+            0.5f to ball.tipped(330f),
+            0.62f to up,
             0.78f to stood,
             0.86f to stood,
-            1f to ball.tipped(420f),
+            1f to up,
         ),
         phases(0.1f to 0, 0.62f to 1, 1f to 2),
         seconds = 3.6f,
@@ -168,19 +189,17 @@ val CrossVUpDemo: ExerciseRep = run {
  * shoulder bridge does.
  */
 val BridgeAndRollDemo: ExerciseRep = run {
-    val lying = Pose(shin = BENT_SHIN, thigh = BENT_THIGH, torso = FLAT, upperArm = 90f, forearm = 90f)
-    val bridged = Pose(shin = -27.9f, thigh = -102f, torso = -100f, upperArm = 90f, forearm = 90f)
-    val turned = bridged.copy(upperArm = 200f, forearm = 210f, farThigh = -115f, farShin = -35f)
+    val turned = bridgeUp.copy(upperArm = 200f, forearm = 210f, farThigh = -115f, farShin = -35f)
     repOf(
         keyframes = listOf(
-            Keyframe(at = 0f, pose = lying),
-            Keyframe(at = 0.12f, pose = lying),
-            Keyframe(at = 0.3f, pose = bridged),
+            Keyframe(at = 0f, pose = bridgeDown),
+            Keyframe(at = 0.12f, pose = bridgeDown),
+            Keyframe(at = 0.3f, pose = bridgeUp),
             Keyframe(at = 0.45f, pose = turned),
             Keyframe(at = 0.6f, pose = turned),
-            Keyframe(at = 0.75f, pose = bridged),
-            Keyframe(at = 0.9f, pose = lying),
-            Keyframe(at = 1f, pose = lying),
+            Keyframe(at = 0.75f, pose = bridgeUp),
+            Keyframe(at = 0.9f, pose = bridgeDown),
+            Keyframe(at = 1f, pose = bridgeDown),
         ),
         phases = phases(0.12f to 0, 0.3f to 1, 1f to 2),
         hold = Hold.Free,

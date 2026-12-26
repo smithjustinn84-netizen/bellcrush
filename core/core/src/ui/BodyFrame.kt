@@ -391,6 +391,9 @@ internal class BodyFrame {
         if (shift.x != 0f || shift.y != 0f) translate(shift)
     }
 
+    /** Moves the whole figure [by] so much up, or down. */
+    fun raise(by: Float) = translate(Offset(0f, by))
+
     private fun translate(by: Offset) {
         ankle += by
         heel += by
@@ -417,7 +420,15 @@ internal class BodyFrame {
         farFingers += by
     }
 
-    /** Lowest Y reached by any body part (in Y-up coordinates, accounting for part thickness). */
+    /** How high the lowest of its trunk is: about 0, sitting or lying on that. */
+    fun trunkLow(): Float {
+        val low = min(
+            min(hip.y, farHip.y) - BodyProportions.PELVIS_RADIUS,
+            min(shoulder.y, farShoulder.y) - BodyProportions.SHOULDERS_RADIUS,
+        )
+        return if (front) low else min(low, bellyLow())
+    }
+
     private fun lowestY(): Float {
         var low = min(min(toe.y, heel.y), min(farToe.y, farHeel.y)) - BodyProportions.SOLE
         low = min(low, min(knee.y, farKnee.y) - BodyProportions.LEG_HALF)
@@ -427,17 +438,17 @@ internal class BodyFrame {
         low = min(low, min(elbow.y, farElbow.y) - BodyProportions.ARM_HALF)
         low = min(low, min(kettlebellAnchor.y, farBellAnchor.y) - BodyProportions.FIST_RADIUS)
         low = min(low, min(fingers.y, farFingers.y) - BodyProportions.FINGERS_RADIUS)
-        if (!front) {
-            val spX = shoulder.x - hip.x
-            val spY = shoulder.y - hip.y
-            val len = hypot(spX, spY)
-            val frontY = if (len > MIN_SPINE) -spX / len else 0f
-            val waistY = hip.y + spY * WAIST_AT - frontY * (spineBow * SPINE_BOW_REACH)
-            val chestY = hip.y + spY * CHEST_AT + frontY * (CHEST_FORWARD - spineBow * SPINE_BOW_REACH * CHEST_BOW)
-            low = min(low, waistY - BodyProportions.WAIST_RADIUS)
-            low = min(low, chestY - BodyProportions.CHEST_RADIUS)
-        }
-        return low
+        return if (front) low else min(low, bellyLow())
+    }
+
+    private fun bellyLow(): Float {
+        val spX = shoulder.x - hip.x
+        val spY = shoulder.y - hip.y
+        val len = hypot(spX, spY)
+        val frontY = if (len > MIN_SPINE) -spX / len else 0f
+        val waistY = hip.y + spY * WAIST_AT - frontY * (spineBow * SPINE_BOW_REACH)
+        val chestY = hip.y + spY * CHEST_AT + frontY * (CHEST_FORWARD - spineBow * SPINE_BOW_REACH * CHEST_BOW)
+        return min(waistY - BodyProportions.WAIST_RADIUS, chestY - BodyProportions.CHEST_RADIUS)
     }
 
     /** Where [end] of a resistance band attaches on this frame (in Y-up standing-height units). */

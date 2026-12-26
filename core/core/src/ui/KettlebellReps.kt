@@ -7,10 +7,10 @@ package dev.justinsmith.interval.ui
 /** The stances a kettlebell lift done standing rests in or passes through, which a rep is put together from. */
 object KettlebellPoses {
     /**
-     * The hike pass, the bottom of the hinge: the hips sent back under a trunk at half a right angle, the shins
+     * The hike pass, the bottom of the hinge: the hips sent back under a trunk nearer level than upright, the shins
      * upright, the arms on the ribs and the bell behind the knees.
      */
-    val Hinge = BodyPose(hipAngleDeg = 70f, kneeAngleDeg = 26f, torsoAngleDeg = 46f, shoulderAngleDeg = 2f)
+    val Hinge = BodyPose(hipAngleDeg = 84f, kneeAngleDeg = 28f, torsoAngleDeg = 58f, shoulderAngleDeg = 2f)
 
     /**
      * The hinge done wrong, as a squat: the knees gone forward over the toes, the hips sunk rather than sent back
@@ -375,6 +375,7 @@ object KettlebellReps {
         stillAt = 6,
         hold = RepHold.NearHand,
         follows = true,
+        depth = RepDepth(stance = 0.086f),
     )
 
     /** A clean and press: from the hinge to the rack, pressed to the lockout, and back the way it came. */

@@ -71,9 +71,9 @@ data class RepSetUp(val cue: Int, val seconds: Float = SECONDS) {
 /** Something the figure uses, drawn around it in normalized standing-height coordinates. */
 sealed interface RepProp
 
-/** A bench or a box whose top is [height] off the floor from [from] to [to]. */
+/** A bench whose top is [height] off the floor from [from] to [to], or a [box] to step up onto. */
 @Immutable
-data class RepBench(val from: Float, val to: Float, val height: Float) : RepProp
+data class RepBench(val from: Float, val to: Float, val height: Float, val box: Boolean = false) : RepProp
 
 /** A wall standing at [x]. */
 @Immutable
@@ -179,6 +179,10 @@ data class ExerciseRep(
     val explicitSpans: List<RepSpan> = emptyList(),
     /** What the weight held is: a kettlebell, unless the rep says a dumbbell. */
     val implement: RepImplement = RepImplement.Kettlebell,
+    /** How near the eye its limbs are, where a flat pose can't say. */
+    val depth: RepDepth = RepDepth(),
+    /** The rep this one breaks into and goes back to, which says how wide he stands and how he holds what he has. */
+    val interrupts: ExerciseRep? = null,
 ) {
     init {
         require(keyframes.size > 2 && BodyPose.sameStance(keyframes.first().pose, keyframes.last().pose)) {
@@ -273,10 +277,14 @@ data class ExerciseRep(
      */
     val checkpoints: List<Float> = spans.dropLast(1).map { it.until }
 
-    /** Props split by draw order: behind the body, overhead/low rails over fists, and bands. */
-    internal val propsBehind: List<RepProp> = props.filter { it !is RepRail }
+    /** The props that are asked for a kind at a time. */
     internal val rails: List<RepRail> = props.filterIsInstance<RepRail>()
     internal val bands: List<RepBand> = props.filterIsInstance<RepBand>()
+
+    /** Whether the arms ever part: one works while the other doesn't, or they take turns. */
+    internal val oneSided: Boolean = interrupts?.oneSided ?: keyframes.any {
+        it.pose.farShoulderAngleDeg != it.pose.shoulderAngleDeg || it.pose.farElbowAngleDeg != it.pose.elbowAngleDeg
+    }
 
     /** How far through the rep it stands when it mustn't move. */
     val still: Float get() = times[stillAt]

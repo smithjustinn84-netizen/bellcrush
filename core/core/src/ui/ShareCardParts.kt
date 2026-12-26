@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -156,36 +157,13 @@ internal fun ShareMovementFigure(
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithCache {
                 if (size.minDimension <= 0f) return@drawWithCache onDrawBehind {}
-                val stage = DemoStage(rep, size, DemoDisplayMode.Detail, colors.reference, this)
+                val stage = DemoStage(rep, size, DemoDisplayMode.Detail, colors, this)
                 val faintBell = colors.bell.copy(alpha = WATERMARK_TRAJECTORY_ALPHA)
                 onDrawBehind {
                     stage.frameFor(at)
-                    val joints = stage.jointsAt(at)
-                    val clip = stage.clipRect
-                    if (clip != null) {
-                        clipRect(clip.left, clip.top, clip.right, clip.bottom) {
-                            drawCanvasScene(
-                                rep,
-                                stage,
-                                joints,
-                                at,
-                                colors.bell,
-                                faintBell,
-                                colors,
-                                DemoDisplayMode.Detail,
-                            )
-                        }
-                    } else {
-                        drawCanvasScene(
-                            rep,
-                            stage,
-                            joints,
-                            at,
-                            colors.bell,
-                            faintBell,
-                            colors,
-                            DemoDisplayMode.Detail,
-                        )
+                    val clip = stage.clipRect ?: Rect(Offset.Zero, size)
+                    clipRect(clip.left, clip.top, clip.right, clip.bottom) {
+                        drawCanvasScene(stage, at, colors.bell, faintBell, colors, DemoDisplayMode.Detail)
                     }
                 }
             },

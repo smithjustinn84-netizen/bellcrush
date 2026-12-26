@@ -1,5 +1,7 @@
 package dev.justinsmith.interval.ui
 
+import kotlin.math.abs
+
 /**
  * What a figure does as a record lands on its session card: with something in hand it raises it overhead
  * ([RaisedBell]), with nothing in hand it takes a short bow ([Bow]). A figure not on its feet (lying, seated,
@@ -73,22 +75,10 @@ fun ExerciseRep.celebrating(at: Float): ExerciseRep? {
         Celebration.RaisedBell -> from.raising(hold)
         Celebration.Bow -> from.bowing()
     }
-    val farFootOut = gesture.copy(
-        farHipAngleDeg = from.farHipAngleDeg - from.torsoAngleDeg + gesture.torsoAngleDeg,
-        farKneeAngleDeg = from.farKneeAngleDeg,
-        farFootPitchDeg = from.farFootPitchDeg,
-    )
     return ExerciseRep(
-        keyframes = listOf(
-            ExerciseKeyframe(from),
-            ExerciseKeyframe(farFootOut, weight = STOOD_WEIGHT, passing = true, beat = RepBeat.Drive),
-            ExerciseKeyframe(gesture, weight = RISE_WEIGHT, beat = RepBeat.Drive),
-            ExerciseKeyframe(gesture, weight = HOLD_WEIGHT, beat = RepBeat.Drive),
-            ExerciseKeyframe(farFootOut, weight = RISE_WEIGHT, passing = true, beat = RepBeat.Drive),
-            ExerciseKeyframe(from, weight = STOOD_WEIGHT, beat = RepBeat.Drive),
-        ),
+        keyframes = if (from.feetApart) gatheringFeet(from, gesture) else onBothFeet(from, gesture),
         seconds = Celebration.SECONDS,
-        stillAt = GESTURE_INDEX,
+        stillAt = if (from.feetApart) 2 else 1,
         hold = hold,
         implement = implement,
         facing = facing,
@@ -98,6 +88,36 @@ fun ExerciseRep.celebrating(at: Float): ExerciseRep? {
         showsTrajectory = false,
         showsTrail = false,
         continuousLoop = true,
+        depth = depth,
+        interrupts = this,
+    )
+}
+
+/** Whether it stands with one foot ahead of the other, or on one. */
+private val BodyPose.feetApart: Boolean
+    get() = abs(farHipAngleDeg - hipAngleDeg) > APART || abs(farKneeAngleDeg - kneeAngleDeg) > APART
+
+private fun onBothFeet(from: BodyPose, gesture: BodyPose) = listOf(
+    ExerciseKeyframe(from),
+    ExerciseKeyframe(gesture, weight = STOOD_WEIGHT + RISE_WEIGHT, beat = RepBeat.Drive),
+    ExerciseKeyframe(gesture, weight = HOLD_WEIGHT, beat = RepBeat.Drive),
+    ExerciseKeyframe(from, weight = STOOD_WEIGHT + RISE_WEIGHT, beat = RepBeat.Drive),
+)
+
+/** It comes up on its near leg first and brings the far one in under it, and goes back as it came. */
+private fun gatheringFeet(from: BodyPose, gesture: BodyPose): List<ExerciseKeyframe> {
+    val farFootOut = gesture.copy(
+        farHipAngleDeg = from.farHipAngleDeg - from.torsoAngleDeg + gesture.torsoAngleDeg,
+        farKneeAngleDeg = from.farKneeAngleDeg,
+        farFootPitchDeg = from.farFootPitchDeg,
+    )
+    return listOf(
+        ExerciseKeyframe(from),
+        ExerciseKeyframe(farFootOut, weight = STOOD_WEIGHT, passing = true, beat = RepBeat.Drive),
+        ExerciseKeyframe(gesture, weight = RISE_WEIGHT, beat = RepBeat.Drive),
+        ExerciseKeyframe(gesture, weight = HOLD_WEIGHT, beat = RepBeat.Drive),
+        ExerciseKeyframe(farFootOut, weight = RISE_WEIGHT, passing = true, beat = RepBeat.Drive),
+        ExerciseKeyframe(from, weight = STOOD_WEIGHT, beat = RepBeat.Drive),
     )
 }
 
@@ -142,7 +162,9 @@ private fun BodyPose.bowing(): BodyPose = BodyPose(
 private const val STOOD_WEIGHT = 0.2f
 private const val RISE_WEIGHT = 0.1f
 private const val HOLD_WEIGHT = 0.4f
-private const val GESTURE_INDEX = 2
+
+/** Legs this much unlike each other, in degrees, stand on two places and not one. */
+private const val APART = 6f
 private const val TALL_TORSO = -2f
 private const val OVERHEAD = 178f
 private const val BAR_OVERHEAD = 182f

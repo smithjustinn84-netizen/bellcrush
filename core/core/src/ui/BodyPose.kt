@@ -65,15 +65,12 @@ internal object BodyProportions {
     const val HAND = 0.045f
     const val PALM = 0.077f
 
-    /** The bell: from the grip to the top of its body, the body's radius, and half the handle's width. */
+    /** The bell: from the grip to the top of its body, and the body's radius. */
     const val BELL_HANDLE = 0.052f
     const val BELL_RADIUS = 0.068f
-    const val BELL_GRIP = 0.044f
 
-    /** A barbell's plate seen end on: radius (45 cm plate at standing scale), rim and sleeve. */
+    /** A barbell's plate seen end on: radius (45 cm plate at standing scale). */
     const val PLATE_RADIUS = 0.129f
-    const val PLATE_RIM = 0.023f
-    const val SLEEVE = 0.019f
 
     /** The foot along the floor, behind and ahead of the ankle, and how high its middle is. */
     const val HEEL = 0.035f
@@ -86,9 +83,8 @@ internal object BodyProportions {
     const val FRONT_FOOT = 0.039f
     const val FRONT_HEEL = 0.013f
 
-    /** Visual depth offset of far limbs in profile, so twin legs and arms read apart. */
+    /** How far off a far leg in profile is, so twin legs read apart. */
     const val FAR_LEG_OFFSET = 0.029f
-    const val FAR_ARM_OFFSET = 0.023f
 
     /** Resting half-thicknesses used when grounding a lying or kneeling figure onto the floor. */
     const val PELVIS_RADIUS = 0.045f
@@ -99,22 +95,6 @@ internal object BodyProportions {
     const val ARM_HALF = 0.018f
     const val FIST_RADIUS = 0.024f
     const val FINGERS_RADIUS = 0.011f
-
-    /** Mat dimensions in standing-height shares. */
-    const val MAT = 0.016f
-    const val MAT_REACH = 0.058f
-    const val MAT_LENGTH = 0.418f
-    const val MAT_MARGIN = 0.084f
-    const val MAT_CORNER = 0.045f
-    const val MAT_EDGE = 0.0065f
-
-    /** Prop dimensions in standing-height shares. */
-    const val BENCH_TOP = 0.026f
-    const val BENCH_LEG = 0.016f
-    const val WALL = 0.019f
-    const val RAIL = 0.035f
-    const val BAND = 0.013f
-    const val POST = 0.019f
 
     /** The room a joint's limbs take round it, when the figure is fitted to its canvas. */
     const val JOINT_REACH = 0.06f

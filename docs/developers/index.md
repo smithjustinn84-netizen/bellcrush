@@ -83,6 +83,14 @@ point toward `core/`, and `tools/check_module_rules.py` keeps them that way in C
 The conventions in full are in
 [CLAUDE.md](https://github.com/smithjustinn84-netizen/interval/blob/main/CLAUDE.md).
 
+## The exercise athlete
+
+The low-poly athlete every exercise is shown by is made in code and checked, shaded and packed by headless Blender:
+
+```sh
+python3 tools/athlete3d/build.py     # cage.py to core's AthleteMesh.kt, and build/athlete3d/athlete.blend to look at
+```
+
 ## Icons & storefront renders
 
 The 3D kettlebell app icon and framed storefront mockups are rendered headlessly in Blender:

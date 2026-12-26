@@ -52,10 +52,11 @@ class StretchDemosTest {
     }
 
     @Test
-    fun `the cat tucks the head under and rounds the back where the cow lifts it`() {
+    fun `the cat rounds the back where the cow lets it sink with the hips and shoulders put`() {
         val cow = CatCowDemo.jointsAt(0f)
         val cat = CatCowDemo.jointsAt(CatCowDemo.still)
-        assertTrue(cat.headCenter.y < cow.headCenter.y - 0.05f, "Head only drops to ${cat.headCenter}")
+        assertTrue((cat.hip - cow.hip).getDistance() < 0.01f, "Hips move to ${cat.hip}")
+        assertTrue((cat.shoulder - cow.shoulder).getDistance() < 0.01f, "Shoulders move to ${cat.shoulder}")
         assertTrue(cow.spineBow < -5f, "Cow spine doesn't arch: ${cow.spineBow}")
         assertTrue(cat.spineBow > 10f, "Cat spine doesn't round: ${cat.spineBow}")
     }

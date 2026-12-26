@@ -6,11 +6,11 @@ package dev.justinsmith.lift.ui.demo
  * on the upper back; locked out overhead.
  */
 internal object BarbellPoses {
-    /** The bar on the floor over the middle of the foot, the shins close, the back flat. */
-    val floor = bar(shin = 15f, thigh = -90f, torso = 50f, arm = -6f)
+    /** The bar on the floor over the middle of the foot, the hips well over the knees, the shoulders over the bar. */
+    val floor = bar(shin = 13f, thigh = -67f, torso = 65f, arm = -6f)
 
     /** The bar passing the knees on the way up, the back angle kept. */
-    val atKnee = bar(shin = 4f, thigh = -50f, torso = 45f, arm = -4f)
+    val atKnee = bar(shin = 4f, thigh = -42f, torso = 55f, arm = -4f)
 
     /** The hang: standing hinged a little with the bar just above the knees. */
     val hang = bar(shin = 10f, thigh = -30f, torso = 35f, arm = -2f)

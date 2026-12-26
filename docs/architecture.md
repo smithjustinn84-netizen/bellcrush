@@ -14,7 +14,7 @@ The system is structured around two distinct workout domains unified within a sh
    guided mobility flows, natural language parser, sound/speech cues, `Today` agenda, routine and sport-day planning,
    and foreground execution).
 2. **Lift**: Kettlebell and strength training engine (exercises, sets, EMOMs, hold clocks, rest alerts, built-in
-   programs, session duration estimates, progression, muscle balance, PR records, an animated figure for every
+   programs, session duration estimates, progression, muscle balance, PR records, a 3D athlete doing every
    built-in lift, and coaching worked out from the sets logged: grip load, readiness, an easier day, density,
    challenges and lifetime totals).
 
@@ -449,20 +449,16 @@ flowchart TD
     block's own rest (`Block.rest`) shortens before the bell goes up, and a best pace is a record.
   - `Benchmarks.kt` works out the challenges (10,000 swings, the snatch test, and the ABC's best twenty
     minutes) shown in `lift-today`'s `ChallengesCard`, and each lift's lifetime reps and milestones.
-- **Exercise figures (Lift)**: `lift-ui`'s `demo/` draws every built-in lift as a figure seen from the side
-  (`ExerciseFigure`, joint angles per `ExerciseDemo` pose, the bell turning with the hand), keyed by `Exercise.demo`.
-  `rememberDemoPlayer` sets up once then loops the reps, standing still under `prefersReducedMotion()`;
-  `DemoTimeline` scrubs a rep's parts beside its cues on an exercise's page (`lift-library`), and the session's
-  set card shows the next lift's (`lift-session`). The body is drawn from `Build`'s sizes (`FigureSilhouette.kt`:
-  hips, waist, chest, a calf, a shoe on its sole), the far limbs dimmer, and each near part has a gap cut round it
-  (`gapped`, `BlendMode.Clear` in a layer the body has to itself) so a limb over the trunk reads apart on any
-  ground. `Rig`'s `LEG`, `TRUNK`, `ARM`, `HEAD` and `HAND` are how far a part's middle rests from the floor, which
-  the poses that kneel, sit and lie are made to: change `Build` and they need solving again. What moves beside the
-  pose is in `FigureMotion.kt`, a function of the place in the rep like the pose itself: the chest's breath
-  (`breathAt`), the weight's flare as a drive starts (`pulseAt`), and the short way a picked cue takes the figure
-  (`DemoPlayer.show`, `placeBetween`). A figure with nothing in its hands stands on a mat in the beat's colour
-  (`ExerciseDemo.mat`), and one shown alone (`Demonstration`, a flow's band) lowers its view's ceiling to its own
-  rep (`framed()`), where a list's still draws right in (`closeUp()`).
+- **Exercise figures**: every built-in lift is shown by one low-poly 3D athlete. `lift-ui`'s `demo/` says each rep as
+  flat poses (`ExerciseRep`, joint angles a keyframe, keyed by `Exercise.demo`) with what a flat pose can't say in its
+  `RepDepth`; core's `ui/athlete/` stands them up. `BodyFrame` works out the flat joints, `AthletePose` places the
+  trunk and legs in the round and sets them on the floor, the mat, the bench or the bar, `AthleteArms` the arms, the
+  hands and what they hold, `AthleteRig` turns the mesh's bones, `Easel` lights each pane and finds the outlines, and `Raster` fills them into an image with a depth
+  test, which no Compose canvas has; `Print` puts that image on each platform's canvas. The athlete is 1,800 triangles
+  at most, compiled in as text (`AthleteMesh.kt`), made by `tools/athlete3d/`. No 3D engine is involved, so nothing is
+  added to either app but that. `docs/conventions.md`, "The athlete", says how to change him or a pose.
+  `rememberRepPosition` loops the reps, standing still under `prefersReducedMotion()`; on a page a drag turns him
+  (`RepTurn`).
 - **A session's program day (Lift)**: a session is stored with its program and day (`SessionEntity.programId`,
   `programDay`), and `lift-session` reads the day it is from them among every program (`List<Program>.dayOf`,
   `lift-domain`), falling back to the followed program's next day only for a session logged before days were kept.

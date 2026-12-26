@@ -6,6 +6,7 @@ package dev.justinsmith.lift.ui.demo
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.interval.ui.RepDepth
 
 // The mat Pilates lifts, nearly all on the floor, so each is grounded by its hips over whatever rests on the mat.
 // Lying on the back the head is to the left: a leg's angle of 270 lies along the mat toward the feet, 180 points
@@ -168,11 +169,11 @@ val SawDemo: ExerciseRep = run {
 
 /** The swan: face down, hands under the shoulders, the chest lifted by lengthening the spine, lowered slowly. */
 val SwanDemo: ExerciseRep = run {
-    // The hands stay where they are on the mat, so the arms were solved for each lift of the chest.
-    val down = front(torso = PRONE, legs = 90f).arms(upper = 153.9f, fore = 3.5f)
-    val low = front(torso = 72f, legs = 90f).arms(upper = 102.5f, fore = -21.6f)
-    val mid = front(torso = 58f, legs = 90f).arms(upper = 77.4f, fore = -7.9f)
-    val up = front(torso = 45f, legs = 90f).arms(upper = 44.3f, fore = 27.2f)
+    fun lifted(torso: Float, arch: Float) = front(torso = torso, legs = 86f).copy(spine = arch).proppedOn(ahead = 0.30f)
+    val down = front(torso = PRONE, legs = 86f).proppedOn(ahead = 0.30f)
+    val low = lifted(70f, arch = -8f)
+    val mid = lifted(52f, arch = -16f)
+    val up = lifted(35f, arch = -24f)
     mat(
         listOf(
             0f to down, 0.1f to down, 0.22f to low, 0.32f to mid, 0.42f to up, 0.52f to up, 0.68f to mid, 0.8f to low,
@@ -181,12 +182,12 @@ val SwanDemo: ExerciseRep = run {
         phases(0.1f to 0, 0.52f to 1, 1f to 2),
         seconds = 3.6f,
         still = 0.48f,
-    )
+    ).copy(depth = RepDepth(grip = 0.15f))
 }
 
 /** The single-leg kick: on the forearms, the chest lifted, one heel kicked to the glutes twice, then the other. */
 val SingleLegKickDemo: ExerciseRep = run {
-    val prone = front(torso = 65f, legs = 90f).arms(upper = 0f, fore = 90f)
+    val prone = front(torso = 65f, legs = 86f).arms(upper = 0f, fore = 90f)
     fun near(shin: Float) = prone.copy(shin = shin, foot = shin + 90f)
     fun far(shin: Float) = prone.copy(farShin = shin, farFoot = shin + 90f)
     mat(
@@ -235,20 +236,20 @@ val SideKickSeriesDemo: ExerciseRep = run {
         phases(0.1f to 0, 0.65f to 1, 1f to 2),
         seconds = 2.4f,
         still = 0.35f,
-    )
+    ).copy(depth = RepDepth(onSide = true))
 }
 
 /** The teaser: from lying long, rolled up to balance in a V, the arms reaching for the feet, and down with control. */
 val TeaserDemo: ExerciseRep = run {
-    val lying = back(torso = FLAT, legs = DOWN, arms = OVERHEAD)
-    val vee = back(torso = -30f, legs = 210f, arms = 150f)
+    val lying = back(torso = FLAT, legs = DOWN, arms = OVERHEAD).copy(palm = 1f)
+    val vee = back(torso = -42f, legs = 225f, arms = 114f).copy(palm = 1f)
     mat(
         listOf(0f to lying, 0.1f to lying, 0.4f to vee, 0.55f to vee, 0.9f to lying, 1f to lying),
         phases(0.1f to 0, 0.55f to 1, 1f to 2),
         seconds = 4f,
         still = 0.48f,
         view = tallMatView,
-    )
+    ).copy(depth = RepDepth(stance = 0.034f))
 }
 
 /** Swimming: face down, arms and legs long and lifted, fluttering opposite arm and leg. */
@@ -288,25 +289,23 @@ val SwimmingDemo: ExerciseRep = run {
 
 /** The shoulder bridge: the hips bridged up, one leg lifted to the ceiling and lowered long, the hips level. */
 val ShoulderBridgeDemo: ExerciseRep = run {
-    val lying = Pose(shin = -38.3f, thigh = -123f, torso = FLAT, upperArm = 90f, forearm = 90f)
-    val bridged = Pose(shin = -27.9f, thigh = -102f, torso = -100f, upperArm = 90f, forearm = 90f)
-    fun leg(angle: Float) = bridged.copy(farShin = angle, farThigh = angle, farFoot = 90f + angle)
+    fun leg(angle: Float) = bridgeUp.copy(farShin = angle, farThigh = angle, farFoot = 90f + angle)
     val up = leg(-180f)
-    val lowered = leg(-100f)
+    val lowered = leg(-112f)
     // The knee drawn up first, so the leg unfolds to the ceiling rather than swinging up straight from the foot.
-    val kneeUp = bridged.copy(farShin = -60f, farThigh = -160f, farFoot = 20f)
+    val kneeUp = bridgeUp.copy(farShin = -60f, farThigh = -160f, farFoot = 20f)
     repOf(
         keyframes = listOf(
-            Keyframe(at = 0f, pose = lying),
-            Keyframe(at = 0.12f, pose = bridged),
+            Keyframe(at = 0f, pose = bridgeDown),
+            Keyframe(at = 0.12f, pose = bridgeUp),
             Keyframe(at = 0.18f, pose = kneeUp),
             Keyframe(at = 0.26f, pose = up),
             Keyframe(at = 0.42f, pose = lowered),
             Keyframe(at = 0.58f, pose = up),
             Keyframe(at = 0.66f, pose = kneeUp),
-            Keyframe(at = 0.74f, pose = bridged),
-            Keyframe(at = 0.88f, pose = lying),
-            Keyframe(at = 1f, pose = lying),
+            Keyframe(at = 0.74f, pose = bridgeUp),
+            Keyframe(at = 0.88f, pose = bridgeDown),
+            Keyframe(at = 1f, pose = bridgeDown),
         ),
         phases = phases(0.12f to 0, 0.6f to 1, 1f to 2),
         hold = Hold.Free,

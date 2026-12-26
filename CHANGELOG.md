@@ -467,9 +467,14 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   across the card with no vertical edge seam (in dark mode into the card surface; in light as a framed pine plate).
   It's left out with large text, so Start stays in view. The week has a small ring beside "This week", a segment a
   day toward your goal, and the coach's line starts with an icon.
-- The exercise figure is redrawn: a sculpted, shaded athlete in place of the rounded outline, lit from above and in
-  front, with a cast-iron bell, a shadow on the floor, and a soft shadow where a far arm or leg passes behind. It is
-  the same figure everywhere, from an exercise's page to a list's thumbnail and a share card.
+- Every exercise is shown by a 3D athlete. In place of the drawn figure, one low-poly athlete in a coral tank, blue
+  shorts and bright trainers does all 146, with the iron, the bench, the bar or the mat it takes, and a shadow where
+  he stands. An exercise's page brings him round as it opens, and a drag across him turns him to see the lift from any
+  side. A band round the weight takes the colour of the part of the rep he is in. It is the same athlete everywhere,
+  from an exercise's page to a list's still, a session's card and a share card. Pull-ups and chin-ups now show their
+  own grips; the push-up, sit-up, mountain climber, barbell deadlift, cat-cow, child's pose, downward dog, teaser,
+  bridges and shoulder roll are posed anew; and the pigeon's third cue says "Sit tall, hands on the mat", as he does
+  it. At a record he raises the weight or bows from where he is, with no jump, and goes back to it.
 - A record, a set that tops a ladder and an EMOM's last set land with a shockwave: one sharp ring out from the
   moment, ahead of the record's burst. Dragging along a rep's track under an exercise's figure clicks under your
   thumb at each point where one part of the rep turns into the next.

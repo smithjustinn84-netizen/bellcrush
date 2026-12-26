@@ -6,6 +6,7 @@ package dev.justinsmith.lift.ui.demo
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.interval.ui.RepDepth
 import kotlin.math.PI
 import kotlin.math.acos
 import kotlin.math.atan2
@@ -19,8 +20,8 @@ import kotlin.math.atan2
 private const val KNEELING_SHIN = 90f
 private const val KNEELING_FOOT = 180f
 
-/** Lying face down, the torso tipped so the hips rest on the mat, and lying on the back, the head to the left. */
-private const val PRONE = 90f
+/** A leg lying face down, tipped so the hips rest on the mat; and lying on the back, the head to the left. */
+private const val PRONE_LEG = 86f
 private const val FLAT = -85f
 
 /** A leg along the mat toward the feet, lying on the back, and its toes pointed. */
@@ -171,7 +172,7 @@ val PalmsDownFingersBackDemo: ExerciseRep =
  * over them, and eased. From the side a hand on its back looks as one on its palm does; the lean says which.
  */
 val BacksOfTheHandsDemo: ExerciseRep =
-    rocking(allFours(thigh = 14f, torso = 78.4f, arm = -10.8f))
+    rocking(allFours(thigh = 14f, torso = 78.4f, arm = -10.8f)).copy(depth = RepDepth(palmsUp = true))
 
 /**
  * Finger pulls: one arm out in front with the hand open and the fingers up, the other hand on them drawing them
@@ -264,27 +265,23 @@ private const val FAR_ARM_SHIFT = 0.023f
 private const val GRIP = 0.6f
 private const val HOLDING = 0.5f
 
-private fun Float.degrees() = this * 180f / PI.toFloat()
+internal fun Float.degrees() = this * 180f / PI.toFloat()
 
 /**
- * Cat-cow: on all fours, the back rounded to the ceiling with the head tucked (the cat, the hips tucked under
- * and the elbows soft), then let sink with the head up (the cow). The hands and the knees stay put.
+ * Cat-cow: on all fours, the back rounded to the ceiling with the head tucked (the cat), then let sink with the head
+ * up (the cow). The hands and the knees stay put.
  */
 val CatCowDemo: ExerciseRep = run {
     // The cow lets the belly down and the cat rounds the back up, between hips and shoulders that stay put.
-    val cow = allFours(thigh = 6f, torso = 78.6f, arm = -4.7f).copy(spine = -32f)
-    val cat = allFours(thigh = -10f, torso = 92f, arm = -33.5f).copy(forearm = 51.3f, farForearm = 51.3f, spine = 36f)
-    // Halfway, solved too, so the knees stay put as the elbows bend.
-    val between = allFours(thigh = -2f, torso = 85.5f, arm = -29.3f)
-        .copy(forearm = 30.4f, farForearm = 30.4f, spine = 7f)
+    val level = allFours(thigh = 0f, torso = 78.7f, arm = 0f)
+    val cow = level.copy(spine = -34f)
+    val cat = level.copy(spine = 40f)
     onAllFours(
         listOf(
             0f to cow,
             0.1f to cow,
-            0.25f to between,
             0.4f to cat,
             0.55f to cat,
-            0.72f to between,
             0.9f to cow,
             1f to cow,
         ),
@@ -304,43 +301,28 @@ val ChildsPoseDemo: ExerciseRep = run {
         forearm = arm,
         farFoot = KNEELING_FOOT,
         foot = KNEELING_FOOT,
+        spine = 26f,
     )
     held(
-        folded(thigh = -45f, torso = 110.1f, arm = 80.7f),
-        folded(thigh = -42f, torso = 111.3f, arm = 80.3f),
+        folded(thigh = -53f, torso = 104f, arm = 76f),
+        folded(thigh = -50f, torso = 105f, arm = 76f),
         anchor = Offset(150f, Rig.FLOOR),
-    )
+    ).copy(depth = RepDepth(stance = 0.115f))
 }
 
 /** The cobra: face down, the hands under the shoulders, the chest pressed up with the hips heavy on the mat. */
 val CobraDemo: ExerciseRep = run {
-    fun pressed(torso: Float): Pose {
-        val base = Pose(
-            shin = PRONE,
-            thigh = PRONE,
-            torso = torso,
-            upperArm = 0f,
-            forearm = 0f,
-            farFoot = KNEELING_FOOT,
-            foot = KNEELING_FOOT,
-        )
-        val j = base.toBodyPose().joints(root = Root.Hips)
-        val upperLen = (j.elbow - j.shoulder).getDistance()
-        val foreLen = (j.kettlebellAnchor - j.elbow).getDistance()
-        val handTarget = Offset(j.hip.x + 0.30f, 0.024f)
-        val dx = handTarget.x - j.shoulder.x
-        val dy = handTarget.y - j.shoulder.y
-        val dist = kotlin.math.hypot(dx, dy).coerceAtLeast(0.001f)
-        val way = atan2(dx, -dy)
-        val cosBend = ((dist * dist + upperLen * upperLen - foreLen * foreLen) / (2f * dist * upperLen))
-            .coerceIn(-1f, 1f)
-        val upper = way - acos(cosBend)
-        val elbowX = j.shoulder.x + upperLen * kotlin.math.sin(upper)
-        val elbowY = j.shoulder.y - upperLen * kotlin.math.cos(upper)
-        val fore = atan2(handTarget.x - elbowX, -(handTarget.y - elbowY))
-        return base.copy(upperArm = upper.degrees(), forearm = fore.degrees())
-    }
-    held(pressed(torso = 45f), pressed(torso = 47.5f))
+    fun pressed(torso: Float) = Pose(
+        shin = PRONE_LEG,
+        thigh = PRONE_LEG,
+        torso = torso,
+        upperArm = 0f,
+        forearm = 0f,
+        farFoot = KNEELING_FOOT,
+        foot = KNEELING_FOOT,
+        spine = -22f,
+    ).proppedOn(ahead = 0.20f)
+    held(pressed(torso = 28f), pressed(torso = 31f))
 }
 
 /**
@@ -348,13 +330,12 @@ val CobraDemo: ExerciseRep = run {
  * toward the mat, then one knee bent and the other to walk them down. Grounded by the hands.
  */
 val DownwardDogDemo: ExerciseRep = run {
-    val dog = Pose(shin = 20f, thigh = 20f, torso = 129.0f, upperArm = -51.0f, forearm = -51.0f)
-    // A knee bends with the foot flat, lifting it, then the heel comes up: pitching the toes down as the ankle
-    // rose would dip them into the floor, since the two ease at different rates.
-    val nearLifted = dog.copy(shin = 52f, thigh = -16.9f)
-    val nearBent = nearLifted.copy(foot = 40f)
-    val farLifted = dog.copy(farShin = 52f, farThigh = -16.9f)
-    val farBent = farLifted.copy(farFoot = 40f)
+    val dog = Pose(shin = 31f, thigh = 31f, torso = 131.2f, upperArm = 48.8f, forearm = 48.8f)
+    // A knee bends as its heel comes up about the toes, the hips staying where they are.
+    val nearLifted = dog.copy(shin = 55.5f, thigh = 10.7f, foot = 19f)
+    val nearBent = dog.copy(shin = 66.2f, thigh = 1.1f, foot = 38f)
+    val farLifted = dog.copy(farShin = 55.5f, farThigh = 10.7f, farFoot = 19f)
+    val farBent = dog.copy(farShin = 66.2f, farThigh = 1.1f, farFoot = 38f)
     repOf(
         keyframes = listOf(
             Keyframe(at = 0f, pose = dog),
@@ -375,7 +356,7 @@ val DownwardDogDemo: ExerciseRep = run {
         secondsPerRep = 6f,
         still = 0.15f,
         root = Root.Hand,
-        anchor = Offset(250f, Rig.FLOOR - Rig.HAND),
+        anchor = Offset(362f, Rig.FLOOR - Rig.HAND),
         view = Rect(left = 60f, top = 120f, right = 440f, bottom = 380f),
     )
 }
@@ -411,19 +392,21 @@ val ForwardFoldDemo: ExerciseRep = held(
     view = Rig.view,
 )
 
-/** Pigeon: the front leg folded on the mat, the back leg long behind, folded forward with the hands on the floor. */
+/** Pigeon: the front shin across the mat, the back leg long behind, sat up tall over level hips on both hands. */
 val PigeonDemo: ExerciseRep = run {
-    fun folded(torso: Float, arm: Float) = Pose(
+    fun tall(torso: Float) = Pose(
         shin = 100f,
         thigh = 268f,
         torso = torso,
-        upperArm = arm,
-        forearm = arm,
-        farShin = 88f,
-        farThigh = 88f,
+        upperArm = 0f,
+        forearm = 0f,
+        farShin = PRONE_LEG,
+        farThigh = PRONE_LEG,
         farFoot = KNEELING_FOOT,
-    )
-    held(folded(torso = 62f, arm = 56.8f), folded(torso = 66f, arm = 61.5f), anchor = Offset(150f, Rig.FLOOR))
+        spine = -10f,
+    ).proppedOn(ahead = 0.03f)
+    held(tall(torso = 8f), tall(torso = 5f), anchor = Offset(210f, Rig.FLOOR))
+        .copy(depth = RepDepth(footAcross = -0.13f, footAhead = 0.17f, grip = 0.165f, turned = 24f))
 }
 
 /** On all fours over the knees, the hips at [thigh] and the back at [torso], both arms straight at [arm]. */

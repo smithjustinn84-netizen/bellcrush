@@ -6,6 +6,7 @@ package dev.justinsmith.lift.ui.demo
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.interval.ui.RepDepth
 
 // The bodyweight lifts. Where the figure has two holds on the world (hands and toes on the floor, hands on a
 // bar and heels on the floor), the poses were solved so both stay put: the push-ups pivot about the toes, the
@@ -16,18 +17,20 @@ private const val DIP_BENCH = 62f
 private const val ROW_BAR = 140f
 private const val STEP = 80f
 
+/**
+ * On the back with the knees bent and the feet planted, and the hips driven up from there until the shoulders, the hips
+ * and the knees are in line. The shoulders stay where they are on the floor, as the feet do; the arms lie beside it.
+ */
+internal val bridgeDown = Pose(shin = -22.2f, thigh = -142.4f, torso = -90f, upperArm = 82f, forearm = 84f)
+internal val bridgeUp = bridgeDown.copy(shin = -9f, thigh = -114.2f, torso = -112f, farShin = -9f, farThigh = -114.2f)
+
 /** The renegade row's plank, higher than a push-up's for the bells under the hands, and where its toes stand. */
 private const val RENEGADE_LEAN = 62f
 private const val RENEGADE_FOOT = 69f
 private const val RENEGADE_TOES = 60f
 
-/** A leg lifted off the floor behind, the heel folded up, before its knee drives in under the hips. */
-private const val LIFTED = 70f
-private const val FOLDED = 140f
-private const val LIFTED_FOOT = 50f
-
 /** The hips hiked a little as a knee drives in under them, so it clears the floor. */
-private const val HIPS_UP = 92f
+private const val HIPS_UP = 80f
 
 /** The hands on the floor, as a push-up's are. */
 private val floorHands = Offset(300f, Rig.FLOOR - Rig.HAND)
@@ -38,12 +41,16 @@ private val plankView = Rect(left = 10f, top = 120f, right = 390f, bottom = 380f
 /** A low, wide box for anything done on the back, reaching overhead. */
 private val supineView = Rect(left = -70f, top = 150f, right = 340f, bottom = 380f)
 
-private val pushUpTop = plank(lean = 73.2f, foot = 76.9f, upperArm = -5.5f, forearm = 10.1f)
-private val pushUpMid = plank(lean = 81.7f, foot = 85.4f, upperArm = -59.5f, forearm = 43.2f)
-private val pushUpBottom = plank(lean = 87.2f, foot = 90.9f, upperArm = -87.6f, forearm = 45.8f)
+private val pushUpTop = plank(lean = 70f, foot = 88f, upperArm = -8.4f, forearm = 9.1f)
+private val pushUpMid = plank(lean = 78.6f, foot = 96.2f, upperArm = -61f, forearm = 33f)
+private val pushUpBottom = plank(lean = 86.5f, foot = 103f, upperArm = -100.9f, forearm = 30.5f)
 
-/** The push-up: a straight body from the toes, lowered with the elbows back until the chest nears the floor. */
+/**
+ * The push-up: a straight body from the toes, lowered with the elbows back until the chest nears the floor. It rocks
+ * ahead over the toes as it goes down, so the forearms stay near upright over hands a little wider than the shoulders.
+ */
 val PushUpDemo: ExerciseRep = pushUp(top = pushUpTop, mid = pushUpMid, bottom = pushUpBottom, hands = floorHands)
+    .copy(depth = RepDepth(grip = 0.135f, elbowOut = 0.45f))
 
 /** The incline push-up: the push-up with the hands on a bench, the body steeper. */
 val InclinePushUpDemo: ExerciseRep = pushUp(
@@ -81,22 +88,37 @@ val PikePushUpDemo: ExerciseRep = run {
 
 /** The mountain climber: from the top of a push-up, each knee driven to the chest in turn. */
 val MountainClimberDemo: ExerciseRep = run {
-    val plank = pushUpTop
-    val near = plank.copy(torso = HIPS_UP, shin = 31.8f, thigh = -92.7f, foot = 20f)
-    val far = plank.copy(torso = HIPS_UP, farShin = 31.8f, farThigh = -92.7f, farFoot = 20f)
-    val nearUp = plank.copy(torso = HIPS_UP, shin = FOLDED, thigh = LIFTED, foot = LIFTED_FOOT)
-    val farUp = plank.copy(torso = HIPS_UP, farShin = FOLDED, farThigh = LIFTED, farFoot = LIFTED_FOOT)
+    // The foot that stays rolls on up over its toes as the hips rise, its leg all but straight.
+    val rising = pushUpTop.copy(torso = 75f, shin = 74.8f, thigh = 58.1f, foot = 92f)
+        .farLeg(shin = 74.8f, thigh = 58.1f, foot = 92f)
+    val hiked = pushUpTop.copy(torso = HIPS_UP, shin = 71.2f, thigh = 54.2f, foot = 96f)
+        .farLeg(shin = 71.2f, thigh = 54.2f, foot = 96f)
+    // The other is picked up, comes through low under the hips, and drives its knee to the chest.
+    val near = listOf(
+        rising.copy(shin = 103f, thigh = 45f, foot = 60f),
+        hiked.copy(shin = 100f, thigh = 5f, foot = 42f),
+        hiked.copy(shin = 52f, thigh = -78f, foot = 35f),
+    )
+    val far = listOf(
+        rising.farLeg(shin = 103f, thigh = 45f, foot = 60f),
+        hiked.farLeg(shin = 100f, thigh = 5f, foot = 42f),
+        hiked.farLeg(shin = 52f, thigh = -78f, foot = 35f),
+    )
     repOf(
         keyframes = listOf(
-            Keyframe(at = 0f, pose = plank),
-            Keyframe(at = 0.08f, pose = nearUp),
-            Keyframe(at = 0.25f, pose = near),
-            Keyframe(at = 0.4f, pose = nearUp),
-            Keyframe(at = 0.5f, pose = plank),
-            Keyframe(at = 0.58f, pose = farUp),
-            Keyframe(at = 0.75f, pose = far),
-            Keyframe(at = 0.9f, pose = farUp),
-            Keyframe(at = 1f, pose = plank),
+            Keyframe(at = 0f, pose = pushUpTop),
+            Keyframe(at = 0.05f, pose = near[0]),
+            Keyframe(at = 0.13f, pose = near[1]),
+            Keyframe(at = 0.25f, pose = near[2]),
+            Keyframe(at = 0.37f, pose = near[1]),
+            Keyframe(at = 0.45f, pose = near[0]),
+            Keyframe(at = 0.5f, pose = pushUpTop),
+            Keyframe(at = 0.55f, pose = far[0]),
+            Keyframe(at = 0.63f, pose = far[1]),
+            Keyframe(at = 0.75f, pose = far[2]),
+            Keyframe(at = 0.87f, pose = far[1]),
+            Keyframe(at = 0.95f, pose = far[0]),
+            Keyframe(at = 1f, pose = pushUpTop),
         ),
         phases = phases(0.5f to 1, 1f to 2),
         hold = Hold.Free,
@@ -140,14 +162,15 @@ val BenchDipDemo: ExerciseRep = run {
 /** The pull-up: from a dead hang, pull the chin over the bar, lower all the way. */
 val PullUpDemo: ExerciseRep = hang()
 
-/** The chin-up: the pull-up with the palms turned toward you, the same from the side. */
-val ChinUpDemo: ExerciseRep = hang()
+/** The chin-up: the pull-up with the palms turned toward you. */
+val ChinUpDemo: ExerciseRep = hang().copy(depth = RepDepth(underhand = true))
 
 /** The inverted row: under a low bar, the body straight from the heels, pull the chest up to it. */
 val InvertedRowDemo: ExerciseRep = run {
-    val low = plank(lean = 83.9f, foot = -80f, upperArm = 180f, forearm = 180f)
-    val high = plank(lean = 67.6f, foot = -80f, upperArm = 76.3f, forearm = 217.2f)
-    val halfway = plank(lean = 76.1f, foot = -80f, upperArm = 125.3f, forearm = 223.8f)
+    // The bar is over the lower chest, so the arms reach a little toward the feet and the elbows go down and back.
+    val low = plank(lean = 83.3f, foot = -80f, upperArm = -144.1f, forearm = -155.2f)
+    val high = plank(lean = 64.7f, foot = -80f, upperArm = -44.7f, forearm = -182.1f)
+    val halfway = plank(lean = 74.9f, foot = -80f, upperArm = -93f, forearm = -182.8f)
     val bar = Offset(300f, Rig.FLOOR - ROW_BAR)
     repOf(
         keyframes = listOf(
@@ -167,6 +190,7 @@ val InvertedRowDemo: ExerciseRep = run {
         anchor = bar,
         view = Rect(left = 20f, top = 120f, right = 380f, bottom = 380f),
         props = listOf(rail(bar)),
+        depth = RepDepth(faceUp = true),
     )
 }
 
@@ -241,26 +265,26 @@ val ReverseLungeDemo: ExerciseRep = run {
     )
 }
 
-/** The Bulgarian split squat: the back foot laced on a bench behind, down on the front leg and up. */
+/** The Bulgarian split squat: the back foot laid laces down on a bench behind, down on the front leg and up. */
 val BulgarianSplitSquatDemo: ExerciseRep = run {
     val top = Pose(
         shin = 4f,
-        thigh = -28f,
+        thigh = -24f,
         torso = 4f,
-        upperArm = 0f,
-        forearm = 8f,
-        farShin = 30.4f,
-        farThigh = 80.7f,
-        farFoot = 170f,
+        upperArm = 18f,
+        forearm = 128f,
+        farShin = 89.5f,
+        farThigh = 32.6f,
+        farFoot = 172f,
     )
-    val bottom = top.copy(shin = 14f, thigh = -82f, torso = 12f, farShin = 22.1f, farThigh = 131.8f)
+    val bottom = top.copy(shin = 12f, thigh = -75f, torso = 8f, farShin = 137.7f, farThigh = 25.8f)
     upAndDown(
         top,
         bottom,
         seconds = 3f,
-        props = listOf(bench(from = 20f, to = 92f, height = 62f)),
+        props = listOf(bench(from = 8f, to = 72f, height = 78f)),
         view = Rect(left = 0f, top = -70f, right = 390f, bottom = 380f),
-    )
+    ).copy(depth = RepDepth(grip = 0.030f))
 }
 
 /** The step-up: one foot on a box, stand up onto it, the other knee rising, then step back down. */
@@ -297,7 +321,7 @@ val StepUpDemo: ExerciseRep = run {
         secondsPerRep = 2.8f,
         still = 0.5f,
         anchor = Offset(Rig.ANKLE_X, Rig.FLOOR - STEP),
-        props = listOf(bench(from = 175f, to = 290f, height = STEP)),
+        props = listOf(bench(from = 175f, to = 290f, height = STEP, box = true)),
     )
 }
 
@@ -352,7 +376,7 @@ val SidePlankDemo: ExerciseRep = breathing(
     ),
     root = Root.Hips,
     view = plankView,
-)
+).copy(depth = RepDepth(onSide = true))
 
 /** The hollow hold: on the back, the shoulders and the legs lifted, the arms long overhead, held. */
 val HollowHoldDemo: ExerciseRep = breathing(
@@ -478,6 +502,10 @@ private fun plank(lean: Float, foot: Float, upperArm: Float, forearm: Float) = P
 private fun Pose.arms(upper: Float, fore: Float) =
     copy(upperArm = upper, forearm = fore, farUpperArm = upper, farForearm = fore)
 
+/** This pose with the far leg at [shin], [thigh] and [foot]. */
+private fun Pose.farLeg(shin: Float, thigh: Float, foot: Float) =
+    copy(farShin = shin, farThigh = thigh, farFoot = foot)
+
 /** On the forearms and toes, the body straight at [lean]. */
 private fun forearmPlank(lean: Float) = plank(lean = lean, foot = 95f, upperArm = 0f, forearm = 90f)
 
@@ -601,16 +629,14 @@ private fun breathing(
  * with [props] round it.
  */
 internal fun bridge(single: Boolean, props: List<Prop> = emptyList()): ExerciseRep {
-    val down = Pose(shin = -38.3f, thigh = -123f, torso = -87f, upperArm = 90f, forearm = 90f)
-    val up = Pose(shin = -27.9f, thigh = -102f, torso = -100f, upperArm = 90f, forearm = 90f)
     fun leg(pose: Pose) = if (single) pose.copy(farShin = pose.thigh, farThigh = pose.thigh) else pose
     return repOf(
         keyframes = listOf(
-            Keyframe(at = 0f, pose = leg(down)),
-            Keyframe(at = 0.1f, pose = leg(down)),
-            Keyframe(at = 0.4f, pose = leg(up)),
-            Keyframe(at = 0.55f, pose = leg(up)),
-            Keyframe(at = 1f, pose = leg(down)),
+            Keyframe(at = 0f, pose = leg(bridgeDown)),
+            Keyframe(at = 0.1f, pose = leg(bridgeDown)),
+            Keyframe(at = 0.4f, pose = leg(bridgeUp)),
+            Keyframe(at = 0.55f, pose = leg(bridgeUp)),
+            Keyframe(at = 1f, pose = leg(bridgeDown)),
         ),
         phases = phases(0.1f to 0, 0.55f to 1, 1f to 2),
         hold = Hold.Free,

@@ -12,6 +12,7 @@ import dev.justinsmith.interval.ui.RepBand
 import dev.justinsmith.interval.ui.RepBandEnd
 import dev.justinsmith.interval.ui.RepBeat
 import dev.justinsmith.interval.ui.RepBench
+import dev.justinsmith.interval.ui.RepDepth
 import dev.justinsmith.interval.ui.RepFacing
 import dev.justinsmith.interval.ui.RepHold
 import dev.justinsmith.interval.ui.RepProp
@@ -135,8 +136,8 @@ internal fun rigCrop(rect: Rect): Rect = Rect(
     bottom = rigY(rect.top),
 )
 
-internal fun bench(from: Float, to: Float, height: Float): RepBench =
-    RepBench(from = rigX(from), to = rigX(to), height = height / Rig.HEIGHT)
+internal fun bench(from: Float, to: Float, height: Float, box: Boolean = false): RepBench =
+    RepBench(from = rigX(from), to = rigX(to), height = height / Rig.HEIGHT, box = box)
 
 internal fun wall(x: Float): RepWall = RepWall(x = rigX(x))
 
@@ -180,6 +181,7 @@ internal fun repOf(
     facing: RepFacing = RepFacing.Side,
     crop: Rect? = null,
     follows: Boolean = false,
+    depth: RepDepth = RepDepth(),
 ): ExerciseRep {
     val normAnchor = rigOffset(anchor)
     val normCrop = crop?.let(::rigCrop)
@@ -221,6 +223,7 @@ internal fun repOf(
         follows = autoFollow,
         continuousLoop = true,
         explicitSpans = repSpans,
+        depth = depth,
     )
 }
 

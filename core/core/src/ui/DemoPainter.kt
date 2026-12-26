@@ -1,128 +1,29 @@
 package dev.justinsmith.interval.ui
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.toArgb
+import dev.justinsmith.interval.ui.athlete.AthletePose
+import dev.justinsmith.interval.ui.athlete.Easel
+import dev.justinsmith.interval.ui.athlete.Floor
+import dev.justinsmith.interval.ui.athlete.Gear
+import dev.justinsmith.interval.ui.athlete.Held
+import dev.justinsmith.interval.ui.athlete.Limb
+import dev.justinsmith.interval.ui.athlete.Vec
+import kotlin.math.hypot
+import kotlin.math.sqrt
 
-/** Draws one animation frame of [rep] onto [stage]: floor, shadow, props, telemetry, sculpted body, and foreground. */
-internal fun DrawScope.drawCanvasScene(
-    rep: ExerciseRep,
-    stage: DemoStage,
-    joints: BodyFrame,
-    at: Float,
-    beatColor: Color,
-    faintBell: Color,
-    colors: ExerciseDemoColors,
-    mode: DemoDisplayMode,
-) {
-    if (mode == DemoDisplayMode.Ghost) {
-        drawGhostScene(rep, stage, joints, colors)
-        return
-    }
-    val place = stage::place
-    val s = stage.scale
-    val detail = mode != DemoDisplayMode.Thumb
-    drawFloorAndShadow(
-        frame = joints,
-        floorY = stage.floor,
-        floorBrush = stage.floorBrush,
-        floorFrom = stage.floorFrom,
-        floorTo = stage.floorTo,
-        matRange = stage.matRange,
-        matFromAbove = stage.matFromAbove,
-        scale = s,
-        beatColor = beatColor,
-        shadowColor = colors.shadow,
-        detail = detail,
-        place = place,
-    )
-    val propsBehind = rep.propsBehind
-    for (i in propsBehind.indices) drawRepProp(propsBehind[i], stage.floor, stage.top, s, colors.far, place)
-    val rails = rep.rails
-    for (i in rails.indices) drawRepRailStand(rails[i], stage.floor, stage.top, s, colors.far, place)
-    drawRepBands(rep.bands, joints, s, beatColor, behind = true, place)
-    drawDetailTelemetry(rep, stage, at, beatColor, faintBell, colors, mode)
-    drawMotionAccents(rep, stage, joints, at, beatColor, mode)
-
-    val pen = stage.pen
-    pen.detail = detail
-    pen.tone.update(colors.body, colors.far)
-    drawContext.canvas.saveLayer(stage.layerBounds, pen.layer)
-    drawBody(rep, joints, pen, beatColor, colors, place)
-    drawContext.canvas.restore()
-
-    if (rep.hold == RepHold.Bar) drawBarbellPlate(place(joints.kettlebellAnchor), s, beatColor, colors.body)
-    drawRepBands(rep.bands, joints, s, beatColor, behind = false, place)
-    for (i in rails.indices) drawRepProp(rails[i], stage.floor, stage.top, s, colors.far, place)
-}
-
-/** The sculpted body and what it holds, from the side, the front or above, into the body's layer. */
-private fun DrawScope.drawBody(
-    rep: ExerciseRep,
-    joints: BodyFrame,
-    pen: BodyPen,
-    bellColor: Color,
-    colors: ExerciseDemoColors,
-    place: (Offset) -> Offset,
-) {
-    if (joints.front) {
-        drawFrontBody(rep.hold, rep.implement, joints, pen, bellColor, colors, place)
-    } else {
-        drawSideBody(rep, joints, pen, bellColor, colors, place)
-    }
-}
+/** Where the studio's light comes from, across and down a picture, for whatever is drawn beside the athlete. */
+const val STUDIO_LIGHT_X = -0.46f
+const val STUDIO_LIGHT_Y = -0.89f
 
 /**
- * A [DemoDisplayMode.Ghost]'s frame, all in the quiet [ExerciseDemoColors.far]: the floor as a hairline (none
- * from above), what the lift is done on or against, and the sculpted body with what it holds as one line round
- * all of it, every part drawn a stroke fatter then cleared at its own size ([BodyPen.rim], [BodyPen.hollow]).
+ * Draws [stage]'s athlete at [at] through its rep: the floor and the shadow on it, the weight's path and ribbon, then
+ * the body, what it holds and what it is done on, as one picture with whatever is nearer in front.
  */
-private fun DrawScope.drawGhostScene(
-    rep: ExerciseRep,
-    stage: DemoStage,
-    joints: BodyFrame,
-    colors: ExerciseDemoColors,
-) {
-    val place = stage::place
-    val s = stage.scale
-    val ink = colors.far
-    val pen = stage.pen
-    pen.breath = 0f
-    pen.pulse = 0f
-    pen.detail = false
-    if (stage.matFromAbove == null) {
-        drawLine(
-            stage.floorBrush,
-            Offset(stage.floorFrom, stage.floor),
-            Offset(stage.floorTo, stage.floor),
-            stage.hairline,
-            StrokeCap.Round,
-        )
-    }
-    val propsBehind = rep.propsBehind
-    for (i in propsBehind.indices) drawRepProp(propsBehind[i], stage.floor, stage.top, s, ink, place)
-    val rails = rep.rails
-    for (i in rails.indices) drawRepRailStand(rails[i], stage.floor, stage.top, s, ink, place)
-    drawRepBands(rep.bands, joints, s, ink, behind = true, place)
-
-    drawContext.canvas.saveLayer(stage.layerBounds, pen.layer)
-    pen.rim(ink, stage.hairline)
-    drawBody(rep, joints, pen, ink, colors, place)
-    pen.hollow()
-    drawBody(rep, joints, pen, ink, colors, place)
-    pen.solid()
-    drawContext.canvas.restore()
-
-    if (rep.hold == RepHold.Bar) {
-        drawCircle(ink, BodyProportions.PLATE_RADIUS * s, place(joints.kettlebellAnchor), style = stage.markStyle)
-    }
-    drawRepBands(rep.bands, joints, s, ink, behind = false, place)
-    for (i in rails.indices) drawRepProp(rails[i], stage.floor, stage.top, s, ink, place)
-}
-
-private fun DrawScope.drawDetailTelemetry(
-    rep: ExerciseRep,
+internal fun DrawScope.drawCanvasScene(
     stage: DemoStage,
     at: Float,
     beatColor: Color,
@@ -130,55 +31,202 @@ private fun DrawScope.drawDetailTelemetry(
     colors: ExerciseDemoColors,
     mode: DemoDisplayMode,
 ) {
-    if (mode != DemoDisplayMode.Detail) return
-    val groundedProfile = rep.facing == RepFacing.Side && rep.root == RepRoot.Ankle
-    if (groundedProfile && rep.crop == null && !rep.follows) {
-        drawPlumbReferences(stage, colors.reference)
+    val rep = stage.pose.rep
+    stage.palette.weigh(beatColor)
+    stage.poseAt(at)
+    if (mode == DemoDisplayMode.Ghost) {
+        drawFigure(stage, breath = 0f, ghost = colors.far)
+        return
     }
-    if (rep.showsTrajectory) {
+    drawGround(stage, colors)
+    if (mode == DemoDisplayMode.Thumb) {
+        drawFigure(stage, breath = 0f)
+        return
+    }
+    val pulse = rep.pulseAt(at)
+    if (rep.hold != RepHold.Free) drawWeightGlow(stage, pulse, beatColor)
+    if (mode == DemoDisplayMode.Detail && rep.showsTrajectory) {
         drawTrajectory(stage, at, beatColor, faintBell, !rep.showsTrail)
     }
-}
-
-private fun DrawScope.drawMotionAccents(
-    rep: ExerciseRep,
-    stage: DemoStage,
-    joints: BodyFrame,
-    at: Float,
-    beatColor: Color,
-    mode: DemoDisplayMode,
-) {
-    val pen = stage.pen
-    pen.breath = if (mode == DemoDisplayMode.Thumb) 0f else rep.breathAt(at)
-    pen.pulse = if (mode == DemoDisplayMode.Thumb) 0f else rep.pulseAt(at)
-    if (mode == DemoDisplayMode.Thumb) return
-    val hand = stage.place(joints.kettlebellAnchor)
-    val bell = stage.place(joints.kettlebellCenter)
-    drawWeightGlow(rep.hold, hand, bell, pen.pulse, stage.scale, beatColor)
     if (rep.showsTrail) {
-        stage.populateMotionTrail(at)
-        stage.jointsAt(at)
-        drawMotionTrail(pen, bell, beatColor)
+        stage.layRibbon(at)
+        drawRibbon(stage, beatColor)
     }
+    drawFigure(stage, breath = rep.breathAt(at))
 }
 
-/** Vertical plumb line up from the planted ankle with standing hip & shoulder datum ticks. */
-private fun DrawScope.drawPlumbReferences(stage: DemoStage, color: Color) {
-    drawLine(
-        color,
-        Offset(stage.plumb, stage.top),
-        Offset(stage.plumb, stage.floor),
-        stage.hairline,
-        cap = StrokeCap.Round,
-        pathEffect = stage.dashes,
+/** The body, what it holds and what it is done on; or, a [ghost], the outline of them all in that ink. */
+private fun DrawScope.drawFigure(stage: DemoStage, breath: Float, ghost: Color = Color.Unspecified) {
+    val easel = Easel.shared
+    val pose = stage.pose
+    easel.begin(stage.camera, stage.palette)
+    if (ghost != Color.Unspecified) easel.outline(ghost, stage.hairline)
+    for (i in stage.furniture.indices) easel.add(stage.furniture[i])
+    stage.rig.turn(pose, breath)
+    easel.add(stage.body.solid, stage.rig.bones)
+    val weight = stage.weight
+    if (weight != null) {
+        if (pose.weight.shown) easel.add(weight, pose.weight.at, pose.weight.down, pose.weight.handle)
+        if (pose.farWeight.shown) easel.add(weight, pose.farWeight.at, pose.farWeight.down, pose.farWeight.handle)
+    }
+    addBands(easel, pose)
+    easel.draw(drawContext.canvas, size.width.toInt(), size.height.toInt(), stage.print)
+}
+
+private fun DrawScope.drawGround(stage: DemoStage, colors: ExerciseDemoColors) {
+    if (colors.shadow.alpha == 0f) return
+    val floor = Floor.shared
+    val ground = stage.ground
+    floor.begin(stage.camera, stage.palette)
+    ground.pool(
+        floor,
+        colors.reference.copy(alpha = if (colors.onDark) POOL_ON_DARK else POOL_ON_LIGHT),
+        stage.poolAt.x,
+        stage.poolAt.y,
+        stage.poolRadius,
+        stage.floor,
     )
-    val tick = BodyProportions.JOINT_REACH * stage.scale
-    for (y in stage.datums) {
-        drawLine(color, Offset(stage.plumb - tick, y), Offset(stage.plumb + tick, y), stage.hairline)
+    stage.mat?.let(floor::add)
+    for (prop in stage.pose.rep.props) if (prop is RepWall) addWall(floor, prop, colors)
+    ground.clear(stage.camera)
+    castAll(stage)
+    ground.shadow(floor, colors.shadow)
+    floor.draw(drawContext.canvas, size.width.toInt(), size.height.toInt())
+}
+
+/** A wall as a pane that fades out to its sides and its top, so it stands behind the figure and not over it. */
+private fun addWall(floor: Floor, wall: RepWall, colors: ExerciseDemoColors) {
+    var last = -1
+    for (row in 0..WALL_ROWS) {
+        val up = row / WALL_ROWS.toFloat()
+        var first = -1
+        for (column in 0..WALL_COLUMNS) {
+            val across = column / WALL_COLUMNS.toFloat() * 2f - 1f
+            val fade = (1f - across * across) * (1f - up * up * up)
+            val color = colors.reference.copy(alpha = WALL_ALPHA * fade)
+            val v = floor.point(wall.x, up * WALL_HIGH, across * DemoStage.WALL_HALF, color.toArgb())
+            if (first < 0) first = v
+        }
+        if (last >= 0) {
+            for (column in 0..<WALL_COLUMNS) {
+                floor.pane(last + column, last + column + 1, first + column + 1, first + column)
+            }
+        }
+        last = first
     }
 }
 
-/** Dashed trajectory path, rest-pose rings, and (when not using the tapered ribbon) active solid trail. */
+private val from = Vec()
+private val to = Vec()
+
+@Suppress("detekt.MagicNumber") // How thick each part of a body is, in shares of its height.
+private fun castAll(stage: DemoStage) {
+    val pose = stage.pose
+    val ground = stage.ground
+    ground.cast(pose.hips, pose.neck, 0.085f)
+    from.set(pose.neck).add(pose.up, 0.115f)
+    ground.cast(from, from, 0.065f)
+    castLimbs(stage, pose.rightSide)
+    castLimbs(stage, pose.leftSide)
+    if (pose.weight.shown) castWeight(stage, pose.weight)
+    if (pose.farWeight.shown) castWeight(stage, pose.farWeight)
+    for (prop in pose.rep.props) {
+        if (prop is RepBench) {
+            for (z in -1..1 step 2) {
+                from.set(prop.from, prop.height * 0.35f, z * 0.06f)
+                to.set(prop.to, prop.height * 0.35f, z * 0.06f)
+                ground.cast(from, to, 0.055f)
+            }
+        }
+    }
+}
+
+@Suppress("detekt.MagicNumber") // As above.
+private fun castLimbs(stage: DemoStage, limb: Limb) {
+    val ground = stage.ground
+    ground.cast(limb.hip, limb.knee, 0.052f)
+    ground.cast(limb.knee, limb.ankle, 0.036f)
+    from.set(limb.ankle).add(limb.instep, -0.025f).add(limb.foot, -0.02f)
+    to.set(limb.ankle).add(limb.instep, -0.028f).add(limb.foot, 0.10f)
+    ground.cast(from, to, 0.028f)
+    ground.cast(limb.shoulder, limb.elbow, 0.030f)
+    ground.cast(limb.elbow, limb.wrist, 0.024f)
+}
+
+@Suppress("detekt.MagicNumber") // As above.
+private fun castWeight(stage: DemoStage, held: Held) {
+    val rep = stage.pose.rep
+    if (rep.hold == RepHold.Bar) {
+        for (side in -1..1 step 2) {
+            from.set(held.at).add(held.handle, 0.333f * side)
+            stage.ground.cast(from, from, 0.09f)
+        }
+        return
+    }
+    val at = held.middle(rep)
+    stage.ground.cast(at, at, BodyProportions.BELL_RADIUS)
+}
+
+/** Each band as two strands between what holds its ends. */
+private fun addBands(easel: Easel, pose: AthletePose) {
+    val rep = pose.rep
+    for (band in rep.bands) {
+        val both = band.from == RepBandEnd.Hand && !rep.oneSided
+        val knees = band.from == RepBandEnd.Knee
+        for (strand in -1..1 step 2) {
+            val side = if (strand > 0 || !both) pose.near else pose.far
+            bandEnd(band.from, pose, side, strand, from)
+            bandEnd(band.to, pose, side, strand, to)
+            if (!both && !knees && band.from != RepBandEnd.Neck) {
+                from.y += strand * STRANDS_APART
+                to.y += strand * STRANDS_APART
+            }
+            addStrand(easel)
+        }
+    }
+}
+
+private val way = Vec()
+private val round = Vec()
+
+/** A strand from [from] to [to], thinner the further it is stretched. */
+private fun addStrand(easel: Easel) {
+    way.between(from, to)
+    val long = way.length.coerceAtLeast(STRANDS_APART)
+    way.unit()
+    round.set(0f, 0f, 1f).squareTo(way, X_AXIS)
+    easel.add(Gear.strand, from, way, round, long, sqrt(STRAND_AT / long).coerceIn(STRAND_THIN, STRAND_THICK))
+}
+
+private val X_AXIS = Vec(1f, 0f, 0f)
+
+@Suppress("detekt.MagicNumber") // Where on a body a band sits.
+private fun bandEnd(end: RepBandEnd, pose: AthletePose, side: Limb, strand: Int, into: Vec) {
+    when (end) {
+        RepBandEnd.Hand -> into.set(side.grip)
+
+        RepBandEnd.FarHand -> into.set(pose.far.grip)
+
+        RepBandEnd.Foot -> into.set(side.ankle).add(side.instep, -0.034f).add(side.foot, 0.045f)
+
+        RepBandEnd.Knee -> atKnee(pose.near, strand, into)
+
+        RepBandEnd.FarKnee -> atKnee(pose.far, strand, into)
+
+        RepBandEnd.Neck -> into.set(pose.neck).add(pose.up, 0.02f).add(pose.front, -0.045f)
+            .add(pose.right, 0.05f * strand)
+
+        is RepBandEnd.Post -> into.set(end.at.x, end.at.y, 0f)
+    }
+}
+
+/** Just over the knee, in front of the thigh or behind it: a loop round both. */
+@Suppress("detekt.MagicNumber") // As above.
+private fun atKnee(limb: Limb, strand: Int, into: Vec) {
+    into.set(limb.knee).toward(limb.hip, 0.16f).add(limb.kneecap, 0.046f * strand).add(limb.out, 0.018f)
+}
+
+/** Dashed trajectory path, rest-pose rings, and (when not using the ribbon) active solid trail. */
 private fun DrawScope.drawTrajectory(
     stage: DemoStage,
     progress: Float,
@@ -187,8 +235,9 @@ private fun DrawScope.drawTrajectory(
     drawLineTrail: Boolean,
 ) {
     drawPath(stage.trajectory, faint, style = stage.pathStyle)
-    for (index in stage.keyMarks.indices) {
-        drawCircle(faint, stage.halo * DemoStage.KEY_MARK, stage.keyMarks[index], style = stage.markStyle)
+    for (index in 0..<stage.keyMarkCount) {
+        val at = Offset(stage.keyMarks[2 * index], stage.keyMarks[2 * index + 1])
+        drawCircle(faint, stage.halo * DemoStage.KEY_MARK, at, style = stage.markStyle)
     }
     if (drawLineTrail) {
         drawPath(stage.trailTo(progress, DemoStage.TRAIL_SHARE), faint, style = stage.trailStyle)
@@ -196,171 +245,86 @@ private fun DrawScope.drawTrajectory(
     }
 }
 
-/**
- * Side-view sculpted athlete drawn back to front: recessed far limbs with cast hip/shoulder occlusion, seamless
- * contoured trunk & near leg, and foreground arm/bell with refined hairline separation where they cross the torso.
- */
-private fun DrawScope.drawSideBody(
-    rep: ExerciseRep,
-    joints: BodyFrame,
-    pen: BodyPen,
-    bellColor: Color,
-    colors: ExerciseDemoColors,
-    place: (Offset) -> Offset,
-) {
-    val hold = rep.hold
-    val hip = place(joints.hip)
-    val knee = place(joints.knee)
-    val shoulder = place(joints.shoulder)
-    val head = place(joints.headCenter)
-    val bell = place(joints.kettlebellCenter)
-
-    drawSideFarLimbs(rep, joints, pen, hip, shoulder, bellColor, colors.far, place)
-
-    val bellHeld = hold != RepHold.Free && hold != RepHold.Bar
-    val behindHead = bellHeld && bell.x < shoulder.x && bell.y < shoulder.y
-    val swinging = hold == RepHold.BothHands || rep.bellLag > 0f || rep.showsTrail
-    val betweenLegs = bell.y > hip.y && swinging
-    if (behindHead) drawNearArmAndBell(rep, joints, pen, bellColor, colors.body, place)
-
-    pen.ink(colors.body)
-    drawSideTrunk(pen, hip, shoulder, head, joints.spineBow)
-
-    if (betweenLegs) drawNearArmAndBell(rep, joints, pen, bellColor, colors.body, place)
-
-    pen.ink(colors.body)
-    drawContouredLeg(
-        pen,
-        hip = hip,
-        knee = knee,
-        ankle = place(joints.ankle),
-        heel = place(joints.heel),
-        toe = place(joints.toe),
+/** A flare round the weight as a drive starts, and a little of it while the rep goes. */
+private fun DrawScope.drawWeightGlow(stage: DemoStage, pulse: Float, color: Color) {
+    val at = stage.camera.place(stage.pose.weight.middle(stage.pose.rep))
+    val radius = GLOW_REACH * stage.camera.scale * (1f + pulse * GLOW_FLARE)
+    val peak = GLOW_ALPHA + pulse * GLOW_PULSE_ALPHA
+    drawCircle(
+        brush = Brush.radialGradient(
+            0f to color.copy(alpha = peak),
+            GLOW_MIDDLE to color.copy(alpha = peak * GLOW_MIDDLE),
+            1f to color.copy(alpha = 0f),
+            center = at,
+            radius = radius,
+        ),
+        radius = radius,
+        center = at,
     )
-    drawHipFlexionShade(pen, hip, knee, shoulder)
-
-    if (!behindHead && !betweenLegs) drawNearArmAndBell(rep, joints, pen, bellColor, colors.body, place)
 }
 
-/** Subtle anatomical hip-crease occlusion shadow when the near thigh folds toward the trunk (squat/hinge/lunge). */
-private fun DrawScope.drawHipFlexionShade(pen: BodyPen, hip: Offset, knee: Offset, shoulder: Offset) {
-    if (!pen.detail) return
-    val spine = shoulder - hip
-    val thigh = knee - hip
-    val sLen = safeDistance(spine.x, spine.y)
-    val tLen = safeDistance(thigh.x, thigh.y)
-    // Dot product near -1 when standing straight, rising toward +1 in deep squat or tight hinge.
-    val fold = ((spine.x * thigh.x + spine.y * thigh.y) / (sLen * tLen) + HIP_FOLD_START)
-        .coerceIn(0f, 1f)
-    if (fold <= 0f) return
-    val crease = hip + (spine / sLen + thigh / tLen) * (HIP_CREASE_SHIFT * pen.scale)
-    drawBodyOcclusion(pen, crease, HIP_CREASE_RADIUS * pen.scale, strength = fold * HIP_CREASE_STRENGTH)
+/** The tapered ribbon a moving weight leaves, with a brighter streak down its middle. */
+private fun DrawScope.drawRibbon(stage: DemoStage, color: Color) {
+    val scale = stage.camera.scale
+    drawRibbon(stage, color, RIBBON_TAIL * scale, RIBBON_HEAD * scale, RIBBON_ALPHA)
+    drawRibbon(stage, color, RIBBON_TAIL * scale * CORE, RIBBON_HEAD * scale * CORE, RIBBON_CORE_ALPHA)
 }
 
-private fun DrawScope.drawSideFarLimbs(
-    rep: ExerciseRep,
-    joints: BodyFrame,
-    pen: BodyPen,
-    hip: Offset,
-    shoulder: Offset,
-    bellColor: Color,
-    farColor: Color,
-    place: (Offset) -> Offset,
-) {
-    val hold = rep.hold
-    val legOffset = if (joints.showsFarSide) BodyProportions.FAR_LEG_OFFSET else FAR_STANCE_LEG_OFFSET
-    val farShift = Offset(-legOffset * pen.scale, 0f)
-    val farKnee = place(joints.farKnee) + farShift
-    pen.ink(farColor, far = true)
-    drawContouredLeg(
-        pen,
-        hip = hip,
-        knee = farKnee,
-        ankle = place(joints.farAnkle) + farShift,
-        heel = place(joints.farHeel) + farShift,
-        toe = place(joints.farToe) + farShift,
-        limbScale = BodyBuild.FAR,
-    )
-    // Soft shadow cast by the pelvis & near thigh onto the receding far thigh (no surgical cutout gap).
-    if (joints.showsFarSide) {
-        val farThighDir = farKnee - hip
-        val farThighLen = safeDistance(farThighDir.x, farThighDir.y)
-        val castAt = hip + farThighDir * ((FAR_CAST_SHIFT * pen.scale) / farThighLen).coerceAtMost(MAX_CAST_SHARE)
-        drawBodyOcclusion(pen, castAt, FAR_CAST_RADIUS * pen.scale, strength = FAR_CAST_STRENGTH)
-    }
-
-    val showFarArm = (hold != RepHold.BothHands && hold != RepHold.Bar) || joints.showsFarSide
-    if (!showFarArm) return
-    val farArmShift = Offset(-BodyProportions.FAR_ARM_OFFSET * pen.scale, 0f)
-    val farShoulder = shoulder + farArmShift
-    val farElbow = place(joints.farElbow) + farArmShift
-    val farHand = place(joints.farBellAnchor) + farArmShift
-    val farBell = place(joints.farBellCenter) + farArmShift
-    pen.ink(farColor, far = true)
-    drawContouredArm(
-        pen,
-        shoulder = farShoulder,
-        elbow = farElbow,
-        wrist = place(joints.farWrist) + farArmShift,
-        hand = farHand,
-        fingers = place(joints.farFingers) + farArmShift,
-        openPalm = joints.hasFarOpenPalm,
-        limbScale = BodyBuild.FAR,
-    )
-    if (joints.showsFarSide) {
-        val farArmDir = farElbow - farShoulder
-        val farArmLen = safeDistance(farArmDir.x, farArmDir.y)
-        val castAt = farShoulder + farArmDir * ((FAR_CAST_SHIFT * pen.scale) / farArmLen).coerceAtMost(MAX_CAST_SHARE)
-        drawBodyOcclusion(pen, castAt, FAR_ARM_CAST_RADIUS * pen.scale, strength = FAR_CAST_STRENGTH)
-    }
-    if (hold == RepHold.Pair) gapped(pen, bellColor) { drawHeldWeight(pen, rep.implement, farElbow, farHand, farBell) }
-}
-
-private fun DrawScope.drawNearArmAndBell(
-    rep: ExerciseRep,
-    joints: BodyFrame,
-    pen: BodyPen,
-    bellColor: Color,
-    bodyColor: Color,
-    place: (Offset) -> Offset,
-) {
-    val elbow = place(joints.elbow)
-    val wrist = place(joints.wrist)
-    val hand = place(joints.kettlebellAnchor)
-    val bell = place(joints.kettlebellCenter)
-    val hold = rep.hold
-    val implement = rep.implement
-    val held = hold == RepHold.BothHands || hold == RepHold.NearHand || hold == RepHold.Pair
-    // Over the arm: a bell lying back on the forearm, and a dumbbell end on, its near head this side of the fist.
-    val resting = held && weightOverArm(implement, hold == RepHold.BothHands, elbow, hand, bell)
-    if (held && !resting) gapped(pen, bellColor) { drawHeldWeight(pen, implement, elbow, hand, bell) }
-    gapped(pen, bodyColor) {
-        drawContouredArm(
-            pen,
-            shoulder = place(joints.shoulder),
-            elbow = elbow,
-            wrist = wrist,
-            hand = hand,
-            fingers = place(joints.fingers),
-            openPalm = joints.hasOpenPalm,
-        )
-    }
-    if (resting) {
-        drawBodyOcclusion(pen, bell, BELL_CAST_RADIUS * pen.scale, strength = BELL_CAST_STRENGTH)
-        gapped(pen, bellColor) { drawHeldWeight(pen, implement, elbow, hand, bell) }
+private fun DrawScope.drawRibbon(stage: DemoStage, color: Color, tail: Float, head: Float, alpha: Float) {
+    val count = stage.ribbonCount
+    val points = stage.ribbon
+    val path = stage.scratch
+    var normalX = 0f
+    var normalY = 0f
+    for (i in 0..<count) {
+        val before = 2 * (i - 1).coerceAtLeast(0)
+        val after = 2 * (i + 1).coerceAtMost(count - 1)
+        val dx = points[after] - points[before]
+        val dy = points[after + 1] - points[before + 1]
+        val long = hypot(dx, dy)
+        val lastX = normalX
+        val lastY = normalY
+        if (long > MIN_STEP) {
+            normalX = -dy / long
+            normalY = dx / long
+        }
+        if (i == 0) continue
+        val share = i / (count - 1f)
+        val wide = tail + (head - tail) * share
+        val was = tail + (head - tail) * (i - 1) / (count - 1f)
+        val x = points[2 * i]
+        val y = points[2 * i + 1]
+        val fromX = points[2 * i - 2]
+        val fromY = points[2 * i - 1]
+        path.rewind()
+        path.moveTo(fromX + lastX * was, fromY + lastY * was)
+        path.lineTo(x + normalX * wide, y + normalY * wide)
+        path.lineTo(x - normalX * wide, y - normalY * wide)
+        path.lineTo(fromX - lastX * was, fromY - lastY * was)
+        path.close()
+        drawPath(path, color.copy(alpha = alpha * share * share))
     }
 }
 
 private const val HALF = 0.5f
-private const val FAR_STANCE_LEG_OFFSET = 0.011f
-private const val FAR_CAST_SHIFT = 0.055f
-private const val FAR_CAST_RADIUS = 0.052f
-private const val FAR_ARM_CAST_RADIUS = 0.038f
-private const val FAR_CAST_STRENGTH = 0.72f
-private const val MAX_CAST_SHARE = 0.45f
-private const val HIP_FOLD_START = 0.45f
-private const val HIP_CREASE_SHIFT = 0.034f
-private const val HIP_CREASE_RADIUS = 0.034f
-private const val HIP_CREASE_STRENGTH = 0.22f
-private const val BELL_CAST_RADIUS = 0.064f
-private const val BELL_CAST_STRENGTH = 0.50f
+private const val POOL_ON_DARK = 0.85f
+private const val POOL_ON_LIGHT = 0.75f
+private const val WALL_ROWS = 10
+private const val WALL_COLUMNS = 10
+private const val WALL_HIGH = 0.95f
+private const val WALL_ALPHA = 0.9f
+private const val STRANDS_APART = 0.006f
+private const val STRAND_AT = 0.35f
+private const val STRAND_THIN = 0.7f
+private const val STRAND_THICK = 1.3f
+private const val GLOW_REACH = 0.16f
+private const val GLOW_FLARE = 0.35f
+private const val GLOW_ALPHA = 0.14f
+private const val GLOW_PULSE_ALPHA = 0.22f
+private const val GLOW_MIDDLE = 0.42f
+private const val RIBBON_TAIL = 0.004f
+private const val RIBBON_HEAD = 0.030f
+private const val CORE = 0.42f
+private const val RIBBON_ALPHA = 0.30f
+private const val RIBBON_CORE_ALPHA = 0.50f
+private const val MIN_STEP = 0.01f

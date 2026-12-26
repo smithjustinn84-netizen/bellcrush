@@ -59,7 +59,7 @@ on Android and iOS.** Everything stays on your device: no account, no analytics,
 
     ---
 
-    Three pillars: **Strength** (22 programs, 146 lifts, every one shown by a figure), **Conditioning** (the
+    Three pillars: **Strength** (22 programs, 146 lifts, every one shown by a 3D athlete), **Conditioning** (the
     Timer and presets) and **Mobility** (nine follow-along flows and your own).
 
     [:octicons-arrow-right-24: Strength](guide/strength.md) ·
@@ -102,7 +102,7 @@ on Android and iOS.** Everything stays on your device: no account, no analytics,
 <figure markdown>![A workout running](screenshots/09_workout.png)<figcaption>A workout running</figcaption></figure>
 <figure markdown>![An EMOM in a Lift session](screenshots/11_lift_emom.png)<figcaption>An EMOM in Lift</figcaption></figure>
 <figure markdown>![The Log](screenshots/12_log_week.png)<figcaption>The Log</figcaption></figure>
-<figure markdown>![An exercise drawn from the side with its bell's path](screenshots/15_exercise.png)<figcaption>Exercises & body map</figcaption></figure>
+<figure markdown>![An exercise shown by the 3D athlete with its bell's path](screenshots/15_exercise.png)<figcaption>Exercises & body map</figcaption></figure>
 </div>
 
 ## Where it runs

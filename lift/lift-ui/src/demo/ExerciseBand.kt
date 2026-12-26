@@ -25,7 +25,7 @@ import dev.justinsmith.interval.ui.surfaceButton
 
 /**
  * Shared compact animated band for an [ExerciseRep], used on active Lift session cards and Mobility workout
- * screens: renders the polished organic figure with active motion trail and ground shadow ([DemoDisplayMode.Compact]),
+ * screens: the athlete, his weight's trail and his shadow ([DemoDisplayMode.Compact]),
  * free of detail-page plumb lines or scrubber controls. Supports pausing (for a paused mobility workout) and
  * one-shot PR [celebrating] gestures (for Lift sessions).
  */

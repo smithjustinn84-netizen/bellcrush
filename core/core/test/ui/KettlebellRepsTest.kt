@@ -147,12 +147,12 @@ class KettlebellRepsTest {
     }
 
     @Test
-    fun `the hike pass sends the hips back under a trunk at half a right angle with the shins upright`() {
+    fun `the hike pass sends the hips back under a trunk nearer level than upright with the shins upright`() {
         val joints = KettlebellPoses.Hinge.joints()
         assertTrue(joints.hip.x < -0.05f, "hips back")
         assertTrue(joints.hip.y < BodyPose().joints().hip.y, "hips below where they stand")
         assertTrue(joints.shoulder.x > 0.1f, "shoulders ahead of the feet")
-        assertEquals(45f, KettlebellPoses.Hinge.torsoAngleDeg, absoluteTolerance = 3f)
+        assertTrue(KettlebellPoses.Hinge.torsoAngleDeg in 50f..70f, "a hinge and not a bow or a squat")
         assertEquals(0f, joints.knee.x, absoluteTolerance = 0.03f, "shins upright")
         assertTrue(joints.kettlebellCenter.x < joints.knee.x - 0.15f, "the bell behind the knees")
         assertTrue(joints.kettlebellCenter.x < joints.hip.x, "the bell behind the hips")
@@ -461,8 +461,8 @@ class KettlebellRepsTest {
     @Test
     fun `a pose blends by its angles`() {
         val blended = BodyPose().blend(KettlebellPoses.Hinge, share = 0.5f)
-        assertEquals(35f, blended.hipAngleDeg)
-        assertEquals(23f, blended.torsoAngleDeg)
+        assertEquals(KettlebellPoses.Hinge.hipAngleDeg / 2f, blended.hipAngleDeg)
+        assertEquals(KettlebellPoses.Hinge.torsoAngleDeg / 2f, blended.torsoAngleDeg)
         assertEquals(1f, blended.shoulderAngleDeg)
         assertEquals(blended.hipAngleDeg, blended.farHipAngleDeg)
         assertLength(BodyProportions.THIGH, blended.joints().knee, blended.joints().hip, "thigh")

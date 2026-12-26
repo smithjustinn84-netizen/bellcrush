@@ -11,8 +11,9 @@ core/
                      (`CorePlatform*.kt`: the `WallClock`, `IdGenerator`, `TimestampFormatter`, `AppInfo`, `Sharer`
                      and `HealthStore` both sides' containers take, with each platform's `Sharer`) and
                      `rememberHealthConnector` (the store's permission sheet, for Settings) and
-                     `rememberBluetoothAccess` (the leave to reach a sensor); exports `core-platform`
-                     and `core-time`.
+                     `rememberBluetoothAccess` (the leave to reach a sensor); the 3D athlete every exercise is shown by
+                     (`ui/athlete/`: the mesh, its pose, its camera, and the renderer it is drawn with); exports
+                     `core-platform` and `core-time`.
                      Packages `dev.justinsmith.interval.ui`, `.platform`, `.nav`; resources
                      `dev.justinsmith.core.resources`
   core-platform      what the platform gives that isn't drawing, with no Compose: the clocks (`WallClock`,
@@ -179,22 +180,21 @@ lift/                Lift, the strength side (packages `dev.justinsmith.lift.*`)
                      `SessionStats`, `BalanceBars`, `Sparkline`: an exercise's trend, each session's best set by its kg × reps over
                      its latest 24, `exerciseTrend` in lift-domain), the built-ins' cues (`cues.xml`, mapped in `ExerciseCues.kt`), the
                      unified exercise animation every built-in is shown by (`demo/`: built on `core`'s `BodyPose` /
-                     `BodyFrame` / `ExerciseRep` kinematics and organic-silhouette `ExerciseDemoCanvas` / `ExerciseDiagram`
-                     renderer — contoured torso, limbs, sculpted kettlebell/barbell shading, ground shadow, breathing,
-                     drive glow, tapered trail, a soft cast shadow where a far limb passes behind, no joint dots (core's
-                     `BodySilhouette`/`BodyLimbs`/`BodyFront` the anatomy, `BodyShading` the studio light, `BodyProps`
-                     the gear; what is held is a kettlebell unless the rep's `RepImplement` says a dumbbell, which sits
-                     in the fist seen along its length, end on or stood on end, `DumbbellDemos.kt`), and `DemoDisplayMode.Detail` plumb line &
+                     `BodyFrame` / `ExerciseRep` kinematics and its `ExerciseDemoCanvas` / `ExerciseDiagram`, which show a
+                     low-poly 3D athlete, his kit and the floor he stands on, turned by a drag on a page (`RepTurn`);
+                     core's `ui/athlete/` is the athlete (docs/conventions.md, "The athlete"). What is held is a
+                     kettlebell unless the rep's `RepImplement` says a dumbbell or its `RepHold.Bar` a barbell, and what
+                     a flat pose can't say, such as how wide the hands are, is the rep's `RepDepth`; `DemoDisplayMode.Detail`
+                     adds the plumb line &
                      dashed trajectory; `Exercise.rep` in `ExerciseReps.kt`, `CustomExercise.figure` for user exercises,
                      `RepFacing.Side` / `Front` / `Above` in `FrontDemos.kt`, `RepSetUp`, `RepProp` benches/walls/rails/bands,
                      `RepPlayer`, `PhaseTrack`, `Celebration` raised bell or bow on record sets, and `follows`/`crop` framing),
                      shared across `Demonstration` (detail card over the scrubber and live cues, with `ExerciseRep.doneWrong`
                      under Watch for, used by exercise pages and flow moves), `ExerciseBand` (`DemoDisplayMode.Compact`,
                      shared by session cards and mobility workouts), `ExerciseThumb` (`DemoDisplayMode.Thumb`, list row
-                     thumbnails), and `ExerciseGhost` (`DemoDisplayMode.Ghost`: the figure running as one hairline outline
-                     in the quiet `far` ink, its bell a dot, `Sizes.figureGhost` square, on no ground of its own; core's
-                     `BodyPen.rim` then `hollow` draw every part fatter then clear it, so nothing that draws a body
-                     branches for it; beside a running timer: an EMOM's and a density block's page, `BlockFigure`, and
+                     thumbnails), and `ExerciseGhost` (`DemoDisplayMode.Ghost`: the athlete running as outlines alone
+                     in the quiet `far` ink, `Sizes.figureGhost` square, on no ground of his own;
+                     beside a running timer: an EMOM's and a density block's page, `BlockFigure`, and
                      the rest band's Next row, `RestNext`, in lift-session); most of Lift's strings
   lift-testing       `FakeLiftStorage` and the fake DAOs, `FakeIntervalActivity`, `RecordingBeeper`,
                      `RecordingKeepAlive`, `LiftTestClock` (the wall clock and the timers' time, moved together),

@@ -6,6 +6,7 @@ package dev.justinsmith.lift.ui.demo
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.interval.ui.RepDepth
 import dev.justinsmith.interval.ui.RepImplement
 import dev.justinsmith.interval.ui.nearestTurn
 import kotlin.math.PI
@@ -96,6 +97,7 @@ val HaloDemo: ExerciseRep = run {
         still = 0.25f,
         anchor = frontAnchor,
         facing = Facing.Front,
+        depth = RepDepth(aroundHead = true),
     )
 }
 
@@ -162,7 +164,8 @@ val BandPullApartDemo: ExerciseRep = run {
         farForearm = -90f,
         reach = 0.12f,
     )
-    val apart = ahead.copy(reach = 1f)
+    // A little ahead of the shoulders, so the band is across the chest and not in it.
+    val apart = ahead.copy(reach = 0.94f)
     repOf(
         keyframes = listOf(
             Keyframe(at = 0f, pose = ahead),
@@ -340,6 +343,8 @@ val ButterflyDemo: ExerciseRep = run {
         anchor = seatedAnchor,
         view = seatedView,
         facing = Facing.Front,
+        // The feet are ahead of the hips, and the hands on them.
+        depth = RepDepth(foot = 0.17f, handsOnFeet = true),
     )
 }
 
@@ -381,6 +386,7 @@ val HipSwitchDemo: ExerciseRep = run {
         anchor = seatedAnchor,
         view = seatedView,
         facing = Facing.Front,
+        depth = RepDepth(hand = -0.10f, foot = 0.19f),
     )
 }
 
@@ -396,6 +402,7 @@ private fun fromAbove(
     still: Float,
     root: Root = Root.Hips,
     anchor: Offset = aboveAnchor,
+    depth: RepDepth = onTheBack,
 ) = repOf(
     keyframes = keys.map { (at, pose) -> Keyframe(at, pose) },
     phases = phases,
@@ -406,11 +413,20 @@ private fun fromAbove(
     anchor = anchor,
     view = aboveView,
     facing = Facing.Above,
+    depth = depth,
 )
 
+/** How high off the mat the hips and shoulders are lying on it, and the feet and hands on it. */
+private val onTheBack = RepDepth(hand = 0.03f, foot = 0.03f, hips = 0.07f, neck = 0.07f)
+
 /** A position [held] on the mat seen from above, breathing to [breath] and back. */
-private fun heldFromAbove(held: Pose, breath: Pose) =
-    fromAbove(listOf(0f to held, 0.5f to breath, 1f to held), phases(0.5f to 1, 1f to 2), seconds = 4f, still = 0f)
+private fun heldFromAbove(held: Pose, breath: Pose, depth: RepDepth = onTheBack) = fromAbove(
+    listOf(0f to held, 0.5f to breath, 1f to held),
+    phases(0.5f to 1, 1f to 2),
+    seconds = 4f,
+    still = 0f,
+    depth = depth,
+)
 
 /**
  * The lying twist: on the back, one knee drawn up and across the body to the floor on the other side, the other
@@ -452,7 +468,11 @@ val ThreadTheNeedleDemo: ExerciseRep = run {
         turn = HEAD_LEFT,
         legs = 0.5f,
     )
-    heldFromAbove(threaded(torso = 6f, arm = -92f), threaded(torso = 8f, arm = -96f))
+    heldFromAbove(
+        threaded(torso = 6f, arm = -92f),
+        threaded(torso = 8f, arm = -96f),
+        RepDepth(hand = 0.02f, foot = 0.03f, hips = 0.235f, neck = 0.11f, prone = true),
+    )
 }
 
 /**
@@ -474,7 +494,11 @@ val FrogStretchDemo: ExerciseRep = run {
         turn = HEAD_LEFT,
         legs = 0.8f,
     )
-    heldFromAbove(frog(back = 8f, reach = 0.55f), frog(back = 16f, reach = 0.6f))
+    heldFromAbove(
+        frog(back = 8f, reach = 0.55f),
+        frog(back = 16f, reach = 0.6f),
+        RepDepth(hand = 0.02f, foot = 0.03f, hips = 0.12f, neck = 0.17f, prone = true),
+    )
 }
 
 /**
@@ -516,6 +540,7 @@ val HipEscapeDemo: ExerciseRep = run {
         still = 0.5f,
         root = Root.Ankle,
         anchor = Offset(330f, 262f),
+        depth = onTheBack.copy(hand = 0.17f),
     )
 }
 
@@ -549,5 +574,6 @@ val SingleLegCirclesDemo: ExerciseRep = run {
         phases(0.5f to 1, 1f to 2),
         seconds = 3f,
         still = 0.25f,
+        depth = onTheBack.copy(foot = null, farFoot = 0.03f),
     )
 }

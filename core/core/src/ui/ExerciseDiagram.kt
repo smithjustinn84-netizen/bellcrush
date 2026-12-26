@@ -221,6 +221,7 @@ fun ExerciseDiagram(
     val named = rep.phases.isNotEmpty()
     val runs = controls && !prefersReducedMotion()
     val steps = controls && (named || rep.spans.isNotEmpty())
+    val turn = rememberRepTurn(rep, arrives = controls && progress == null)
     Column(modifier) {
         if (named || runs || steps) {
             DiagramHeader(phase, steps, runs, held == null, rep.showsTrajectory, player)
@@ -228,7 +229,7 @@ fun ExerciseDiagram(
         if (named) PhaseCue(rep, phase)
         ExerciseDemoCanvas(
             rep,
-            Modifier.fillMaxWidth().weight(1f),
+            Modifier.fillMaxWidth().weight(1f).turnsAthlete(rep, turn),
             progress = held,
             colors = colors,
             contentDescription = contentDescription,
@@ -238,19 +239,16 @@ fun ExerciseDiagram(
             speed = if (player.slow) SLOW else 1f,
             mode = DemoDisplayMode.Detail,
             tracksView = tracksView,
+            turn = turn,
         )
-        if (steps) {
-            PhaseTrack(
-                rep,
-                progress = { held ?: player.position.share },
-                onScrub = player::hold,
-                label = stringResource(
-                    if (rep.showsTrajectory) Res.string.rep_track_cd else Res.string.rep_track_rep_cd,
-                ),
-                colors = colors,
-            )
-        }
+        if (steps) RepTrack(rep, progress = { held ?: player.position.share }, player, colors)
     }
+}
+
+@Composable
+private fun RepTrack(rep: ExerciseRep, progress: () -> Float, player: RepPlayer, colors: ExerciseDemoColors) {
+    val label = if (rep.showsTrajectory) Res.string.rep_track_cd else Res.string.rep_track_rep_cd
+    PhaseTrack(rep, progress, onScrub = player::hold, label = stringResource(label), colors = colors)
 }
 
 @Composable

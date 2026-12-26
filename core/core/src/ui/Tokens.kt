@@ -226,7 +226,7 @@ object Sizes {
     val figureGhost = 64.dp
 
     /**
-     * An [ExerciseDemoCanvas]'s telemetry: the dashes of its plumb line and of the bell's path, that path's stroke,
+     * An [ExerciseDemoCanvas]'s telemetry: the dashes of the path the bell takes, that path's stroke,
      * and the stroke of the stretch the bell has just come along. The figure itself is sized by its canvas.
      */
     val demoDash = 3.dp
@@ -436,6 +436,9 @@ object Motion {
 
     /** Background crossfade between phases, and into and out of pause. */
     const val PHASE_CROSSFADE_MILLIS = 350
+
+    /** A demonstration's athlete coming round to its place as its page opens. */
+    const val TURN_MILLIS = 900
 
     /** The clock's pop when a new interval starts, from [CLOCK_POP_SCALE] back to 1. */
     const val CLOCK_POP_MILLIS = 300

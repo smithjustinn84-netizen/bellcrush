@@ -7,6 +7,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import dev.justinsmith.interval.ui.ExerciseRep
 import dev.justinsmith.interval.ui.KettlebellReps
+import dev.justinsmith.interval.ui.RepDepth
 import dev.justinsmith.interval.ui.RepImplement
 import dev.justinsmith.lift.ui.demo.BarbellPoses.atKnee
 import dev.justinsmith.lift.ui.demo.BarbellPoses.bar
@@ -119,7 +120,7 @@ val DumbbellStepUpDemo: ExerciseRep = run {
         secondsPerRep = 3f,
         still = 0.5f,
         anchor = Offset(Rig.ANKLE_X, Rig.FLOOR - BOX),
-        props = listOf(bench(from = 175f, to = 290f, height = BOX)),
+        props = listOf(bench(from = 175f, to = 290f, height = BOX, box = true)),
     ).copy(implement = RepImplement.Dumbbell)
 }
 
@@ -171,7 +172,7 @@ val DumbbellCurlDemo: ExerciseRep = run {
         0.48f to curled,
         0.76f to half,
         1f to hanging,
-    )
+    ).copy(depth = RepDepth(grip = 0.145f))
 }
 
 /**

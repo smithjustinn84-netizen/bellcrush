@@ -22,7 +22,7 @@ and cue, then **Start**.
 
 A flow runs on the workout screen: the move's name, *Hold* or *Move*, its cue and the clock, with 10 seconds
 between moves and 5 between sides. The voice says what's next (*Next: Cat-cow*, *Left side*, *Switch sides*). A
-move that is one of Lift's exercises is shown by its animated figure in a band over the ring; tap it for the
+move that is one of Lift's exercises is shown by the 3D athlete in a band over the ring; tap it for the
 move's page. It leaves the Timer's own settings alone, and is written to Health Connect or Apple Health as
 stretching.
 

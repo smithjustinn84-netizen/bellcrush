@@ -31,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
@@ -48,14 +47,14 @@ import dev.justinsmith.interval.platform.prefersReducedMotion
 import kotlinx.coroutines.flow.filterNotNull
 import org.jetbrains.compose.resources.stringResource
 
-// Unified exercise animation canvas: accurate fixed-proportion BodyPose kinematics rendered with an organic
-// contoured silhouette, sculpted equipment, ground shadow, breathing, drive glow, and (in Detail mode) plumb-line
-// & trajectory telemetry.
+// The exercise animation's canvas: a rep's fixed-proportion BodyPose kinematics stood in the round as a low-poly
+// athlete in flat panes and ink lines (ui/athlete), with its equipment, the shadow it casts, its breathing, a glow as
+// it drives, and (in Detail mode) the path the weight takes.
 
 /**
  * How much telemetry and framing an [ExerciseDemoCanvas] renders:
- * - [Detail]: Exercise detail page — full plumb line, datum ticks, dashed trajectory & keyframe rings, trail, glow.
- * - [Compact]: Session & mobility bands — clean animated figure, trail, ground shadow, glow, and optional celebration.
+ * - [Detail]: Exercise detail page — dashed trajectory & keyframe rings, trail, glow, and a finger turns the athlete.
+ * - [Compact]: Session & mobility bands — clean animated figure, trail, ground shadow, glow, an optional celebration.
  * - [Thumb]: List row thumbnail — static close-up still at [ExerciseRep.still], no telemetry or trail.
  * - [Ghost]: Beside a running timer — the animated figure and what it holds as one thin outline in the quiet
  *   [ExerciseDemoColors.far] ink, over a hairline floor: no fill, shading, shadow, glow, trail or celebration.
@@ -64,8 +63,8 @@ enum class DemoDisplayMode { Detail, Compact, Thumb, Ghost }
 
 /**
  * The colours a demonstration is drawn in: the [body], its [far] leg and arm, the [joint] contrast token, the
- * [reference] lines (floor & plumb line), the primary [bell] accent, the ground [shadow], and each [RepBeat]'s
- * tint ([set], [drive], [ease]).
+ * [reference] lines (the pool of light on the floor & a wall), the primary [bell] accent, the ground [shadow], and
+ * each [RepBeat]'s tint ([set], [drive], [ease]).
  */
 @Immutable
 data class ExerciseDemoColors(
@@ -79,6 +78,9 @@ data class ExerciseDemoColors(
     val drive: Color = bell,
     val ease: Color = bell,
 ) {
+    /** Whether the figure stands on a dark ground, where its own darks are lifted and its shadow deepened. */
+    internal val onDark: Boolean get() = joint.luminance() < MID_LUMINANCE
+
     /** Colour for [beat]: set-up, effort drive, or easing back. */
     fun of(beat: RepBeat): Color = when (beat) {
         RepBeat.Set -> set
@@ -166,11 +168,12 @@ data class ExerciseDemoColors(
 }
 
 /**
- * [rep] rendered on the unified kinematic & organic-silhouette canvas.
+ * [rep] done by the athlete, in the round.
  *
  * Runs by itself unless [progress] holds it or [mode] is [DemoDisplayMode.Thumb]. When [celebrating] changes to
  * a non-null key (e.g. a record set's id) on a standing rep, plays a one-shot [Celebration] gesture then resumes;
  * as the gesture tops out a shockwave sets out behind the figure from the bell it raises ([Celebration.shockAt]).
+ * With a [turn] the athlete is seen from as far round as that says.
  */
 @Composable
 fun ExerciseDemoCanvas(
@@ -186,6 +189,7 @@ fun ExerciseDemoCanvas(
     mode: DemoDisplayMode = DemoDisplayMode.Detail,
     celebrating: Any? = null,
     tracksView: Boolean = true,
+    turn: RepTurn? = null,
 ) {
     val staticProgress = if (mode == DemoDisplayMode.Thumb) rep.still else progress
     val held by rememberUpdatedState(staticProgress?.coerceIn(rep.earliest, 1f))
@@ -206,32 +210,30 @@ fun ExerciseDemoCanvas(
     Spacer(
         semanticsModifier.drawWithCache {
             if (size.minDimension <= 0f) return@drawWithCache onDrawBehind {}
-            val stage = DemoStage(activeRep, size, mode, colors.reference, this)
+            val stage = DemoStage(activeRep, size, mode, colors, this)
             val faintBell = colors.bell.copy(alpha = PATH_ALPHA)
             val shockReach = size.minDimension * SHOCK_REACH
             val shockStroke = Sizes.rowShockwaveStroke.toPx()
             val hot = colors.joint.luminance() < MID_LUMINANCE
             onDrawBehind {
                 val at = if (celebratingNow) celebration.progress.value else (held ?: position.share)
+                stage.orbit = turn?.radians ?: 0f
                 stage.frameFor(at)
                 val beatColor = resolveBeatColor(activeRep, mode, at, colors)
                 drawWithOptionalClip(stage.clipRect) {
-                    val joints = stage.jointsAt(at)
                     if (celebratingNow) {
+                        stage.poseAt(at)
                         // Out from what the figure raises, or from the middle of one that bows, behind it.
-                        val origin = stage.place(joints.celebrated(activeRep.hold))
+                        val origin = stage.celebrated()
                         val spent = Celebration.shockAt(at)
                         drawShockwave(shockwave, spent, beatColor, origin, shockReach, shockStroke, hot)
                     }
-                    drawCanvasScene(activeRep, stage, joints, at, beatColor, faintBell, colors, mode)
+                    drawCanvasScene(stage, at, beatColor, faintBell, colors, mode)
                 }
             }
         },
     )
 }
-
-/** Where a celebration's shockwave sets out from: what the figure raises, or the hips of one that bows. */
-private fun BodyFrame.celebrated(hold: RepHold): Offset = if (hold == RepHold.Free) hips else kettlebellCenter
 
 /**
  * The gesture a record plays in place of the rep, and how far through it is. One a figure for as long as it is

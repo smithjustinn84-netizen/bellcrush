@@ -5,6 +5,7 @@ import dev.justinsmith.interval.ui.Celebration
 import dev.justinsmith.interval.ui.ExerciseRep
 import dev.justinsmith.interval.ui.KettlebellReps
 import dev.justinsmith.interval.ui.RepHold
+import dev.justinsmith.interval.ui.athlete.jointsInTheRound
 import dev.justinsmith.interval.ui.celebrating
 import dev.justinsmith.interval.ui.celebration
 import dev.justinsmith.interval.ui.nearestTurn
@@ -162,6 +163,37 @@ class CelebrationTest {
     }
 
     @Test
+    fun `one with its feet together comes up and goes back down on both of them`() {
+        reps.forEach { (exercise, rep) ->
+            val gesture = rep.celebrating(rep.still) ?: return@forEach
+            val from = gesture.jointsAt(0f)
+            if ((from.ankle - from.farAnkle).getDistance() > FEET_TOGETHER) return@forEach
+            for (step in 0..40) {
+                val feet = gesture.jointsAt(step / 40f)
+                val apart = (feet.ankle - feet.farAnkle).getDistance()
+                assertTrue(apart <= FEET_TOGETHER, "$exercise's feet are $apart apart at $step of 40")
+            }
+        }
+    }
+
+    @Test
+    fun `it starts from where the athlete is and ends there with no joint of his jumping`() {
+        val jumps = reps.flatMap { (exercise, rep) ->
+            listOf(0f, 0.2f, 0.45f, 0.7f, rep.still).flatMap { at ->
+                val gesture = rep.celebrating(at) ?: return@flatMap emptyList()
+                val was = rep.jointsInTheRound(at)
+                listOf(0f, 1f).flatMap { end ->
+                    gesture.jointsInTheRound(end).mapNotNull { (joint, place) ->
+                        val jump = place.zip(was.getValue(joint)) { a, b -> abs(a - b) }.max()
+                        "$exercise's $joint by $jump at $at".takeIf { jump > STILL }
+                    }
+                }
+            }
+        }
+        assertTrue(jumps.isEmpty(), "${jumps.size} jump: ${jumps.take(12).joinToString("; ")}")
+    }
+
+    @Test
     fun `nearestTurn picks the short way round`() {
         assertEquals(-10f, 40f.nearestTurn(350f))
         assertEquals(-178f, (-178f).nearestTurn(182f))
@@ -174,6 +206,10 @@ class CelebrationTest {
     }
 
     private companion object {
+        const val FEET_TOGETHER = 0.02f
+
+        /** As far as a joint may be from where it was and not be seen to jump, in standing heights: under 1 cm. */
+        const val STILL = 0.005f
         const val BOW_LEAN = 0.14f
         const val BOW_MAX_HEIGHT = 0.25f
     }

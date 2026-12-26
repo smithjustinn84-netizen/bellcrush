@@ -7,7 +7,7 @@ or on your own.
 <figure markdown>![Strength pillar](../screenshots/03_train_strength.png)<figcaption>The Strength pillar</figcaption></figure>
 <figure markdown>![An EMOM](../screenshots/11_lift_emom.png)<figcaption>The ABC, a pair of bells every minute</figcaption></figure>
 <figure markdown>![Library](../screenshots/14_library.png)<figcaption>The exercise library</figcaption></figure>
-<figure markdown>![An exercise](../screenshots/15_exercise.png)<figcaption>A rep shown by a figure, beside its cues</figcaption></figure>
+<figure markdown>![An exercise](../screenshots/15_exercise.png)<figcaption>A rep shown by the athlete, beside its cues</figcaption></figure>
 </div>
 
 ## The pillar
@@ -101,8 +101,8 @@ as you go (heaviest, most reps, longest carry), and the next lift's figure raise
 farmer's, suitcase, rack and bottoms-up carries), barbell, dumbbell (the goblet squat, split squat, step-up,
 Romanian deadlift, bench press, floor press, overhead press, row, curl, lateral raise, snatch and farmer's carry),
 bodyweight, band and mat Pilates. A dumbbell set says one dumbbell's weight, and *2 ×* it when one is in each
-hand. Every lift is shown by a full-body animated figure doing a rep (with **Step**, **Slow** and **Pause**, its cues lit in turn) and a
-front-and-back muscle body map. Each exercise's page draws your best set each session (weight × reps) over your
+hand. Every lift is shown by a 3D athlete doing a rep (with **Step**, **Slow** and **Pause**, its cues lit in turn; drag
+across him to see it from another side) and a front-and-back muscle body map. Each exercise's page draws your best set each session (weight × reps) over your
 latest 24, a dashed rule at each move to another bell, with lifetime totals and best pace. Add your own exercises
 too, and pick any built-in figure to show them by.
 
