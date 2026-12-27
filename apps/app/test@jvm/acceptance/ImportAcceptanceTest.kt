@@ -1,6 +1,7 @@
 package dev.justinsmith.bellcrush.acceptance
 
 import dev.justinsmith.bellcrush.fixtures.DAMAGED_EXPORT
+import dev.justinsmith.bellcrush.fixtures.MORE_EQUIPMENT_EXPORT
 import dev.justinsmith.bellcrush.fixtures.SCHEMA_17_EXPORT
 import dev.justinsmith.bellcrush.fixtures.SCHEMA_1_EXPORT
 import dev.justinsmith.bellcrush.fixtures.SPORT_DAYS_EXPORT
@@ -14,16 +15,16 @@ class ImportAcceptanceTest {
         importFile(SCHEMA_1_EXPORT)
         seeImportReview(
             exported = "by version 0.2.0",
-            new = "New: 2 workouts, 1 strength session, 1 preset, 1 plan",
+            new = "New: 2 workouts, 1 strength session, 1 preset, 1 plan, 2 bell sizes",
         )
         confirmImport()
-        seeImported("Imported 2 workouts, 1 strength session, 1 preset, 1 plan")
+        seeImported("Imported 2 workouts, 1 strength session, 1 preset, 1 plan, 2 bell sizes")
         savedWorkouts(2)
         savedPresetsNamed("Hills")
 
         importFile(SCHEMA_1_EXPORT)
         see("Everything in it is already here.")
-        seeAlreadyHere(5)
+        seeAlreadyHere(7)
         cancelImport()
         savedWorkouts(2)
     }
@@ -34,15 +35,35 @@ class ImportAcceptanceTest {
         importFile(SPORT_DAYS_EXPORT)
         seeImportReview(
             exported = "by version 0.2.0",
-            new = "New: 2 workouts, 2 sport days, 1 recorded class, 1 strength session, 1 preset, 1 plan",
+            new = "New: 2 workouts, 2 sport days, 1 recorded class, 1 strength session, 1 preset, 1 plan, " +
+                "2 bell sizes",
         )
         confirmImport()
-        seeImported("Imported 2 workouts, 2 sport days, 1 recorded class, 1 strength session, 1 preset, 1 plan")
+        seeImported(
+            "Imported 2 workouts, 2 sport days, 1 recorded class, 1 strength session, 1 preset, 1 plan, 2 bell sizes",
+        )
 
         importFile(SPORT_DAYS_EXPORT)
         see("Everything in it is already here.")
-        seeAlreadyHere(8)
+        seeAlreadyHere(10)
         cancelImport()
+    }
+
+    @Test
+    fun `a file whose only news is equipment comes in`() = acceptanceScenario {
+        openSettings()
+        importFile(SCHEMA_1_EXPORT)
+        confirmImport()
+        seeImported("Imported 2 workouts, 1 strength session, 1 preset, 1 plan, 2 bell sizes")
+
+        importFile(MORE_EQUIPMENT_EXPORT)
+        seeImportReview(
+            exported = "by version 0.2.0",
+            new = "New: 1 bell size, 1 barbell, 2 dumbbell sizes, 1 band",
+        )
+        seeAlreadyHere(7)
+        confirmImport()
+        seeImported("Imported 1 bell size, 1 barbell, 2 dumbbell sizes, 1 band")
     }
 
     @Test

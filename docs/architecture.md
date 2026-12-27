@@ -313,7 +313,7 @@ All disk I/O is encapsulated behind repositories.
     Lift sessions, programs, exercises, and gear) into a single validated JSON document sharable via system share.
   - **Import**: Settings > Your data > Import parses exported files across schema versions 1 to 16 via `AppDataImporter`
     and `ImportPlanner`. It inspects the file, checks schema compatibility, rejects corrupted or newer versions,
-    strictly validates all domain ranges, prevents duplicates, assigns clean local IDs, and says in a review what is new, each kind counted as itself (workouts, sport days, recorded classes, …), and what is here already, and commits changes in atomic
+    strictly validates all domain ranges, prevents duplicates, assigns clean local IDs, and says in a review what is new, each kind counted as itself (workouts, sport days, recorded classes, the bells, bar, dumbbells and bands, …), and what is here already, and commits changes in atomic
     Room transactions (`ImportDao`, `SerialWriter.await`). Settings are imported optionally on user confirmation (marking `setupOffered` so an imported backup isn't prompted for first-run setup).
 
 ---

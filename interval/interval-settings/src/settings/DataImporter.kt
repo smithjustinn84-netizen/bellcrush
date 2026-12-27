@@ -51,6 +51,17 @@ data class ImportCounts(
     val exercises: Int = 0,
     val programs: Int = 0,
     val flows: Int = 0,
+    /** The sizes of bell owned, one owned as a pair counted once. */
+    val bells: Int = 0,
+    /** The user's barbell: one or none. */
+    val bars: Int = 0,
+    /** The sizes of dumbbell owned. */
+    val dumbbells: Int = 0,
+    /** The bands the user added, and those every user starts with that they changed. */
+    val bands: Int = 0,
 ) {
-    val total: Int get() = workouts + sportDays + classes + presets + plans + sessions + exercises + programs + flows
+    val total: Int
+        get() = workouts + sportDays + classes + presets + plans + sessions + exercises + programs + flows + gear
+
+    private val gear: Int get() = bells + bars + dumbbells + bands
 }

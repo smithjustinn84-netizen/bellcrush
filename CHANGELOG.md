@@ -587,6 +587,8 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
 - Importing a backup brings back what you made of the five bands everyone starts with: a name, a colour, a place in
   the order, or being put away. They came in as they ship, as if already here. One you have changed on this phone
   stays yours.
+- Importing a backup counts the equipment it brings ("3 bell sizes, 1 barbell, 2 bands"), which came in unmentioned.
+  A file with nothing else new said everything in it was already here and couldn't be imported.
 - Today opens at its top. The day over the title ("Wednesday · strength day") came in once the page had loaded and
   landed under the status bar, faded beside the Dynamic Island.
 - With large text, a Lift session keeps the next set's weight and reps, and their − and +, in view over a running rest.

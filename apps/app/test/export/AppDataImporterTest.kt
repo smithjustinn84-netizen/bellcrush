@@ -222,7 +222,19 @@ class AppDataImporterTest {
 
         val review = assertIs<ImportReview.Ready>(target.importer.review(source.file()))
         assertEquals(
-            ImportCounts(workouts = 1, presets = 1, plans = 2, sessions = 1, exercises = 1, programs = 1, flows = 1),
+            ImportCounts(
+                workouts = 1,
+                presets = 1,
+                plans = 2,
+                sessions = 1,
+                exercises = 1,
+                programs = 1,
+                flows = 1,
+                bells = 1,
+                bars = 1,
+                dumbbells = 1,
+                bands = 1,
+            ),
             review.new,
         )
         assertEquals(0, review.alreadyHere)
@@ -240,7 +252,7 @@ class AppDataImporterTest {
 
         val review = assertIs<ImportReview.Ready>(phone.importer.review(phone.file()))
         assertEquals(ImportCounts(), review.new)
-        assertEquals(8, review.alreadyHere)
+        assertEquals(12, review.alreadyHere)
         phone.importer.import(phone.file(), withSettings = false)
         assertEquals(before, phone.contents())
     }
@@ -314,6 +326,33 @@ class AppDataImporterTest {
             assertEquals(expected, lift.sessions.single().sets.single().load.band)
             assertEquals(expected, lift.programs.single().days.single().single().load?.band)
         }
+    }
+
+    @Test
+    fun `equipment is counted by kind and a starting band only once changed`() = runTest {
+        val source = withBlueLoop().apply {
+            lift.gear.setOwned(16.0, owned = true)
+            lift.gear.setOwned(24.0, owned = true)
+            // A pair is a size owned once, as the equipment page has it.
+            lift.gear.setPair(24.0, pair = true)
+            lift.gear.setBar(20.0)
+            lift.gear.setDumbbell(10.0, owned = true)
+            lift.gear.addBand("Door loop", BandColour.Orange)
+        }
+        val fresh = assertIs<ImportReview.Ready>(Phone(now + 1).importer.review(source.file()))
+        // Three bands: the one added, the heavy one, and the medium one it was moved past.
+        assertEquals(ImportCounts(bells = 2, bars = 1, dumbbells = 1, bands = 3), fresh.new)
+        assertEquals(0, fresh.alreadyHere)
+
+        val target = Phone(now + 1)
+        target.lift.gear.setOwned(24.0, owned = true)
+        target.lift.gear.setBar(15.0)
+        target.lift.gear.saveBand(Band.of(BandLevel.Heavy).copy(name = "Door band"))
+        val review = assertIs<ImportReview.Ready>(target.importer.review(source.file()))
+        assertEquals(ImportCounts(bells = 1, dumbbells = 1, bands = 2), review.new)
+        assertEquals(3, review.alreadyHere)
+        assertEquals(review.new, target.importer.import(source.file(), withSettings = false))
+        assertEquals(ImportCounts(), target.importer.import(source.file(), withSettings = false))
     }
 
     @Test
@@ -495,7 +534,7 @@ class AppDataImporterTest {
 
         val review = assertIs<ImportReview.Ready>(target.importer.review(file))
         assertEquals("0.2.0", review.version)
-        assertEquals(ImportCounts(workouts = 2, presets = 1, plans = 1, sessions = 1), review.new)
+        assertEquals(ImportCounts(workouts = 2, presets = 1, plans = 1, sessions = 1, bells = 2), review.new)
         target.importer.import(file, withSettings = true)
 
         val history = target.intervals.history.history.value

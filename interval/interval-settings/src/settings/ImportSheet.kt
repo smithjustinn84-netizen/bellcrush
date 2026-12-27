@@ -16,11 +16,15 @@ import dev.justinsmith.bellcrush.settings.resources.import_action
 import dev.justinsmith.bellcrush.settings.resources.import_already
 import dev.justinsmith.bellcrush.settings.resources.import_also_settings
 import dev.justinsmith.bellcrush.settings.resources.import_also_settings_hint
+import dev.justinsmith.bellcrush.settings.resources.import_bands
+import dev.justinsmith.bellcrush.settings.resources.import_bars
+import dev.justinsmith.bellcrush.settings.resources.import_bells
 import dev.justinsmith.bellcrush.settings.resources.import_cancel
 import dev.justinsmith.bellcrush.settings.resources.import_classes
 import dev.justinsmith.bellcrush.settings.resources.import_counts_joined
 import dev.justinsmith.bellcrush.settings.resources.import_done
 import dev.justinsmith.bellcrush.settings.resources.import_done_nothing
+import dev.justinsmith.bellcrush.settings.resources.import_dumbbells
 import dev.justinsmith.bellcrush.settings.resources.import_exercises
 import dev.justinsmith.bellcrush.settings.resources.import_flows
 import dev.justinsmith.bellcrush.settings.resources.import_from
@@ -141,14 +145,21 @@ internal fun importedText(added: ImportCounts): String =
  * 3 presets".
  */
 @Composable
-private fun countsText(counts: ImportCounts): String = listOfNotNull(
-    counts.workouts.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_workouts, it, it) },
-    counts.sportDays.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_sport_days, it, it) },
-    counts.classes.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_classes, it, it) },
-    counts.sessions.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_sessions, it, it) },
-    counts.presets.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_presets, it, it) },
-    counts.flows.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_flows, it, it) },
-    counts.plans.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_plans, it, it) },
-    counts.exercises.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_exercises, it, it) },
-    counts.programs.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.import_programs, it, it) },
-).reduceOrNull { all, next -> stringResource(Res.string.import_counts_joined, all, next) }.orEmpty()
+private fun countsText(counts: ImportCounts): String = listOf(
+    counts.workouts to Res.plurals.import_workouts,
+    counts.sportDays to Res.plurals.import_sport_days,
+    counts.classes to Res.plurals.import_classes,
+    counts.sessions to Res.plurals.import_sessions,
+    counts.presets to Res.plurals.import_presets,
+    counts.flows to Res.plurals.import_flows,
+    counts.plans to Res.plurals.import_plans,
+    counts.exercises to Res.plurals.import_exercises,
+    counts.programs to Res.plurals.import_programs,
+    counts.bells to Res.plurals.import_bells,
+    counts.bars to Res.plurals.import_bars,
+    counts.dumbbells to Res.plurals.import_dumbbells,
+    counts.bands to Res.plurals.import_bands,
+)
+    .filter { (count, _) -> count > 0 }
+    .map { (count, words) -> pluralStringResource(words, count, count) }
+    .reduceOrNull { all, next -> stringResource(Res.string.import_counts_joined, all, next) }.orEmpty()

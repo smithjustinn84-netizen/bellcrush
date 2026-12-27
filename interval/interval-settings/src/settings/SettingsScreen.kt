@@ -501,7 +501,17 @@ private fun SettingsImportPreview() {
                 ImportReview.Ready(
                     exportedAtEpochMillis = 0,
                     version = "0.6.0",
-                    new = ImportCounts(workouts = 12, sportDays = 6, classes = 2, sessions = 5, presets = 1),
+                    new = ImportCounts(
+                        workouts = 12,
+                        sportDays = 6,
+                        classes = 2,
+                        sessions = 5,
+                        presets = 1,
+                        bells = 3,
+                        bars = 1,
+                        dumbbells = 4,
+                        bands = 2,
+                    ),
                     alreadyHere = 3,
                 ),
                 exportedOn = "Dec 5, 2026",

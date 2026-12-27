@@ -151,6 +151,23 @@
         <item quantity="one">%1$d program</item>
         <item quantity="other">%1$d programs</item>
     </plurals>
+    <!-- Equipment is owned by size: a pair of bells is one size, and every dumbbell size is a pair. -->
+    <plurals name="import_bells">
+        <item quantity="one">%1$d bell size</item>
+        <item quantity="other">%1$d bell sizes</item>
+    </plurals>
+    <plurals name="import_bars">
+        <item quantity="one">%1$d barbell</item>
+        <item quantity="other">%1$d barbells</item>
+    </plurals>
+    <plurals name="import_dumbbells">
+        <item quantity="one">%1$d dumbbell size</item>
+        <item quantity="other">%1$d dumbbell sizes</item>
+    </plurals>
+    <plurals name="import_bands">
+        <item quantity="one">%1$d band</item>
+        <item quantity="other">%1$d bands</item>
+    </plurals>
     <!-- The platform's health store's row, named by core's `healthStoreName`: only where there is one. -->
     <string name="settings_health_off_hint">Save finished workouts and strength sessions there too</string>
     <string name="settings_health_on_hint">Finished workouts and strength sessions are saved there</string>

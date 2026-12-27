@@ -179,10 +179,14 @@ private fun plan(bundle: ExportBundle, holdings: Holdings): ImportPlan {
         exercises = lift.exercises.size,
         programs = lift.programs.size,
         flows = newFlows.size,
+        bells = lift.import.bellsKg.size,
+        bars = if (lift.import.barKg == null) 0 else 1,
+        dumbbells = lift.import.dumbbellsKg.size,
+        bands = lift.import.bands.size,
     )
     val inFile =
         history.size + sportDays.size + bundle.classes.size + presets.size + planned.size + bundle.lift.sessions.size +
-            bundle.lift.exercises.size + lift.customProgramsInFile + flows.size
+            bundle.lift.exercises.size + lift.customProgramsInFile + lift.gearInFile + flows.size
     return ImportPlan(
         exportedAtEpochMillis = bundle.exportedAtEpochMillis,
         version = bundle.version,
@@ -243,15 +247,23 @@ private class LiftPlan(file: LiftExport, holdings: Holdings) {
         program?.let { Followed(it, followed.startedAtEpochMillis, followed.daysBefore) }
     }
 
+    private val fileBells = file.bellsKg.filter { it > 0 }.distinct()
+    private val fileBar = file.barKg?.takeIf { it > 0 }
+    private val fileDumbbells = file.dumbbellsKg.filter { it > 0 }.distinct()
+
+    /** The equipment in the file; a band every user starts with is in any file, so only one changed counts. */
+    val gearInFile =
+        fileBells.size + listOfNotNull(fileBar).size + fileDumbbells.size + fileBands.count { !it.asShipped }
+
     val import = LiftImport(
         sessions = sessions,
         exercises = exercises,
         programs = programs,
         bands = bands,
-        bellsKg = file.bellsKg.filter { it > 0 && it !in holdings.bellsKg }.distinct(),
+        bellsKg = fileBells.filter { it !in holdings.bellsKg },
         pairsKg = file.pairsKg.toSet(),
-        barKg = file.barKg?.takeIf { holdings.barKg == null && it > 0 },
-        dumbbellsKg = file.dumbbellsKg.filter { it > 0 && it !in holdings.dumbbellsKg }.distinct(),
+        barKg = fileBar.takeIf { holdings.barKg == null },
+        dumbbellsKg = fileDumbbells.filter { it !in holdings.dumbbellsKg },
         following = following,
     )
 }

@@ -85,3 +85,15 @@ val SPORT_DAYS_EXPORT: String = SCHEMA_1_EXPORT.trimEnd().removeSuffix("}") + ""
     ]
 }
 """
+
+/** [SCHEMA_1_EXPORT] from a phone with more equipment: a third bell, a bar, two dumbbells and a band renamed. */
+val MORE_EQUIPMENT_EXPORT: String = SCHEMA_1_EXPORT
+    .replace(""""bellsKg": [16.0, 24.0]""", """"bellsKg": [16.0, 24.0, 32.0], "dumbbellsKg": [10.0, 12.5]""")
+    .replace(""""barKg": null""", """"barKg": 20.0""")
+    .replace(
+        """"bands": []""",
+        """"bands": [
+            { "id": "Medium", "name": "", "colour": "Green", "position": 2, "archived": false },
+            { "id": "Heavy", "name": "Blue loop", "colour": "Blue", "position": 3, "archived": false }
+        ]""",
+    )
