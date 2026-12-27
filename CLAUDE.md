@@ -50,6 +50,8 @@ uv run --with pillow tools/render_icon_3d.py   # The app icon, the launch screen
                                         # pictures of it, drawn by the app's own shader (`IconArtTest`) and cut to size
 python3 tools/generate_icons.py         # The same bell flat, as vectors: themed, notification and desktop icons
 uv run --with fonttools tools/cut_fonts.py <RobotoFlex.ttf>   # The two display faces, cut from Roboto Flex
+uv run --with numpy --with scipy tools/forge_bell.py <takes>   # The bell every sound is struck on, from its
+                                        # recordings (not in the repository) to core-platform's BellTakes.kt
 python3 tools/athlete3d/build.py        # The 3D athlete of every exercise, from its cage (cage.py) to core's
                                         # AthleteMesh.kt; about 2 s, in headless Blender
 uv run --with pillow tools/compose_store_frames.py   # The store mockups: Blender's device renders

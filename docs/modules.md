@@ -30,7 +30,8 @@ core/
                      iOS's Lock Screen and Dynamic Island, worded and timed, and the `LiveActivityRelay` iosApp points
                      at Swift's), `Speaker` (the device's voice, both sides', and `SpokenLines`, which
                      words a side's lines one at a time), `ToneSynth` and `TonePlayer` (the app's tones,
-                     both sides', and each platform's player of them), `Ducker` (`Ducking.kt`: other apps'
+                     both sides', and each platform's player of them), `Bell` and `BellTakes` (the recorded iron
+                     they are played on, from `tools/forge_bell.py`), `Ducker` (`Ducking.kt`: other apps'
                      sound turned down under the tones and the voice, over each platform's `AudioFocus`),
                      `BatteryCheck` (`BatteryUse.kt`: Android's battery setting for the app, read for Settings),
                      `NotificationCheck` (whether the system shows the app's notifications, for Settings too), `HealthStore` (`Health.kt`: the workout both sides hand it as they finish;

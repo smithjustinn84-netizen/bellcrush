@@ -198,11 +198,14 @@ domain code expose typed data (enums, sealed types like `NextUp`/`HistoryDay`, n
 like `"0:30"`); screens put it into words with `stringResource`/`pluralStringResource`. Spoken cues are
 the one non-composable path: `CuePlayer.speak(Speech)`, worded by `SpeechQueue` with `getString`
 (`interval-platform`). The six `Beep`s, and Lift's timers' `EmomCue`s, are the app's own tones, not the
-platform's: `ToneSynth` (`core-platform`) renders each as a few sines with no click at either end, under 400 ms,
-which core's `TonePlayer`, one per process like the `Speaker`, keeps and plays (Android an `AudioTrack` a tone on
-the media stream, iOS an `AVAudioPlayer` from a WAV in memory, desktop a `Clip`). Each side says which tone a cue
+platform's: `ToneSynth` (`core-platform`) plays each on one instrument, a recorded iron bell (`Bell.kt`) struck,
+tapped or put down, silent at both ends. A line that comes with a tone waits for the tone's last strike to fall
+to a ring (`Tone.clearMillis`, through `SpeakerAfterTones`), so neither covers the other. The recording is `BellTakes.kt`, made by
+`tools/forge_bell.py`: change that, not the file. The `TonePlayer`, one per process like the `Speaker`, keeps
+each tone and plays it (Android an `AudioTrack` a tone on the media stream, iOS an `AVAudioPlayer` from a WAV in memory, desktop a `Clip`). Each side says which tone a cue
 is (`Beep.tone` in `interval-platform`, `EmomCue.tone` in `lift-platform`); a new tone is a `Tone` of `Note`s in
-`ToneSynth`, and `ToneSynthTest` holds their shape. Music or a podcast playing under
+`ToneSynth`, and `ToneSynthTest` holds their shape and that each is heard from a phone's speaker, which has no
+bass: a low note alone is lost on one. Music or a podcast playing under
 the app is turned down for a cue and given back after: one `Ducker` a process (`core-platform`, made in each
 platform's `corePlatformModule`) under the `TonePlayer` (`DuckingTonePlayer`) and the platform's `Speaker`, which
 tells it as a line starts and, by the engine's word, ends. It holds the platform's `AudioFocus` (Android's

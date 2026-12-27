@@ -115,6 +115,43 @@ class DuckerTest {
     }
 
     @Test
+    fun `a line that comes with a tone is said once its strikes are over`() = runTest {
+        val ducker = ducker()
+        val said = mutableListOf<String>()
+        val speaker = SpeakerAfterTones(saying(said), ducker, backgroundScope)
+        ducker.tone(ToneSynth.work.millis, ToneSynth.work.clearMillis)
+        speaker.speak("Work")
+        after(ToneSynth.work.clearMillis - 1L)
+        assertEquals(emptyList(), said)
+        after(1)
+        assertEquals(listOf("Work"), said)
+    }
+
+    @Test
+    fun `a line with no tone is said at once and only the newest waits for one`() = runTest {
+        val ducker = ducker()
+        val said = mutableListOf<String>()
+        val speaker = SpeakerAfterTones(saying(said), ducker, backgroundScope)
+        speaker.speak("Stand tall")
+        assertEquals(listOf("Stand tall"), said)
+        ducker.tone(200, clearMillis = 100)
+        speaker.speak("Three")
+        after(50)
+        ducker.tone(200, clearMillis = 100)
+        speaker.speak("Two")
+        after(99)
+        assertEquals(listOf("Stand tall"), said)
+        after(1)
+        assertEquals(listOf("Stand tall", "Two"), said)
+    }
+
+    private fun saying(said: MutableList<String>) = object : Speaker {
+        override fun speak(text: String) {
+            said += text
+        }
+    }
+
+    @Test
     fun `a tone through the ducking player is played and quietens the others`() = runTest {
         val played = mutableListOf<Tone>()
         val inner = object : TonePlayer {

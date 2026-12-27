@@ -4,7 +4,9 @@ import co.touchlab.kermit.Logger
 import dev.justinsmith.interval.storage.catchingFailures
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
@@ -27,6 +29,32 @@ interface Speaker {
 /** A platform with no voice: the desktop's. */
 object NoSpeaker : Speaker {
     override fun speak(text: String) = Unit
+}
+
+/**
+ * [speaker], waiting for the tone a line comes with: its strikes would cover the first word, and the word the last
+ * strike, which is the one that says work or rest. The newest line alone waits, as [Speaker] has it.
+ */
+class SpeakerAfterTones(
+    private val speaker: Speaker,
+    private val ducker: Ducker,
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main),
+) : Speaker {
+    private var waiting: Job? = null
+
+    override fun speak(text: String) {
+        waiting?.cancel()
+        // Undispatched: with no tone to wait for, the line is said before this returns.
+        waiting = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            ducker.toneClear()
+            speaker.speak(text)
+        }
+    }
+
+    override fun release() {
+        scope.cancel()
+        speaker.release()
+    }
 }
 
 /**

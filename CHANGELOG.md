@@ -491,12 +491,13 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   history starts at your lightest bell, or 8 kg with no bells said, rather than the bell you swing.
 - A session felt very hard or more counts against the next two days, up from a day and a half, before Lift offers
   the easier day.
-- The six sounds are the app's own, the same on Android, iOS and desktop, in place of each platform's stock
-  tones: a short high tick for each of the last seconds, one mid note at halfway, one low note for get ready and
-  the warm-up, two notes rising into work, two falling into rest, and three rising to the octave at the finish,
-  all under 400 ms, drawn as plain sines in the app and played on the media stream over the user's music. Lift's
-  timers sound the same: an EMOM's or a rest's last three seconds tick, its minute or the next set starts on the
-  rising "go", and an EMOM ends on the three-note resolve.
+- The sounds are the app's own, the same on Android, iOS and desktop, in place of each platform's stock tones: one
+  kettlebell, struck. It is tapped for each of the last seconds, rings once at halfway and once for get ready and
+  the warm-up, twice and rising into work, twice and falling into rest, where it is put down, and climbs three notes
+  to a pair of bells left ringing at the finish. They are made to be heard from a phone's own speaker, across a room
+  and over music, and the voice waits for the last strike instead of talking over it. Lift's timers sound the same:
+  an EMOM's or a rest's last three seconds are tapped, its minute or the next set starts on the rising "go", and an
+  EMOM ends on the three-note climb.
 - The Armor Building Complex either way: the ABC on the minute in Armor Building Formula and 20 minutes beside BJJ
   can be taken as many as you can for the same minutes, from today's plan ("As many as you can", and back with
   "On the minute"), before its first round; the program keeps its own. The ABC challenge says which way its best

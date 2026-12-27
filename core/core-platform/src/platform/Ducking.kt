@@ -1,5 +1,6 @@
 package dev.justinsmith.interval.platform
 
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -38,11 +39,21 @@ class Ducker(
     private var lines = 0
     private var letGo: Job? = null
 
-    /** A tone of [millis] is about to play. */
-    fun tone(millis: Int) {
+    // Runs while the last tone is too loud to talk over.
+    private var strikes: Job? = null
+
+    /** A tone of [millis] is about to play, which a line is heard over after [clearMillis]. */
+    fun tone(millis: Int, clearMillis: Int = 0) {
         hold()
+        strikes?.cancel()
+        strikes = scope.launch { delay(clearMillis.toLong()) }
         // A line being said ends the quiet itself, later than this tone would.
         if (speaking == null) letGoAfter(millis + LINGER_MILLIS)
+    }
+
+    /** Returns once a line can be heard over the tone playing; at once with none. */
+    suspend fun toneClear() {
+        while (strikes?.isActive == true) strikes?.join()
     }
 
     /**
@@ -100,14 +111,31 @@ class Ducker(
     }
 }
 
-/** [tones] with the others turned down under each, through the process's [ducker]. */
-class DuckingTonePlayer(private val tones: TonePlayer, private val ducker: Ducker) : TonePlayer {
+/**
+ * [tones] with the others turned down under each, through the process's [ducker]. Every tone is made in the
+ * [background] as the player is, so the first to sound costs the screen nothing.
+ */
+class DuckingTonePlayer(
+    private val tones: TonePlayer,
+    private val ducker: Ducker,
+    private val background: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+) : TonePlayer {
+    private val log = Logger.withTag("DuckingTonePlayer")
+
+    init {
+        background.launch {
+            runCatching { ToneSynth.makeAll() }
+                .onFailure { log.w(it) { "Tones not made ahead; each is made as it plays" } }
+        }
+    }
+
     override fun play(tone: Tone) {
-        ducker.tone(tone.millis)
+        ducker.tone(tone.millis, tone.clearMillis)
         tones.play(tone)
     }
 
     override fun release() {
+        background.cancel()
         tones.release()
         ducker.release()
     }
