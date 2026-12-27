@@ -34,29 +34,29 @@ import androidx.compose.ui.unit.Dp
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Arrival
-import dev.justinsmith.interval.ui.HowWasIt
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.PosterScroll
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatusBarOver
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.bell.WordsBeside
-import dev.justinsmith.interval.ui.bell.afterLights
-import dev.justinsmith.interval.ui.bell.litUntilDark
-import dev.justinsmith.interval.ui.bell.rememberFinishLights
-import dev.justinsmith.interval.ui.effortWord
-import dev.justinsmith.interval.ui.fadeWhenMoreBelow
-import dev.justinsmith.interval.ui.isLandscape
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.rememberEntrance
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.Arrival
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.HowWasIt
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.PosterScroll
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StatusBarOver
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.bell.WordsBeside
+import dev.justinsmith.bellcrush.ui.bell.afterLights
+import dev.justinsmith.bellcrush.ui.bell.litUntilDark
+import dev.justinsmith.bellcrush.ui.bell.rememberFinishLights
+import dev.justinsmith.bellcrush.ui.effortWord
+import dev.justinsmith.bellcrush.ui.fadeWhenMoreBelow
+import dev.justinsmith.bellcrush.ui.isLandscape
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.rememberEntrance
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.MuscleMap
@@ -96,7 +96,7 @@ fun SummaryScreen(
     reflection: SummaryReflection = SummaryReflection(),
     onSharePicture: suspend (ByteArray) -> Unit = {},
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val session = finished.session
     val healthNotes = healthNotes(finished)
     // Synchronous, and the notes change with each letter of the note typed: no coroutine to start and cancel.
@@ -344,8 +344,8 @@ private fun GripNotes(finished: Finished) {
     lines.forEach { line ->
         Text(
             line,
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
             modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space8),
         )
     }
@@ -414,7 +414,7 @@ private fun SummaryScreenPreview() {
         sets = previewSets,
         effort = PerceivedEffort.Hard,
     )
-    IntervalTheme {
+    BellcrushTheme {
         SummaryScreen(
             Finished(
                 session,
@@ -440,7 +440,7 @@ private fun SummaryScreenHeartPreview() {
         peakBpm = previewHeart.max(),
         heartRateSamples = previewHeart,
     )
-    IntervalTheme {
+    BellcrushTheme {
         SummaryScreen(Finished(session, emptyList()), onDone = {})
     }
 }

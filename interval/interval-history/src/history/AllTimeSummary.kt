@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,38 +16,38 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_best_streak
-import dev.justinsmith.interval.history.resources.history_calories
-import dev.justinsmith.interval.history.resources.history_days_trained
-import dev.justinsmith.interval.history.resources.history_goal_line
-import dev.justinsmith.interval.history.resources.history_last_12_weeks
-import dev.justinsmith.interval.history.resources.history_pile
-import dev.justinsmith.interval.history.resources.history_pile_cd
-import dev.justinsmith.interval.history.resources.history_since
-import dev.justinsmith.interval.history.resources.history_this_week
-import dev.justinsmith.interval.history.resources.history_time
-import dev.justinsmith.interval.history.resources.history_weeks
-import dev.justinsmith.interval.history.resources.history_weeks_cd
-import dev.justinsmith.interval.history.resources.trends_open
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.SECONDS_PER_MINUTE
-import dev.justinsmith.interval.timer.formatCount
-import dev.justinsmith.interval.ui.Bar
-import dev.justinsmith.interval.ui.Bars
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.InkedFor
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.Pile
-import dev.justinsmith.interval.ui.bell.PileLayer
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_best_streak
+import dev.justinsmith.bellcrush.history.resources.history_calories
+import dev.justinsmith.bellcrush.history.resources.history_days_trained
+import dev.justinsmith.bellcrush.history.resources.history_goal_line
+import dev.justinsmith.bellcrush.history.resources.history_last_12_weeks
+import dev.justinsmith.bellcrush.history.resources.history_pile
+import dev.justinsmith.bellcrush.history.resources.history_pile_cd
+import dev.justinsmith.bellcrush.history.resources.history_since
+import dev.justinsmith.bellcrush.history.resources.history_this_week
+import dev.justinsmith.bellcrush.history.resources.history_time
+import dev.justinsmith.bellcrush.history.resources.history_weeks
+import dev.justinsmith.bellcrush.history.resources.history_weeks_cd
+import dev.justinsmith.bellcrush.history.resources.trends_open
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.SECONDS_PER_MINUTE
+import dev.justinsmith.bellcrush.timer.formatCount
+import dev.justinsmith.bellcrush.ui.Bar
+import dev.justinsmith.bellcrush.ui.Bars
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.InkedFor
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.Pile
+import dev.justinsmith.bellcrush.ui.bell.PileLayer
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.seam
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -148,14 +148,14 @@ private fun WeeksPile(heatmap: List<HeatmapDay>, since: String?, modifier: Modif
             Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description }) {
                 Text(
                     stringResource(Res.string.history_pile),
-                    style = IntervalTheme.type.section,
-                    color = IntervalTheme.palette.text,
+                    style = BellcrushTheme.type.section,
+                    color = BellcrushTheme.palette.text,
                 )
                 since?.let {
                     Text(
                         stringResource(Res.string.history_since, it),
-                        style = IntervalTheme.type.meta,
-                        color = IntervalTheme.palette.textDim,
+                        style = BellcrushTheme.type.meta,
+                        color = BellcrushTheme.palette.textDim,
                     )
                 }
             }
@@ -166,20 +166,20 @@ private fun WeeksPile(heatmap: List<HeatmapDay>, since: String?, modifier: Modif
 /** A bar a week, this week outlined as it is still going; a dashed line marks the goal when there is one. */
 @Composable
 private fun WeekBars(goal: Int?, weeks: List<WeekCount>, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val description = stringResource(Res.string.history_weeks_cd, weeks.joinToString { it.count.toString() })
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         Row(Modifier.fillMaxWidth()) {
             Text(
                 stringResource(Res.string.history_last_12_weeks),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.textDim,
                 modifier = Modifier.weight(1f),
             )
             goal?.let {
                 Text(
                     pluralStringResource(Res.plurals.history_goal_line, it, it),
-                    style = IntervalTheme.type.caption,
+                    style = BellcrushTheme.type.caption,
                     color = palette.textDim,
                 )
             }
@@ -197,7 +197,7 @@ private fun WeekBars(goal: Int?, weeks: List<WeekCount>, modifier: Modifier = Mo
             Spacer(Modifier.weight(1f))
             Text(
                 stringResource(Res.string.history_this_week),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.accent,
             )
         }

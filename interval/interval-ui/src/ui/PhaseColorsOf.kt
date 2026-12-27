@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.graphics.Color
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.timer.Phase
 
 /** The colour the workout shows for [phase]: its ground. */
 fun WorkoutColors.of(phase: Phase): Color = when (phase) {

@@ -6,19 +6,19 @@ import Foundation
 /// the app is on screen, which is when the workout and Lift's timers start; after that, changes and the end can come
 /// at any time the app runs.
 enum LiveActivities {
-    private static var running: [String: Activity<IntervalActivityAttributes>] = [:]
+    private static var running: [String: Activity<BellcrushActivityAttributes>] = [:]
 
     /// At launch: whatever a run before this one left showing (its task swiped away, a crash) is ended. A workout or
     /// session restored starts its own again.
     static func endLeftovers() {
-        for activity in Activity<IntervalActivityAttributes>.activities {
+        for activity in Activity<BellcrushActivityAttributes>.activities {
             Task { await activity.end(nil, dismissalPolicy: .immediate) }
         }
     }
 
     /// Starts the activity under `key`, or changes it, to the `LiveActivityState` in `json`.
     static func show(key: String, json: String) {
-        guard let state = try? JSONDecoder().decode(IntervalActivityAttributes.ContentState.self, from: Data(json.utf8))
+        guard let state = try? JSONDecoder().decode(BellcrushActivityAttributes.ContentState.self, from: Data(json.utf8))
         else {
             print("LiveActivities: couldn't read the state for \(key)")
             return
@@ -31,7 +31,7 @@ enum LiveActivities {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         do {
             running[key] = try Activity.request(
-                attributes: IntervalActivityAttributes(key: key),
+                attributes: BellcrushActivityAttributes(key: key),
                 content: content,
                 pushType: nil
             )

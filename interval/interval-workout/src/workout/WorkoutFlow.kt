@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,35 +16,35 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import dev.justinsmith.interval.timer.FlowSide
-import dev.justinsmith.interval.timer.FlowStep
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.timer.builtInFlows
-import dev.justinsmith.interval.ui.ExerciseDemoColors
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
-import dev.justinsmith.interval.ui.MoveFigureBand
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.bell.saidStyle
-import dev.justinsmith.interval.ui.rep
-import dev.justinsmith.interval.ui.windowIsRoomy
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.common_joined
-import dev.justinsmith.interval.workout.resources.flow_hold
-import dev.justinsmith.interval.workout.resources.flow_left_side
-import dev.justinsmith.interval.workout.resources.flow_move
-import dev.justinsmith.interval.workout.resources.flow_right_side
-import dev.justinsmith.interval.workout.resources.flow_switch_sides
-import dev.justinsmith.interval.workout.resources.next_last_move
-import dev.justinsmith.interval.workout.resources.next_move
-import dev.justinsmith.interval.workout.resources.next_right_side
-import dev.justinsmith.interval.workout.resources.phase_done
-import dev.justinsmith.interval.workout.resources.phase_get_ready
+import dev.justinsmith.bellcrush.timer.FlowSide
+import dev.justinsmith.bellcrush.timer.FlowStep
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.timer.builtInFlows
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ExerciseDemoColors
+import dev.justinsmith.bellcrush.ui.LARGE_FONT_SCALE
+import dev.justinsmith.bellcrush.ui.MoveFigureBand
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.bell.saidStyle
+import dev.justinsmith.bellcrush.ui.rep
+import dev.justinsmith.bellcrush.ui.windowIsRoomy
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.common_joined
+import dev.justinsmith.bellcrush.workout.resources.flow_hold
+import dev.justinsmith.bellcrush.workout.resources.flow_left_side
+import dev.justinsmith.bellcrush.workout.resources.flow_move
+import dev.justinsmith.bellcrush.workout.resources.flow_right_side
+import dev.justinsmith.bellcrush.workout.resources.flow_switch_sides
+import dev.justinsmith.bellcrush.workout.resources.next_last_move
+import dev.justinsmith.bellcrush.workout.resources.next_move
+import dev.justinsmith.bellcrush.workout.resources.next_right_side
+import dev.justinsmith.bellcrush.workout.resources.phase_done
+import dev.justinsmith.bellcrush.workout.resources.phase_get_ready
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -75,8 +75,8 @@ internal fun FlowWords(
             }
             Text(
                 move?.name.orEmpty(),
-                style = if (windowIsRoomy()) saidStyle() else IntervalTheme.type.title,
-                color = IntervalTheme.workout.onGround,
+                style = if (windowIsRoomy()) saidStyle() else BellcrushTheme.type.title,
+                color = BellcrushTheme.workout.onGround,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.semantics {
@@ -86,8 +86,8 @@ internal fun FlowWords(
             )
             Text(
                 move?.cue.orEmpty(),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.workout.onGround,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.workout.onGround,
                 minLines = CUE_LINES,
                 maxLines = CUE_LINES,
                 overflow = TextOverflow.Ellipsis,

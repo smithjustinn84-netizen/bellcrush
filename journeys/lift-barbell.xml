@@ -2,7 +2,7 @@
   <description>
     Set a 20 kg bar under Your equipment, follow Barbell 5×5, log day 1's first back squat on the empty bar,
     then a power clean at 60 kg off the plan with its plates a side checked, and finish. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

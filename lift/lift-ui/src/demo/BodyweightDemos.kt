@@ -5,8 +5,8 @@ package dev.justinsmith.lift.ui.demo
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.RepDepth
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.RepDepth
 
 // The bodyweight lifts. Where the figure has two holds on the world (hands and toes on the floor, hands on a
 // bar and heels on the floor), the poses were solved so both stay put: the push-ups pivot about the toes, the

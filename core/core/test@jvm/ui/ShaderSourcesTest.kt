@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
-import dev.justinsmith.interval.ui.bell.LIVING_BELL_SKSL
+import dev.justinsmith.bellcrush.ui.bell.LIVING_BELL_SKSL
 import kotlin.test.Test
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull

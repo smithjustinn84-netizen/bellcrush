@@ -3,7 +3,7 @@
     Add a second block to the Timer's workout from the sets' sheet, give it a minute's work and a rest between the
     blocks in the editor, put it on the Timer, run the workout into the second block, and check what the notification
     says of the block. Save it as a preset from the editor and find it on Conditioning. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

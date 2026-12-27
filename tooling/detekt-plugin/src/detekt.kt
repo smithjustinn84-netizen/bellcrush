@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.detekt
+package dev.justinsmith.bellcrush.detekt
 
 import dev.detekt.cli.CliRunner
 import dev.detekt.tooling.api.InvalidConfig

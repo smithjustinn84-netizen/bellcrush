@@ -28,9 +28,9 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
-import dev.justinsmith.interval.ui.AcceptanceSteps
-import dev.justinsmith.interval.ui.JOURNEY_TIMEOUT
-import dev.justinsmith.interval.ui.Window
+import dev.justinsmith.bellcrush.ui.AcceptanceSteps
+import dev.justinsmith.bellcrush.ui.JOURNEY_TIMEOUT
+import dev.justinsmith.bellcrush.ui.Window
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.domain.sets

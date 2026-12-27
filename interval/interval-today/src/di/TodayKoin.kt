@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
-import dev.justinsmith.interval.sensor.ClassSensorViewModel
-import dev.justinsmith.interval.today.HomeViewModel
+import dev.justinsmith.bellcrush.sensor.ClassSensorViewModel
+import dev.justinsmith.bellcrush.today.HomeViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module

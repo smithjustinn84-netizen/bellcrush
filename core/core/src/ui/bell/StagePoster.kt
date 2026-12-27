@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -22,12 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.windowDpSize
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.windowDpSize
 
 /**
  * A page's opening: the bell on a stage from the top of the window, the [bar]'s two ends either side of its handle, and

@@ -1,16 +1,16 @@
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
-import dev.justinsmith.interval.data.Backups
-import dev.justinsmith.interval.data.DataExporter
-import dev.justinsmith.interval.data.IntervalRepository
-import dev.justinsmith.interval.data.RepositoryIntervalActivity
-import dev.justinsmith.interval.data.SheetExporter
-import dev.justinsmith.interval.data.WeekStandingSource
-import dev.justinsmith.interval.export.AppDataExporter
-import dev.justinsmith.interval.export.AppDataImporter
-import dev.justinsmith.interval.export.AppSheetExporter
-import dev.justinsmith.interval.settings.DataImporter
-import dev.justinsmith.interval.weeksetup.WeekSetupViewModel
+import dev.justinsmith.bellcrush.data.Backups
+import dev.justinsmith.bellcrush.data.DataExporter
+import dev.justinsmith.bellcrush.data.IntervalRepository
+import dev.justinsmith.bellcrush.data.RepositoryIntervalActivity
+import dev.justinsmith.bellcrush.data.SheetExporter
+import dev.justinsmith.bellcrush.data.WeekStandingSource
+import dev.justinsmith.bellcrush.export.AppDataExporter
+import dev.justinsmith.bellcrush.export.AppDataImporter
+import dev.justinsmith.bellcrush.export.AppSheetExporter
+import dev.justinsmith.bellcrush.settings.DataImporter
+import dev.justinsmith.bellcrush.weeksetup.WeekSetupViewModel
 import dev.justinsmith.lift.data.IntervalActivity
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.di.liftFeatureModules
@@ -69,7 +69,7 @@ private val appModule = module {
 
 /**
  * The process's one container. Each entry point starts it before its first frame (Android's
- * `IntervalApplication`, desktop's `main`; iOS on first use, through [processKoin]), always on the main thread,
+ * `BellcrushApplication`, desktop's `main`; iOS on first use, through [processKoin]), always on the main thread,
  * which is what makes the plain field safe. It is never closed on Android or iOS, whose processes end without
  * notice; desktop closes it with the window ([stopAppKoin]), after [drainStorage].
  */

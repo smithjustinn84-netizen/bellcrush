@@ -10,10 +10,10 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.scrollToText
-import dev.justinsmith.interval.ui.waitForText
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.scrollToText
+import dev.justinsmith.bellcrush.ui.waitForText
 import dev.justinsmith.lift.data.BarEntity
 import dev.justinsmith.lift.data.DumbbellEntity
 import dev.justinsmith.lift.data.FollowingEntity

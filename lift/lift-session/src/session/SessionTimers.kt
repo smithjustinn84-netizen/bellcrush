@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.session
 
 import androidx.compose.runtime.key
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.platform.WallClock
 import dev.justinsmith.lift.data.SetStore
 import dev.justinsmith.lift.domain.DensityClock
 import dev.justinsmith.lift.domain.DensityState

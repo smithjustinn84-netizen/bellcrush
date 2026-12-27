@@ -1,19 +1,19 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.runtime.Composable
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.detail_kcal_unit
+import dev.justinsmith.bellcrush.history.resources.detail_peak_bpm
+import dev.justinsmith.bellcrush.history.resources.detail_total
+import dev.justinsmith.bellcrush.history.resources.detail_work
+import dev.justinsmith.bellcrush.history.resources.history_calories
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.ui.ShareCardConfig
+import dev.justinsmith.bellcrush.ui.ShareCardSheet
+import dev.justinsmith.bellcrush.ui.ShareStat
+import dev.justinsmith.bellcrush.ui.WorkoutShareCard
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import dev.justinsmith.core.resources.heart_rate_unit
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.detail_kcal_unit
-import dev.justinsmith.interval.history.resources.detail_peak_bpm
-import dev.justinsmith.interval.history.resources.detail_total
-import dev.justinsmith.interval.history.resources.detail_work
-import dev.justinsmith.interval.history.resources.history_calories
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.ui.ShareCardConfig
-import dev.justinsmith.interval.ui.ShareCardSheet
-import dev.justinsmith.interval.ui.ShareStat
-import dev.justinsmith.interval.ui.WorkoutShareCard
-import dev.justinsmith.interval.ui.workoutDescription
 import org.jetbrains.compose.resources.stringResource
 import dev.justinsmith.core.resources.Res as CoreRes
 

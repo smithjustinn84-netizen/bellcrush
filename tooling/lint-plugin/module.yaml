@@ -8,7 +8,7 @@ dependencies:
   - $libs.slf4j.nop
 
 pluginInfo:
-  settingsClass: dev.justinsmith.interval.lint.Settings
+  settingsClass: dev.justinsmith.bellcrush.lint.Settings
 
 settings:
   kotlin:

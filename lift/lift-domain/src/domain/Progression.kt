@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.domain
 
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 
 /**
  * Of [planned], the set [logged] did each, or null for one not done: the n-th planned set of a lift (and side)

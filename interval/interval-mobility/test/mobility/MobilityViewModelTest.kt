@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.mobility
+package dev.justinsmith.bellcrush.mobility
 
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.timer.builtInFlows
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.timer.builtInFlows
 import kotlinx.coroutines.cancel
 import kotlin.test.Test
 import kotlin.test.assertEquals

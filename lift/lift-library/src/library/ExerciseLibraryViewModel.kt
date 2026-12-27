@@ -4,7 +4,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
 import dev.justinsmith.lift.data.ExerciseFilterStore
 import dev.justinsmith.lift.data.ExerciseStore
 import dev.justinsmith.lift.data.GearStore

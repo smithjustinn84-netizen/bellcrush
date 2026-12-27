@@ -1,23 +1,23 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
-import dev.justinsmith.interval.model.BodySettings
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.LiftWorkout
-import dev.justinsmith.interval.model.LoggedSport
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.sameAs
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.timer.monthDaysOf
-import dev.justinsmith.interval.timer.sameShape
-import dev.justinsmith.interval.timer.weekStartOf
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.timer.weeksMeetingGoal
+import dev.justinsmith.bellcrush.model.BodySettings
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.LiftWorkout
+import dev.justinsmith.bellcrush.model.LoggedSport
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.sameAs
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.timer.monthDaysOf
+import dev.justinsmith.bellcrush.timer.sameShape
+import dev.justinsmith.bellcrush.timer.weekStartOf
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.timer.weeksMeetingGoal
 
 /** How one planned workout stands on one day. */
 enum class PlanState {

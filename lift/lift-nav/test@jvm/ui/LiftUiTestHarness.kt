@@ -23,20 +23,20 @@ import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.savedstate.serialization.SavedStateConfiguration
-import dev.justinsmith.interval.fakes.FakeLiveHeartRate
-import dev.justinsmith.interval.fakes.RecordingSharer
-import dev.justinsmith.interval.fakes.RecordingSpeaker
-import dev.justinsmith.interval.platform.LiveHeartRate
-import dev.justinsmith.interval.ui.FlatBells
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.NoticeHost
-import dev.justinsmith.interval.ui.UI_TEST_TIMEOUT
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.onMainThread
-import dev.justinsmith.interval.ui.rememberNotices
-import dev.justinsmith.interval.ui.runUiTest
+import dev.justinsmith.bellcrush.fakes.FakeLiveHeartRate
+import dev.justinsmith.bellcrush.fakes.RecordingSharer
+import dev.justinsmith.bellcrush.fakes.RecordingSpeaker
+import dev.justinsmith.bellcrush.platform.LiveHeartRate
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.FlatBells
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.NoticeHost
+import dev.justinsmith.bellcrush.ui.UI_TEST_TIMEOUT
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.onMainThread
+import dev.justinsmith.bellcrush.ui.rememberNotices
+import dev.justinsmith.bellcrush.ui.runUiTest
 import dev.justinsmith.lift.data.IntervalActivity
 import dev.justinsmith.lift.di.liftFeatureModules
 import dev.justinsmith.lift.fakes.FakeIntervalActivity
@@ -89,7 +89,7 @@ private fun LiftHost(koin: KoinApplication, back: NavigationEventDispatcherOwner
         val backStack = rememberNavBackStack(liftNavConfiguration, LiftTab)
         val notices = rememberNotices()
         val weightUnit by koin.koin.get<IntervalActivity>().weightUnit.collectAsStateWithLifecycle()
-        IntervalTheme(darkTheme = true) {
+        BellcrushTheme(darkTheme = true) {
             CompositionLocalProvider(
                 LocalNavigationEventDispatcherOwner provides back,
                 LocalNotices provides notices,

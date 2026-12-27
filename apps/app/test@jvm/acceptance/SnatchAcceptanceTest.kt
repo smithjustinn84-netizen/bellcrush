@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.minutes

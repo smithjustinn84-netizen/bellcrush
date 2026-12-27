@@ -1,10 +1,10 @@
 package dev.justinsmith.lift.ui.demo
 
 import androidx.compose.ui.geometry.Offset
-import dev.justinsmith.interval.ui.BodyJoints
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.RepBand
-import dev.justinsmith.interval.ui.RepBandEnd
+import dev.justinsmith.bellcrush.ui.BodyJoints
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.RepBand
+import dev.justinsmith.bellcrush.ui.RepBandEnd
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue

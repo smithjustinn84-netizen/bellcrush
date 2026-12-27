@@ -9,7 +9,7 @@ Connect in **Settings**. Each workout, flow and Lift session you finish is then 
 - how hard you said it was, and your note;
 - flows as stretching.
 
-Interval reads two things, each only if you allow it:
+Bellcrush reads two things, each only if you allow it:
 
 **Your weight**
 :   The latest from the last 30 days, which Settings' weight sheet offers as a button. It's never taken on its

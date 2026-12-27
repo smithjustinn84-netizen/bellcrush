@@ -18,15 +18,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
-import dev.justinsmith.interval.ui.DemoDisplayMode
-import dev.justinsmith.interval.ui.ExerciseDemoCanvas
-import dev.justinsmith.interval.ui.ExerciseDemoColors
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.DemoDisplayMode
+import dev.justinsmith.bellcrush.ui.ExerciseDemoCanvas
+import dev.justinsmith.bellcrush.ui.ExerciseDemoColors
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.seam
 
 /**
  * One still of a [FigureStrip]: a [rep] with the [name] it goes by and how much of it there is, where that is known.
@@ -43,8 +43,8 @@ data class StripFigure(val rep: ExerciseRep, val name: String, val dose: String?
  */
 @Composable
 fun FigureStrip(figures: List<StripFigure>, modifier: Modifier = Modifier) {
-    val type = IntervalTheme.type
-    val palette = IntervalTheme.palette
+    val type = BellcrushTheme.type
+    val palette = BellcrushTheme.palette
     val dark = palette.background.luminance() < DARK_LUMINANCE
     BoxWithConstraints(modifier.fillMaxWidth().clearAndSetSemantics {}) {
         val most = if (isLargeText()) LARGE_ACROSS else FIGURES_ACROSS

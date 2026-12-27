@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import android.content.Context
 import android.os.Build
@@ -8,7 +8,7 @@ import android.os.VibratorManager
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.data.AppDatabase
+import dev.justinsmith.bellcrush.data.AppDatabase
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.onClose
 import org.koin.core.module.dsl.withOptions

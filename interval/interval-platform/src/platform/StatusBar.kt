@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.timer.OutlinedInterval
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.WorkoutOutline
+import dev.justinsmith.bellcrush.timer.OutlinedInterval
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.WorkoutOutline
 
 /** A stretch of the bar, [length] seconds long, in [phase]'s colour; null is the notification's own colour. */
 data class BarSegment(val length: Int, val phase: Phase?)

@@ -1,6 +1,6 @@
 @file:Suppress("detekt.MagicNumber")
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.vector.path
  * a pictogram. Everything else stays a word, as the design system asks. Drawn on a 24-unit grid with
  * a 2-unit round stroke; `Icon(tint = …)` colours them.
  */
-object IntervalIcons {
+object BellcrushIcons {
     val Timer: ImageVector = lineIcon(
         "Timer",
         "M20 13a8 8 0 1 1 -16 0a8 8 0 1 1 16 0",

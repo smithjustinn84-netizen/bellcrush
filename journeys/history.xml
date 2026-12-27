@@ -2,7 +2,7 @@
   <description>
     Plan a workout from the first run, end a workout after its first round, find it in Log and
     open it, log a strength session beside it, then clear the log of both. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

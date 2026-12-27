@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalForeignApi::class)
 
-package dev.justinsmith.interval.ui.athlete
+package dev.justinsmith.bellcrush.ui.athlete
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf

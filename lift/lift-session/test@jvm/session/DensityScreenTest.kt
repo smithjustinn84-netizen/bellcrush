@@ -16,8 +16,8 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.DensityPhase
 import dev.justinsmith.lift.domain.DensityState

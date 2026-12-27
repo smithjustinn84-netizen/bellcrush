@@ -1,6 +1,6 @@
 # Install
 
-Interval isn't on Google Play or the App Store yet. Until it is, you can build it and put it on your own phone.
+Bellcrush isn't on Google Play or the App Store yet. Until it is, you can build it and put it on your own phone.
 
 ## Android
 
@@ -14,8 +14,8 @@ while, most of it downloads. You don't need Android Studio: the build fetches it
    [platform tools](https://developer.android.com/tools/releases/platform-tools), which has to be on your `PATH`.
 
 ```sh
-git clone https://github.com/smithjustinn84-netizen/interval.git
-cd interval
+git clone https://github.com/smithjustinn84-netizen/bellcrush.git
+cd bellcrush
 tools/run_android.sh
 ```
 

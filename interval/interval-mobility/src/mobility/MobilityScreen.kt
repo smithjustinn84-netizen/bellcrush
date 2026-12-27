@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.mobility
+package dev.justinsmith.bellcrush.mobility
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -22,40 +22,40 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.mobility.resources.Res
-import dev.justinsmith.interval.mobility.resources.flow_use_after
-import dev.justinsmith.interval.mobility.resources.flow_use_before
-import dev.justinsmith.interval.mobility.resources.mobility_after
-import dev.justinsmith.interval.mobility.resources.mobility_any_day
-import dev.justinsmith.interval.mobility.resources.mobility_before
-import dev.justinsmith.interval.mobility.resources.mobility_build
-import dev.justinsmith.interval.mobility.resources.mobility_open_cd
-import dev.justinsmith.interval.mobility.resources.mobility_start
-import dev.justinsmith.interval.mobility.resources.mobility_yours
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.ui.FieldPlate
-import dev.justinsmith.interval.ui.FlowFilm
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.SettingsAction
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StartButton
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.bell.BellPortrait
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.loggedField
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.movesText
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.mobility.resources.Res
+import dev.justinsmith.bellcrush.mobility.resources.flow_use_after
+import dev.justinsmith.bellcrush.mobility.resources.flow_use_before
+import dev.justinsmith.bellcrush.mobility.resources.mobility_after
+import dev.justinsmith.bellcrush.mobility.resources.mobility_any_day
+import dev.justinsmith.bellcrush.mobility.resources.mobility_before
+import dev.justinsmith.bellcrush.mobility.resources.mobility_build
+import dev.justinsmith.bellcrush.mobility.resources.mobility_open_cd
+import dev.justinsmith.bellcrush.mobility.resources.mobility_start
+import dev.justinsmith.bellcrush.mobility.resources.mobility_yours
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.FieldPlate
+import dev.justinsmith.bellcrush.ui.FlowFilm
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.SettingsAction
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StartButton
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.bell.BellPortrait
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.loggedField
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.movesText
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.tile
 import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -107,7 +107,7 @@ fun MobilityScreen(
         modifier,
         actions = {
             IconAction(
-                IntervalIcons.Add,
+                BellcrushIcons.Add,
                 stringResource(Res.string.mobility_build),
                 actions.onBuild,
             )
@@ -206,7 +206,7 @@ private fun FlowGroup(label: String, flows: List<FlowItem>, onOpen: (String) -> 
 /** One flow as a tile: its name, its moves and how long it runs, over its moves as a strip of film ([FlowFilm]). */
 @Composable
 private fun FlowRow(item: FlowItem, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     Column(
         modifier
@@ -227,14 +227,14 @@ private fun FlowRow(item: FlowItem, onOpen: () -> Unit, modifier: Modifier = Mod
             horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(item.flow.name, style = IntervalTheme.type.section, color = palette.text)
+                Text(item.flow.name, style = BellcrushTheme.type.section, color = palette.text)
                 Text(
                     joined(listOfNotNull(movesText(item.flow), item.flow.ownUse(), item.flow.note)),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }
-            Text(item.total, style = IntervalTheme.type.value, color = palette.text)
+            Text(item.total, style = BellcrushTheme.type.value, color = palette.text)
         }
         if (!isLargeText()) FlowFilm(item.flow)
     }
@@ -251,7 +251,7 @@ private fun Flow.ownUse(): String? = if (id == null) {
 @PreviewFormFactors
 @Composable
 private fun MobilityScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         MobilityScreen(
             state = mobilityState(prepSeconds = 10),
             page = MobilityPage("Train", onOpenSettings = {}, header = {}),

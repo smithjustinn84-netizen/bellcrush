@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -26,7 +26,7 @@ fun windowDpSize(): DpSize {
 fun windowIsLandscape(): Boolean = LocalWindowInfo.current.containerSize.let { it.width > it.height }
 
 /**
- * Whether an [IntervalSheet] opened now rises over a window wider than it is tall: a phone on its side. Its
+ * Whether an [BellcrushSheet] opened now rises over a window wider than it is tall: a phone on its side. Its
  * content has the width for two columns and not the height for one, so a long form splits in two and keeps
  * its last button in view. Read it before opening the sheet, as the sheet reads the window; it follows the
  * phone turned with the sheet open.

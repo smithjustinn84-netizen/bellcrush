@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.LoggedSport
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.Activity
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.LoggedSport
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.Activity
 
 // Today's First week card: the few things that teach the app by being done once, ticked from what the log, the
 // plan and Lift already hold. Nothing of it is stored but whether the card is on (`AppSettings.firstWeek`).

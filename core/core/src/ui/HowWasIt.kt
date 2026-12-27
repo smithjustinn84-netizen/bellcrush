@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,8 +54,8 @@ fun <T> HowWasIt(
     ) {
         Text(
             title,
-            style = IntervalTheme.type.section,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.section,
+            color = BellcrushTheme.palette.text,
             modifier = Modifier.semantics { heading() },
         )
         SegmentedPicker(efforts, effort, effortLabel, onEffortChange, check = false, maxLines = 2)

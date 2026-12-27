@@ -3,7 +3,7 @@
     Edit the next workout's work time, start it, pause and resume, skip ahead, then end it before
     any round is finished. Then start one again and leave it running while Android destroys the app's
     screen ("Don't keep activities"), pause it from the lock screen, and swipe the app away. Run on a
-    fresh install (adb shell pm clear dev.justinsmith.interval).
+    fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>
@@ -31,7 +31,7 @@
     <action>Verify that the Timer is shown with a "Start workout" button</action>
     <action>In Developer options, turn on "Don't keep activities" (adb shell settings put global always_finish_activities 1 alone doesn't reach the activity manager on API 37)</action>
     <action>Tap "Start workout" and verify that the workout screen shows "Get ready"</action>
-    <action>Press Home, wait 15 seconds, and verify with adb shell dumpsys activity activities that no dev.justinsmith.interval activity is left, while the workout's notification still counts down</action>
+    <action>Press Home, wait 15 seconds, and verify with adb shell dumpsys activity activities that no dev.justinsmith.bellcrush activity is left, while the workout's notification still counts down</action>
     <action>Tap the notification and verify that the workout screen shows the same workout, past "Get ready" and still counting</action>
     <action>Turn "Don't keep activities" off again</action>
     <action>With a screen lock set, lock the screen (adb shell input keyevent KEYCODE_SLEEP, then KEYCODE_WAKEUP) and verify that the lock screen shows the workout's notification</action>

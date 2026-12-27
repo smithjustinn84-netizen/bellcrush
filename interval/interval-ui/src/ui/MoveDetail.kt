@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -10,14 +10,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.flow_move_time_sides
-import dev.justinsmith.interval.ui.resources.move_back_to_moves
-import dev.justinsmith.interval.ui.resources.move_held
-import dev.justinsmith.interval.ui.resources.move_moved
-import dev.justinsmith.interval.ui.resources.move_number
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.flow_move_time_sides
+import dev.justinsmith.bellcrush.ui.resources.move_back_to_moves
+import dev.justinsmith.bellcrush.ui.resources.move_held
+import dev.justinsmith.bellcrush.ui.resources.move_moved
+import dev.justinsmith.bellcrush.ui.resources.move_number
 import dev.justinsmith.lift.ui.Demonstration
 import dev.justinsmith.lift.ui.cues
 import dev.justinsmith.lift.ui.demo.repCues
@@ -33,7 +33,7 @@ import kotlin.time.Duration.Companion.seconds
  */
 @Composable
 fun MoveDetail(move: Move, number: Int, of: Int, onBack: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ModalBackHandler(onBack)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
@@ -46,7 +46,7 @@ fun MoveDetail(move: Move, number: Int, of: Int, onBack: () -> Unit, modifier: M
                         stringResource(if (move.held) Res.string.move_held else Res.string.move_moved),
                     ),
                 ),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.text,
                 modifier = Modifier
                     .background(palette.tint(palette.mobilityMark))
@@ -54,12 +54,12 @@ fun MoveDetail(move: Move, number: Int, of: Int, onBack: () -> Unit, modifier: M
             )
             Text(
                 move.name,
-                style = IntervalTheme.type.title,
+                style = BellcrushTheme.type.title,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
         }
-        if (move.cue.isNotBlank()) Text(move.cue, style = IntervalTheme.type.body, color = palette.text)
+        if (move.cue.isNotBlank()) Text(move.cue, style = BellcrushTheme.type.body, color = palette.text)
         val exercise = move.builtIn
         val rep = move.rep
         if (exercise != null && rep != null) {

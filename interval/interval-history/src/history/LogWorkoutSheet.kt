@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,45 +17,45 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_mobility
-import dev.justinsmith.interval.history.resources.history_kind_sport
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.history_log_workout
-import dev.justinsmith.interval.history.resources.log_flow_which
-import dev.justinsmith.interval.history.resources.log_lift_day
-import dev.justinsmith.interval.history.resources.log_lift_text
-import dev.justinsmith.interval.history.resources.log_lift_which
-import dev.justinsmith.interval.history.resources.log_workout_confirm
-import dev.justinsmith.interval.history.resources.log_workout_text
-import dev.justinsmith.interval.history.resources.notice_sport_logged
-import dev.justinsmith.interval.history.resources.notice_workout_logged
-import dev.justinsmith.interval.history.resources.plan_when
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.Caption
-import dev.justinsmith.interval.plan.DayChoice
-import dev.justinsmith.interval.plan.DayPicker
-import dev.justinsmith.interval.plan.IntervalChoiceList
-import dev.justinsmith.interval.plan.PickRow
-import dev.justinsmith.interval.plan.PlanChoice
-import dev.justinsmith.interval.plan.SportChoiceList
-import dev.justinsmith.interval.plan.dayChoices
-import dev.justinsmith.interval.plan.sportTitle
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.builtInFlows
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.history.resources.history_kind_sport
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.history_log_workout
+import dev.justinsmith.bellcrush.history.resources.log_flow_which
+import dev.justinsmith.bellcrush.history.resources.log_lift_day
+import dev.justinsmith.bellcrush.history.resources.log_lift_text
+import dev.justinsmith.bellcrush.history.resources.log_lift_which
+import dev.justinsmith.bellcrush.history.resources.log_workout_confirm
+import dev.justinsmith.bellcrush.history.resources.log_workout_text
+import dev.justinsmith.bellcrush.history.resources.notice_sport_logged
+import dev.justinsmith.bellcrush.history.resources.notice_workout_logged
+import dev.justinsmith.bellcrush.history.resources.plan_when
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.Caption
+import dev.justinsmith.bellcrush.plan.DayChoice
+import dev.justinsmith.bellcrush.plan.DayPicker
+import dev.justinsmith.bellcrush.plan.IntervalChoiceList
+import dev.justinsmith.bellcrush.plan.PickRow
+import dev.justinsmith.bellcrush.plan.PlanChoice
+import dev.justinsmith.bellcrush.plan.SportChoiceList
+import dev.justinsmith.bellcrush.plan.dayChoices
+import dev.justinsmith.bellcrush.plan.sportTitle
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.program
@@ -92,7 +92,7 @@ internal fun LogWorkoutSheet(
     onDay: (Long) -> Unit = {},
     onLogLift: (title: String, epochDay: Long, loggedText: String) -> Unit = { _, _, _ -> },
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     // The first choice is the Timer's; a preset is the likelier pick when there is one.
     var picked by rememberSaveable { mutableIntStateOf(if (choices.size > 1) 1 else 0) }
     var flow by rememberSaveable { mutableIntStateOf(0) }
@@ -126,7 +126,7 @@ internal fun LogWorkoutSheet(
             ({ onLogSport(picked, epochDay, logged) })
         }
     }
-    IntervalSheet(
+    BellcrushSheet(
         title = title,
         onDismiss = onDismiss,
         foot = { hide ->
@@ -146,7 +146,7 @@ internal fun LogWorkoutSheet(
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
             Text(
                 title,
-                style = IntervalTheme.type.title,
+                style = BellcrushTheme.type.title,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
@@ -177,8 +177,8 @@ private fun HowItCounts(kind: LogKind) {
     if (kind == LogKind.Sport || kind == LogKind.Strength) return
     Text(
         stringResource(Res.string.log_workout_text),
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.meta,
+        color = BellcrushTheme.palette.textDim,
     )
 }
 
@@ -226,8 +226,8 @@ private fun LiftDayAsPlanned(day: ProgramDay) {
         }
         Text(
             stringResource(Res.string.log_lift_text),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
         )
     }
 }
@@ -261,7 +261,7 @@ private const val PREVIEW_TODAY = 20_741L
 @PreviewFormFactors
 @Composable
 private fun LogWorkoutSheetPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         // A page for it to open over.
         Spacer(Modifier.fillMaxSize())
         LogWorkoutSheet(

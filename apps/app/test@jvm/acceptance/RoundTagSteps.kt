@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
-import dev.justinsmith.interval.model.RoundTags
+import dev.justinsmith.bellcrush.model.RoundTags
 
 // A class's rounds tagged on its page, beside ClassSteps.kt and the driver, which are at their size limit.
 

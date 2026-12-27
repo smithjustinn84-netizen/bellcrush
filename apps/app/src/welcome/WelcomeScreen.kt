@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.welcome
+package dev.justinsmith.bellcrush.welcome
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
@@ -36,34 +36,34 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.app_name
-import dev.justinsmith.interval.resources.welcome_ahead
-import dev.justinsmith.interval.resources.welcome_bell
-import dev.justinsmith.interval.resources.welcome_next
-import dev.justinsmith.interval.resources.welcome_page_cd
-import dev.justinsmith.interval.resources.welcome_set_up
-import dev.justinsmith.interval.resources.welcome_skip
-import dev.justinsmith.interval.resources.welcome_skip_to_set_up
-import dev.justinsmith.interval.resources.welcome_start
-import dev.justinsmith.interval.resources.welcome_tagline
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.FieldSlab
-import dev.justinsmith.interval.ui.InkedFor
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ModalBackHandler
-import dev.justinsmith.interval.ui.NameText
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatusBarOver
-import dev.justinsmith.interval.ui.bell.WordsBeside
-import dev.justinsmith.interval.ui.bell.stageLight
-import dev.justinsmith.interval.ui.fadeThroughContent
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.isLandscape
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.app_name
+import dev.justinsmith.bellcrush.resources.welcome_ahead
+import dev.justinsmith.bellcrush.resources.welcome_bell
+import dev.justinsmith.bellcrush.resources.welcome_next
+import dev.justinsmith.bellcrush.resources.welcome_page_cd
+import dev.justinsmith.bellcrush.resources.welcome_set_up
+import dev.justinsmith.bellcrush.resources.welcome_skip
+import dev.justinsmith.bellcrush.resources.welcome_skip_to_set_up
+import dev.justinsmith.bellcrush.resources.welcome_start
+import dev.justinsmith.bellcrush.resources.welcome_tagline
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.FieldSlab
+import dev.justinsmith.bellcrush.ui.InkedFor
+import dev.justinsmith.bellcrush.ui.ModalBackHandler
+import dev.justinsmith.bellcrush.ui.NameText
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StatusBarOver
+import dev.justinsmith.bellcrush.ui.bell.WordsBeside
+import dev.justinsmith.bellcrush.ui.bell.stageLight
+import dev.justinsmith.bellcrush.ui.fadeThroughContent
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.isLandscape
+import dev.justinsmith.bellcrush.ui.isLargeText
 import org.jetbrains.compose.resources.stringResource
 
 /** The pages after the opening one: Today, Train and Log, a tab each. */
@@ -191,12 +191,12 @@ private fun OpeningWords() {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         NameText(
             stringResource(Res.string.app_name),
-            IntervalTheme.type.display,
+            BellcrushTheme.type.display,
             color = field.ink,
             heading = true,
         )
-        Text(stringResource(Res.string.welcome_bell), style = IntervalTheme.type.headline, color = field.ink)
-        Text(stringResource(Res.string.welcome_tagline), style = IntervalTheme.type.body, color = field.ink)
+        Text(stringResource(Res.string.welcome_bell), style = BellcrushTheme.type.headline, color = field.ink)
+        Text(stringResource(Res.string.welcome_tagline), style = BellcrushTheme.type.body, color = field.ink)
     }
 }
 
@@ -211,7 +211,7 @@ private fun PageFoot(page: Int, actions: WelcomeActions) {
         if (page == 0) {
             Text(
                 stringResource(Res.string.welcome_ahead),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = field.dim,
                 modifier = Modifier.padding(bottom = Spacing.space8),
             )
@@ -241,23 +241,23 @@ private const val WORDS_LARGE = 0.52f
 @PreviewFormFactors
 @Composable
 private fun WelcomeOpeningPreview() {
-    IntervalTheme { WelcomeScreen(page = 0, actions = WelcomeActions()) }
+    BellcrushTheme { WelcomeScreen(page = 0, actions = WelcomeActions()) }
 }
 
 @PreviewFormFactors
 @Composable
 private fun WelcomeTodayPreview() {
-    IntervalTheme { WelcomeScreen(page = 1, actions = WelcomeActions()) }
+    BellcrushTheme { WelcomeScreen(page = 1, actions = WelcomeActions()) }
 }
 
 @PreviewFormFactors
 @Composable
 private fun WelcomeTrainPreview() {
-    IntervalTheme { WelcomeScreen(page = 2, actions = WelcomeActions()) }
+    BellcrushTheme { WelcomeScreen(page = 2, actions = WelcomeActions()) }
 }
 
 @PreviewFormFactors
 @Composable
 private fun WelcomeLogPreview() {
-    IntervalTheme { WelcomeScreen(page = 3, actions = WelcomeActions()) }
+    BellcrushTheme { WelcomeScreen(page = 3, actions = WelcomeActions()) }
 }

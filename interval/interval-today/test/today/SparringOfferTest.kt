@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.history.todayAgenda
-import dev.justinsmith.interval.model.Sport
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.history.todayAgenda
+import dev.justinsmith.bellcrush.model.Sport
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue

@@ -1,11 +1,11 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.BodyJoints
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.KettlebellReps
-import dev.justinsmith.interval.ui.RepBench
-import dev.justinsmith.interval.ui.RepHold
-import dev.justinsmith.interval.ui.RepPhase
+import dev.justinsmith.bellcrush.ui.BodyJoints
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.KettlebellReps
+import dev.justinsmith.bellcrush.ui.RepBench
+import dev.justinsmith.bellcrush.ui.RepHold
+import dev.justinsmith.bellcrush.ui.RepPhase
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals

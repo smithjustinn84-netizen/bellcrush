@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.border
@@ -24,29 +24,29 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import dev.justinsmith.interval.plan.sportName
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.first_week_build
-import dev.justinsmith.interval.today.resources.first_week_build_hint
-import dev.justinsmith.interval.today.resources.first_week_done
-import dev.justinsmith.interval.today.resources.first_week_flow
-import dev.justinsmith.interval.today.resources.first_week_flow_hint
-import dev.justinsmith.interval.today.resources.first_week_hide
-import dev.justinsmith.interval.today.resources.first_week_sport
-import dev.justinsmith.interval.today.resources.first_week_sport_hint
-import dev.justinsmith.interval.today.resources.first_week_step_done
-import dev.justinsmith.interval.today.resources.first_week_step_todo
-import dev.justinsmith.interval.today.resources.first_week_title
-import dev.justinsmith.interval.today.resources.first_week_workout
-import dev.justinsmith.interval.today.resources.first_week_workout_pick
-import dev.justinsmith.interval.today.resources.first_week_workout_start
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.plan.sportName
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.first_week_build
+import dev.justinsmith.bellcrush.today.resources.first_week_build_hint
+import dev.justinsmith.bellcrush.today.resources.first_week_done
+import dev.justinsmith.bellcrush.today.resources.first_week_flow
+import dev.justinsmith.bellcrush.today.resources.first_week_flow_hint
+import dev.justinsmith.bellcrush.today.resources.first_week_hide
+import dev.justinsmith.bellcrush.today.resources.first_week_sport
+import dev.justinsmith.bellcrush.today.resources.first_week_sport_hint
+import dev.justinsmith.bellcrush.today.resources.first_week_step_done
+import dev.justinsmith.bellcrush.today.resources.first_week_step_todo
+import dev.justinsmith.bellcrush.today.resources.first_week_title
+import dev.justinsmith.bellcrush.today.resources.first_week_workout
+import dev.justinsmith.bellcrush.today.resources.first_week_workout_pick
+import dev.justinsmith.bellcrush.today.resources.first_week_workout_start
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -65,8 +65,8 @@ internal fun FirstWeekCard(week: FirstWeek, leads: Boolean, actions: HomeActions
         ) {
             Text(
                 stringResource(Res.string.first_week_title, week.done, week.steps.size),
-                style = IntervalTheme.type.caption,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.caption,
+                color = BellcrushTheme.palette.textDim,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             QuietTextButton(
@@ -84,7 +84,7 @@ internal fun FirstWeekCard(week: FirstWeek, leads: Boolean, actions: HomeActions
 /** A step: its tick, what it is over where it is done, and a chevron when the row leads there. */
 @Composable
 private fun StepRow(step: FirstWeekStep, leads: Boolean, actions: HomeActions, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val open = when (step.kind) {
         FirstWeekStep.Kind.Build -> actions.onSetup
         FirstWeekStep.Kind.Flow -> actions.onOpenMobility
@@ -105,14 +105,14 @@ private fun StepRow(step: FirstWeekStep, leads: Boolean, actions: HomeActions, m
         Column(Modifier.weight(1f)) {
             Text(
                 stepName(step),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = if (step.done) palette.textDim else palette.text,
             )
             // A step done says no more than its tick does, which is read out as its state.
-            if (!step.done) Text(stepHint(step, leads), style = IntervalTheme.type.meta, color = palette.textDim)
+            if (!step.done) Text(stepHint(step, leads), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         if (open != null) {
-            Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
+            Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
         }
     }
 }
@@ -120,7 +120,7 @@ private fun StepRow(step: FirstWeekStep, leads: Boolean, actions: HomeActions, m
 /** The tick: a ring while the step is to do, filled with the accent and checked once it is done. */
 @Composable
 private fun Tick(done: Boolean, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val fill by animateColorAsState(if (done) palette.accent else Color.Transparent, label = "tick")
     Box(
         modifier
@@ -132,7 +132,7 @@ private fun Tick(done: Boolean, modifier: Modifier = Modifier) {
     ) {
         if (done) {
             Icon(
-                IntervalIcons.Check,
+                BellcrushIcons.Check,
                 null,
                 tint = palette.onAccent,
                 modifier = Modifier.size(Sizes.chipIcon),

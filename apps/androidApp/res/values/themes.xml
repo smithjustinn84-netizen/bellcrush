@@ -1,14 +1,14 @@
 <resources>
     <!-- The launch theme. installSplashScreen() in AppActivity switches to postSplashScreenTheme.
          The icon on ground is the intro's first frame (interval/interval-ui/src/splash/), which takes over seamlessly. -->
-    <style name="Theme.Interval.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.Bellcrush.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/ground</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_bell</item>
-        <item name="postSplashScreenTheme">@style/Theme.Interval</item>
+        <item name="postSplashScreenTheme">@style/Theme.Bellcrush</item>
     </style>
 
     <!-- Ground behind the app, so nothing flashes white before the first frame in either theme. -->
-    <style name="Theme.Interval" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <style name="Theme.Bellcrush" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
     </style>
 </resources>

@@ -7,17 +7,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.ui.CountUp
-import dev.justinsmith.interval.ui.HeartBeatBadge
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.bell.Moment
-import dev.justinsmith.interval.ui.bell.Press
-import dev.justinsmith.interval.ui.bell.StagePile
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.CountUp
+import dev.justinsmith.bellcrush.ui.HeartBeatBadge
+import dev.justinsmith.bellcrush.ui.LARGE_FONT_SCALE
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.bell.Moment
+import dev.justinsmith.bellcrush.ui.bell.Press
+import dev.justinsmith.bellcrush.ui.bell.StagePile
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.DensityPhase
 import dev.justinsmith.lift.domain.DensityState
@@ -111,7 +111,7 @@ private const val PILE_ROOM = 10
 /** The rounds done, rolling up as each is, and at the other end the best of the block before to beat, "Best: 14". */
 @Composable
 private fun Rounds(run: DensityRun, state: DensityState) {
-    val colors = IntervalTheme.workout
+    val colors = BellcrushTheme.workout
     // Large as they are, they grow no further than large text begins, which keeps the two on one line.
     TextScaleAtMost(LARGE_FONT_SCALE) {
         FlowRow(
@@ -127,7 +127,7 @@ private fun Rounds(run: DensityRun, state: DensityState) {
                 Text(
                     stringResource(Res.string.density_best, it),
                     Modifier.weight(1f).alignByBaseline(),
-                    style = IntervalTheme.type.section,
+                    style = BellcrushTheme.type.section,
                     color = colors.onGround,
                     textAlign = TextAlign.End,
                 )
@@ -139,7 +139,7 @@ private fun Rounds(run: DensityRun, state: DensityState) {
 @PreviewFormFactors
 @Composable
 private fun DensityScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         DensityScreen(
             DensityRun(
                 BuiltInExercise.ArmorBuildingComplex,
@@ -161,7 +161,7 @@ private fun DensityScreenPreview() {
 @PreviewFormFactors
 @Composable
 private fun DensityScreenHeartPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         DensityScreen(
             DensityRun(
                 BuiltInExercise.ArmorBuildingComplex,

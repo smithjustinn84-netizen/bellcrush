@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,14 +14,14 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import dev.justinsmith.interval.fakes.hiitPreset
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.plan.DayChoice
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.fakes.hiitPreset
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.plan.DayChoice
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

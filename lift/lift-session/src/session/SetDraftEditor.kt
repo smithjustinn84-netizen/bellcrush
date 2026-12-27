@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.SetLog

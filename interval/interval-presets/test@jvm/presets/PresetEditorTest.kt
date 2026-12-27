@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.presets
+package dev.justinsmith.bellcrush.presets
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
@@ -20,13 +20,13 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.ui.StateRestoration
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.ui.StateRestoration
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -9,9 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.PersonalRecord
 import dev.justinsmith.lift.ui.resources.Res
@@ -36,10 +36,10 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun RecordRow(record: PersonalRecord, modifier: Modifier = Modifier, tagged: Boolean = false, named: Boolean = true) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(modifier.semantics(mergeDescendants = true) {}.padding(Spacing.space16)) {
         if (!named) {
-            Text(recordLine(record), style = IntervalTheme.type.body, color = palette.text)
+            Text(recordLine(record), style = BellcrushTheme.type.body, color = palette.text)
             return@Column
         }
         // The tag goes under a name that leaves it no room, whole.
@@ -47,10 +47,10 @@ fun RecordRow(record: PersonalRecord, modifier: Modifier = Modifier, tagged: Boo
             itemVerticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
         ) {
-            Text(liftName(record.exercise, record.double), style = IntervalTheme.type.label, color = palette.text)
+            Text(liftName(record.exercise, record.double), style = BellcrushTheme.type.label, color = palette.text)
             if (tagged) RecordTag()
         }
-        Text(recordLine(record), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(recordLine(record), style = BellcrushTheme.type.meta, color = palette.textDim)
     }
 }
 

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,41 +19,41 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_mobility
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.history_lift_any
-import dev.justinsmith.interval.history.resources.history_lift_session
-import dev.justinsmith.interval.history.resources.history_start
-import dev.justinsmith.interval.history.resources.home_start_day
-import dev.justinsmith.interval.history.resources.home_start_session
-import dev.justinsmith.interval.history.resources.preview_plan_later
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.plan.AddToPlanSheet
-import dev.justinsmith.interval.plan.LiftChoices
-import dev.justinsmith.interval.plan.PlanChoice
-import dev.justinsmith.interval.plan.PlanRepeat
-import dev.justinsmith.interval.plan.dayChoices
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.FlowMoves
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.MoveDetail
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StartButton
-import dev.justinsmith.interval.ui.Timeline
-import dev.justinsmith.interval.ui.configDescription
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.movesText
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.history_lift_any
+import dev.justinsmith.bellcrush.history.resources.history_lift_session
+import dev.justinsmith.bellcrush.history.resources.history_start
+import dev.justinsmith.bellcrush.history.resources.home_start_day
+import dev.justinsmith.bellcrush.history.resources.home_start_session
+import dev.justinsmith.bellcrush.history.resources.preview_plan_later
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.plan.AddToPlanSheet
+import dev.justinsmith.bellcrush.plan.LiftChoices
+import dev.justinsmith.bellcrush.plan.PlanChoice
+import dev.justinsmith.bellcrush.plan.PlanRepeat
+import dev.justinsmith.bellcrush.plan.dayChoices
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.FlowMoves
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.MoveDetail
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StartButton
+import dev.justinsmith.bellcrush.ui.Timeline
+import dev.justinsmith.bellcrush.ui.configDescription
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.movesText
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.ui.blockLine
 import dev.justinsmith.lift.ui.estimateLine
@@ -84,16 +84,16 @@ class PreviewActions(
  */
 @Composable
 fun StartPreviewSheet(preview: StartPreview, actions: PreviewActions, onDismiss: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val title = previewTitle(preview)
-    IntervalSheet(title = title, onDismiss = onDismiss) { hide ->
+    BellcrushSheet(title = title, onDismiss = onDismiss) { hide ->
         // A flow's move tapped takes the sheet over with its page, as on the Mobility pillar.
         val flow = (preview as? StartPreview.Workout)?.flow
         var openMove by rememberSaveable { mutableStateOf<Int?>(null) }
         val open = openMove
         if (flow != null && open != null && open in flow.moves.indices) {
             MoveDetail(flow.moves[open], number = open + 1, of = flow.moves.size, onBack = { openMove = null })
-            return@IntervalSheet
+            return@BellcrushSheet
         }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             Row(
@@ -105,11 +105,11 @@ fun StartPreviewSheet(preview: StartPreview, actions: PreviewActions, onDismiss:
                         .size(IntervalSizes.kindSwatch, Sizes.progressBar)
                         .background(kindColor(preview.kind)),
                 )
-                Text(previewCaption(preview), style = IntervalTheme.type.caption, color = palette.textDim)
+                Text(previewCaption(preview), style = BellcrushTheme.type.caption, color = palette.textDim)
             }
             Text(
                 title,
-                style = IntervalTheme.type.title,
+                style = BellcrushTheme.type.title,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
@@ -200,13 +200,13 @@ private fun previewCaption(preview: StartPreview): String {
 /** The day's lifts, each with its sets: "Front squat · 5 × 5 · 2 × 16 kg". */
 @Composable
 private fun LiftContents(day: ProgramDay?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     if (day == null) {
-        Text(stringResource(Res.string.history_lift_any), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(stringResource(Res.string.history_lift_any), style = BellcrushTheme.type.meta, color = palette.textDim)
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-        Text(programDayLine(day), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(programDayLine(day), style = BellcrushTheme.type.meta, color = palette.textDim)
         ListCard(fill = palette.surfaceVariant) {
             day.blocks.forEachIndexed { index, block ->
                 if (index > 0) RowDivider()
@@ -220,11 +220,11 @@ private fun LiftContents(day: ProgramDay?) {
                 ) {
                     Text(
                         liftName(block.exercise, block.double),
-                        style = IntervalTheme.type.label,
+                        style = BellcrushTheme.type.label,
                         color = palette.text,
                         modifier = Modifier.weight(1f),
                     )
-                    Text(blockLine(block), style = IntervalTheme.type.label, color = palette.textDim)
+                    Text(blockLine(block), style = BellcrushTheme.type.label, color = palette.textDim)
                 }
             }
         }
@@ -234,9 +234,9 @@ private fun LiftContents(day: ProgramDay?) {
 /** A workout's shape in words over its timeline. */
 @Composable
 private fun WorkoutContents(preview: StartPreview.Workout) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-        Text(configDescription(preview.preset.config), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(configDescription(preview.preset.config), style = BellcrushTheme.type.meta, color = palette.textDim)
         Timeline(preview.preset.config, Modifier.fillMaxWidth())
     }
 }

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.widget
+package dev.justinsmith.bellcrush.widget
 
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp

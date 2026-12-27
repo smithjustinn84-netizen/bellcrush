@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.ui
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.bellcrush.timer.formatClock
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.StrengthTest

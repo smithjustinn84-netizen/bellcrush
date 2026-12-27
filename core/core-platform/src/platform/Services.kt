@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 /** What the installed build says about itself, for the About screen. */
 interface AppInfo {

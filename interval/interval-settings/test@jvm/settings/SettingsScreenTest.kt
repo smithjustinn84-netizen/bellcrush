@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,22 +26,22 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.BodySettings
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.platform.AppIcon
-import dev.justinsmith.interval.platform.BatteryUse
-import dev.justinsmith.interval.platform.HealthStatus
-import dev.justinsmith.interval.platform.NearbySensor
-import dev.justinsmith.interval.platform.SensorStatus
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.scrollToText
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.BodySettings
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.platform.AppIcon
+import dev.justinsmith.bellcrush.platform.BatteryUse
+import dev.justinsmith.bellcrush.platform.HealthStatus
+import dev.justinsmith.bellcrush.platform.NearbySensor
+import dev.justinsmith.bellcrush.platform.SensorStatus
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.scrollToText
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -256,10 +256,10 @@ class SettingsScreenTest {
         setThemedContent { Screen() }
         scrollToText("Export")
         onNodeWithText("Export").performClick()
-        scrollToText("About Interval")
+        scrollToText("About Bellcrush")
         // The page's foot, not a group: no heading over it.
         onNodeWithText("About").assertDoesNotExist()
-        onNodeWithText("About Interval").performClick()
+        onNodeWithText("About Bellcrush").performClick()
         assertEquals(listOf<Any>("export", "about"), calls)
     }
 
@@ -354,7 +354,7 @@ class SettingsScreenTest {
         scrollToText("App icon")
         onNodeWithText("Kettlebell").assertIsSelected()
         onNodeWithText("Flat").assertIsNotSelected()
-        onAllNodesWithText("Interval closes to change its icon").assertCountEquals(0)
+        onAllNodesWithText("Bellcrush closes to change its icon").assertCountEquals(0)
         onNodeWithText("Flat").performScrollTo().performClick()
         assertEquals(listOf<Any>(AppIcon.Ring), calls)
     }
@@ -379,7 +379,7 @@ class SettingsScreenTest {
         setThemedContent { Screen(appIcon = AppIcon.Kettlebell, iconClosesApp = true) }
         scrollToText("App icon")
         // Said on the card before anything is picked, and asked again as one is.
-        onNodeWithText("Interval closes to change its icon").assertExists()
+        onNodeWithText("Bellcrush closes to change its icon").assertExists()
         onNodeWithText("Flat").performScrollTo().performClick()
         onNodeWithText("Change the app icon?").assertExists()
         onNodeWithText("Cancel").performClick()

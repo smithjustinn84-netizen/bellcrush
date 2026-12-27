@@ -3,9 +3,9 @@ package dev.justinsmith.lift.session
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.ToggleRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.ToggleRow
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.log_warm_up
 import dev.justinsmith.lift.session.resources.log_warm_up_note

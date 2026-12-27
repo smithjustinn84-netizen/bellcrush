@@ -12,15 +12,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Equipment
@@ -85,7 +85,7 @@ fun ExerciseLibraryScreen(
         stringResource(Res.string.library_title),
         modifier,
         navigation = { BackAction(onBack) },
-        actions = { IconAction(IntervalIcons.Add, stringResource(Res.string.library_new), { onNew("") }) },
+        actions = { IconAction(BellcrushIcons.Add, stringResource(Res.string.library_new), { onNew("") }) },
     ) {
         item(key = "header", span = StaggeredGridItemSpan.FullLine) {
             PickerHeader(list, matches, picker, onFilters, card, archivable = true)
@@ -131,14 +131,14 @@ fun ExerciseLibraryScreen(
 /** How many a group holds, at its name's end. */
 @Composable
 private fun GroupCount(count: Int) {
-    Text(count.toString(), style = IntervalTheme.type.value, color = IntervalTheme.palette.textDim)
+    Text(count.toString(), style = BellcrushTheme.type.value, color = BellcrushTheme.palette.textDim)
 }
 
 @PreviewFormFactors
 @Composable
 private fun ExerciseLibraryScreenPreview() {
     val plank = CustomExercise("e1", "Copenhagen plank", Equipment.Bodyweight, Measure.Time, true, Focus.Core)
-    IntervalTheme {
+    BellcrushTheme {
         ExerciseLibraryScreen(
             LibraryList(
                 offeredExercises(listOf(plank)),

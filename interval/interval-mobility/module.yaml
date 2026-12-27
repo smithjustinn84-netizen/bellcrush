@@ -22,7 +22,7 @@ test-dependencies:
 settings:
   compose:
     resources:
-      packageName: dev.justinsmith.interval.mobility.resources
+      packageName: dev.justinsmith.bellcrush.mobility.resources
   kotlin:
     # A draft flow is kept in its editor's SavedStateHandle as JSON.
     serialization: enabled

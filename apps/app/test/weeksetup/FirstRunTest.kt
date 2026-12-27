@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.weeksetup
+package dev.justinsmith.bellcrush.weeksetup
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.tabataPreset
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.tabataPreset
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey

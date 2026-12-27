@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -9,27 +9,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.MAX_BPM_RANGE
-import dev.justinsmith.interval.platform.RESTING_BPM_RANGE
-import dev.justinsmith.interval.settings.resources.Res
-import dev.justinsmith.interval.settings.resources.common_done
-import dev.justinsmith.interval.settings.resources.settings_max_hr
-import dev.justinsmith.interval.settings.resources.settings_max_hr_less_cd
-import dev.justinsmith.interval.settings.resources.settings_max_hr_more_cd
-import dev.justinsmith.interval.settings.resources.settings_max_hr_reset
-import dev.justinsmith.interval.settings.resources.settings_resting_hr
-import dev.justinsmith.interval.settings.resources.settings_resting_hr_how
-import dev.justinsmith.interval.settings.resources.settings_resting_hr_less_cd
-import dev.justinsmith.interval.settings.resources.settings_resting_hr_more_cd
-import dev.justinsmith.interval.settings.resources.settings_resting_hr_reset
-import dev.justinsmith.interval.settings.resources.value_sheet_hint_hold
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SheetStepper
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.MAX_BPM_RANGE
+import dev.justinsmith.bellcrush.platform.RESTING_BPM_RANGE
+import dev.justinsmith.bellcrush.settings.resources.Res
+import dev.justinsmith.bellcrush.settings.resources.common_done
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr_less_cd
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr_more_cd
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr_reset
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr_how
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr_less_cd
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr_more_cd
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr_reset
+import dev.justinsmith.bellcrush.settings.resources.value_sheet_hint_hold
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.SheetStepper
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -42,11 +42,11 @@ internal fun MaxHeartRateSheet(
     onSetMaxHeartRate: (Int?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val shown = maxHeartRate ?: DEFAULT_MAX_BPM
     val canReset = rememberSaveable { maxHeartRate != null }
-    IntervalSheet(title = stringResource(Res.string.settings_max_hr), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.settings_max_hr), style = IntervalTheme.type.title, color = palette.text)
+    BellcrushSheet(title = stringResource(Res.string.settings_max_hr), onDismiss = onDismiss) { hide ->
+        Text(stringResource(Res.string.settings_max_hr), style = BellcrushTheme.type.title, color = palette.text)
         SheetStepper(
             shown,
             shown.toString(),
@@ -90,14 +90,14 @@ internal fun RestingHeartRateSheet(
     onSetRestingHeartRate: (Int?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val shown = restingHeartRate ?: RESTING_START_BPM
     val canReset = rememberSaveable { restingHeartRate != null }
-    IntervalSheet(title = stringResource(Res.string.settings_resting_hr), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.settings_resting_hr), style = IntervalTheme.type.title, color = palette.text)
+    BellcrushSheet(title = stringResource(Res.string.settings_resting_hr), onDismiss = onDismiss) { hide ->
+        Text(stringResource(Res.string.settings_resting_hr), style = BellcrushTheme.type.title, color = palette.text)
         Text(
             stringResource(Res.string.settings_resting_hr_how),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
         SheetStepper(
@@ -134,9 +134,9 @@ internal fun RestingHeartRateSheet(
 @PreviewFormFactors
 @Composable
 private fun RestingHeartRateSheetPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         // A page under the sheet, as there always is: a sheet alone leaves nothing of the window to draw.
-        Box(Modifier.fillMaxSize().background(IntervalTheme.palette.background))
+        Box(Modifier.fillMaxSize().background(BellcrushTheme.palette.background))
         RestingHeartRateSheet(restingHeartRate = 52, onSetRestingHeartRate = {}, onDismiss = {})
     }
 }

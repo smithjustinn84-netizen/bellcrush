@@ -16,4 +16,4 @@ test-dependencies:
 settings:
   compose:
     resources:
-      packageName: dev.justinsmith.interval.home.resources
+      packageName: dev.justinsmith.bellcrush.home.resources

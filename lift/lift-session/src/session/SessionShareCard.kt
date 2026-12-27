@@ -9,25 +9,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.formatCount
+import dev.justinsmith.bellcrush.timer.formatElapsed
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.FittedShareCard
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.ShareCard
+import dev.justinsmith.bellcrush.ui.ShareCardConfig
+import dev.justinsmith.bellcrush.ui.ShareCardSheet
+import dev.justinsmith.bellcrush.ui.ShareHeartRate
+import dev.justinsmith.bellcrush.ui.ShareStat
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
 import dev.justinsmith.core.resources.heart_rate_unit
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.formatCount
-import dev.justinsmith.interval.timer.formatElapsed
-import dev.justinsmith.interval.ui.FittedShareCard
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.ShareCard
-import dev.justinsmith.interval.ui.ShareCardConfig
-import dev.justinsmith.interval.ui.ShareCardSheet
-import dev.justinsmith.interval.ui.ShareHeartRate
-import dev.justinsmith.interval.ui.ShareStat
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoach
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.Load
@@ -160,8 +160,8 @@ private fun RecordRows(records: List<PersonalRecord>, most: Int) {
     if (most > 1) {
         Text(
             stringResource(Res.string.share_card_records),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
         )
     }
     records.take(most).forEach { ShareRow(exerciseName(it.exercise), recordLine(it)) }
@@ -185,12 +185,12 @@ private fun LiftRows(sets: List<SetLog>, most: Int) {
 
 @Composable
 private fun ShareRow(name: String, detail: String) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
         Text(
             name,
             Modifier.weight(1f).alignByBaseline(),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = palette.text,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -198,7 +198,7 @@ private fun ShareRow(name: String, detail: String) {
         Text(
             detail,
             Modifier.alignByBaseline(),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = palette.text,
             maxLines = 1,
         )
@@ -207,7 +207,7 @@ private fun ShareRow(name: String, detail: String) {
 
 @Composable
 private fun MoreLine(text: String) =
-    Text(text, style = IntervalTheme.type.meta, color = IntervalTheme.palette.textDim)
+    Text(text, style = BellcrushTheme.type.meta, color = BellcrushTheme.palette.textDim)
 
 /** The name a session shared as a picture goes by, from its summary or its page in the Log. */
 internal const val SHARED_PICTURE = "session.png"

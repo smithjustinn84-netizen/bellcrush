@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -28,56 +28,56 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.class_detail_close_cd
-import dev.justinsmith.interval.history.resources.class_detail_delete_menu
-import dev.justinsmith.interval.history.resources.class_detail_delete_text
-import dev.justinsmith.interval.history.resources.class_detail_delete_title
-import dev.justinsmith.interval.history.resources.class_detail_no_rounds
-import dev.justinsmith.interval.history.resources.class_detail_rounds
-import dev.justinsmith.interval.history.resources.class_round
-import dev.justinsmith.interval.history.resources.class_round_drop
-import dev.justinsmith.interval.history.resources.class_round_figures
-import dev.justinsmith.interval.history.resources.class_round_tag
-import dev.justinsmith.interval.history.resources.class_round_tag_action
-import dev.justinsmith.interval.history.resources.common_cancel
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.detail_delete_confirm
-import dev.justinsmith.interval.history.resources.history_more_options_cd
-import dev.justinsmith.interval.history.resources.notice_class_deleted
-import dev.justinsmith.interval.model.Partner
-import dev.justinsmith.interval.model.Position
-import dev.justinsmith.interval.model.RoundTags
-import dev.justinsmith.interval.model.RoundWent
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.sportTitle
-import dev.justinsmith.interval.platform.heartLoad
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.HeartReading
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalMenu
-import dev.justinsmith.interval.ui.IntervalMenuItem
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.LocalRestingHeartRate
-import dev.justinsmith.interval.ui.Poster
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.ScaledHeartRateChart
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.ZoneBreakdown
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.LoggedPoster
-import dev.justinsmith.interval.ui.bell.loggedField
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.class_detail_close_cd
+import dev.justinsmith.bellcrush.history.resources.class_detail_delete_menu
+import dev.justinsmith.bellcrush.history.resources.class_detail_delete_text
+import dev.justinsmith.bellcrush.history.resources.class_detail_delete_title
+import dev.justinsmith.bellcrush.history.resources.class_detail_no_rounds
+import dev.justinsmith.bellcrush.history.resources.class_detail_rounds
+import dev.justinsmith.bellcrush.history.resources.class_round
+import dev.justinsmith.bellcrush.history.resources.class_round_drop
+import dev.justinsmith.bellcrush.history.resources.class_round_figures
+import dev.justinsmith.bellcrush.history.resources.class_round_tag
+import dev.justinsmith.bellcrush.history.resources.class_round_tag_action
+import dev.justinsmith.bellcrush.history.resources.common_cancel
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.detail_delete_confirm
+import dev.justinsmith.bellcrush.history.resources.history_more_options_cd
+import dev.justinsmith.bellcrush.history.resources.notice_class_deleted
+import dev.justinsmith.bellcrush.model.Partner
+import dev.justinsmith.bellcrush.model.Position
+import dev.justinsmith.bellcrush.model.RoundTags
+import dev.justinsmith.bellcrush.model.RoundWent
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.sportTitle
+import dev.justinsmith.bellcrush.platform.heartLoad
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushMenu
+import dev.justinsmith.bellcrush.ui.BellcrushMenuItem
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.HeartReading
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.LocalRestingHeartRate
+import dev.justinsmith.bellcrush.ui.Poster
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.ScaledHeartRateChart
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.ZoneBreakdown
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.LoggedPoster
+import dev.justinsmith.bellcrush.ui.bell.loggedField
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.seam
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -148,7 +148,7 @@ fun ClassDetailScreen(
                 Spacer(Modifier.weight(1f))
                 if (inPane) {
                     IconAction(
-                        IntervalIcons.Close,
+                        BellcrushIcons.Close,
                         stringResource(Res.string.class_detail_close_cd),
                         onBack,
                         tint = ink,
@@ -191,11 +191,11 @@ fun ClassDetailScreen(
 @Composable
 private fun ClassMenu(ink: Color, onDelete: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    IntervalMenu(
+    BellcrushMenu(
         expanded = open,
         onExpandedChange = { open = it },
         items = {
-            IntervalMenuItem(
+            BellcrushMenuItem(
                 stringResource(Res.string.class_detail_delete_menu),
                 onClick = onDelete,
                 destructive = true,
@@ -203,7 +203,7 @@ private fun ClassMenu(ink: Color, onDelete: () -> Unit) {
         },
     ) {
         IconAction(
-            IntervalIcons.More,
+            BellcrushIcons.More,
             stringResource(Res.string.history_more_options_cd),
             onClick = { open = true },
             tint = ink,
@@ -225,13 +225,13 @@ private fun ClassPoster(
     LoggedPoster(coach, recorded.length, insets, beside = beside, bar = bar) {
         Text(
             title,
-            style = IntervalTheme.type.title,
+            style = BellcrushTheme.type.title,
             color = ink,
             modifier = Modifier.semantics { heading() },
         )
         JoinedText(
             stringResource(Res.string.common_joined, dayHeading(recorded.day), recorded.time),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = ink,
             modifier = Modifier.padding(top = Spacing.space8),
         )
@@ -267,12 +267,12 @@ private fun ClassRounds(
     onOpen: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     TitledTile(stringResource(Res.string.class_detail_rounds), modifier) {
         if (went.any) {
             JoinedText(
                 roundsWent(rounds.size, went),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
                 modifier = Modifier.padding(horizontal = Spacing.space16).padding(bottom = Spacing.space8),
             )
@@ -280,7 +280,7 @@ private fun ClassRounds(
         if (rounds.isEmpty()) {
             Text(
                 stringResource(Res.string.class_detail_no_rounds),
-                style = IntervalTheme.type.body,
+                style = BellcrushTheme.type.body,
                 color = palette.textDim,
                 modifier = Modifier.padding(Spacing.space16),
             )
@@ -298,7 +298,7 @@ private fun ClassRounds(
  */
 @Composable
 private fun RoundRow(round: RoundLine, onOpen: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val tags = roundTagsText(round.tags)
     Row(
@@ -323,20 +323,20 @@ private fun RoundRow(round: RoundLine, onOpen: () -> Unit) {
                     stringResource(Res.string.class_round, round.number),
                     round.length,
                 ),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.text,
             )
             val figures = stringResource(Res.string.class_round_figures, round.averageBpm, round.peakBpm)
             val drop = round.drop?.let { stringResource(Res.string.class_round_drop, it, round.dropSeconds) }
             Text(
                 drop?.let { stringResource(Res.string.common_joined, figures, it) } ?: figures,
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
-            if (tags != null) JoinedText(tags, style = IntervalTheme.type.meta, color = palette.text)
+            if (tags != null) JoinedText(tags, style = BellcrushTheme.type.meta, color = palette.text)
         }
         if (tags == null) {
-            Text(stringResource(Res.string.class_round_tag), style = IntervalTheme.type.label, color = palette.accent)
+            Text(stringResource(Res.string.class_round_tag), style = BellcrushTheme.type.label, color = palette.accent)
         }
     }
 }
@@ -344,7 +344,7 @@ private fun RoundRow(round: RoundLine, onOpen: () -> Unit) {
 @PreviewFormFactors
 @Composable
 private fun ClassDetailScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         ClassDetailScreen(ClassDetailUiState(previewClass()), onBack = {}, onDelete = {}, onTag = { _, _ -> })
     }
 }
@@ -353,7 +353,7 @@ private fun ClassDetailScreenPreview() {
 @PreviewFormFactors
 @Composable
 private fun RoundTagSheetPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         ClassDetailScreen(
             ClassDetailUiState(previewClass()),
             onBack = {},

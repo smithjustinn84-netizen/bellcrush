@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.weeksetup
+package dev.justinsmith.bellcrush.weeksetup
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,12 +21,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
-import dev.justinsmith.interval.ui.weekdayMask
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
+import dev.justinsmith.bellcrush.ui.weekdayMask
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.program
 import kotlin.test.Test

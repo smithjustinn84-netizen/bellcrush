@@ -3,7 +3,7 @@
     One free session logging a kettlebell set, a band set, a timed hold on one side and a bodyweight set
     with weight added. Each set is checked in its own words, Moved is checked to count only the weighed
     load, and the session is finished. A second session of one goblet squat then makes two, and Strength's
-    balance counts their sets per muscle group. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    balance counts their sets per muscle group. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

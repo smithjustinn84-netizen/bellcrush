@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.export
+package dev.justinsmith.bellcrush.export
 
-import dev.justinsmith.interval.timer.dateOfEpochDay
+import dev.justinsmith.bellcrush.timer.dateOfEpochDay
 import kotlinx.serialization.Serializable
 
 /**
@@ -30,7 +30,7 @@ import kotlinx.serialization.Serializable
 data class ExportBundle(
     val schema: Int = SCHEMA,
     val app: String = APP,
-    /** The build that wrote it, when it knew ([dev.justinsmith.interval.platform.AppInfo]). */
+    /** The build that wrote it, when it knew ([dev.justinsmith.bellcrush.platform.AppInfo]). */
     val version: String?,
     val exportedAtEpochMillis: Long,
     val settings: SettingsExport,
@@ -49,10 +49,13 @@ data class ExportBundle(
 ) {
     companion object {
         const val SCHEMA = 16
-        const val APP = "interval"
+        const val APP = "bellcrush"
+
+        /** What a file says it is from: this app, or Interval, its name until 0.6.0. */
+        val APPS = setOf(APP, "interval")
         const val MIME_TYPE = "application/json"
 
-        /** The file's name on the day it is written: `interval-2026-10-27.json`. */
+        /** The file's name on the day it is written: `bellcrush-2026-10-27.json`. */
         fun fileName(epochDay: Long): String {
             val date = dateOfEpochDay(epochDay)
             val month = date.month.toString().padStart(2, '0')
@@ -227,8 +230,8 @@ data class ClassExport(
 
 /**
  * A round kept in a class: where it sits, in seconds into the recording, its heart rate and how far that fell
- * after it, and its tags by key ([Partner][dev.justinsmith.interval.model.Partner],
- * [RoundWent][dev.justinsmith.interval.model.RoundWent], [Position][dev.justinsmith.interval.model.Position]); a
+ * after it, and its tags by key ([Partner][dev.justinsmith.bellcrush.model.Partner],
+ * [RoundWent][dev.justinsmith.bellcrush.model.RoundWent], [Position][dev.justinsmith.bellcrush.model.Position]); a
  * key this build doesn't know reads as no tag.
  */
 @Serializable

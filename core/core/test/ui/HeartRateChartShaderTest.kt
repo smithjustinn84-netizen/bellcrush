@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.geometry.Size
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.platform.heartRateZone
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.platform.heartRateZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

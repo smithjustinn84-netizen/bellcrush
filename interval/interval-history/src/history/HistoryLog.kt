@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -28,50 +28,50 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.class_recorded
-import dev.justinsmith.interval.history.resources.class_rounds
-import dev.justinsmith.interval.history.resources.class_rounds_went_even
-import dev.justinsmith.interval.history.resources.class_rounds_went_rough
-import dev.justinsmith.interval.history.resources.class_rounds_went_well
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.history_calories_value
-import dev.justinsmith.interval.history.resources.history_cap_rounds
-import dev.justinsmith.interval.history.resources.history_done_week
-import dev.justinsmith.interval.history.resources.history_ended_early
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_mobility
-import dev.justinsmith.interval.history.resources.history_kind_sparring
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.history_pr
-import dev.justinsmith.interval.history.resources.history_remove_cd
-import dev.justinsmith.interval.history.resources.history_sport_logged
-import dev.justinsmith.interval.history.resources.notice_plan_removed
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.sportTitle
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.isFlowShaped
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.StripeMark
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.effortWord
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.longestWordWidth
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.class_recorded
+import dev.justinsmith.bellcrush.history.resources.class_rounds
+import dev.justinsmith.bellcrush.history.resources.class_rounds_went_even
+import dev.justinsmith.bellcrush.history.resources.class_rounds_went_rough
+import dev.justinsmith.bellcrush.history.resources.class_rounds_went_well
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.history_calories_value
+import dev.justinsmith.bellcrush.history.resources.history_cap_rounds
+import dev.justinsmith.bellcrush.history.resources.history_done_week
+import dev.justinsmith.bellcrush.history.resources.history_ended_early
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.history.resources.history_kind_sparring
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.history_pr
+import dev.justinsmith.bellcrush.history.resources.history_remove_cd
+import dev.justinsmith.bellcrush.history.resources.history_sport_logged
+import dev.justinsmith.bellcrush.history.resources.notice_plan_removed
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.sportTitle
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.isFlowShaped
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.StripeMark
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.effortWord
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.longestWordWidth
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -86,7 +86,7 @@ internal fun DaySection(
     selected: (HistoryItem) -> Boolean,
     modifier: Modifier = Modifier,
 ) {
-    TitledTile(dayHeading(section.day), modifier, style = IntervalTheme.type.section) {
+    TitledTile(dayHeading(section.day), modifier, style = BellcrushTheme.type.section) {
         Column {
             section.items.forEachIndexed { index, item ->
                 if (index > 0) RowDivider()
@@ -179,7 +179,7 @@ internal fun SportRow(
     recorded: ClassRow? = null,
     logged: Boolean = true,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = sportTitle(sport)
     val removed = stringResource(Res.string.notice_plan_removed, name)
     val interaction = remember { MutableInteractionSource() }
@@ -206,16 +206,16 @@ internal fun SportRow(
         day?.let { DayLabel(it.text, it.today) }
         StripeMark(palette.sportMark, height = IntervalSizes.historyMarkHeight)
         Column(Modifier.weight(1f)) {
-            Text(name, style = IntervalTheme.type.label, color = palette.text)
+            Text(name, style = BellcrushTheme.type.label, color = palette.text)
             JoinedText(
                 recorded?.let { classLine(it) } ?: stringResource(Res.string.history_sport_logged),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         }
         if (logged) {
             IconAction(
-                IntervalIcons.Close,
+                BellcrushIcons.Close,
                 stringResource(Res.string.history_remove_cd, name),
                 { actions.onUnlogSport(sport, epochDay, removed) },
                 haptic = HapticFeedbackType.SegmentTick,
@@ -245,8 +245,8 @@ private fun kindLead(item: HistoryItem): String? = when {
  */
 @Composable
 private fun markOf(item: HistoryItem): Color = when {
-    item.liftUid != null -> IntervalTheme.palette.accent
-    item.config.activity == Activity.Mobility -> IntervalTheme.palette.mobilityMark
+    item.liftUid != null -> BellcrushTheme.palette.accent
+    item.config.activity == Activity.Mobility -> BellcrushTheme.palette.mobilityMark
     else -> CoachLight.paint
 }
 
@@ -265,7 +265,7 @@ internal fun HistoryRow(
     selected: Boolean = false,
     day: DayMark? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val fill by animateColorAsState(
         if (selected) palette.accentTint else Color.Transparent,
@@ -308,7 +308,7 @@ internal fun HistoryRow(
             .padding(start = Spacing.space16, end = Spacing.space12, top = Spacing.space12, bottom = Spacing.space12),
         gap = Spacing.space12,
         mainMinWidth = with(LocalDensity.current) { lead.roundToPx() } +
-            longestWordWidth(name, IntervalTheme.type.label),
+            longestWordWidth(name, BellcrushTheme.type.label),
         underStart = lead,
         under = isLargeText(),
         main = { HistoryRowText(item, name, day) },
@@ -317,9 +317,9 @@ internal fun HistoryRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
             ) {
-                Text(item.total, style = IntervalTheme.type.value, color = palette.text)
+                Text(item.total, style = BellcrushTheme.type.value, color = palette.text)
                 if (click != null) {
-                    Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
+                    Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
                 }
             }
         },
@@ -329,7 +329,7 @@ internal fun HistoryRow(
 /** A finished workout's row without its length: its day in the column, its kind's stripe, its name over its line. */
 @Composable
 private fun HistoryRowText(item: HistoryItem, name: String, day: DayMark?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
         day?.let { DayLabel(it.text, it.today) }
         StripeMark(markOf(item), height = IntervalSizes.historyMarkHeight)
@@ -344,13 +344,13 @@ private fun HistoryRowText(item: HistoryItem, name: String, day: DayMark?) {
                 item.time,
             )
             // The shape is put into words only for a row with no name to show.
-            Text(name, style = IntervalTheme.type.label, color = palette.text)
+            Text(name, style = BellcrushTheme.type.label, color = palette.text)
             // Wraps after a dot, never before one.
-            JoinedText(joined(detail), style = IntervalTheme.type.meta, color = palette.textDim)
+            JoinedText(joined(detail), style = BellcrushTheme.type.meta, color = palette.textDim)
             item.note?.let { note ->
                 Text(
                     note,
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

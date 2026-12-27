@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -97,7 +97,7 @@ private fun <T> SegmentRow(
     check: Boolean,
     maxLines: Int,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val haptics = LocalHapticFeedback.current
     val horizontalPadding = segmentPadding(options.size)
     val textStyle = segmentStyle(options.size, maxLines)
@@ -146,7 +146,7 @@ private fun <T> SegmentRow(
                     exit = fadeOut(tween(Motion.STATE_MILLIS)) + shrinkHorizontally(tween(Motion.STATE_MILLIS)),
                 ) {
                     Icon(
-                        IntervalIcons.Check,
+                        BellcrushIcons.Check,
                         contentDescription = null,
                         tint = palette.onAccent,
                         modifier = Modifier.size(Sizes.icon),
@@ -201,10 +201,10 @@ private fun segmentPadding(perRow: Int): Dp = if (perRow >= COMPACT_SEGMENTS) Sp
 
 @Composable
 private fun segmentStyle(perRow: Int, maxLines: Int): TextStyle =
-    if (perRow >= COMPACT_SEGMENTS && maxLines > 1) IntervalTheme.type.caption else IntervalTheme.type.label
+    if (perRow >= COMPACT_SEGMENTS && maxLines > 1) BellcrushTheme.type.caption else BellcrushTheme.type.label
 
 /** The chosen option's slab at [topLeft]. */
-private fun DrawScope.drawPill(topLeft: Offset, pillSize: Size, palette: IntervalPalette) = drawRoundRect(
+private fun DrawScope.drawPill(topLeft: Offset, pillSize: Size, palette: BellcrushPalette) = drawRoundRect(
     palette.accent,
     topLeft = topLeft,
     size = pillSize,

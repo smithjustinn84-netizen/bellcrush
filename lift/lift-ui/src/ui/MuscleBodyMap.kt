@@ -34,17 +34,17 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.ui.EnterEasing
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Opacity
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.STUDIO_LIGHT_X
-import dev.justinsmith.interval.ui.STUDIO_LIGHT_Y
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.EnterEasing
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Opacity
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.STUDIO_LIGHT_X
+import dev.justinsmith.bellcrush.ui.STUDIO_LIGHT_Y
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Muscle
 import dev.justinsmith.lift.domain.MuscleMap
@@ -97,10 +97,10 @@ fun MuscleBodyMap(
 fun MusclesWorkedCard(
     map: MuscleMap,
     modifier: Modifier = Modifier,
-    fill: Color = IntervalTheme.palette.surface,
+    fill: Color = BellcrushTheme.palette.surface,
     note: String? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ListCard(modifier, fill = fill) {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space12)) {
             MuscleBodyMap(map, describe = false)
@@ -108,7 +108,7 @@ fun MusclesWorkedCard(
                 val primary = map.primary
                 val assisted = map.assistedOnly
                 if (primary.isNotEmpty()) {
-                    JoinedText(joinedMuscles(primary), style = IntervalTheme.type.label, color = palette.text)
+                    JoinedText(joinedMuscles(primary), style = BellcrushTheme.type.label, color = palette.text)
                 }
                 if (assisted.isNotEmpty()) {
                     val text = if (primary.isEmpty()) {
@@ -116,10 +116,10 @@ fun MusclesWorkedCard(
                     } else {
                         stringResource(Res.string.muscles_worked_also, joinedMuscles(assisted))
                     }
-                    JoinedText(text, style = IntervalTheme.type.meta, color = palette.textDim)
+                    JoinedText(text, style = BellcrushTheme.type.meta, color = palette.textDim)
                 }
                 note?.let {
-                    Text(it, style = IntervalTheme.type.caption, color = palette.textDim)
+                    Text(it, style = BellcrushTheme.type.caption, color = palette.textDim)
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space16)) {
@@ -157,7 +157,7 @@ private fun BodyHalf(
     height: Dp,
     reveal: () -> Float,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val inks = BodyMapInks(accent = palette.accent, neutral = palette.textDim, groove = palette.background)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -169,7 +169,7 @@ private fun BodyHalf(
                 .aspectRatio(MuscleBodyPaths.VIEW_WIDTH / MuscleBodyPaths.VIEW_HEIGHT)
                 .drawWithCache { bodyHalf(side, map, inks, reveal) },
         )
-        Text(label, style = IntervalTheme.type.caption, color = palette.textDim)
+        Text(label, style = BellcrushTheme.type.caption, color = palette.textDim)
     }
 }
 
@@ -304,7 +304,7 @@ private const val LIGHT_MID_STOP = 0.52f
 @PreviewFormFactors
 @Composable
 private fun MuscleBodyMapSwingPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         MusclesWorkedCard(
             MuscleMap.of(BuiltInExercise.TwoHandSwing),
             modifier = Modifier.padding(Spacing.space16),
@@ -325,7 +325,7 @@ private fun MuscleBodyMapSessionPreview() {
             BuiltInExercise.Row to null,
         ),
     )
-    IntervalTheme {
+    BellcrushTheme {
         MusclesWorkedCard(map, modifier = Modifier.padding(Spacing.space16))
     }
 }

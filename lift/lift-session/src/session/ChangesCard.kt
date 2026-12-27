@@ -14,15 +14,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.ToggleRow
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.ToggleRow
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BlockChange
 import dev.justinsmith.lift.domain.Load
@@ -182,14 +182,14 @@ private fun NextTime(
     Column(Modifier.padding(top = Spacing.space8), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
         Text(
             stringResource(Res.string.changes_next_time),
-            style = IntervalTheme.type.caption,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.caption,
+            color = BellcrushTheme.palette.textDim,
         )
         if (heldBack) {
             Text(
                 stringResource(Res.string.changes_held_back),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
     }
@@ -236,7 +236,7 @@ private fun stepWhy(nudge: BlockChange, bands: List<Band>): String? {
 /** How far to keep the changes, what that means, and for a built-in, that they go in a copy. */
 @Composable
 private fun SaveChoices(changes: PlanChanges, scope: SaveScope, name: String, onScope: (SaveScope) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         SegmentedPicker(SaveScope.entries, scope, label = { scopeLabel(it) }, onSelect = onScope)
         Text(
@@ -245,7 +245,7 @@ private fun SaveChoices(changes: PlanChanges, scope: SaveScope, name: String, on
             } else {
                 stringResource(Res.string.changes_every_day_hint)
             },
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
         if (changes.program.key is ProgramKey.BuiltIn) {
@@ -255,7 +255,7 @@ private fun SaveChoices(changes: PlanChanges, scope: SaveScope, name: String, on
                 } else {
                     stringResource(Res.string.changes_copy_hint_last, name)
                 },
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         }
@@ -279,8 +279,8 @@ private fun KeptLine(changes: PlanChanges, name: String, copy: String) {
             changes.goesOn -> stringResource(Res.string.changes_kept_copy, copy, changes.dayNumber + 1)
             else -> stringResource(Res.string.changes_kept_copy_last, copy)
         },
-        style = IntervalTheme.type.label,
-        color = IntervalTheme.palette.accent,
+        style = BellcrushTheme.type.label,
+        color = BellcrushTheme.palette.accent,
     )
 }
 
@@ -291,17 +291,21 @@ private fun KeptLine(changes: PlanChanges, name: String, copy: String) {
 @Composable
 internal fun ToppedOutCard(finished: Finished) {
     if (finished.toppedOut.isEmpty()) return
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     GroupLabel(stringResource(Res.string.topped_out_title), Modifier.padding(top = Spacing.space16))
     ListCard {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             finished.toppedOut.forEach { block ->
                 Column {
-                    Text(liftName(block.exercise, block.double), style = IntervalTheme.type.label, color = palette.text)
-                    Text(blockLine(block, finished.bands), style = IntervalTheme.type.meta, color = palette.textDim)
+                    Text(
+                        liftName(block.exercise, block.double),
+                        style = BellcrushTheme.type.label,
+                        color = palette.text,
+                    )
+                    Text(blockLine(block, finished.bands), style = BellcrushTheme.type.meta, color = palette.textDim)
                 }
             }
-            Text(stringResource(Res.string.topped_out_hint), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(stringResource(Res.string.topped_out_hint), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
     }
 }
@@ -309,17 +313,17 @@ internal fun ToppedOutCard(finished: Finished) {
 /** One block changed: its lift, then as programmed → as done; a swap names both lifts. */
 @Composable
 private fun ChangeLine(change: BlockChange, bands: List<Band>) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val (from, to) = change.from to change.to
     Column {
         Text(
             changeTitle(change),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = palette.text,
         )
         Text(
             stringResource(Res.string.change_line, blockLine(from, bands), blockLine(to, bands)),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
     }

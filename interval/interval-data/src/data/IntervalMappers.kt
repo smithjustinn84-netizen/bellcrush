@@ -1,16 +1,16 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.LoggedSport
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.LoggedSport
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
 
 // Between the stored rows and the plain models, the same for every repository: what Room keeps stays here.
 

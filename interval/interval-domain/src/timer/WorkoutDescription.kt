@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 import kotlin.math.abs
 import kotlin.math.roundToInt

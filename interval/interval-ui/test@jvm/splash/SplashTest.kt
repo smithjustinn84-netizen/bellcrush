@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.splash
+package dev.justinsmith.bellcrush.splash
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -16,11 +16,11 @@ import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onRoot
-import dev.justinsmith.interval.ui.PhaseColors
-import dev.justinsmith.interval.ui.StateRestoration
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.StateRestoration
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

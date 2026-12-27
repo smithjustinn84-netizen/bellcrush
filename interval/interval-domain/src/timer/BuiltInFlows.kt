@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * The flows the app ships with, in the order they are listed. Their words are data, like the built-in presets'

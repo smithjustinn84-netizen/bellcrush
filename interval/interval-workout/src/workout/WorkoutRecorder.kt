@@ -1,19 +1,19 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
-import dev.justinsmith.interval.data.FlowStore
-import dev.justinsmith.interval.data.HistoryStore
-import dev.justinsmith.interval.data.PresetStore
-import dev.justinsmith.interval.data.SettingsStore
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.platform.HealthStore
-import dev.justinsmith.interval.platform.HealthWorkout
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.TimestampFormatter
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.timer.nameOf
-import dev.justinsmith.interval.timer.weekStanding
+import dev.justinsmith.bellcrush.data.FlowStore
+import dev.justinsmith.bellcrush.data.HistoryStore
+import dev.justinsmith.bellcrush.data.PresetStore
+import dev.justinsmith.bellcrush.data.SettingsStore
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.platform.HealthStore
+import dev.justinsmith.bellcrush.platform.HealthWorkout
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.timer.nameOf
+import dev.justinsmith.bellcrush.timer.weekStanding
 import dev.justinsmith.lift.data.LiftActivity
 
 /**

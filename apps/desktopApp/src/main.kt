@@ -1,4 +1,4 @@
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.unit.DpSize
@@ -6,12 +6,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
-import dev.justinsmith.interval.di.drainStorage
-import dev.justinsmith.interval.di.initAppKoin
-import dev.justinsmith.interval.di.stopAppKoin
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.app_icon
-import dev.justinsmith.interval.resources.app_name
+import dev.justinsmith.bellcrush.di.drainStorage
+import dev.justinsmith.bellcrush.di.initAppKoin
+import dev.justinsmith.bellcrush.di.stopAppKoin
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.app_icon
+import dev.justinsmith.bellcrush.resources.app_name
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

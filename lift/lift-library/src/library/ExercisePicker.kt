@@ -41,22 +41,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SheetList
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.cardRow
-import dev.justinsmith.interval.ui.enterExpanding
-import dev.justinsmith.interval.ui.exitShrinking
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.pressScale
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SheetList
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.cardRow
+import dev.justinsmith.bellcrush.ui.enterExpanding
+import dev.justinsmith.bellcrush.ui.exitShrinking
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.pressScale
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.Exercise
@@ -167,7 +167,7 @@ fun rememberPickerList(
 ): SheetList {
     val picker = rememberPickerState()
     val matches = pickerMatches(list, picker)
-    val fill = IntervalTheme.palette.surface
+    val fill = BellcrushTheme.palette.surface
     val group = if (onPick != null) Modifier.selectableGroup() else Modifier
     return SheetList(group) { hide ->
         val pick = onPick?.let { picked ->
@@ -264,8 +264,8 @@ fun PickerHeader(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 pluralStringResource(Res.plurals.library_count, matches.shown.size, matches.shown.size),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
                 modifier = Modifier.weight(1f),
             )
             if (matches.narrowed) {
@@ -393,7 +393,7 @@ internal fun ExerciseList(
  */
 @Composable
 private fun RowLead(exercise: Exercise, selected: Boolean) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val largeText = isLargeText()
     val figure = exercise.rep?.takeIf { !largeText }
     if (figure != null) {
@@ -428,7 +428,7 @@ private fun ExerciseRow(
     opens: Boolean,
     tagYours: Boolean,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val pick = onPick?.let { { it(exercise) } }
     val tap = when {
@@ -456,26 +456,26 @@ private fun ExerciseRow(
     ) {
         RowLead(exercise, selected)
         Column(Modifier.weight(1f)) {
-            Text(name, style = IntervalTheme.type.label, color = palette.text)
-            Text(exerciseFacts(exercise, equipment), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(name, style = BellcrushTheme.type.label, color = palette.text)
+            Text(exerciseFacts(exercise, equipment), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         if (exercise is CustomExercise && (tagYours || exercise.archived)) {
             Text(
                 stringResource(if (exercise.archived) Res.string.library_archived else Res.string.library_yours),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = if (exercise.archived) palette.textDim else palette.accent,
             )
         }
         when {
             selected -> Icon(
-                IntervalIcons.Check,
+                BellcrushIcons.Check,
                 contentDescription = null,
                 tint = palette.accent,
                 modifier = Modifier.size(Sizes.icon),
             )
 
             opens && pick != null -> Icon(
-                IntervalIcons.Chevron,
+                BellcrushIcons.Chevron,
                 contentDescription = null,
                 tint = palette.textDim,
                 modifier = Modifier.size(Sizes.icon),
@@ -487,7 +487,7 @@ private fun ExerciseRow(
 /** Nothing matches: the search, if there is one, how to find more, and with [onAdd] Add it as an exercise. */
 @Composable
 internal fun NoMatch(query: String, onAdd: ((name: String) -> Unit)?, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(modifier.padding(vertical = Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
         Text(
             if (query.isBlank()) {
@@ -495,10 +495,10 @@ internal fun NoMatch(query: String, onAdd: ((name: String) -> Unit)?, modifier: 
             } else {
                 stringResource(Res.string.library_empty_query, query.trim())
             },
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = palette.text,
         )
-        Text(stringResource(Res.string.library_empty_hint), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(stringResource(Res.string.library_empty_hint), style = BellcrushTheme.type.meta, color = palette.textDim)
         if (onAdd != null && query.isNotBlank()) {
             SecondaryButton(
                 stringResource(Res.string.library_add_named, query.trim()),

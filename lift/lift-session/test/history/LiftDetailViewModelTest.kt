@@ -2,10 +2,10 @@
 
 package dev.justinsmith.lift.history
 
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.RecordingHealthStore
-import dev.justinsmith.interval.platform.HealthStatus
-import dev.justinsmith.interval.platform.HeartRate
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.RecordingHealthStore
+import dev.justinsmith.bellcrush.platform.HealthStatus
+import dev.justinsmith.bellcrush.platform.HeartRate
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.PerceivedEffort

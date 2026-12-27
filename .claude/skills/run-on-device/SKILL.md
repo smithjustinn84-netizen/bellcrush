@@ -1,6 +1,6 @@
 ---
 name: run-on-device
-description: Build, install and launch interval on the amper-37 Android emulator (resizable: phone, foldable, tablet, desktop) or the iOS simulator, and inspect its UI there.
+description: Build, install and launch Bellcrush on the amper-37 Android emulator (resizable: phone, foldable, tablet, desktop) or the iOS simulator, and inspect its UI there.
 ---
 
 ### Android (android CLI)
@@ -12,9 +12,9 @@ android layout -p                   # UI tree as JSON, faster than a screenshot
 android docs search "<topic>"       # Official Android docs
 ```
 
-To check a page survives process death: Home, then `adb shell am kill dev.justinsmith.interval` (with a
+To check a page survives process death: Home, then `adb shell am kill dev.justinsmith.bellcrush` (with a
 foreground service running, `adb root` and `adb shell kill -9 <pid>`; never `force-stop`, which drops saved
-state), and reopen through the launcher intent (`adb shell monkey -p dev.justinsmith.interval -c
+state), and reopen through the launcher intent (`adb shell monkey -p dev.justinsmith.bellcrush -c
 android.intent.category.LAUNCHER 1`, the icon or Recents). `am start -n` stacks a fresh
 `MainActivity` over the restored one, so the app seems to open on the Timer.
 
@@ -37,6 +37,6 @@ mode 2, and put it back to 0 for phone checks and journeys. It has two displays,
 ### iOS
 ```sh
 ./kotlin build -m iosApp -p iosSimulatorArm64
-xcrun simctl install booted build/tasks/_iosApp_buildIosAppIosSimulatorArm64Debug/bin/Debug-iphonesimulator/interval.app
-xcrun simctl launch booted dev.justinsmith.interval
+xcrun simctl install booted build/tasks/_iosApp_buildIosAppIosSimulatorArm64Debug/bin/Debug-iphonesimulator/bellcrush.app
+xcrun simctl launch booted dev.justinsmith.bellcrush
 ```

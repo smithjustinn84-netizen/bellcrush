@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.ImageBitmap

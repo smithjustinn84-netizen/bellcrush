@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * One block of a workout's rounds: work and rest for so many rounds, run in sets with a longer rest between them,

@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.nav
+package dev.justinsmith.bellcrush.nav
 
 import androidx.navigation3.runtime.NavKey
-import dev.justinsmith.interval.nav.About
-import dev.justinsmith.interval.nav.FlowEditor
-import dev.justinsmith.interval.nav.Licenses
-import dev.justinsmith.interval.nav.MobilityTab
-import dev.justinsmith.interval.navConfiguration
-import dev.justinsmith.interval.rootAtToday
-import dev.justinsmith.interval.timerUnderTrain
+import dev.justinsmith.bellcrush.nav.About
+import dev.justinsmith.bellcrush.nav.FlowEditor
+import dev.justinsmith.bellcrush.nav.Licenses
+import dev.justinsmith.bellcrush.nav.MobilityTab
+import dev.justinsmith.bellcrush.navConfiguration
+import dev.justinsmith.bellcrush.rootAtToday
+import dev.justinsmith.bellcrush.timerUnderTrain
 import dev.justinsmith.lift.nav.ExerciseLibrary
 import dev.justinsmith.lift.nav.LiftDetail
 import dev.justinsmith.lift.nav.LiftTab
@@ -86,13 +86,13 @@ class NavKeyRoundTripTest {
 
     @Test
     fun `the timer saved as a tab restores as the timer`() {
-        val saved = """{"type":"dev.justinsmith.interval.nav.TimerTab"}"""
+        val saved = """{"type":"dev.justinsmith.bellcrush.nav.TimerTab"}"""
         assertEquals<NavKey>(Timer, json.decodeFromString(serializer, saved))
     }
 
     @Test
     fun `a workout saved before there were flows restores as the timer's own`() {
-        val saved = """{"type":"dev.justinsmith.interval.nav.Workout","id":7}"""
+        val saved = """{"type":"dev.justinsmith.bellcrush.nav.Workout","id":7}"""
         assertEquals<NavKey>(Workout(7), json.decodeFromString(serializer, saved))
     }
 

@@ -3,7 +3,7 @@
     A set logged as a warm-up stays in the session, said as one, but counts toward nothing a working set does:
     it ticks off no planned set, sets no record and adds to no total. The switch is off again for the next set,
     and a set logged can be made a warm-up, or a working set again, after. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

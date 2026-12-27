@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.domain.ProgramId

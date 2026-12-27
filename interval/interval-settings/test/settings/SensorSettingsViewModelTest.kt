@@ -1,13 +1,13 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.fakes.RecordingClassSensor
-import dev.justinsmith.interval.fakes.SENSOR_NAME
-import dev.justinsmith.interval.platform.NearbySensor
-import dev.justinsmith.interval.platform.SensorFailure
-import dev.justinsmith.interval.platform.SensorStatus
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.RecordingClassSensor
+import dev.justinsmith.bellcrush.fakes.SENSOR_NAME
+import dev.justinsmith.bellcrush.platform.NearbySensor
+import dev.justinsmith.bellcrush.platform.SensorFailure
+import dev.justinsmith.bellcrush.platform.SensorStatus
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first

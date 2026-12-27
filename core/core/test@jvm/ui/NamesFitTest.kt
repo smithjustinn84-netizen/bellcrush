@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -62,7 +62,7 @@ class NamesFitTest {
     @Test
     fun `a button too narrow for its word says it smaller in a row as tall as its tallest`() = runComposeUiTest {
         setContent {
-            IntervalTheme {
+            BellcrushTheme {
                 Row(Modifier.width(120.dp).height(IntrinsicSize.Min)) {
                     Slab("Repeat", {}, Color.Black, Color.White, Modifier.weight(1f).fillMaxHeight(), padding = 8.dp)
                     Slab("Share it", {}, Color.Black, Color.White, Modifier.weight(1f).fillMaxHeight(), padding = 8.dp)

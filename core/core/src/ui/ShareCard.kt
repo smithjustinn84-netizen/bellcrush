@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -53,6 +53,20 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.ui.bell.AppMark
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellRack
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.PressedFigures
+import dev.justinsmith.bellcrush.ui.bell.RackBell
+import dev.justinsmith.bellcrush.ui.bell.RackPlace
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StagePile
+import dev.justinsmith.bellcrush.ui.bell.StageStill
+import dev.justinsmith.bellcrush.ui.bell.stageLight
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.share_as_text
 import dev.justinsmith.core.resources.share_card_cd
@@ -64,20 +78,6 @@ import dev.justinsmith.core.resources.share_card_toggle_hr
 import dev.justinsmith.core.resources.share_card_toggle_week
 import dev.justinsmith.core.resources.share_picture
 import dev.justinsmith.core.resources.share_sheet_title
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.ui.bell.AppMark
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellRack
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.PressedFigures
-import dev.justinsmith.interval.ui.bell.RackBell
-import dev.justinsmith.interval.ui.bell.RackPlace
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StagePile
-import dev.justinsmith.interval.ui.bell.StageStill
-import dev.justinsmith.interval.ui.bell.stageLight
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -148,7 +148,7 @@ fun ShareCard(
         LocalDensity provides Density(SHARE_CARD_DENSITY, fontScale = 1f),
         LocalLayoutDirection provides LayoutDirection.Ltr,
     ) {
-        IntervalTheme(darkTheme = true, coach = LocalCoach.current) {
+        BellcrushTheme(darkTheme = true, coach = LocalCoach.current) {
             val light = if (config.onIron) StageLight.night(body) else StageLight.day(body)
             val paint = StageLight.night(body).figures
             Column(
@@ -163,7 +163,7 @@ fun ShareCard(
                             eyebrow,
                             Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12)
                                 .fillMaxWidth(CORNER_SHARE),
-                            style = IntervalTheme.type.label,
+                            style = BellcrushTheme.type.label,
                             color = light.field.ink,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -238,8 +238,8 @@ private fun ShareFoot(week: WeekStanding?, body: BellBody) = Row(
     Text(
         stringResource(Res.string.share_card_mark),
         Modifier.weight(1f),
-        style = IntervalTheme.type.stat,
-        color = IntervalTheme.palette.text,
+        style = BellcrushTheme.type.stat,
+        color = BellcrushTheme.palette.text,
         maxLines = 1,
     )
     if (week != null) {
@@ -248,7 +248,7 @@ private fun ShareFoot(week: WeekStanding?, body: BellBody) = Row(
                 RackBell(body, if (day < week.count) RackPlace.Lifted else RackPlace.Ahead)
             },
             Modifier.size(Sizes.shareWeek, Sizes.shareMark),
-            ink = IntervalTheme.palette.text,
+            ink = BellcrushTheme.palette.text,
         )
     }
 }
@@ -264,7 +264,7 @@ private fun ShareWords(title: String, subtitle: String?, figure: ShareStat, fiel
             Text(
                 title,
                 Modifier.weight(1f).alignByBaseline(),
-                style = IntervalTheme.type.headline,
+                style = BellcrushTheme.type.headline,
                 color = field.ink,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -272,7 +272,7 @@ private fun ShareWords(title: String, subtitle: String?, figure: ShareStat, fiel
             Text(
                 figure.label,
                 Modifier.alignByBaseline(),
-                style = IntervalTheme.type.section,
+                style = BellcrushTheme.type.section,
                 color = field.ink,
                 maxLines = 1,
                 softWrap = false,
@@ -281,7 +281,7 @@ private fun ShareWords(title: String, subtitle: String?, figure: ShareStat, fiel
         subtitle?.let {
             Text(
                 it,
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = field.ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -302,8 +302,8 @@ private fun ShareStats(stats: List<ShareStat>, paint: Color) {
 
 @Composable
 private fun ShareStatOf(stat: ShareStat, paint: Color, compact: Boolean, modifier: Modifier = Modifier) {
-    val type = IntervalTheme.type
-    val palette = IntervalTheme.palette
+    val type = BellcrushTheme.type
+    val palette = BellcrushTheme.palette
     val valueSize = if (compact) STAT_VALUE_COMPACT_SP.sp else STAT_VALUE_SP.sp
     Column(modifier) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space4)) {
@@ -353,7 +353,7 @@ fun ShareCardSheet(
     val layer = rememberGraphicsLayer()
     val scope = rememberCoroutineScope()
     var config by remember { mutableStateOf(ShareCardConfig()) }
-    IntervalSheet(stringResource(Res.string.share_sheet_title), onDismiss) { hide ->
+    BellcrushSheet(stringResource(Res.string.share_sheet_title), onDismiss) { hide ->
         val description = stringResource(Res.string.share_card_cd)
         val scrubModifier = if (hasMovement && config.showFigure) {
             Modifier.pointerInput(Unit) {
@@ -472,7 +472,7 @@ private fun ShareToggleChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Box(
         modifier
             .heightIn(min = Sizes.shareToggleHeight)
@@ -485,7 +485,7 @@ private fun ShareToggleChip(
     ) {
         Text(
             label,
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = if (active) palette.background else palette.text,
             maxLines = 1,
         )

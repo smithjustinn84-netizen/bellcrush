@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -22,10 +22,10 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.field
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.field
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
 

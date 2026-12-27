@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.ui.demo
 
 import androidx.compose.ui.geometry.Rect
-import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.ExerciseRep
 import dev.justinsmith.lift.ui.demo.BarbellPoses.atKnee
 import dev.justinsmith.lift.ui.demo.BarbellPoses.backDeep
 import dev.justinsmith.lift.ui.demo.BarbellPoses.backRack

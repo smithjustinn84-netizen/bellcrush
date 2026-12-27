@@ -18,8 +18,8 @@ from fontTools.varLib import instancer
 
 FONTS = Path(__file__).resolve().parent.parent / "core/core/composeResources/font"
 CUTS = {
-    "interval_wide": ("Interval Wide", {"wdth": 151, "wght": 700, "opsz": 36}),
-    "interval_tall": ("Interval Tall", {"wdth": 25, "wght": 800, "opsz": 60}),
+    "bellcrush_wide": ("Bellcrush Wide", {"wdth": 151, "wght": 700, "opsz": 36}),
+    "bellcrush_tall": ("Bellcrush Tall", {"wdth": 25, "wght": 800, "opsz": 60}),
 }
 SIGNS = {"wdth": 60, "wght": 760, "opsz": 36}
 
@@ -34,7 +34,7 @@ def main():
     source = sys.argv[1]
     for file, (name, axes) in CUTS.items():
         font = cut(source, axes)
-        if file == "interval_tall":
+        if file == "bellcrush_tall":
             signs, cmap = cut(source, SIGNS), font.getBestCmap()
             for char in "×−":
                 glyph, pen = cmap[ord(char)], TTGlyphPen(None)

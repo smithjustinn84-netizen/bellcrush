@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -25,27 +25,27 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_done
-import dev.justinsmith.interval.history.resources.plan_reminder
-import dev.justinsmith.interval.history.resources.plan_reminder_hint
-import dev.justinsmith.interval.history.resources.plan_reminder_hint_steps
-import dev.justinsmith.interval.history.resources.plan_reminder_less_cd
-import dev.justinsmith.interval.history.resources.plan_reminder_more_cd
-import dev.justinsmith.interval.history.resources.plan_reminder_quick_picks
-import dev.justinsmith.interval.history.resources.plan_reminder_turn_off
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SheetStepper
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.surfaceButton
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_done
+import dev.justinsmith.bellcrush.history.resources.plan_reminder
+import dev.justinsmith.bellcrush.history.resources.plan_reminder_hint
+import dev.justinsmith.bellcrush.history.resources.plan_reminder_hint_steps
+import dev.justinsmith.bellcrush.history.resources.plan_reminder_less_cd
+import dev.justinsmith.bellcrush.history.resources.plan_reminder_more_cd
+import dev.justinsmith.bellcrush.history.resources.plan_reminder_quick_picks
+import dev.justinsmith.bellcrush.history.resources.plan_reminder_turn_off
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.SheetStepper
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.surfaceButton
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -57,10 +57,10 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun ReminderSheet(reminder: ReminderUi, onSet: (Int?) -> Unit, onDismiss: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val canTurnOff = rememberSaveable { reminder.on }
-    IntervalSheet(title = stringResource(Res.string.plan_reminder), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.plan_reminder), style = IntervalTheme.type.title, color = palette.text)
+    BellcrushSheet(title = stringResource(Res.string.plan_reminder), onDismiss = onDismiss) { hide ->
+        Text(stringResource(Res.string.plan_reminder), style = BellcrushTheme.type.title, color = palette.text)
         val step = AppSettings.REMINDER_STEP
         // The stat size, not the display's: "12:00 PM" is twice the width of a bare number.
         SheetStepper(
@@ -72,12 +72,12 @@ internal fun ReminderSheet(reminder: ReminderUi, onSet: (Int?) -> Unit, onDismis
             canRaise = true,
             onStep = { onSet(reminder.minuteOfDay + it * step) },
             hint = stringResource(Res.string.plan_reminder_hint_steps, step),
-            style = IntervalTheme.type.stat,
+            style = BellcrushTheme.type.stat,
         )
         QuickPicks(reminder, onSet)
         Text(
             stringResource(Res.string.plan_reminder_hint),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -109,8 +109,8 @@ private fun QuickPicks(reminder: ReminderUi, onSet: (Int?) -> Unit, modifier: Mo
     Column(modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         Text(
             stringResource(Res.string.plan_reminder_quick_picks),
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.label,
+            color = BellcrushTheme.palette.textDim,
         )
         reminder.picks.chunked(PICKS_PER_ROW).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
@@ -131,7 +131,7 @@ private const val PICKS_PER_ROW = 4
 
 @Composable
 private fun TimePick(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val shape = Corners.control
     val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
     val fill by animateColorAsState(if (selected) palette.accentTint else palette.surface, spec, label = "fill")
@@ -150,6 +150,6 @@ private fun TimePick(text: String, selected: Boolean, onClick: () -> Unit, modif
             .semantics { this.selected = selected },
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = IntervalTheme.type.label, color = palette.text)
+        Text(text, style = BellcrushTheme.type.label, color = palette.text)
     }
 }

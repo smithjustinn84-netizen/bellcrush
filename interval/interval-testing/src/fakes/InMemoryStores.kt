@@ -1,15 +1,15 @@
-package dev.justinsmith.interval.fakes
+package dev.justinsmith.bellcrush.fakes
 
-import dev.justinsmith.interval.data.PresetStore
-import dev.justinsmith.interval.data.SettingsStore
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.matching
-import dev.justinsmith.interval.timer.storedName
-import dev.justinsmith.interval.timer.withPreset
+import dev.justinsmith.bellcrush.data.PresetStore
+import dev.justinsmith.bellcrush.data.SettingsStore
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.matching
+import dev.justinsmith.bellcrush.timer.storedName
+import dev.justinsmith.bellcrush.timer.withPreset
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update

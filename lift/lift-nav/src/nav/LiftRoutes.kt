@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.nav
 
 import androidx.navigation3.runtime.NavKey
-import dev.justinsmith.interval.nav.Tab
+import dev.justinsmith.bellcrush.nav.Tab
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.PolymorphicModuleBuilder

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import kotlinx.coroutines.suspendCancellableCoroutine
 import platform.Foundation.NSURL

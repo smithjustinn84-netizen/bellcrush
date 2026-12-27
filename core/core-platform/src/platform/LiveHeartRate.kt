@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -21,23 +21,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BandColour
 import dev.justinsmith.lift.domain.BuiltInExercise
@@ -294,7 +294,7 @@ private fun BandSheet(
     onDismiss: () -> Unit,
 ) {
     val title = stringResource(if (band == null) Res.string.band_editor_new else Res.string.band_editor_edit)
-    IntervalSheet(title, onDismiss = onDismiss) { hide ->
+    BellcrushSheet(title, onDismiss = onDismiss) { hide ->
         val name = rememberTextFieldState(band?.name.orEmpty())
         var colour by rememberSaveable { mutableStateOf(band?.colour ?: BandColour.Purple) }
         Column(
@@ -345,8 +345,8 @@ private fun BandSheet(
             if (!canSave) {
                 Text(
                     stringResource(Res.string.band_name_needed),
-                    style = IntervalTheme.type.meta,
-                    color = IntervalTheme.palette.textDim,
+                    style = BellcrushTheme.type.meta,
+                    color = BellcrushTheme.palette.textDim,
                 )
             }
             if (band != null) BandRemoveAction(band, used, actions, hide)
@@ -393,7 +393,7 @@ private fun GearScreenPreview() {
         SetLog.of(2, BuiltInExercise.GobletSquat, kg = 16.0, reps = 12, side = null, loggedAtEpochMillis = 0),
         SetLog.of(3, BuiltInExercise.GetUp, kg = 16.0, reps = 1, side = null, loggedAtEpochMillis = 0),
     )
-    IntervalTheme {
+    BellcrushTheme {
         GearScreen(
             GearUiState(
                 owned = sets.map { it.load.kg }.toSet(),
@@ -411,7 +411,7 @@ private fun GearScreenPreview() {
 @PreviewFormFactors
 @Composable
 private fun GearScreenEmptyPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         GearScreen(GearUiState(), onToggle = {}, onBack = {})
     }
 }

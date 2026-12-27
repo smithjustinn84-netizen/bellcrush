@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
@@ -16,7 +16,7 @@ import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import androidx.health.connect.client.units.Energy
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.storage.catchingFailures
+import dev.justinsmith.bellcrush.storage.catchingFailures
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

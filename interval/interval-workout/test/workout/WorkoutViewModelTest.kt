@@ -1,26 +1,26 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.data.IntervalRepository
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.fakes.RecordingBackgroundWorkout
-import dev.justinsmith.interval.fakes.RecordingCuePlayer
-import dev.justinsmith.interval.fakes.RecordingHealthStore
-import dev.justinsmith.interval.fakes.deferredStorageScope
-import dev.justinsmith.interval.model.CapRound
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.platform.HealthStatus
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
+import dev.justinsmith.bellcrush.data.IntervalRepository
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.RecordingBackgroundWorkout
+import dev.justinsmith.bellcrush.fakes.RecordingCuePlayer
+import dev.justinsmith.bellcrush.fakes.RecordingHealthStore
+import dev.justinsmith.bellcrush.fakes.deferredStorageScope
+import dev.justinsmith.bellcrush.model.CapRound
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.platform.HealthStatus
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import dev.justinsmith.lift.fakes.logSet

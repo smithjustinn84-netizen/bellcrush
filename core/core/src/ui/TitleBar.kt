@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -58,11 +58,11 @@ import androidx.compose.ui.unit.dp
 fun TitleBar(
     title: String,
     modifier: Modifier = Modifier,
-    ink: Color = IntervalTheme.palette.text,
+    ink: Color = BellcrushTheme.palette.text,
     navigation: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
 ) {
-    val style = IntervalTheme.type.title
+    val style = BellcrushTheme.type.title
     val capHeight = with(LocalDensity.current) { (style.fontSize * TITLE_CAP_HEIGHT_EM).toDp() }
     val capTop = Spacing.space8
     // From the touch target's centre to the capitals' centre: negative, so the glyphs move up.
@@ -120,7 +120,7 @@ fun TitleBar(
     }
 }
 
-/** Interval Wide's cap height, from the font's OS/2 table: 1456 of 2048 units. */
+/** Bellcrush Wide's cap height, from the font's OS/2 table: 1456 of 2048 units. */
 private const val TITLE_CAP_HEIGHT_EM = 0.711f
 
 /** How far a [TitleBar] moves its icon glyphs from their touch target's centre; zero elsewhere. */
@@ -155,7 +155,7 @@ fun IconAction(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     haptic: HapticFeedbackType? = null,
-    tint: Color = IntervalTheme.palette.text,
+    tint: Color = BellcrushTheme.palette.text,
     ground: Color? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }

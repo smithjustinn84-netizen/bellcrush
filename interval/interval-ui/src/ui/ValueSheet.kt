@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -25,14 +25,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.isCount
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.common_done
-import dev.justinsmith.interval.ui.resources.value_sheet_hint_hold
-import dev.justinsmith.interval.ui.resources.value_sheet_hint_steps
-import dev.justinsmith.interval.ui.resources.value_sheet_new_total
-import dev.justinsmith.interval.ui.resources.value_sheet_quick_picks
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.isCount
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.common_done
+import dev.justinsmith.bellcrush.ui.resources.value_sheet_hint_hold
+import dev.justinsmith.bellcrush.ui.resources.value_sheet_hint_steps
+import dev.justinsmith.bellcrush.ui.resources.value_sheet_new_total
+import dev.justinsmith.bellcrush.ui.resources.value_sheet_quick_picks
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -50,9 +50,9 @@ fun ValueSheet(
     onDismiss: () -> Unit,
     extra: @Composable () -> Unit = {},
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     // Screen readers announce the sheet by its field as it opens.
-    IntervalSheet(title = stringResource(field.labelRes), onDismiss = onDismiss) { hide ->
+    BellcrushSheet(title = stringResource(field.labelRes), onDismiss = onDismiss) { hide ->
         SheetHeader(field)
         SheetStepper(
             value,
@@ -75,11 +75,11 @@ fun ValueSheet(
             Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.space4)) {
                 Text(
                     stringResource(Res.string.value_sheet_new_total),
-                    style = IntervalTheme.type.body,
+                    style = BellcrushTheme.type.body,
                     color = palette.textDim,
                     modifier = Modifier.weight(1f),
                 )
-                Text(total, style = IntervalTheme.type.section, color = palette.text)
+                Text(total, style = BellcrushTheme.type.section, color = palette.text)
             }
         }
         AccentButton(
@@ -92,7 +92,7 @@ fun ValueSheet(
 
 @Composable
 private fun SheetHeader(field: ConfigField, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         modifier,
         verticalAlignment = Alignment.CenterVertically,
@@ -100,8 +100,8 @@ private fun SheetHeader(field: ConfigField, modifier: Modifier = Modifier) {
     ) {
         StripeMark(field.stripe(), height = IntervalSizes.sheetHeaderStripe)
         Column {
-            Text(stringResource(field.labelRes), style = IntervalTheme.type.title, color = palette.text)
-            Text(stringResource(field.hintRes), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(stringResource(field.labelRes), style = BellcrushTheme.type.title, color = palette.text)
+            Text(stringResource(field.hintRes), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
     }
 }
@@ -111,8 +111,8 @@ private fun QuickPicks(field: ConfigField, value: Int, onPick: (Int) -> Unit, mo
     Column(modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         Text(
             stringResource(Res.string.value_sheet_quick_picks),
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.label,
+            color = BellcrushTheme.palette.textDim,
         )
         field.quickPicks.chunked(QUICK_PICKS_PER_ROW).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
@@ -140,7 +140,7 @@ private fun QuickPick(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val shape = Corners.control
     val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
     val fill by animateColorAsState(if (selected) field.tint() else palette.surface, spec, label = "fill")
@@ -160,6 +160,6 @@ private fun QuickPick(
             .semantics { this.selected = selected },
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = IntervalTheme.type.control, color = ink)
+        Text(text, style = BellcrushTheme.type.control, color = ink)
     }
 }

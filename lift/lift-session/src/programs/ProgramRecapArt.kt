@@ -7,10 +7,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.domain.LiftChange
 import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.session.resources.Res
@@ -77,8 +77,8 @@ internal fun LiftGainText(lift: LiftChange, modifier: Modifier = Modifier) {
     }
     Text(
         stringResource(if (gain.by > 0) Res.string.recap_gain_up else Res.string.recap_gain_down, amount),
-        style = IntervalTheme.type.value,
-        color = if (gain.by > 0) IntervalTheme.palette.text else IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.value,
+        color = if (gain.by > 0) BellcrushTheme.palette.text else BellcrushTheme.palette.textDim,
         modifier = modifier,
     )
 }

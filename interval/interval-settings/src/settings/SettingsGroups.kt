@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -14,130 +14,130 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.platform.AppIcon
-import dev.justinsmith.interval.platform.BatteryUse
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HealthStatus
-import dev.justinsmith.interval.platform.LOW_SENSOR_BATTERY
-import dev.justinsmith.interval.platform.NearbySensor
-import dev.justinsmith.interval.platform.SensorStatus
-import dev.justinsmith.interval.platform.healthStoreName
-import dev.justinsmith.interval.settings.resources.Res
-import dev.justinsmith.interval.settings.resources.effort_easy
-import dev.justinsmith.interval.settings.resources.effort_hard
-import dev.justinsmith.interval.settings.resources.effort_max
-import dev.justinsmith.interval.settings.resources.effort_steady
-import dev.justinsmith.interval.settings.resources.settings_about_app
-import dev.justinsmith.interval.settings.resources.settings_about_app_hint
-import dev.justinsmith.interval.settings.resources.settings_appearance
-import dev.justinsmith.interval.settings.resources.settings_battery
-import dev.justinsmith.interval.settings.resources.settings_battery_action
-import dev.justinsmith.interval.settings.resources.settings_battery_optimized
-import dev.justinsmith.interval.settings.resources.settings_battery_restricted
-import dev.justinsmith.interval.settings.resources.settings_battery_unrestricted
-import dev.justinsmith.interval.settings.resources.settings_body
-import dev.justinsmith.interval.settings.resources.settings_clear_log
-import dev.justinsmith.interval.settings.resources.settings_clear_log_hint
-import dev.justinsmith.interval.settings.resources.settings_cues_all_off
-import dev.justinsmith.interval.settings.resources.settings_data
-import dev.justinsmith.interval.settings.resources.settings_effort
-import dev.justinsmith.interval.settings.resources.settings_effort_hint
-import dev.justinsmith.interval.settings.resources.settings_export
-import dev.justinsmith.interval.settings.resources.settings_export_action
-import dev.justinsmith.interval.settings.resources.settings_export_last
-import dev.justinsmith.interval.settings.resources.settings_export_never
-import dev.justinsmith.interval.settings.resources.settings_export_sheet
-import dev.justinsmith.interval.settings.resources.settings_export_sheet_action
-import dev.justinsmith.interval.settings.resources.settings_export_sheet_hint
-import dev.justinsmith.interval.settings.resources.settings_goal
-import dev.justinsmith.interval.settings.resources.settings_goal_hint
-import dev.justinsmith.interval.settings.resources.settings_halfway
-import dev.justinsmith.interval.settings.resources.settings_halfway_hint
-import dev.justinsmith.interval.settings.resources.settings_halfway_needs_cue
-import dev.justinsmith.interval.settings.resources.settings_health_install_hint
-import dev.justinsmith.interval.settings.resources.settings_health_off_hint
-import dev.justinsmith.interval.settings.resources.settings_health_on_hint
-import dev.justinsmith.interval.settings.resources.settings_hr_alerts
-import dev.justinsmith.interval.settings.resources.settings_hr_alerts_hint
-import dev.justinsmith.interval.settings.resources.settings_import
-import dev.justinsmith.interval.settings.resources.settings_import_action
-import dev.justinsmith.interval.settings.resources.settings_import_hint
-import dev.justinsmith.interval.settings.resources.settings_keep_screen_on
-import dev.justinsmith.interval.settings.resources.settings_keep_screen_on_hint
-import dev.justinsmith.interval.settings.resources.settings_max_hr
-import dev.justinsmith.interval.settings.resources.settings_max_hr_edit
-import dev.justinsmith.interval.settings.resources.settings_max_hr_hint
-import dev.justinsmith.interval.settings.resources.settings_max_hr_hint_default
-import dev.justinsmith.interval.settings.resources.settings_max_hr_value
-import dev.justinsmith.interval.settings.resources.settings_notifications
-import dev.justinsmith.interval.settings.resources.settings_notifications_action
-import dev.justinsmith.interval.settings.resources.settings_notifications_off
-import dev.justinsmith.interval.settings.resources.settings_plan
-import dev.justinsmith.interval.settings.resources.settings_plan_open
-import dev.justinsmith.interval.settings.resources.settings_reminder
-import dev.justinsmith.interval.settings.resources.settings_reminder_hint
-import dev.justinsmith.interval.settings.resources.settings_resting_hr
-import dev.justinsmith.interval.settings.resources.settings_resting_hr_edit
-import dev.justinsmith.interval.settings.resources.settings_resting_hr_hint
-import dev.justinsmith.interval.settings.resources.settings_resting_hr_unset
-import dev.justinsmith.interval.settings.resources.settings_sensor_battery
-import dev.justinsmith.interval.settings.resources.settings_sensor_battery_low
-import dev.justinsmith.interval.settings.resources.settings_sensor_forget
-import dev.justinsmith.interval.settings.resources.settings_sensor_looking
-import dev.justinsmith.interval.settings.resources.settings_sensor_pair
-import dev.justinsmith.interval.settings.resources.settings_sensor_pair_hint
-import dev.justinsmith.interval.settings.resources.settings_sensor_paired_hint
-import dev.justinsmith.interval.settings.resources.settings_sensor_recording_hint
-import dev.justinsmith.interval.settings.resources.settings_sensor_streams_hint
-import dev.justinsmith.interval.settings.resources.settings_setup
-import dev.justinsmith.interval.settings.resources.settings_setup_hint
-import dev.justinsmith.interval.settings.resources.settings_sound
-import dev.justinsmith.interval.settings.resources.settings_sound_hint
-import dev.justinsmith.interval.settings.resources.settings_theme
-import dev.justinsmith.interval.settings.resources.settings_theme_hint
-import dev.justinsmith.interval.settings.resources.settings_value_off
-import dev.justinsmith.interval.settings.resources.settings_vibrate
-import dev.justinsmith.interval.settings.resources.settings_vibrate_hint
-import dev.justinsmith.interval.settings.resources.settings_voice
-import dev.justinsmith.interval.settings.resources.settings_voice_hint
-import dev.justinsmith.interval.settings.resources.settings_weight
-import dev.justinsmith.interval.settings.resources.settings_weight_edit
-import dev.justinsmith.interval.settings.resources.settings_weight_hint
-import dev.justinsmith.interval.settings.resources.settings_weight_unit
-import dev.justinsmith.interval.settings.resources.settings_weight_unit_hint
-import dev.justinsmith.interval.settings.resources.settings_weight_unset
-import dev.justinsmith.interval.settings.resources.settings_weight_value
-import dev.justinsmith.interval.settings.resources.settings_workout_and_cues
-import dev.justinsmith.interval.settings.resources.theme_dark
-import dev.justinsmith.interval.settings.resources.theme_light
-import dev.justinsmith.interval.settings.resources.theme_system
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.ToggleRow
-import dev.justinsmith.interval.ui.ValueRow
-import dev.justinsmith.interval.ui.editRes
-import dev.justinsmith.interval.ui.enterExpanding
-import dev.justinsmith.interval.ui.exitShrinking
-import dev.justinsmith.interval.ui.hintRes
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.platform.AppIcon
+import dev.justinsmith.bellcrush.platform.BatteryUse
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HealthStatus
+import dev.justinsmith.bellcrush.platform.LOW_SENSOR_BATTERY
+import dev.justinsmith.bellcrush.platform.NearbySensor
+import dev.justinsmith.bellcrush.platform.SensorStatus
+import dev.justinsmith.bellcrush.platform.healthStoreName
+import dev.justinsmith.bellcrush.settings.resources.Res
+import dev.justinsmith.bellcrush.settings.resources.effort_easy
+import dev.justinsmith.bellcrush.settings.resources.effort_hard
+import dev.justinsmith.bellcrush.settings.resources.effort_max
+import dev.justinsmith.bellcrush.settings.resources.effort_steady
+import dev.justinsmith.bellcrush.settings.resources.settings_about_app
+import dev.justinsmith.bellcrush.settings.resources.settings_about_app_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_appearance
+import dev.justinsmith.bellcrush.settings.resources.settings_battery
+import dev.justinsmith.bellcrush.settings.resources.settings_battery_action
+import dev.justinsmith.bellcrush.settings.resources.settings_battery_optimized
+import dev.justinsmith.bellcrush.settings.resources.settings_battery_restricted
+import dev.justinsmith.bellcrush.settings.resources.settings_battery_unrestricted
+import dev.justinsmith.bellcrush.settings.resources.settings_body
+import dev.justinsmith.bellcrush.settings.resources.settings_clear_log
+import dev.justinsmith.bellcrush.settings.resources.settings_clear_log_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_cues_all_off
+import dev.justinsmith.bellcrush.settings.resources.settings_data
+import dev.justinsmith.bellcrush.settings.resources.settings_effort
+import dev.justinsmith.bellcrush.settings.resources.settings_effort_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_export
+import dev.justinsmith.bellcrush.settings.resources.settings_export_action
+import dev.justinsmith.bellcrush.settings.resources.settings_export_last
+import dev.justinsmith.bellcrush.settings.resources.settings_export_never
+import dev.justinsmith.bellcrush.settings.resources.settings_export_sheet
+import dev.justinsmith.bellcrush.settings.resources.settings_export_sheet_action
+import dev.justinsmith.bellcrush.settings.resources.settings_export_sheet_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_goal
+import dev.justinsmith.bellcrush.settings.resources.settings_goal_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_halfway
+import dev.justinsmith.bellcrush.settings.resources.settings_halfway_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_halfway_needs_cue
+import dev.justinsmith.bellcrush.settings.resources.settings_health_install_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_health_off_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_health_on_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_hr_alerts
+import dev.justinsmith.bellcrush.settings.resources.settings_hr_alerts_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_import
+import dev.justinsmith.bellcrush.settings.resources.settings_import_action
+import dev.justinsmith.bellcrush.settings.resources.settings_import_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_keep_screen_on
+import dev.justinsmith.bellcrush.settings.resources.settings_keep_screen_on_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr_edit
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr_hint_default
+import dev.justinsmith.bellcrush.settings.resources.settings_max_hr_value
+import dev.justinsmith.bellcrush.settings.resources.settings_notifications
+import dev.justinsmith.bellcrush.settings.resources.settings_notifications_action
+import dev.justinsmith.bellcrush.settings.resources.settings_notifications_off
+import dev.justinsmith.bellcrush.settings.resources.settings_plan
+import dev.justinsmith.bellcrush.settings.resources.settings_plan_open
+import dev.justinsmith.bellcrush.settings.resources.settings_reminder
+import dev.justinsmith.bellcrush.settings.resources.settings_reminder_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr_edit
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_resting_hr_unset
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_battery
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_battery_low
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_forget
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_looking
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_pair
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_pair_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_paired_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_recording_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_streams_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_setup
+import dev.justinsmith.bellcrush.settings.resources.settings_setup_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_sound
+import dev.justinsmith.bellcrush.settings.resources.settings_sound_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_theme
+import dev.justinsmith.bellcrush.settings.resources.settings_theme_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_value_off
+import dev.justinsmith.bellcrush.settings.resources.settings_vibrate
+import dev.justinsmith.bellcrush.settings.resources.settings_vibrate_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_voice
+import dev.justinsmith.bellcrush.settings.resources.settings_voice_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_weight
+import dev.justinsmith.bellcrush.settings.resources.settings_weight_edit
+import dev.justinsmith.bellcrush.settings.resources.settings_weight_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_weight_unit
+import dev.justinsmith.bellcrush.settings.resources.settings_weight_unit_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_weight_unset
+import dev.justinsmith.bellcrush.settings.resources.settings_weight_value
+import dev.justinsmith.bellcrush.settings.resources.settings_workout_and_cues
+import dev.justinsmith.bellcrush.settings.resources.theme_dark
+import dev.justinsmith.bellcrush.settings.resources.theme_light
+import dev.justinsmith.bellcrush.settings.resources.theme_system
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.ToggleRow
+import dev.justinsmith.bellcrush.ui.ValueRow
+import dev.justinsmith.bellcrush.ui.editRes
+import dev.justinsmith.bellcrush.ui.enterExpanding
+import dev.justinsmith.bellcrush.ui.exitShrinking
+import dev.justinsmith.bellcrush.ui.hintRes
+import dev.justinsmith.bellcrush.ui.seam
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import dev.justinsmith.interval.ui.labelRes as fieldLabelRes
+import dev.justinsmith.bellcrush.ui.labelRes as fieldLabelRes
 
 /** One group of settings, a tile under its name, keyed for the grid. */
 internal class SettingsGroup(val key: String, val content: @Composable () -> Unit)
@@ -382,7 +382,7 @@ private fun SensorRowContent(sensor: SensorRow, modifier: Modifier = Modifier) {
 /** A sensor paired: its name over how it stands, and Forget at the end. */
 @Composable
 private fun PairedSensorRow(name: String, hint: String, onForget: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         modifier
             .fillMaxWidth()
@@ -392,8 +392,8 @@ private fun PairedSensorRow(name: String, hint: String, onForget: () -> Unit, mo
         horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
     ) {
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
-            Text(name, style = IntervalTheme.type.label, color = palette.text)
-            Text(hint, style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(name, style = BellcrushTheme.type.label, color = palette.text)
+            Text(hint, style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         QuietTextButton(stringResource(Res.string.settings_sensor_forget), onForget, destructive = true)
     }
@@ -462,8 +462,8 @@ private fun WorkoutCard(
         ) {
             Text(
                 stringResource(Res.string.settings_cues_all_off),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
                 modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
             )
         }
@@ -613,8 +613,8 @@ private fun <T> ChoiceRow(
         verticalArrangement = Arrangement.spacedBy(Spacing.space8),
     ) {
         Column(Modifier.semantics(mergeDescendants = true) {}) {
-            Text(title, style = IntervalTheme.type.label, color = IntervalTheme.palette.text)
-            Text(hint, style = IntervalTheme.type.meta, color = IntervalTheme.palette.textDim)
+            Text(title, style = BellcrushTheme.type.label, color = BellcrushTheme.palette.text)
+            Text(hint, style = BellcrushTheme.type.meta, color = BellcrushTheme.palette.textDim)
         }
         SegmentedPicker(
             options,
@@ -729,7 +729,7 @@ private val ThemeMode.labelRes: StringResource
 @PreviewFormFactors
 @Composable
 private fun SensorGroupPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             listOf(
                 SensorRow(SensorStatus.Unpaired),

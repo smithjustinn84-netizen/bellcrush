@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.scene.SceneStrategy
@@ -24,7 +24,7 @@ enum class PageKind {
 /** The metadata marking an entry as [kind], for `entry<X>(metadata = …)`. */
 fun pageKind(kind: PageKind): Map<String, Any> = mapOf(PAGE_KIND to kind)
 
-internal const val PAGE_KIND = "dev.justinsmith.interval.pageKind"
+internal const val PAGE_KIND = "dev.justinsmith.bellcrush.pageKind"
 
 /**
  * The metadata marking a tab's entry as one of group [name]: tabs the bar shows as one destination, each a
@@ -32,7 +32,7 @@ internal const val PAGE_KIND = "dev.justinsmith.interval.pageKind"
  */
 fun tabGroup(name: String): Map<String, Any> = mapOf(TAB_GROUP to name)
 
-internal const val TAB_GROUP = "dev.justinsmith.interval.tabGroup"
+internal const val TAB_GROUP = "dev.justinsmith.bellcrush.tabGroup"
 
 /** Whether this entry is a [PageKind.Tab]: a destination of the navigation bar or rail. */
 internal val NavEntry<*>.isTab: Boolean get() = metadata[PAGE_KIND] == PageKind.Tab

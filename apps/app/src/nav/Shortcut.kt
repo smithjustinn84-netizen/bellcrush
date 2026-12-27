@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.nav
+package dev.justinsmith.bellcrush.nav
 
 /**
  * Where a launcher shortcut opens the app (a long-press on the icon: Android's shortcuts, iOS's quick actions),

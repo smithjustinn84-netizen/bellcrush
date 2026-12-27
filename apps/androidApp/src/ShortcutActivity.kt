@@ -1,4 +1,4 @@
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import android.app.Activity
 import android.content.Intent
@@ -15,7 +15,7 @@ class ShortcutActivity : Activity() {
         val shortcut = intent.getStringExtra(EXTRA_SHORTCUT)
         // The launcher's own intent but for its component, the activity rather than whichever alias wears the icon
         // (a task tells the two apart only by the activity behind them), so a task this starts has the root the
-        // launcher icon and the notifications ([openAppIntent][dev.justinsmith.interval.platform.openAppIntent])
+        // launcher icon and the notifications ([openAppIntent][dev.justinsmith.bellcrush.platform.openAppIntent])
         // bring forward, not a second app.
         startActivity(
             Intent(Intent.ACTION_MAIN)
@@ -32,7 +32,7 @@ class ShortcutActivity : Activity() {
     }
 
     companion object {
-        /** The shortcut's [dev.justinsmith.interval.nav.Shortcut.id], as `res/xml/shortcuts.xml` names it. */
-        const val EXTRA_SHORTCUT = "dev.justinsmith.interval.SHORTCUT"
+        /** The shortcut's [dev.justinsmith.bellcrush.nav.Shortcut.id], as `res/xml/shortcuts.xml` names it. */
+        const val EXTRA_SHORTCUT = "dev.justinsmith.bellcrush.SHORTCUT"
     }
 }

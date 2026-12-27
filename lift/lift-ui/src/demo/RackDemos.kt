@@ -2,13 +2,13 @@
 
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.BodyPose
-import dev.justinsmith.interval.ui.ExerciseKeyframe
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.KettlebellPoses
-import dev.justinsmith.interval.ui.RepBeat
-import dev.justinsmith.interval.ui.RepHold
-import dev.justinsmith.interval.ui.RepPhase
+import dev.justinsmith.bellcrush.ui.BodyPose
+import dev.justinsmith.bellcrush.ui.ExerciseKeyframe
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.KettlebellPoses
+import dev.justinsmith.bellcrush.ui.RepBeat
+import dev.justinsmith.bellcrush.ui.RepHold
+import dev.justinsmith.bellcrush.ui.RepPhase
 
 // Kettlebell rack, press, jerk, front squat, and thruster lifts built natively on core's KettlebellPoses.
 

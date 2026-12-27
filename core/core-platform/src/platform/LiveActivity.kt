@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 /**
  * What a Live Activity shows of a timer running off screen (iOS's Lock Screen and Dynamic Island), worded and

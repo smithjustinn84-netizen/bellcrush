@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,24 +25,24 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.OnField
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.BellLine
-import dev.justinsmith.interval.ui.bell.DropStage
-import dev.justinsmith.interval.ui.bell.FinishLights
-import dev.justinsmith.interval.ui.bell.Moment
-import dev.justinsmith.interval.ui.bell.stageLight
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.workout_cap_rounds
-import dev.justinsmith.interval.workout.resources.workout_done
-import dev.justinsmith.interval.workout.resources.workout_ended
-import dev.justinsmith.interval.workout.resources.workout_stat_time
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.OnField
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.BellLine
+import dev.justinsmith.bellcrush.ui.bell.DropStage
+import dev.justinsmith.bellcrush.ui.bell.FinishLights
+import dev.justinsmith.bellcrush.ui.bell.Moment
+import dev.justinsmith.bellcrush.ui.bell.stageLight
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.workout_cap_rounds
+import dev.justinsmith.bellcrush.workout.resources.workout_done
+import dev.justinsmith.bellcrush.workout.resources.workout_ended
+import dev.justinsmith.bellcrush.workout.resources.workout_stat_time
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -110,7 +110,7 @@ private fun FinishWords(state: WorkoutUiState, field: Field, modifier: Modifier 
             main = {
                 Text(
                     stringResource(if (state.ended) Res.string.workout_ended else Res.string.workout_done),
-                    style = IntervalTheme.type.section,
+                    style = BellcrushTheme.type.section,
                     color = field.ink,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -123,9 +123,9 @@ private fun FinishWords(state: WorkoutUiState, field: Field, modifier: Modifier 
         // How many is what the bell has just said, but for a workout that stopped short of them all.
         when {
             state.caps.isNotEmpty() -> CapSummaryLines(state)
-            state.ended -> Text(roundsText(state), style = IntervalTheme.type.label, color = field.ink)
+            state.ended -> Text(roundsText(state), style = BellcrushTheme.type.label, color = field.ink)
         }
-        JoinedText(shapeText(state), style = IntervalTheme.type.label, color = field.ink)
+        JoinedText(shapeText(state), style = BellcrushTheme.type.label, color = field.ink)
     }
 }
 

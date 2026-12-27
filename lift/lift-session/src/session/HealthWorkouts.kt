@@ -1,10 +1,10 @@
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.platform.HealthMove
-import dev.justinsmith.interval.platform.HealthSegment
-import dev.justinsmith.interval.platform.HealthWorkout
-import dev.justinsmith.interval.platform.HealthWorkoutKind
-import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
+import dev.justinsmith.bellcrush.platform.HealthMove
+import dev.justinsmith.bellcrush.platform.HealthSegment
+import dev.justinsmith.bellcrush.platform.HealthWorkout
+import dev.justinsmith.bellcrush.platform.HealthWorkoutKind
+import dev.justinsmith.bellcrush.timer.MILLIS_PER_SECOND
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.Exercise

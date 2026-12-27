@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
 import dev.justinsmith.lift.data.IntervalWorkout
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.data.SessionEntity

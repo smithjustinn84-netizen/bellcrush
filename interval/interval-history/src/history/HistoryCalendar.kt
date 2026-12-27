@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,31 +22,31 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_day_cd
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_mobility
-import dev.justinsmith.interval.history.resources.history_kind_sport
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.history_sport_logged_cd
-import dev.justinsmith.interval.history.resources.history_sport_passed_cd
-import dev.justinsmith.interval.history.resources.history_sport_planned_cd
-import dev.justinsmith.interval.history.resources.history_state_done_cd
-import dev.justinsmith.interval.history.resources.history_state_missed_cd
-import dev.justinsmith.interval.history.resources.history_state_planned_cd
-import dev.justinsmith.interval.history.resources.history_state_rest_cd
-import dev.justinsmith.interval.plan.sportName
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Opacity
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.bell.BellDay
-import dev.justinsmith.interval.ui.bell.BellDays
-import dev.justinsmith.interval.ui.bell.DayStands
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.weekdayText
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_day_cd
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.history.resources.history_kind_sport
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.history_sport_logged_cd
+import dev.justinsmith.bellcrush.history.resources.history_sport_passed_cd
+import dev.justinsmith.bellcrush.history.resources.history_sport_planned_cd
+import dev.justinsmith.bellcrush.history.resources.history_state_done_cd
+import dev.justinsmith.bellcrush.history.resources.history_state_missed_cd
+import dev.justinsmith.bellcrush.history.resources.history_state_planned_cd
+import dev.justinsmith.bellcrush.history.resources.history_state_rest_cd
+import dev.justinsmith.bellcrush.plan.sportName
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Opacity
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.bell.BellDay
+import dev.justinsmith.bellcrush.ui.bell.BellDays
+import dev.justinsmith.bellcrush.ui.bell.DayStands
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.weekdayText
 import org.jetbrains.compose.resources.stringResource
 
 internal fun kindWord(kind: WorkoutKind) = when (kind) {
@@ -63,7 +63,7 @@ internal fun kindWord(kind: WorkoutKind) = when (kind) {
  */
 @Composable
 internal fun MonthCalendar(cells: List<DayCell>, onDay: (Long) -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val coach = LocalCoach.current
     val days = remember(cells, coach) {
         cells.asBellDays(coach).mapIndexed { i, day ->
@@ -76,7 +76,7 @@ internal fun MonthCalendar(cells: List<DayCell>, onDay: (Long) -> Unit, modifier
             for (weekday in 1..DAYS_PER_WEEK) {
                 Text(
                     weekdayText(weekday, WeekdayForm.Initial),
-                    style = IntervalTheme.type.caption,
+                    style = BellcrushTheme.type.caption,
                     color = palette.textDim,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
@@ -119,7 +119,7 @@ val DayCell.workoutKind: WorkoutKind
 /** A day's number under its bell: dim until there is something on it, struck through where it was missed. */
 @Composable
 private fun DayNumber(cell: DayCell, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val ink = when {
         !cell.inMonth -> palette.textDim.copy(alpha = Opacity.OUTSIDE_MONTH)
         cell.today || cell.state == DayState.Done -> palette.text
@@ -131,7 +131,7 @@ private fun DayNumber(cell: DayCell, modifier: Modifier = Modifier) {
     ) {
         Text(
             cell.dayOfMonth.toString(),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = ink,
             textDecoration = TextDecoration.LineThrough.takeIf { cell.inMonth && cell.state == DayState.Missed },
         )

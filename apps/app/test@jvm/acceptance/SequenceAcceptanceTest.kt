@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.platform.Speech
-import dev.justinsmith.interval.timer.Block
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.platform.Speech
+import dev.justinsmith.bellcrush.timer.Block
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 

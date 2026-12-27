@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
@@ -20,7 +20,7 @@ class MotionTest {
     fun `rolling text settles on its new value, the old one gone`() = runUiTest {
         var text by mutableStateOf("4:40")
         setThemedContent {
-            Column { RollingText(text, rising = true, style = IntervalTheme.type.display, color = Color.Black) }
+            Column { RollingText(text, rising = true, style = BellcrushTheme.type.display, color = Color.Black) }
         }
         onNodeWithText("4:40").assertIsDisplayed()
         text = "5:00"
@@ -34,7 +34,7 @@ class MotionTest {
     @Test
     fun `an empty state shows its title and its text`() = runUiTest {
         setThemedContent {
-            Column { EmptyState(IntervalIcons.History, title = "No workouts yet", text = "They show up here.") }
+            Column { EmptyState(BellcrushIcons.History, title = "No workouts yet", text = "They show up here.") }
         }
         onNodeWithText("No workouts yet").assertIsDisplayed()
         onNodeWithText("They show up here.").assertIsDisplayed()

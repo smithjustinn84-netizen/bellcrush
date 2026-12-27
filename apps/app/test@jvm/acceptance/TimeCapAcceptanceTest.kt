@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasText
-import dev.justinsmith.interval.platform.Speech
+import dev.justinsmith.bellcrush.platform.Speech
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds

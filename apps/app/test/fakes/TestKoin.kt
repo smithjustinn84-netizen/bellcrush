@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.fakes
+package dev.justinsmith.bellcrush.fakes
 
-import dev.justinsmith.interval.di.appModules
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.di.appModules
+import dev.justinsmith.bellcrush.platform.WallClock
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import dev.justinsmith.lift.fakes.RecordingBeeper
 import dev.justinsmith.lift.fakes.fakeLiftPlatformModule

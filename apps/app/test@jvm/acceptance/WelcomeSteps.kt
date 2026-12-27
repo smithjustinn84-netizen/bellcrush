@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasText
 

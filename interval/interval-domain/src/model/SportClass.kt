@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
 import kotlin.math.roundToInt
 
@@ -25,7 +25,7 @@ data class RoundTags(val partner: Partner? = null, val went: RoundWent? = null, 
 }
 
 /**
- * A round of sparring found in a class ([dev.justinsmith.interval.timer.detectRounds]): where it sits in the
+ * A round of sparring found in a class ([dev.justinsmith.bellcrush.timer.detectRounds]): where it sits in the
  * recording, its heart rate, how far that fell in the 30 and 60 seconds after it, null where the next round
  * or the recording's end came first, and what the user tagged it with.
  */

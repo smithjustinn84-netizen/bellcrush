@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -27,7 +27,7 @@ class HeadingsTest {
     @Test
     fun `a dialog's title is a heading`() = runUiTest {
         setThemedContent {
-            IntervalDialog("End workout?", onDismiss = {}, actions = {}) { Text("Nothing is saved.") }
+            BellcrushDialog("End workout?", onDismiss = {}, actions = {}) { Text("Nothing is saved.") }
         }
         onNodeWithText("End workout?").assert(isHeading())
         onNodeWithText("Nothing is saved.").assert(!isHeading())

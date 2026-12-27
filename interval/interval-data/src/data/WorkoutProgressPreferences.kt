@@ -1,18 +1,18 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.model.CourseSpan
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.model.WorkoutProgress
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.WorkoutState
+import dev.justinsmith.bellcrush.model.CourseSpan
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.model.WorkoutProgress
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.WorkoutState
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 

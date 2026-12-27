@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.mobility
+package dev.justinsmith.bellcrush.mobility
 
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -21,15 +21,15 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.builtInFlows
-import dev.justinsmith.interval.timer.ownFlowKey
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.scrollToText
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.ownFlowKey
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.scrollToText
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -12,62 +12,62 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.history.UpNextLater
-import dev.justinsmith.interval.history.preview
-import dev.justinsmith.interval.history.shortDay
-import dev.justinsmith.interval.history.upNextFigure
-import dev.justinsmith.interval.history.upNextMeta
-import dev.justinsmith.interval.history.upNextName
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.sportTitle
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.timer.restDayFlow
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.history_kind_conditioning
-import dev.justinsmith.interval.today.resources.history_kind_mobility
-import dev.justinsmith.interval.today.resources.history_kind_sparring
-import dev.justinsmith.interval.today.resources.history_kind_strength
-import dev.justinsmith.interval.today.resources.history_lift_any
-import dev.justinsmith.interval.today.resources.history_lift_session
-import dev.justinsmith.interval.today.resources.history_start
-import dev.justinsmith.interval.today.resources.history_up_next
-import dev.justinsmith.interval.today.resources.home_do_it_now
-import dev.justinsmith.interval.today.resources.home_do_it_today
-import dev.justinsmith.interval.today.resources.home_done_cd
-import dev.justinsmith.interval.today.resources.home_minutes
-import dev.justinsmith.interval.today.resources.home_rest_move
-import dev.justinsmith.interval.today.resources.home_resume_session
-import dev.justinsmith.interval.today.resources.home_spare
-import dev.justinsmith.interval.today.resources.home_sparring
-import dev.justinsmith.interval.today.resources.home_sparring_caption
-import dev.justinsmith.interval.today.resources.home_sparring_set
-import dev.justinsmith.interval.today.resources.preview_open_cd
-import dev.justinsmith.interval.today.resources.sport_counts
-import dev.justinsmith.interval.today.resources.sport_log_it
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PoseSwatch
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.SwatchTile
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.WorkoutSwatch
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.StageStill
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.minutesTrained
-import dev.justinsmith.interval.ui.poseRep
-import dev.justinsmith.interval.ui.rep
-import dev.justinsmith.interval.ui.swatchDetail
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.history.UpNextLater
+import dev.justinsmith.bellcrush.history.preview
+import dev.justinsmith.bellcrush.history.shortDay
+import dev.justinsmith.bellcrush.history.upNextFigure
+import dev.justinsmith.bellcrush.history.upNextMeta
+import dev.justinsmith.bellcrush.history.upNextName
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.sportTitle
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.timer.restDayFlow
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.today.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.today.resources.history_kind_sparring
+import dev.justinsmith.bellcrush.today.resources.history_kind_strength
+import dev.justinsmith.bellcrush.today.resources.history_lift_any
+import dev.justinsmith.bellcrush.today.resources.history_lift_session
+import dev.justinsmith.bellcrush.today.resources.history_start
+import dev.justinsmith.bellcrush.today.resources.history_up_next
+import dev.justinsmith.bellcrush.today.resources.home_do_it_now
+import dev.justinsmith.bellcrush.today.resources.home_do_it_today
+import dev.justinsmith.bellcrush.today.resources.home_done_cd
+import dev.justinsmith.bellcrush.today.resources.home_minutes
+import dev.justinsmith.bellcrush.today.resources.home_rest_move
+import dev.justinsmith.bellcrush.today.resources.home_resume_session
+import dev.justinsmith.bellcrush.today.resources.home_spare
+import dev.justinsmith.bellcrush.today.resources.home_sparring
+import dev.justinsmith.bellcrush.today.resources.home_sparring_caption
+import dev.justinsmith.bellcrush.today.resources.home_sparring_set
+import dev.justinsmith.bellcrush.today.resources.preview_open_cd
+import dev.justinsmith.bellcrush.today.resources.sport_counts
+import dev.justinsmith.bellcrush.today.resources.sport_log_it
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.PoseSwatch
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.SwatchTile
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.WorkoutSwatch
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.StageStill
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.minutesTrained
+import dev.justinsmith.bellcrush.ui.poseRep
+import dev.justinsmith.bellcrush.ui.rep
+import dev.justinsmith.bellcrush.ui.swatchDetail
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.ui.blockLine
@@ -259,8 +259,8 @@ internal fun DoneTile(step: DoneStep, modifier: Modifier = Modifier) {
         minutes?.let {
             Text(
                 stringResource(Res.string.home_minutes, it),
-                style = IntervalTheme.type.value,
-                color = IntervalTheme.palette.text,
+                style = BellcrushTheme.type.value,
+                color = BellcrushTheme.palette.text,
             )
         }
     }
@@ -323,6 +323,6 @@ private fun BoxScope.StepSwatch(item: UpNextItem, load: Load?) {
         is UpNextItem.Flow -> PoseSwatch(item.flow.poseRep)
 
         is UpNextItem.SportDay ->
-            Icon(IntervalIcons.Sport, null, tint = Fields.sport.ink, modifier = Modifier.align(Alignment.Center))
+            Icon(BellcrushIcons.Sport, null, tint = Fields.sport.ink, modifier = Modifier.align(Alignment.Center))
     }
 }

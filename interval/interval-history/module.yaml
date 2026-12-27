@@ -26,4 +26,4 @@ test-dependencies:
 settings:
   compose:
     resources:
-      packageName: dev.justinsmith.interval.history.resources
+      packageName: dev.justinsmith.bellcrush.history.resources

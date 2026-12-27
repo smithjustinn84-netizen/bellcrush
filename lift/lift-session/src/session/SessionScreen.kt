@@ -27,28 +27,28 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.platform.AskToShowNotifications
-import dev.justinsmith.interval.platform.KeepScreenOn
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.ui.Celebration
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.HeartBeatBadge
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.Notices
-import dev.justinsmith.interval.ui.OnField
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Radius
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitleBar
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.platform.AskToShowNotifications
+import dev.justinsmith.bellcrush.platform.KeepScreenOn
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Celebration
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.HeartBeatBadge
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.Notices
+import dev.justinsmith.bellcrush.ui.OnField
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Radius
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitleBar
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BlockKind
 import dev.justinsmith.lift.domain.BuiltInExercise
@@ -286,7 +286,7 @@ private fun SessionBar(
     val title = stringResource(Res.string.session_title)
     val leave = @Composable {
         IconAction(
-            IntervalIcons.Close,
+            BellcrushIcons.Close,
             stringResource(Res.string.session_leave_cd),
             onLeave,
             tint = field.ink,
@@ -306,7 +306,7 @@ private fun SessionBar(
             }
         }
         IconAction(
-            IntervalIcons.Add,
+            BellcrushIcons.Add,
             stringResource(Res.string.session_add_cd),
             onAdd,
             tint = field.ink,
@@ -490,7 +490,7 @@ private fun SessionScreenPreview() {
         draftLastTime = previewSets.last(),
     )
     val clocks = SessionClocks(elapsed = "14:32", sinceLast = "0:38", rest = RestState(90, 52, 0.42f))
-    IntervalTheme {
+    BellcrushTheme {
         SessionScreen(state, { clocks }, SessionActions())
     }
 }
@@ -513,7 +513,7 @@ private fun SessionScreenHeartPreview() {
         liveHeartRate = LiveHeartRateState.Reading(bpm = 138),
         liveSamples = listOf(88, 96, 121, 148, 156, 139, 118, 104, 126, 151, 159, 142, 121, 108, 129, 154, 161, 138),
     )
-    IntervalTheme {
+    BellcrushTheme {
         SessionScreen(state, { clocks }, SessionActions())
     }
 }
@@ -559,7 +559,7 @@ private fun SessionScreenSupersetPreview() {
         programDay = day,
         plan = day.planRows(emptyList()),
     )
-    IntervalTheme {
+    BellcrushTheme {
         SessionScreen(state, { SessionClocks(elapsed = "0:12") }, SessionActions())
     }
 }
@@ -578,7 +578,7 @@ private fun SessionScreenEmomPreview() {
         programDay = day,
         plan = day.planRows(emptyList()),
     )
-    IntervalTheme {
+    BellcrushTheme {
         SessionScreen(state, { SessionClocks(elapsed = "11:02") }, SessionActions())
     }
 }
@@ -594,7 +594,7 @@ private fun LogSetSheetPreview() {
         draft = SetDraft(exercise = BuiltInExercise.GobletSquat, bellKg = 16.0),
         free = true,
     )
-    IntervalTheme {
+    BellcrushTheme {
         // A page for it to open over.
         Spacer(Modifier.fillMaxSize())
         LogSetSheet(state, { SessionClocks(elapsed = "14:32") }, SessionActions(), onDismiss = {})

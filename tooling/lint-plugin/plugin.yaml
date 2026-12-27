@@ -1,11 +1,11 @@
 tasks:
   lint:
-    action: !dev.justinsmith.interval.lint.lint
+    action: !dev.justinsmith.bellcrush.lint.lint
       moduleRoot: ${module.rootDir}
       editorConfig: ${project.rootDir}/.editorconfig
       warningsOnly: ${pluginSettings.warningsOnly}
   format:
-    action: !dev.justinsmith.interval.lint.format
+    action: !dev.justinsmith.bellcrush.lint.format
       moduleRoot: ${module.rootDir}
       editorConfig: ${project.rootDir}/.editorconfig
 

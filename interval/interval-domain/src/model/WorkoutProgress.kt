@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.WorkoutState
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.WorkoutState
 
 /**
  * A workout under way, or just over, as it last stood: kept so that a process the system kills mid-workout
@@ -18,7 +18,7 @@ data class WorkoutProgress(
     val id: Long,
     val state: WorkoutState,
     val running: Boolean,
-    /** Ended before its last round, as [dev.justinsmith.interval.workout.WorkoutUiState.ended]. */
+    /** Ended before its last round, as [dev.justinsmith.bellcrush.workout.WorkoutUiState.ended]. */
     val ended: Boolean,
     /** Time the timer has run, pauses excluded, in milliseconds. */
     val activeMillis: Long,

@@ -5,11 +5,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellPortrait
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellPortrait
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.StageLight
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.domain.leadLoad

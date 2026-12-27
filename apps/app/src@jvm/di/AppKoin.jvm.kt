@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
-import dev.justinsmith.interval.platform.corePlatformModule
-import dev.justinsmith.interval.platform.platformModule
+import dev.justinsmith.bellcrush.platform.corePlatformModule
+import dev.justinsmith.bellcrush.platform.platformModule
 import dev.justinsmith.lift.platform.liftPlatformModule
 import org.koin.core.KoinApplication
 

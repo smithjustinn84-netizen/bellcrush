@@ -1,21 +1,21 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.sensor
+package dev.justinsmith.bellcrush.sensor
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.fakes.RecordingClassSensor
-import dev.justinsmith.interval.fakes.SENSOR_NAME
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.fakes.noonOf
-import dev.justinsmith.interval.fakes.sparringRecording
-import dev.justinsmith.interval.model.ClassRecording
-import dev.justinsmith.interval.model.ClassSample
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.platform.SensorFailure
-import dev.justinsmith.interval.platform.SensorStatus
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.RecordingClassSensor
+import dev.justinsmith.bellcrush.fakes.SENSOR_NAME
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.fakes.noonOf
+import dev.justinsmith.bellcrush.fakes.sparringRecording
+import dev.justinsmith.bellcrush.model.ClassRecording
+import dev.justinsmith.bellcrush.model.ClassSample
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.platform.SensorFailure
+import dev.justinsmith.bellcrush.platform.SensorStatus
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first

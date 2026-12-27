@@ -1,42 +1,42 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_add_cd
-import dev.justinsmith.interval.history.resources.history_log_workout
-import dev.justinsmith.interval.history.resources.history_plan_workout
-import dev.justinsmith.interval.plan.AddToPlanSheet
-import dev.justinsmith.interval.plan.LiftChoices
-import dev.justinsmith.interval.plan.PlanRepeat
-import dev.justinsmith.interval.plan.dayChoices
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalMenu
-import dev.justinsmith.interval.ui.IntervalMenuItem
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_add_cd
+import dev.justinsmith.bellcrush.history.resources.history_log_workout
+import dev.justinsmith.bellcrush.history.resources.history_plan_workout
+import dev.justinsmith.bellcrush.plan.AddToPlanSheet
+import dev.justinsmith.bellcrush.plan.LiftChoices
+import dev.justinsmith.bellcrush.plan.PlanRepeat
+import dev.justinsmith.bellcrush.plan.dayChoices
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushMenu
+import dev.justinsmith.bellcrush.ui.BellcrushMenuItem
+import dev.justinsmith.bellcrush.ui.IconAction
 import org.jetbrains.compose.resources.stringResource
 
 /** The title bar's +: a menu of its two ways to add, a workout done to log or one to come to plan. */
 @Composable
 internal fun AddAction(onLog: () -> Unit, onPlan: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    IntervalMenu(
+    BellcrushMenu(
         expanded = open,
         onExpandedChange = { open = it },
         items = {
-            IntervalMenuItem(
+            BellcrushMenuItem(
                 stringResource(Res.string.history_log_workout),
                 onClick = {
                     open = false
                     onLog()
                 },
             )
-            IntervalMenuItem(
+            BellcrushMenuItem(
                 stringResource(Res.string.history_plan_workout),
                 onClick = {
                     open = false
@@ -45,7 +45,7 @@ internal fun AddAction(onLog: () -> Unit, onPlan: () -> Unit) {
             )
         },
     ) {
-        IconAction(IntervalIcons.Add, stringResource(Res.string.history_add_cd), { open = true })
+        IconAction(BellcrushIcons.Add, stringResource(Res.string.history_add_cd), { open = true })
     }
 }
 

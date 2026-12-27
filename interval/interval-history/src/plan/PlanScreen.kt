@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalLayoutApi::class)
 
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,79 +31,79 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.history.ChipButton
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.dayHeading
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.history_streak
-import dev.justinsmith.interval.history.resources.history_week_conditioning
-import dev.justinsmith.interval.history.resources.history_week_sports
-import dev.justinsmith.interval.history.resources.history_week_strength
-import dev.justinsmith.interval.history.resources.notice_plan_removed
-import dev.justinsmith.interval.history.resources.notice_plan_removed_on
-import dev.justinsmith.interval.history.resources.notice_undo
-import dev.justinsmith.interval.history.resources.plan_add_on_date
-import dev.justinsmith.interval.history.resources.plan_add_weekday_cd
-import dev.justinsmith.interval.history.resources.plan_describe_cd
-import dev.justinsmith.interval.history.resources.plan_every_week
-import dev.justinsmith.interval.history.resources.plan_goal
-import dev.justinsmith.interval.history.resources.plan_goal_less_cd
-import dev.justinsmith.interval.history.resources.plan_goal_more_cd
-import dev.justinsmith.interval.history.resources.plan_goal_off
-import dev.justinsmith.interval.history.resources.plan_goal_text
-import dev.justinsmith.interval.history.resources.plan_one_offs
-import dev.justinsmith.interval.history.resources.plan_one_offs_empty
-import dev.justinsmith.interval.history.resources.plan_reminder
-import dev.justinsmith.interval.history.resources.plan_reminder_off
-import dev.justinsmith.interval.history.resources.plan_reminder_on
-import dev.justinsmith.interval.history.resources.plan_remove_cd
-import dev.justinsmith.interval.history.resources.plan_remove_on_cd
-import dev.justinsmith.interval.history.resources.plan_rest
-import dev.justinsmith.interval.history.resources.plan_routine
-import dev.justinsmith.interval.history.resources.plan_title
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.platform.AskToShowNotifications
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RepeatButton
-import dev.justinsmith.interval.ui.RollingText
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.SwatchTile
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.bell.BellRack
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.RackBell
-import dev.justinsmith.interval.ui.bell.RackPlace
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.longestWordWidth
-import dev.justinsmith.interval.ui.rememberRising
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.ui.weekdayText
+import dev.justinsmith.bellcrush.history.ChipButton
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.dayHeading
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.history_streak
+import dev.justinsmith.bellcrush.history.resources.history_week_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_week_sports
+import dev.justinsmith.bellcrush.history.resources.history_week_strength
+import dev.justinsmith.bellcrush.history.resources.notice_plan_removed
+import dev.justinsmith.bellcrush.history.resources.notice_plan_removed_on
+import dev.justinsmith.bellcrush.history.resources.notice_undo
+import dev.justinsmith.bellcrush.history.resources.plan_add_on_date
+import dev.justinsmith.bellcrush.history.resources.plan_add_weekday_cd
+import dev.justinsmith.bellcrush.history.resources.plan_describe_cd
+import dev.justinsmith.bellcrush.history.resources.plan_every_week
+import dev.justinsmith.bellcrush.history.resources.plan_goal
+import dev.justinsmith.bellcrush.history.resources.plan_goal_less_cd
+import dev.justinsmith.bellcrush.history.resources.plan_goal_more_cd
+import dev.justinsmith.bellcrush.history.resources.plan_goal_off
+import dev.justinsmith.bellcrush.history.resources.plan_goal_text
+import dev.justinsmith.bellcrush.history.resources.plan_one_offs
+import dev.justinsmith.bellcrush.history.resources.plan_one_offs_empty
+import dev.justinsmith.bellcrush.history.resources.plan_reminder
+import dev.justinsmith.bellcrush.history.resources.plan_reminder_off
+import dev.justinsmith.bellcrush.history.resources.plan_reminder_on
+import dev.justinsmith.bellcrush.history.resources.plan_remove_cd
+import dev.justinsmith.bellcrush.history.resources.plan_remove_on_cd
+import dev.justinsmith.bellcrush.history.resources.plan_rest
+import dev.justinsmith.bellcrush.history.resources.plan_routine
+import dev.justinsmith.bellcrush.history.resources.plan_title
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.platform.AskToShowNotifications
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RepeatButton
+import dev.justinsmith.bellcrush.ui.RollingText
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.SwatchTile
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.bell.BellRack
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.RackBell
+import dev.justinsmith.bellcrush.ui.bell.RackPlace
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.longestWordWidth
+import dev.justinsmith.bellcrush.ui.rememberRising
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.ui.weekdayText
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.domain.ProgramId
@@ -173,7 +173,7 @@ fun PlanScreen(
         modifier,
         navigation = { BackAction(onBack) },
         actions = {
-            IconAction(IntervalIcons.Describe, stringResource(Res.string.plan_describe_cd), { describing = true })
+            IconAction(BellcrushIcons.Describe, stringResource(Res.string.plan_describe_cd), { describing = true })
         },
     ) {
         // Nothing until the first state is built, rather than an empty plan for a moment.
@@ -193,7 +193,7 @@ fun PlanScreen(
             val dayWidth = weekdayColumn()
             TitledTile(stringResource(Res.string.plan_routine), Modifier.seam(), note = routineCaption(state)) {
                 Column(
-                    Modifier.background(IntervalTheme.palette.background),
+                    Modifier.background(BellcrushTheme.palette.background),
                     verticalArrangement = Arrangement.spacedBy(Sizes.seam),
                 ) {
                     state.routine.forEach { day ->
@@ -248,8 +248,8 @@ private fun OneOffsSection(
         if (oneOffs.isEmpty()) {
             Text(
                 stringResource(Res.string.plan_one_offs_empty),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
                 modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
             )
         }
@@ -291,7 +291,7 @@ private fun GoalCard(state: PlanUiState, onStepGoal: (Int) -> Unit, modifier: Mo
     ) {
         Text(
             stringResource(Res.string.plan_goal),
-            style = IntervalTheme.type.title,
+            style = BellcrushTheme.type.title,
             color = field.ink,
             modifier = Modifier.semantics { heading() },
         )
@@ -318,7 +318,7 @@ private fun GoalCard(state: PlanUiState, onStepGoal: (Int) -> Unit, modifier: Mo
         Text(
             streak?.let { stringResource(Res.string.common_joined, stringResource(Res.string.plan_goal_text), it) }
                 ?: stringResource(Res.string.plan_goal_text),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = field.dim,
         )
     }
@@ -342,7 +342,7 @@ private fun GoalStepper(goal: Int?, field: Field, onStepGoal: (Int) -> Unit) {
             RollingText(
                 goal?.toString() ?: stringResource(Res.string.plan_goal_off),
                 rising = rememberRising(goal ?: 0),
-                style = IntervalTheme.type.stat,
+                style = BellcrushTheme.type.stat,
                 color = if (goal == null) field.dim else field.ink,
             )
         }
@@ -360,7 +360,7 @@ private fun GoalStepper(goal: Int?, field: Field, onStepGoal: (Int) -> Unit) {
 @Composable
 private fun weekdayColumn(): Dp {
     val widest = (1..DAYS_PER_WEEK).maxOf {
-        longestWordWidth(weekdayText(it, WeekdayForm.Short), IntervalTheme.type.section)
+        longestWordWidth(weekdayText(it, WeekdayForm.Short), BellcrushTheme.type.section)
     }
     return maxOf(Sizes.pillHeight, with(LocalDensity.current) { widest.toDp() })
 }
@@ -368,7 +368,7 @@ private fun weekdayColumn(): Dp {
 /** A weekday: its short name, a block per workout planned on it every week, and +; a day with none rests. */
 @Composable
 private fun RoutineRow(day: RoutineDay, dayWidth: Dp, onAdd: () -> Unit, onRemove: (Long, String) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val dayName = weekdayText(day.weekday)
     Row(
         Modifier.fillMaxWidth().heightIn(
@@ -379,7 +379,7 @@ private fun RoutineRow(day: RoutineDay, dayWidth: Dp, onAdd: () -> Unit, onRemov
     ) {
         Text(
             weekdayText(day.weekday, WeekdayForm.Short),
-            style = IntervalTheme.type.section,
+            style = BellcrushTheme.type.section,
             color = if (day.plans.isEmpty()) palette.textDim else palette.text,
             modifier = Modifier.width(dayWidth).semantics { contentDescription = dayName },
         )
@@ -387,7 +387,7 @@ private fun RoutineRow(day: RoutineDay, dayWidth: Dp, onAdd: () -> Unit, onRemov
             if (day.plans.isEmpty()) {
                 Text(
                     stringResource(Res.string.plan_rest),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                     modifier = Modifier.padding(start = Spacing.space12),
                 )
@@ -400,7 +400,7 @@ private fun RoutineRow(day: RoutineDay, dayWidth: Dp, onAdd: () -> Unit, onRemov
                 }
             }
         }
-        IconAction(IntervalIcons.Add, stringResource(Res.string.plan_add_weekday_cd, dayName), onAdd)
+        IconAction(BellcrushIcons.Add, stringResource(Res.string.plan_add_weekday_cd, dayName), onAdd)
     }
 }
 
@@ -435,7 +435,7 @@ private fun OneOffRow(oneOff: OneOff, onRemove: (Long, String) -> Unit) {
         },
     ) {
         IconAction(
-            IntervalIcons.Close,
+            BellcrushIcons.Close,
             stringResource(Res.string.plan_remove_cd, name, dayHeading(oneOff.day)),
             { onRemove(plan.planId, removed) },
             haptic = HapticFeedbackType.SegmentTick,
@@ -482,7 +482,7 @@ private fun PlanScreenPreview() {
         routineIntervals = 1,
         routineSports = 2,
     )
-    IntervalTheme {
+    BellcrushTheme {
         PlanScreen(
             state = state,
             onBack = {},

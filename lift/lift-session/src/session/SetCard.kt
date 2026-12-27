@@ -17,13 +17,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Exercise
@@ -140,11 +140,11 @@ private fun Fault(exercise: Exercise, modifier: Modifier = Modifier) {
     val words = worst ?: firstCue(exercise) ?: return
     val title = if (worst != null) Res.string.next_watch_for else Res.string.next_start_with
     Column(modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
-        Text(stringResource(title), style = IntervalTheme.type.caption, color = IntervalTheme.palette.textDim)
+        Text(stringResource(title), style = BellcrushTheme.type.caption, color = BellcrushTheme.palette.textDim)
         Text(
             words,
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.text,
             maxLines = CUE_LINES,
             overflow = TextOverflow.Ellipsis,
         )

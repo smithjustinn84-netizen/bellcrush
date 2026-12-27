@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.export
+package dev.justinsmith.bellcrush.export
 
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.LoggedSport
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.LoggedSport
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BandColour
 import dev.justinsmith.lift.domain.BuiltInExercise
@@ -119,6 +119,6 @@ class SpreadsheetTest {
 
     @Test
     fun `the file is named for its day`() {
-        assertEquals("interval-log-1970-01-11.csv", sheetFileName(10))
+        assertEquals("bellcrush-log-1970-01-11.csv", sheetFileName(10))
     }
 }

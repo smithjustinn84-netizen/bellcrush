@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -13,7 +13,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.timer.MINUTES_PER_HOUR
+import dev.justinsmith.bellcrush.timer.MINUTES_PER_HOUR
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -104,7 +104,7 @@ internal class PlanAlarms(
     companion object {
         // The action, the extra and the record's name and key are what earlier builds used, so the alarms they
         // set reach the receiver still, and the first replace after an update finds and cancels them.
-        internal const val ACTION_SHOW = "dev.justinsmith.interval.SHOW_REMINDER"
+        internal const val ACTION_SHOW = "dev.justinsmith.bellcrush.SHOW_REMINDER"
         internal const val EXTRA_DAY = "day"
     }
 }

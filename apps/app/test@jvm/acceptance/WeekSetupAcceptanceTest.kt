@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.tabataPreset
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.nav.Shortcut
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.timer.hiitIntervals
-import dev.justinsmith.interval.timer.snatchIntervals
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.tabataPreset
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.nav.Shortcut
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.hiitIntervals
+import dev.justinsmith.bellcrush.timer.snatchIntervals
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.domain.ProgramId

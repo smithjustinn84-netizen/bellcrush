@@ -19,8 +19,8 @@ naming:
     # The default only knows Gradle's test dirs; Amper also has test@<platform>/. Backticked test names.
     excludes: ['**/test/**', '**/test@*/**']
   InvalidPackageDeclaration:
-    # Amper's src/ is the package root, with no dev/justinsmith/interval/ directories above it.
-    rootPackage: 'dev.justinsmith.interval'
+    # Amper's src/ is the package root, with no dev/justinsmith/bellcrush/ directories above it.
+    rootPackage: 'dev.justinsmith.bellcrush'
     # The plugins keep their own package (…interval.lint, …interval.detekt) directly in src/, as do
     # Lift's modules (rooted at dev.justinsmith.lift, in every `lift-*`). Paths are relative to a module's group folder.
     excludes: ['**/lint-plugin/**', '**/detekt-plugin/**', '**/lift-*/**']
@@ -95,7 +95,7 @@ Compose:
     active: true
   CompositionLocalAllowlist:
     active: true
-    # The theme's own locals, read through IntervalTheme like MaterialTheme's; LocalFileOpener, a test's
+    # The theme's own locals, read through BellcrushTheme like MaterialTheme's; LocalFileOpener, a test's
     # stand-in for the system's file picker, null in the app; LocalRestingHeartRate and LocalWeightUnit, settings
     # every heart-rate zone and weight drawn goes by, as each goes by the theme; and LocalSensorPulse, the paired
     # sensor every tab's gear draws beside it, which no tab could be handed without each side knowing of a sensor;
@@ -104,7 +104,7 @@ Compose:
     # day, which moves on what it says; and LocalWordsBeside, whether a stage has words at its end, for the light on
     # its wall; LocalTakenInsets, what a tab's scene keeps clear of itself; and LocalSolidBells, off in a test that
     # counts what is drawn and not how.
-    allowedCompositionLocals: ['LocalIntervalPalette', 'LocalWorkoutColors', 'LocalIntervalType', 'LocalNotices', 'LocalIdle', 'LocalFileOpener', 'LocalRestingHeartRate', 'LocalWeightUnit', 'LocalSensorPulse', 'LocalStatusBarInk', 'LocalRowInset', 'LocalCoach', 'LocalCoachDay', 'LocalWordsBeside', 'LocalTakenInsets', 'LocalSolidBells']
+    allowedCompositionLocals: ['LocalBellcrushPalette', 'LocalWorkoutColors', 'LocalBellcrushType', 'LocalNotices', 'LocalIdle', 'LocalFileOpener', 'LocalRestingHeartRate', 'LocalWeightUnit', 'LocalSensorPulse', 'LocalStatusBarInk', 'LocalRowInset', 'LocalCoach', 'LocalCoachDay', 'LocalWordsBeside', 'LocalTakenInsets', 'LocalSolidBells']
   CompositionLocalNaming:
     active: true
   ConditionHoist:
@@ -137,7 +137,7 @@ Compose:
   ModifierMissing:
     active: true
     # These open their own window over the app, so they put nothing in the caller's layout.
-    contentEmittersDenylist: ['UnstyledDialog', 'UnstyledModalBottomSheet', 'IntervalDialog', 'ConfirmDialog', 'IntervalSheet', 'ValueSheet', 'PresetSheet', 'PresetEditor']
+    contentEmittersDenylist: ['UnstyledDialog', 'UnstyledModalBottomSheet', 'BellcrushDialog', 'ConfirmDialog', 'BellcrushSheet', 'ValueSheet', 'PresetSheet', 'PresetEditor']
   ModifierNaming:
     active: true
   ModifierNotUsedAtRoot:

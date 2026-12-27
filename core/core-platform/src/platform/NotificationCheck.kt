@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 /**
  * Reads whether the system lets the app show notifications and opens the system's page where that is changed. The

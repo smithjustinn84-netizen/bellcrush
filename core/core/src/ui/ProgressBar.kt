@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.Spring
@@ -21,7 +21,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import dev.justinsmith.interval.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
 
 /**
  * A bar filled to [share] (0 to 1) in [color] over a quiet track, growing to each new share. With [growIn] it starts
@@ -39,7 +39,7 @@ fun ProgressBar(share: Float, color: Color, modifier: Modifier = Modifier, growI
         modifier
             .fillMaxWidth()
             .height(Sizes.progressBar)
-            .background(IntervalTheme.palette.surfaceVariant)
+            .background(BellcrushTheme.palette.surfaceVariant)
             .drawBehind {
                 // A spring may carry it a hair past its share: never past the track.
                 drawRect(color, size = size.copy(width = size.width * shown.coerceIn(0f, 1f)))
@@ -65,7 +65,7 @@ fun LapBar(
     color: Color,
     modifier: Modifier = Modifier,
     current: Boolean = true,
-    upcoming: Color = IntervalTheme.palette.surfaceVariant,
+    upcoming: Color = BellcrushTheme.palette.surfaceVariant,
 ) {
     if (count > MAX_LAPS || count <= 0) {
         ProgressBar(if (count <= 0) 0f else done.toFloat() / count, color, modifier)

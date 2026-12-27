@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * Where the week stands once a workout is in: how many days it has been trained on ([count]), however many

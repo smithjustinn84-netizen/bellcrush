@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
-import dev.justinsmith.interval.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
 
 /**
  * A field: one flat colour, [fill], and what can be said on it. A field fills a poster, the running timer

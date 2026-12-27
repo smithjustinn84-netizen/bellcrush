@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.mobility
+package dev.justinsmith.bellcrush.mobility
 
 import androidx.lifecycle.SavedStateHandle
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.timer.Clash
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.builtInFlows
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.timer.Clash
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.builtInFlows
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
-import dev.justinsmith.interval.fakes.TODAY
+import dev.justinsmith.bellcrush.fakes.TODAY
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramId

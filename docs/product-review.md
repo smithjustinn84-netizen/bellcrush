@@ -1,6 +1,6 @@
 # Product & project review — 2026-11-22
 
-A product, UX, and project-management review of Interval (35 modules, ~86k lines of Kotlin and Swift, as of commit `0f3cd076`) focused on what to fix before releasing, what dead weight to cut, where daily user friction lives, and what takes the app from a strong `0.6.0` craftsman build to a flagship `1.0.0` release.
+A product, UX, and project-management review of Bellcrush, then called Interval (35 modules, ~86k lines of Kotlin and Swift, as of commit `0f3cd076`) focused on what to fix before releasing, what dead weight to cut, where daily user friction lives, and what takes the app from a strong `0.6.0` craftsman build to a flagship `1.0.0` release.
 
 Each item carries a stable id (**B1**, **C1**, **P1**, **F1**, …) so future sprint plans and [backlog.md](backlog.md) can cite it directly. File paths and counts reflect commit `0f3cd076`.
 

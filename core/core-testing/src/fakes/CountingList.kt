@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.fakes
+package dev.justinsmith.bellcrush.fakes
 
 /**
  * [items], counting what is read of them: whether work over a list has run yet, where what it makes can't be seen.

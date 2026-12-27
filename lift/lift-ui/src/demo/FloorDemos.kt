@@ -5,7 +5,7 @@ package dev.justinsmith.lift.ui.demo
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.ExerciseRep
 
 // The floor drills: Mark Wildman's foundations of the core, what a grappler drills before rolling, and the two hip
 // openers after it. Most rest on the mat by the hips, as the mat lifts do (lying on the back the head is to the

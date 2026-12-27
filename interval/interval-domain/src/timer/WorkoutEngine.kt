@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * The parts of a workout in the order they run: get ready, a warm-up, the rounds of work and rest, the rest

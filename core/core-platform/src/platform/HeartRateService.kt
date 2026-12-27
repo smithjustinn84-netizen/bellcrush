@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 /**
  * Bluetooth's standard Heart Rate service, which every chest strap and armband that streams the heart rate speaks

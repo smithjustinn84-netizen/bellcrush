@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import kotlinx.serialization.json.Json
 

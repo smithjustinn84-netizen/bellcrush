@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.platform.AppIcon
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.platform.AppIcon
 import kotlin.test.Test
 
 /** `journeys/settings.xml`: change a cue and the theme, see both kept, then put the theme back. */

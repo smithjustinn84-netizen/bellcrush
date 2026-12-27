@@ -1,8 +1,8 @@
 package dev.justinsmith.lift.ui
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.bellWeight
 import dev.justinsmith.lift.domain.displayWeight

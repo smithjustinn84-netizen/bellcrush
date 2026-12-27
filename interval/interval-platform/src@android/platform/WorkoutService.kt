@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -13,29 +13,29 @@ import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.drawable.IconCompat
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.platform.resources.Res
-import dev.justinsmith.interval.platform.resources.common_joined
-import dev.justinsmith.interval.platform.resources.notification_channel_workout
-import dev.justinsmith.interval.platform.resources.notification_channel_workout_description
-import dev.justinsmith.interval.platform.resources.notification_round
-import dev.justinsmith.interval.platform.resources.notification_set_round
-import dev.justinsmith.interval.platform.resources.notification_workout_block_text
-import dev.justinsmith.interval.platform.resources.notification_workout_set_text
-import dev.justinsmith.interval.platform.resources.notification_workout_text
-import dev.justinsmith.interval.platform.resources.phase_block_rest
-import dev.justinsmith.interval.platform.resources.phase_cool_down
-import dev.justinsmith.interval.platform.resources.phase_done
-import dev.justinsmith.interval.platform.resources.phase_get_ready
-import dev.justinsmith.interval.platform.resources.phase_rest
-import dev.justinsmith.interval.platform.resources.phase_roll
-import dev.justinsmith.interval.platform.resources.phase_set_rest
-import dev.justinsmith.interval.platform.resources.phase_warm_up
-import dev.justinsmith.interval.platform.resources.phase_work
-import dev.justinsmith.interval.platform.resources.workout_end
-import dev.justinsmith.interval.platform.resources.workout_pause
-import dev.justinsmith.interval.platform.resources.workout_paused
-import dev.justinsmith.interval.platform.resources.workout_resume
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.platform.resources.Res
+import dev.justinsmith.bellcrush.platform.resources.common_joined
+import dev.justinsmith.bellcrush.platform.resources.notification_channel_workout
+import dev.justinsmith.bellcrush.platform.resources.notification_channel_workout_description
+import dev.justinsmith.bellcrush.platform.resources.notification_round
+import dev.justinsmith.bellcrush.platform.resources.notification_set_round
+import dev.justinsmith.bellcrush.platform.resources.notification_workout_block_text
+import dev.justinsmith.bellcrush.platform.resources.notification_workout_set_text
+import dev.justinsmith.bellcrush.platform.resources.notification_workout_text
+import dev.justinsmith.bellcrush.platform.resources.phase_block_rest
+import dev.justinsmith.bellcrush.platform.resources.phase_cool_down
+import dev.justinsmith.bellcrush.platform.resources.phase_done
+import dev.justinsmith.bellcrush.platform.resources.phase_get_ready
+import dev.justinsmith.bellcrush.platform.resources.phase_rest
+import dev.justinsmith.bellcrush.platform.resources.phase_roll
+import dev.justinsmith.bellcrush.platform.resources.phase_set_rest
+import dev.justinsmith.bellcrush.platform.resources.phase_warm_up
+import dev.justinsmith.bellcrush.platform.resources.phase_work
+import dev.justinsmith.bellcrush.platform.resources.workout_end
+import dev.justinsmith.bellcrush.platform.resources.workout_pause
+import dev.justinsmith.bellcrush.platform.resources.workout_paused
+import dev.justinsmith.bellcrush.platform.resources.workout_resume
+import dev.justinsmith.bellcrush.timer.Phase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -291,12 +291,12 @@ class WorkoutService :
     companion object {
         private const val CHANNEL_ID = "workout"
         private const val NOTIFICATION_ID = 1
-        private const val ACTION_TOGGLE_PAUSE = "dev.justinsmith.interval.TOGGLE_PAUSE"
-        private const val ACTION_END = "dev.justinsmith.interval.END"
+        private const val ACTION_TOGGLE_PAUSE = "dev.justinsmith.bellcrush.TOGGLE_PAUSE"
+        private const val ACTION_END = "dev.justinsmith.bellcrush.END"
         private const val REQUEST_OPEN = 0
         private const val REQUEST_TOGGLE_PAUSE = 1
         private const val REQUEST_END = 2
-        private const val WAKE_LOCK_TAG = "interval:workout"
+        private const val WAKE_LOCK_TAG = "bellcrush:workout"
 
         /** Let go on its own after this long, should the workout somehow outlive its service's stop. */
         private const val WAKE_LOCK_TIMEOUT_MILLIS = 4L * 60 * 60 * 1000

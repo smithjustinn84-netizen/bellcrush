@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalLayoutApi::class)
 
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -27,22 +27,22 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.WorkoutKind
-import dev.justinsmith.interval.history.kind
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.plan_lift_day
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.configDescription
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.pressScale
+import dev.justinsmith.bellcrush.history.WorkoutKind
+import dev.justinsmith.bellcrush.history.kind
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.plan_lift_day
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.configDescription
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.pressScale
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.ui.LoadArt
 import dev.justinsmith.lift.ui.field
@@ -78,10 +78,10 @@ internal fun PlanBlock(plan: PlanEntry, description: String, onRemove: () -> Uni
     ) {
         Box(Modifier.size(Sizes.listRow), contentAlignment = Alignment.Center) { PlanArt(plan, field) }
         Column(Modifier.weight(1f).padding(vertical = Spacing.space8)) {
-            Text(blockName(plan.workout), style = IntervalTheme.type.label, color = field.ink)
-            blockDetail(plan)?.let { Text(it, style = IntervalTheme.type.caption, color = field.dim) }
+            Text(blockName(plan.workout), style = BellcrushTheme.type.label, color = field.ink)
+            blockDetail(plan)?.let { Text(it, style = BellcrushTheme.type.caption, color = field.dim) }
         }
-        Icon(IntervalIcons.Close, null, tint = field.dim, modifier = Modifier.size(Sizes.chipIcon))
+        Icon(BellcrushIcons.Close, null, tint = field.dim, modifier = Modifier.size(Sizes.chipIcon))
     }
 }
 

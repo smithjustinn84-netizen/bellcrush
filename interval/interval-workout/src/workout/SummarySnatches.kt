@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
@@ -9,18 +9,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.SnatchAsk
-import dev.justinsmith.interval.ui.SnatchQuestion
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.risingEnter
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.summary_hand_care
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.SnatchAsk
+import dev.justinsmith.bellcrush.ui.SnatchQuestion
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.risingEnter
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.summary_hand_care
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -46,8 +46,8 @@ internal fun SummarySnatches(
         AnimatedVisibility(handCare, enter = risingEnter()) {
             Text(
                 stringResource(Res.string.summary_hand_care),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = Spacing.space12),
             )

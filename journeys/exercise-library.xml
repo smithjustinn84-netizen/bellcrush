@@ -2,7 +2,7 @@
   <description>
     Search and narrow the library from Lift, add an exercise from a search that finds nothing, change it,
     pick it on the Log sheet and log a set of it, then see its equipment locked. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

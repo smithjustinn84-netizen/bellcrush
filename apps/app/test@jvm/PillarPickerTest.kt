@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
@@ -9,14 +9,14 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
-import dev.justinsmith.interval.nav.ConditioningTab
-import dev.justinsmith.interval.nav.MobilityTab
-import dev.justinsmith.interval.nav.Tab
-import dev.justinsmith.interval.ui.PillarPicker
-import dev.justinsmith.interval.ui.TrainPillars
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.nav.ConditioningTab
+import dev.justinsmith.bellcrush.nav.MobilityTab
+import dev.justinsmith.bellcrush.nav.Tab
+import dev.justinsmith.bellcrush.ui.PillarPicker
+import dev.justinsmith.bellcrush.ui.TrainPillars
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

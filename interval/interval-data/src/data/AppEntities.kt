@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.timer.Activity
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.timer.Activity
 
 // Columns are flat rather than an embedded IntervalConfig, so the domain types carry no Room annotations.
 
@@ -80,7 +80,7 @@ data class PresetEntity(
     /** As [HistoryEntity.thenBlocks]. */
     @ColumnInfo(name = "then_blocks", defaultValue = "'[]'") val thenBlocks: String = "[]",
     @ColumnInfo(name = "block_rest_seconds", defaultValue = "0") val blockRestSeconds: Int = 0,
-    /** As [dev.justinsmith.interval.timer.Preset.alternateHands]. */
+    /** As [dev.justinsmith.bellcrush.timer.Preset.alternateHands]. */
     @ColumnInfo(name = "alternate_hands", defaultValue = "0") val alternateHands: Boolean = false,
     /** As [HistoryEntity.capped]. */
     @ColumnInfo(defaultValue = "0") val capped: Boolean = false,
@@ -139,7 +139,7 @@ data class SportLogEntity(
 )
 
 /**
- * A mobility flow the user built: [use] is a [dev.justinsmith.interval.timer.FlowUse]'s name, [moves] the moves in
+ * A mobility flow the user built: [use] is a [dev.justinsmith.bellcrush.timer.FlowUse]'s name, [moves] the moves in
  * order as one JSON list (`FlowsJson.kt`), each its name, seconds, sides, hold and cue.
  */
 @Entity(tableName = "flow")

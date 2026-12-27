@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -25,8 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.format
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.format
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -43,7 +43,7 @@ fun FieldRow(
     compact: Boolean = false,
     onStep: ((Int) -> Unit)? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val text = field.format(value)
     // With large text the value and its two buttons leave the name no room for a word: its sheet steps it there.
     val steps = onStep.takeUnless { isLargeText() }
@@ -70,9 +70,9 @@ fun FieldRow(
         horizontalArrangement = Arrangement.spacedBy(gap),
     ) {
         Column(Modifier.weight(1f).padding(vertical = if (compact) Spacing.space8 else Spacing.space12)) {
-            Text(stringResource(field.labelRes), style = IntervalTheme.type.label, color = palette.text)
+            Text(stringResource(field.labelRes), style = BellcrushTheme.type.label, color = palette.text)
             if (steps == null) {
-                Text(stringResource(field.hintRes), style = IntervalTheme.type.meta, color = palette.textDim)
+                Text(stringResource(field.hintRes), style = BellcrushTheme.type.meta, color = palette.textDim)
             }
         }
         if (steps != null) {
@@ -85,7 +85,7 @@ fun FieldRow(
                 color = field.valueColor(),
                 tint = field.tint(),
                 height = IntervalSizes.valuePillSmall,
-                style = IntervalTheme.type.value,
+                style = BellcrushTheme.type.value,
             )
         } else {
             ValuePill(
@@ -95,7 +95,7 @@ fun FieldRow(
             )
         }
         Icon(
-            IntervalIcons.Chevron,
+            BellcrushIcons.Chevron,
             contentDescription = null,
             tint = palette.textDim,
             modifier = Modifier.padding(end = Spacing.space12).size(Sizes.icon),
@@ -132,7 +132,7 @@ fun ValueRow(
     onClickLabel: String? = null,
     dim: Boolean = false,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     Row(
         modifier
@@ -155,8 +155,8 @@ fun ValueRow(
         BesideOrUnder(
             main = {
                 Column {
-                    Text(title, style = IntervalTheme.type.label, color = palette.text)
-                    if (hint != null) Text(hint, style = IntervalTheme.type.meta, color = palette.textDim)
+                    Text(title, style = BellcrushTheme.type.label, color = palette.text)
+                    if (hint != null) Text(hint, style = BellcrushTheme.type.meta, color = palette.textDim)
                 }
             },
             trailing = {
@@ -165,7 +165,7 @@ fun ValueRow(
                     color = if (dim) palette.textDim else palette.text,
                     tint = palette.surfaceVariant,
                     height = IntervalSizes.valuePillSmall,
-                    style = IntervalTheme.type.value,
+                    style = BellcrushTheme.type.value,
                 )
             },
             gap = Spacing.space12,
@@ -173,7 +173,7 @@ fun ValueRow(
             under = isLargeText(),
         )
         Icon(
-            IntervalIcons.Chevron,
+            BellcrushIcons.Chevron,
             contentDescription = null,
             tint = palette.textDim,
             modifier = Modifier.padding(end = Spacing.space12).size(Sizes.icon),

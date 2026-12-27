@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,13 +24,13 @@ import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** [IntervalSheet] on each window: a bottom sheet on phones, a side sheet on wider and taller windows. */
+/** [BellcrushSheet] on each window: a bottom sheet on phones, a side sheet on wider and taller windows. */
 class SheetTest {
     private var dismissed = 0
 
     @Composable
     private fun Sheet() {
-        IntervalSheet(title = "Work", onDismiss = { dismissed++ }) { hide ->
+        BellcrushSheet(title = "Work", onDismiss = { dismissed++ }) { hide ->
             Text("Body")
             AccentButton("Done", onClick = hide)
         }

@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.weekStartOf
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.weekStartOf
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 

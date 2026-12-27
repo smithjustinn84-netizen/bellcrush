@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -36,14 +36,14 @@ import androidx.compose.ui.semantics.semantics
 import com.composeunstyled.DialogPanel
 import com.composeunstyled.Scrim
 import com.composeunstyled.UnstyledDialog
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellPose
-import dev.justinsmith.interval.ui.bell.breadth
-import dev.justinsmith.interval.ui.bell.rememberBellPainter
-import dev.justinsmith.interval.ui.bell.standing
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellPose
+import dev.justinsmith.bellcrush.ui.bell.breadth
+import dev.justinsmith.bellcrush.ui.bell.rememberBellPainter
+import dev.justinsmith.bellcrush.ui.bell.standing
 
 /**
- * A centred dialog drawn from Interval tokens: a [title], its [body] and a row of [actions] that
+ * A centred dialog drawn from Bellcrush tokens: a [title], its [body] and a row of [actions] that
  * share the width, over a [footer] for a choice quieter than those. Back, Esc and a tap outside the panel all
  * call [onDismiss].
  *
@@ -53,7 +53,7 @@ import dev.justinsmith.interval.ui.bell.standing
  * the dialog has gone: the state that showed the dialog flips then, not while it is still on screen.
  */
 @Composable
-fun IntervalDialog(
+fun BellcrushDialog(
     title: String,
     onDismiss: () -> Unit,
     actions: @Composable RowScope.(leave: (then: () -> Unit) -> Unit) -> Unit,
@@ -61,7 +61,7 @@ fun IntervalDialog(
     asker: BellBody? = null,
     body: @Composable ColumnScope.() -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     var visible by remember { mutableStateOf(true) }
     // Plain, not state: the panel may be disposed in the very composition that hides it, before any
     // recomposition could hand it a newer value.
@@ -109,7 +109,7 @@ fun IntervalDialog(
                 ) {
                     Text(
                         title,
-                        style = IntervalTheme.type.headline,
+                        style = BellcrushTheme.type.headline,
                         color = palette.text,
                         modifier = Modifier.semantics { heading() },
                     )
@@ -166,7 +166,7 @@ fun ConfirmDialog(
     other: DialogChoice? = null,
     asker: BellBody? = null,
 ) {
-    IntervalDialog(
+    BellcrushDialog(
         title = title,
         asker = asker,
         onDismiss = onDismiss,
@@ -185,7 +185,7 @@ fun ConfirmDialog(
             DialogButton(confirm, onClick = { leave(onConfirm) }, primary = true, destructive = destructive)
         },
     ) {
-        Text(text, style = IntervalTheme.type.body, color = IntervalTheme.palette.textDim)
+        Text(text, style = BellcrushTheme.type.body, color = BellcrushTheme.palette.textDim)
     }
 }
 

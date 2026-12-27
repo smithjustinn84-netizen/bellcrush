@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
 /**
  * How hard a finished workout felt, as the user says on its summary: five words, stored as their [level], 1 to 5.

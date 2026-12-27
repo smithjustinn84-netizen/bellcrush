@@ -3,9 +3,9 @@
 package dev.justinsmith.lift.today
 
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.platform.DAY_CHECK_MILLIS
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.platform.DAY_CHECK_MILLIS
+import dev.justinsmith.bellcrush.platform.WallClock
 import dev.justinsmith.lift.data.IntervalWorkout
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.data.SessionEntity

@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.timer.MINUTES_PER_HOUR
+import dev.justinsmith.bellcrush.timer.MINUTES_PER_HOUR
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime

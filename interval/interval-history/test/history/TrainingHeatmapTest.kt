@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.LiftWorkout
-import dev.justinsmith.interval.model.LoggedSport
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.LiftWorkout
+import dev.justinsmith.bellcrush.model.LoggedSport
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.IntervalConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

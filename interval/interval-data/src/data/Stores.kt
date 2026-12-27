@@ -1,23 +1,23 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.CapRound
-import dev.justinsmith.interval.model.ClassRecording
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.LoggedSport
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.RoundTags
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.SportClass
-import dev.justinsmith.interval.model.WorkoutProgress
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.CapRound
+import dev.justinsmith.bellcrush.model.ClassRecording
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.LoggedSport
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.RoundTags
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.SportClass
+import dev.justinsmith.bellcrush.model.WorkoutProgress
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
 import kotlinx.coroutines.flow.StateFlow
 
 // The roles the interval side's storage plays, one per kind of thing it keeps, so a screen takes only what it reads

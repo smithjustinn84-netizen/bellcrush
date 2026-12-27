@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.weeksetup
+package dev.justinsmith.bellcrush.weeksetup
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,32 +9,32 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.plan.sportName
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.setup_goal
-import dev.justinsmith.interval.resources.setup_pick_program
-import dev.justinsmith.interval.resources.setup_sport_another
-import dev.justinsmith.interval.resources.setup_week
-import dev.justinsmith.interval.resources.setup_week_days
-import dev.justinsmith.interval.resources.setup_week_empty
-import dev.justinsmith.interval.resources.setup_week_kept
-import dev.justinsmith.interval.resources.setup_week_name_sport
-import dev.justinsmith.interval.resources.setup_week_no_bell
-import dev.justinsmith.interval.resources.setup_week_no_day
-import dev.justinsmith.interval.resources.setup_week_no_equipment
-import dev.justinsmith.interval.resources.setup_week_no_room
-import dev.justinsmith.interval.resources.setup_week_no_room_conditioning
-import dev.justinsmith.interval.resources.setup_week_pick_days
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.InkedFor
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.weekdayText
+import dev.justinsmith.bellcrush.plan.sportName
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.setup_goal
+import dev.justinsmith.bellcrush.resources.setup_pick_program
+import dev.justinsmith.bellcrush.resources.setup_sport_another
+import dev.justinsmith.bellcrush.resources.setup_week
+import dev.justinsmith.bellcrush.resources.setup_week_days
+import dev.justinsmith.bellcrush.resources.setup_week_empty
+import dev.justinsmith.bellcrush.resources.setup_week_kept
+import dev.justinsmith.bellcrush.resources.setup_week_name_sport
+import dev.justinsmith.bellcrush.resources.setup_week_no_bell
+import dev.justinsmith.bellcrush.resources.setup_week_no_day
+import dev.justinsmith.bellcrush.resources.setup_week_no_equipment
+import dev.justinsmith.bellcrush.resources.setup_week_no_room
+import dev.justinsmith.bellcrush.resources.setup_week_no_room_conditioning
+import dev.justinsmith.bellcrush.resources.setup_week_pick_days
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.InkedFor
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.weekdayText
 import dev.justinsmith.lift.ui.estimateLine
 import dev.justinsmith.lift.ui.programName
 import kotlinx.coroutines.flow.map
@@ -53,15 +53,15 @@ internal fun YourWeek(state: WeekSetupUiState, onPrograms: () -> Unit) {
         Column(Modifier.fillMaxWidth().field(Fields.iron).padding(vertical = Spacing.space16)) {
             Text(
                 stringResource(Res.string.setup_week),
-                style = IntervalTheme.type.title,
-                color = IntervalTheme.palette.text,
+                style = BellcrushTheme.type.title,
+                color = BellcrushTheme.palette.text,
                 modifier = Modifier.padding(horizontal = Spacing.space16).semantics { heading() },
             )
             if (state.unanswered) {
                 Text(
                     stringResource(Res.string.setup_week_empty),
-                    style = IntervalTheme.type.meta,
-                    color = IntervalTheme.palette.textDim,
+                    style = BellcrushTheme.type.meta,
+                    color = BellcrushTheme.palette.textDim,
                     modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12),
                 )
             } else {
@@ -145,7 +145,7 @@ private fun daysLine(days: Set<Int>): String = days.sorted()
 /** A line of the week: what it is over how it stands, read out as one. */
 @Composable
 private fun WeekLine(name: String, detail: String? = null) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(
         Modifier
             .fillMaxWidth()
@@ -153,7 +153,7 @@ private fun WeekLine(name: String, detail: String? = null) {
             .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         horizontalAlignment = Alignment.Start,
     ) {
-        Text(name, style = IntervalTheme.type.label, color = palette.text)
-        if (detail != null) Text(detail, style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(name, style = BellcrushTheme.type.label, color = palette.text)
+        if (detail != null) Text(detail, style = BellcrushTheme.type.meta, color = palette.textDim)
     }
 }

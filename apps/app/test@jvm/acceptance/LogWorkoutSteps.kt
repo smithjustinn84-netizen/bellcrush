@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
-import dev.justinsmith.interval.fakes.DAY_MILLIS
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.timer.nameOf
+import dev.justinsmith.bellcrush.fakes.DAY_MILLIS
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.timer.nameOf
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey

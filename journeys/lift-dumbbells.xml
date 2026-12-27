@@ -2,7 +2,7 @@
   <description>
     See the dumbbell programs folded, own three sizes under Your equipment, follow Dumbbell full body, log day 1's
     first goblet squat at the dumbbell nearest 10 kg, then a bench press off the plan with one in each hand, and
-    finish. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    finish. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

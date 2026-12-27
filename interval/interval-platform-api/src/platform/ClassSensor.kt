@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.model.ClassRecording
+import dev.justinsmith.bellcrush.model.ClassRecording
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 

@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.asksSnatches
-import dev.justinsmith.interval.timer.matching
-import dev.justinsmith.interval.timer.nameOf
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.asksSnatches
+import dev.justinsmith.bellcrush.timer.matching
+import dev.justinsmith.bellcrush.timer.nameOf
 
 /**
  * What a finished or planned workout is named by: the user's [presets] and the built-ins, then the [flows], shipped

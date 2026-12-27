@@ -1,19 +1,19 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.StageLight
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.StageLight
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
- * Pins the contrast the Interval design system promises (WCAG 2: 4.5:1 for text, 3:1 for marks).
+ * Pins the contrast the Bellcrush design system promises (WCAG 2: 4.5:1 for text, 3:1 for marks).
  * Every text pair on both screens passes; there are no documented exceptions left.
  */
 class ThemeContrastTest {

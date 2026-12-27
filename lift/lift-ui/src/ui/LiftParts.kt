@@ -29,17 +29,17 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.RollingText
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.rememberRising
-import dev.justinsmith.interval.ui.stampIn
-import dev.justinsmith.interval.ui.surfaceButton
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.RollingText
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.rememberRising
+import dev.justinsmith.bellcrush.ui.stampIn
+import dev.justinsmith.bellcrush.ui.surfaceButton
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Doubles
@@ -142,7 +142,7 @@ fun Choice(
     role: Role = Role.RadioButton,
     icon: DrawableResource? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
     val fill by animateColorAsState(if (selected) palette.accent else palette.surfaceVariant, spec, label = "fill")
@@ -167,7 +167,7 @@ fun Choice(
         contentAlignment = Alignment.Center,
     ) {
         if (icon == null) {
-            Text(text, style = IntervalTheme.type.label, color = ink)
+            Text(text, style = BellcrushTheme.type.label, color = ink)
         } else {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -179,7 +179,7 @@ fun Choice(
                     tint = if (selected) palette.onAccent else palette.textDim,
                     modifier = Modifier.size(Sizes.iconInline),
                 )
-                Text(text, style = IntervalTheme.type.label, color = ink)
+                Text(text, style = BellcrushTheme.type.label, color = ink)
             }
         }
     }
@@ -192,10 +192,10 @@ fun Choice(
  */
 @Composable
 fun RecordTag(modifier: Modifier = Modifier, stamp: Boolean = false) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Text(
         stringResource(Res.string.record_tag),
-        style = IntervalTheme.type.caption,
+        style = BellcrushTheme.type.caption,
         color = palette.accent,
         modifier = modifier
             .stampIn(stamp, delayMillis = Motion.ENTER_MILLIS)
@@ -233,18 +233,18 @@ fun <T> ChoiceRow(
  */
 @Composable
 fun StatTile(label: String, value: String, modifier: Modifier = Modifier, rank: Int? = null) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(
         modifier
             .tile()
             .padding(horizontal = Spacing.space16, vertical = Spacing.space12)
             .semantics(mergeDescendants = true) {},
     ) {
-        Text(label, style = IntervalTheme.type.caption, color = palette.textDim)
+        Text(label, style = BellcrushTheme.type.caption, color = palette.textDim)
         if (rank != null) {
-            RollingText(value, rising = rememberRising(rank), style = IntervalTheme.type.stat, color = palette.text)
+            RollingText(value, rising = rememberRising(rank), style = BellcrushTheme.type.stat, color = palette.text)
         } else {
-            Text(value, style = IntervalTheme.type.stat, color = palette.text)
+            Text(value, style = BellcrushTheme.type.stat, color = palette.text)
         }
     }
 }

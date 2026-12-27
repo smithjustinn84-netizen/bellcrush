@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.runtime.key
 import androidx.compose.ui.test.hasClickAction
@@ -8,9 +8,9 @@ import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.isToggleable
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.timer.snatchIntervals
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.timer.snatchIntervals
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey

@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.storage
+package dev.justinsmith.bellcrush.storage
 
 import co.touchlab.kermit.Logger
 import co.touchlab.kermit.StaticConfig

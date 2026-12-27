@@ -6,10 +6,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.ReadinessReason
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.session_easier_conditioning
@@ -29,12 +29,12 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun EasierCard(offer: EasierOffer, onUse: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ListCard(modifier) {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             Text(
                 stringResource(Res.string.session_easier_title),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.text,
             )
             val why = when (offer.reason) {
@@ -44,16 +44,16 @@ internal fun EasierCard(offer: EasierOffer, onUse: () -> Unit, modifier: Modifie
                 ReadinessReason.Mat -> Res.string.session_easier_mat
                 ReadinessReason.Grip -> Res.string.session_easier_grip
             }
-            Text(stringResource(why), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(stringResource(why), style = BellcrushTheme.type.meta, color = palette.textDim)
             Text(
                 stringResource(Res.string.session_easier_what),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
             offer.lighterDay?.let { day ->
                 Text(
                     stringResource(Res.string.session_easier_lighter_day, day),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }

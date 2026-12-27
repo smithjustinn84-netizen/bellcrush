@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.celebration
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.celebration
 import dev.justinsmith.lift.domain.BuiltInExercise
 import kotlin.test.Test
 import kotlin.test.assertEquals

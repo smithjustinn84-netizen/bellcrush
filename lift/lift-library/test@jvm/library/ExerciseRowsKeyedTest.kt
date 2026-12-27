@@ -11,9 +11,9 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performTextReplacement
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import dev.justinsmith.lift.domain.offeredExercises
 import kotlin.test.Test
 import kotlin.test.assertEquals

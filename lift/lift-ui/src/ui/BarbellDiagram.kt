@@ -30,15 +30,15 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.pressSpring
-import dev.justinsmith.interval.ui.settleSpring
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.pressSpring
+import dev.justinsmith.bellcrush.ui.settleSpring
 import dev.justinsmith.lift.domain.DEFAULT_BAR_KG
 import dev.justinsmith.lift.domain.lbToKg
 import dev.justinsmith.lift.domain.platesPerSide
@@ -60,7 +60,7 @@ fun BarbellDiagram(
     unit: WeightUnit = LocalWeightUnit.current,
 ) {
     val plates = remember(totalKg, barKg, unit) { platesPerSide(totalKg, barKg, unit) } ?: return
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val steel = palette.textDim
     val groove = palette.background
     val stack = remember(unit) { PlateStack(plates, unit) }
@@ -373,7 +373,7 @@ private const val PLATE_BORDER_PX = 1f
 @PreviewFormFactors
 @Composable
 private fun BarbellDiagramPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         ListCard(Modifier.padding(Spacing.space16)) {
             Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
                 BarbellDiagram(totalKg = 102.5, barKg = DEFAULT_BAR_KG)
@@ -390,7 +390,7 @@ private const val PREVIEW_LB_225 = 225.0
 @PreviewFormFactors
 @Composable
 private fun BarbellDiagramLbPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         ListCard(Modifier.padding(Spacing.space16)) {
             Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
                 BarbellDiagram(totalKg = lbToKg(PREVIEW_LB_140), barKg = DEFAULT_BAR_KG, unit = WeightUnit.Lb)

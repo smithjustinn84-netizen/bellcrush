@@ -14,6 +14,6 @@
     <action>Lock the phone for a minute, then unlock it and return to the app: verify that the number returns within half a minute, and that the trace shows the gap</action>
     <action>End the workout and verify that its summary shows the heart rate's average and peak; start a free session from "Train", "Strength" and verify that its heart card reads the heart rate</action>
     <action>With a second sensor worn beside the first, tap "Forget", then "Pair a sensor": verify that "Which sensor?" lists both, the nearer first</action>
-    <action>In the iPhone's Settings, turn Bluetooth off for Interval, come back and tap "Pair a sensor": verify the notice "Bluetooth is off, or the app may not use it."</action>
+    <action>In the iPhone's Settings, turn Bluetooth off for Bellcrush, come back and tap "Pair a sensor": verify the notice "Bluetooth is off, or the app may not use it."</action>
   </actions>
 </journey>

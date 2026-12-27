@@ -1,6 +1,6 @@
 # The guide
 
-Interval is three tabs and a gear:
+Bellcrush is three tabs and a gear:
 
 **Today**
 :   What to do now. The week, a line on what kind of day it is, and the day's steps in order with one Start.

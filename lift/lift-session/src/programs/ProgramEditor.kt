@@ -26,27 +26,27 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.ControlTile
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.ScrollPage
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SheetColumns
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.sheetIsSideways
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.ControlTile
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.ScrollPage
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SheetColumns
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.sheetIsSideways
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BuiltInExercise
@@ -244,8 +244,8 @@ private fun ProgramEditorBody(
             state.carriesOnFrom?.let { day ->
                 Text(
                     stringResource(Res.string.editor_carries_on, day),
-                    style = IntervalTheme.type.meta,
-                    color = IntervalTheme.palette.textDim,
+                    style = BellcrushTheme.type.meta,
+                    color = BellcrushTheme.palette.textDim,
                 )
             }
         }
@@ -314,8 +314,8 @@ private fun EditorFooter(
         if (!canSave) {
             Text(
                 stringResource(Res.string.editor_save_hint),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
                 modifier = Modifier.padding(vertical = Spacing.space4),
             )
         }
@@ -449,7 +449,7 @@ private fun BlockSheet(
     } else {
         null
     }
-    IntervalSheet(
+    BellcrushSheet(
         stringResource(Res.string.block_title),
         onDismiss = {
             if (removing) onRemove()
@@ -494,7 +494,7 @@ private fun BlockSheet(
 @Composable
 private fun ProgramEditorScreenPreview() {
     val draft = ProgramDraft.of(program(ProgramId.GobletSquatRow)).copy(name = "Squat and row (yours)")
-    IntervalTheme {
+    BellcrushTheme {
         ProgramEditorScreen(ProgramEditorUiState(draft = draft, initialDraft = draft), ProgramEditorActions())
     }
 }
@@ -507,7 +507,7 @@ private fun ProgramEditorScreenSupersetPreview() {
         .pairWithNext(0, 0, SupersetRest.Shared)
         .addBlock(0, Block(BuiltInExercise.Press, rounds = 3, reps = 5))
         .joinWithNext(0, 0)
-    IntervalTheme {
+    BellcrushTheme {
         ProgramEditorScreen(ProgramEditorUiState(draft = draft, initialDraft = draft), ProgramEditorActions())
     }
 }

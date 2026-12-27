@@ -10,9 +10,9 @@
             android:shortcutShortLabel="@string/shortcut_start_workout">
         <intent
                 android:action="android.intent.action.VIEW"
-                android:targetClass="dev.justinsmith.interval.ShortcutActivity"
-                android:targetPackage="dev.justinsmith.interval">
-            <extra android:name="dev.justinsmith.interval.SHORTCUT" android:value="start-workout"/>
+                android:targetClass="dev.justinsmith.bellcrush.ShortcutActivity"
+                android:targetPackage="dev.justinsmith.bellcrush">
+            <extra android:name="dev.justinsmith.bellcrush.SHORTCUT" android:value="start-workout"/>
         </intent>
     </shortcut>
     <shortcut
@@ -23,9 +23,9 @@
             android:shortcutShortLabel="@string/shortcut_lift_session">
         <intent
                 android:action="android.intent.action.VIEW"
-                android:targetClass="dev.justinsmith.interval.ShortcutActivity"
-                android:targetPackage="dev.justinsmith.interval">
-            <extra android:name="dev.justinsmith.interval.SHORTCUT" android:value="lift-session"/>
+                android:targetClass="dev.justinsmith.bellcrush.ShortcutActivity"
+                android:targetPackage="dev.justinsmith.bellcrush">
+            <extra android:name="dev.justinsmith.bellcrush.SHORTCUT" android:value="lift-session"/>
         </intent>
     </shortcut>
 </shortcuts>

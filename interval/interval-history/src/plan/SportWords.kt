@@ -1,16 +1,16 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.sport_bjj
-import dev.justinsmith.interval.history.resources.sport_bjj_title
-import dev.justinsmith.interval.history.resources.sport_climbing
-import dev.justinsmith.interval.history.resources.sport_climbing_short
-import dev.justinsmith.interval.history.resources.sport_running
-import dev.justinsmith.interval.history.resources.sport_running_short
-import dev.justinsmith.interval.history.resources.sport_running_title
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.shortSportName
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.sport_bjj
+import dev.justinsmith.bellcrush.history.resources.sport_bjj_title
+import dev.justinsmith.bellcrush.history.resources.sport_climbing
+import dev.justinsmith.bellcrush.history.resources.sport_climbing_short
+import dev.justinsmith.bellcrush.history.resources.sport_running
+import dev.justinsmith.bellcrush.history.resources.sport_running_short
+import dev.justinsmith.bellcrush.history.resources.sport_running_title
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.shortSportName
 import org.jetbrains.compose.resources.stringResource
 
 /** A sport by name, as the picker lists it: "BJJ", "Climbing", "Running", or the user's own. */

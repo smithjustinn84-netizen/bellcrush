@@ -5,7 +5,7 @@
     lift's set-up; an EMOM's count-in says one of the lift's cues, each minute the next, and a minute's set done the
     next fault. Under the next set, the worst fault stands beside its figure. A program day opening on a thrown lift at a
     bell new to it says "Groove five light first". Settings' Voice switch silences Lift too.
-    Run on a fresh install (adb shell pm clear dev.justinsmith.interval), with the emulator's volume up and a
+    Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush), with the emulator's volume up and a
     text-to-speech engine installed.
   </description>
   <actions>

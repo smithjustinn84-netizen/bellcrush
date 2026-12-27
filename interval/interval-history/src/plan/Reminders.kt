@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
-import dev.justinsmith.interval.history.TrainingLog
-import dev.justinsmith.interval.history.UpNextPlan
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.platform.PLAN_REMINDER_DAYS
-import dev.justinsmith.interval.platform.PlanReminder
+import dev.justinsmith.bellcrush.history.TrainingLog
+import dev.justinsmith.bellcrush.history.UpNextPlan
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.platform.PLAN_REMINDER_DAYS
+import dev.justinsmith.bellcrush.platform.PlanReminder
 
 /**
  * The reminders the plan calls for, as [log] reads it over [horizonDays] from [today] ([TrainingLog.upNext]):

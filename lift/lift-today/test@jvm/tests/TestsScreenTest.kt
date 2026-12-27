@@ -9,9 +9,9 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
-import dev.justinsmith.interval.ui.waitForText
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
+import dev.justinsmith.bellcrush.ui.waitForText
 import dev.justinsmith.lift.domain.Attempt
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.Retest

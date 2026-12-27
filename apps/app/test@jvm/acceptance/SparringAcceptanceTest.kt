@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
-import dev.justinsmith.interval.platform.Speech
-import dev.justinsmith.interval.timer.SparringSetup
+import dev.justinsmith.bellcrush.platform.Speech
+import dev.justinsmith.bellcrush.timer.SparringSetup
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 

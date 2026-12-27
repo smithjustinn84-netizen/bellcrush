@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
-import dev.justinsmith.interval.presets.PresetsViewModel
+import dev.justinsmith.bellcrush.presets.PresetsViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module

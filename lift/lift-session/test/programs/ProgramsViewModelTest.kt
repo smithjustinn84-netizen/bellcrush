@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.programs
 
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.ProgramDraft

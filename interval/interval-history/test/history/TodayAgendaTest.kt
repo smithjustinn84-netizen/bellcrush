@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.flowBefore
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.flowBefore
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.program
 import kotlin.test.Test

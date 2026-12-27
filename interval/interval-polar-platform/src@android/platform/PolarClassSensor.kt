@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import android.Manifest
 import android.bluetooth.BluetoothAdapter
@@ -18,8 +18,8 @@ import com.polar.sdk.api.PolarBleApiDefaultImpl
 import com.polar.sdk.api.PolarBleDisconnectInfo
 import com.polar.sdk.api.model.PolarDeviceInfo
 import com.polar.sdk.api.model.PolarHealthThermometerData
-import dev.justinsmith.interval.model.ClassRecording
-import dev.justinsmith.interval.storage.catchingFailures
+import dev.justinsmith.bellcrush.model.ClassRecording
+import dev.justinsmith.bellcrush.storage.catchingFailures
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

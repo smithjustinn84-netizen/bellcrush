@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.SECONDS_PER_MINUTE
-import dev.justinsmith.interval.timer.builtInFlows
-import dev.justinsmith.interval.timer.withPreset
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.SECONDS_PER_MINUTE
+import dev.justinsmith.bellcrush.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.withPreset
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.domain.estimatedMinutes
 

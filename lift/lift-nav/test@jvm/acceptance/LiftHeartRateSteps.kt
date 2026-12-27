@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.acceptance
 
 import androidx.compose.ui.test.hasContentDescription
-import dev.justinsmith.interval.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
 
 // The heart rate through a session, beside the driver: a sensor paired, what it reads, and what the session's
 // page and its rest say of it.

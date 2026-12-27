@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -27,21 +27,21 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.Density
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.timer.WorkoutState
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.SnatchAsk
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.timer.WorkoutState
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.SnatchAsk
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlinx.coroutines.test.advanceTimeBy
 import org.jetbrains.skia.Image
 import kotlin.test.Test

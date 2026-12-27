@@ -1,6 +1,6 @@
 @file:Suppress("detekt.MagicNumber") // The choreography's own beats, in seconds and in widths of the stage.
 
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.runtime.Immutable
 import kotlin.math.PI

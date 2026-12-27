@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.presets
+package dev.justinsmith.bellcrush.presets
 
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -10,10 +10,10 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.formatClock
 
 // What PresetsScreenTest and PresetEditorTest both drive the Presets tab with.
 

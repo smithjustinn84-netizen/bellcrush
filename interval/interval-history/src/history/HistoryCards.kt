@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -18,41 +18,41 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.history_coming_up
-import dev.justinsmith.interval.history.resources.history_edit_plan
-import dev.justinsmith.interval.history.resources.history_most_done
-import dev.justinsmith.interval.history.resources.history_resume
-import dev.justinsmith.interval.history.resources.history_start
-import dev.justinsmith.interval.history.resources.history_then
-import dev.justinsmith.interval.history.resources.history_times
-import dev.justinsmith.interval.history.resources.history_up_next
-import dev.justinsmith.interval.history.resources.notice_sport_logged
-import dev.justinsmith.interval.history.resources.preview_open_cd
-import dev.justinsmith.interval.history.resources.sport_log_it
-import dev.justinsmith.interval.plan.sportTitle
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StripeMark
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.longestWordWidth
-import dev.justinsmith.interval.ui.surfaceButton
-import dev.justinsmith.interval.ui.weekdayText
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.history_coming_up
+import dev.justinsmith.bellcrush.history.resources.history_edit_plan
+import dev.justinsmith.bellcrush.history.resources.history_most_done
+import dev.justinsmith.bellcrush.history.resources.history_resume
+import dev.justinsmith.bellcrush.history.resources.history_start
+import dev.justinsmith.bellcrush.history.resources.history_then
+import dev.justinsmith.bellcrush.history.resources.history_times
+import dev.justinsmith.bellcrush.history.resources.history_up_next
+import dev.justinsmith.bellcrush.history.resources.notice_sport_logged
+import dev.justinsmith.bellcrush.history.resources.preview_open_cd
+import dev.justinsmith.bellcrush.history.resources.sport_log_it
+import dev.justinsmith.bellcrush.plan.sportTitle
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StripeMark
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.longestWordWidth
+import dev.justinsmith.bellcrush.ui.surfaceButton
+import dev.justinsmith.bellcrush.ui.weekdayText
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import dev.justinsmith.lift.domain.program
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onStart
@@ -61,7 +61,7 @@ import org.jetbrains.compose.resources.stringResource
 /** The next plan with a way to start it, the two after it in a line, and the way to the plan. */
 @Composable
 internal fun UpNextCard(upNext: List<UpNextItem>, actions: HistoryActions, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val next = upNext.first()
     ListCard(modifier) {
         Column(
@@ -122,7 +122,7 @@ private fun ComingUpRow(
     modifier: Modifier = Modifier,
     raised: Boolean = true,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val today = item.day == HistoryDay.Today
     val figure = upNextFigure(item)
     val looks = item.preview() != null
@@ -146,7 +146,7 @@ private fun ComingUpRow(
             .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         gap = Spacing.space12,
         mainMinWidth = with(LocalDensity.current) { lead.roundToPx() } +
-            longestWordWidth(name, IntervalTheme.type.label),
+            longestWordWidth(name, BellcrushTheme.type.label),
         underStart = lead,
         under = isLargeText(),
         main = {
@@ -168,10 +168,10 @@ private fun ComingUpRow(
                 if (today) {
                     UpNextAction(item, actions, raised)
                 } else {
-                    figure?.let { Text(it, style = IntervalTheme.type.value, color = palette.text) }
+                    figure?.let { Text(it, style = BellcrushTheme.type.value, color = palette.text) }
                     if (looks) {
                         Icon(
-                            IntervalIcons.Chevron,
+                            BellcrushIcons.Chevron,
                             null,
                             tint = palette.textDim,
                             modifier = Modifier.size(Sizes.chipIcon),
@@ -195,8 +195,8 @@ fun UpNextLater(later: List<UpNextItem>, modifier: Modifier = Modifier, count: I
     }
     Text(
         stringResource(Res.string.history_then, joined(parts)),
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.meta,
+        color = BellcrushTheme.palette.textDim,
         modifier = modifier,
     )
 }
@@ -211,7 +211,7 @@ private fun UpNextLead(next: UpNextItem, actions: HistoryActions, modifier: Modi
         modifier = modifier,
         gap = Spacing.space12,
         mainMinWidth = with(LocalDensity.current) { lead.roundToPx() } +
-            longestWordWidth(name, IntervalTheme.type.label),
+            longestWordWidth(name, BellcrushTheme.type.label),
         underStart = lead,
         under = isLargeText(),
         main = {
@@ -264,11 +264,11 @@ private fun UpNextAction(item: UpNextItem, actions: HistoryActions, raised: Bool
 @Composable
 private fun UpNextText(name: String, detail: String, modifier: Modifier = Modifier) {
     Column(modifier) {
-        Text(name, style = IntervalTheme.type.label, color = IntervalTheme.palette.text)
+        Text(name, style = BellcrushTheme.type.label, color = BellcrushTheme.palette.text)
         JoinedText(
             detail,
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
         )
     }
 }
@@ -276,7 +276,7 @@ private fun UpNextText(name: String, detail: String, modifier: Modifier = Modifi
 /** A group heading's look, inside a card. */
 @Composable
 private fun GroupLabelText(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = IntervalTheme.type.caption, color = IntervalTheme.palette.textDim, modifier = modifier)
+    Text(text, style = BellcrushTheme.type.caption, color = BellcrushTheme.palette.textDim, modifier = modifier)
 }
 
 /** Start, or another [label], as a small pill: accent when [primary], on a quiet fill otherwise. */
@@ -287,7 +287,7 @@ fun StartPill(
     modifier: Modifier = Modifier,
     label: String = stringResource(Res.string.history_start),
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     Row(
         modifier
@@ -304,15 +304,15 @@ fun StartPill(
         horizontalArrangement = Arrangement.spacedBy(Spacing.space8, Alignment.CenterHorizontally),
     ) {
         val ink = if (primary) palette.onAccent else palette.text
-        if (primary) Icon(IntervalIcons.Play, null, tint = ink, modifier = Modifier.size(Sizes.chipIcon))
-        Text(label, style = IntervalTheme.type.label, color = ink)
+        if (primary) Icon(BellcrushIcons.Play, null, tint = ink, modifier = Modifier.size(Sizes.chipIcon))
+        Text(label, style = BellcrushTheme.type.label, color = ink)
     }
 }
 
 /** All time's most done shapes, by preset name where one matches, with how often. */
 @Composable
 internal fun MostDone(rows: List<ShapeRow>, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     TitledTile(stringResource(Res.string.history_most_done), modifier) {
         Column {
             rows.forEachIndexed { index, row ->
@@ -328,17 +328,17 @@ internal fun MostDone(rows: List<ShapeRow>, modifier: Modifier = Modifier) {
                     StripeMark(CoachLight.paint, height = IntervalSizes.historyMarkHeight)
                     Column(Modifier.weight(1f)) {
                         val shape = workoutDescription(row.config)
-                        Text(row.name ?: shape, style = IntervalTheme.type.label, color = palette.text)
+                        Text(row.name ?: shape, style = BellcrushTheme.type.label, color = palette.text)
                         val total = longTotal(row.totalSeconds)
                         Text(
                             if (row.name != null) stringResource(Res.string.common_joined, shape, total) else total,
-                            style = IntervalTheme.type.meta,
+                            style = BellcrushTheme.type.meta,
                             color = palette.textDim,
                         )
                     }
                     Text(
                         stringResource(Res.string.history_times, row.count),
-                        style = IntervalTheme.type.value,
+                        style = BellcrushTheme.type.value,
                         color = palette.text,
                     )
                 }

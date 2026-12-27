@@ -1,14 +1,14 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Course
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.MINUTES_PER_DAY
-import dev.justinsmith.interval.timer.MINUTES_PER_HOUR
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.timer.estimateCalories
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Course
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.MINUTES_PER_DAY
+import dev.justinsmith.bellcrush.timer.MINUTES_PER_HOUR
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.estimateCalories
 
 /** Which feedback plays during a workout. */
 data class CueSettings(

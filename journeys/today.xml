@@ -5,7 +5,7 @@
     flow that fits; and a program followed puts its next day up next, saying about how long it takes, at the program's pace (a
     program of three days a week leaves the day after its session for rest). The poster at the top leads with
     the one thing to do; once today's steps are done it says so, and a day with nothing planned is a rest day. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

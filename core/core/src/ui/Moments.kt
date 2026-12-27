@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -12,7 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import dev.justinsmith.interval.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
-import dev.justinsmith.interval.settings.SensorSettingsViewModel
-import dev.justinsmith.interval.settings.SettingsViewModel
+import dev.justinsmith.bellcrush.settings.SensorSettingsViewModel
+import dev.justinsmith.bellcrush.settings.SettingsViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module

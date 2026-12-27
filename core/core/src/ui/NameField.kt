@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -45,7 +45,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * A filled field for a name or short note, [maxLength] characters at most, read out by its [label] and showing
- * its [placeholder] while empty; the accent ring appears while focused, or [IntervalPalette.danger] when [isError].
+ * its [placeholder] while empty; the accent ring appears while focused, or [BellcrushPalette.danger] when [isError].
  * When [onDone] is null, the IME action hides the soft keyboard and clears focus instead of stranding it. The action
  * is Done unless [imeAction] says another; [multiLine], the key starts a new line instead, so a note that only wraps
  * asks for Done back.
@@ -65,7 +65,7 @@ fun NameField(
     multiLine: Boolean = false,
     minLines: Int = MIN_MULTILINE_LINES,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val interaction = remember { MutableInteractionSource() }
@@ -84,7 +84,7 @@ fun NameField(
     UnstyledTextField(
         state = state,
         accessibilityLabel = label,
-        textStyle = IntervalTheme.type.label,
+        textStyle = BellcrushTheme.type.label,
         textColor = palette.text,
         cursorBrush = SolidColor(if (isError) palette.danger else palette.accent),
         selectionColors = TextSelectionColors(handleColor = palette.accent, backgroundColor = palette.accentTint),
@@ -133,7 +133,7 @@ private fun TextFieldScope.FieldInner(
     showClear: Boolean,
     onClear: () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         Modifier.fillMaxWidth().heightIn(min = Sizes.field),
         verticalAlignment = if (multiLine) Alignment.Top else Alignment.CenterVertically,
@@ -146,7 +146,7 @@ private fun TextFieldScope.FieldInner(
         ) {
             TextInput(
                 Modifier.fillMaxWidth(),
-                placeholder = { Text(placeholder, style = IntervalTheme.type.label, color = palette.textDim) },
+                placeholder = { Text(placeholder, style = BellcrushTheme.type.label, color = palette.textDim) },
             )
         }
         if (showClear) {
@@ -160,7 +160,7 @@ private fun TextFieldScope.FieldInner(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    IntervalIcons.Close,
+                    BellcrushIcons.Close,
                     contentDescription = null,
                     tint = palette.textDim,
                     modifier = Modifier.size(Sizes.chipIcon),

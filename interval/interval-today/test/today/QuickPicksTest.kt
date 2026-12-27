@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.builtInFlows
-import dev.justinsmith.interval.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.builtInPresets
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.RestClock
 import dev.justinsmith.lift.domain.estimatedMinutes

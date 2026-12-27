@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.fakes
+package dev.justinsmith.bellcrush.fakes
 
-import dev.justinsmith.interval.platform.LiveHeartRate
-import dev.justinsmith.interval.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.LiveHeartRate
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -15,18 +15,18 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.RepeatButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.GripStage
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.SetOnStage
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.stageLight
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.RepeatButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.GripStage
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.SetOnStage
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.stageLight
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.Load
 
 /**
@@ -52,7 +52,7 @@ fun SetStepper(
     Column(
         modifier.fillMaxWidth().clip(Corners.tile).stageLight(body) { 0f }.padding(Spacing.space12),
     ) {
-        Text(label, style = IntervalTheme.type.section, color = field.ink)
+        Text(label, style = BellcrushTheme.type.section, color = field.ink)
         Row(verticalAlignment = Alignment.CenterVertically) {
             RepeatButton("−", fewer, enabled = canLower, onStep = { onStep(-1) }, field = field)
             GripStage(

@@ -1,25 +1,25 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
-import dev.justinsmith.interval.data.Backups
-import dev.justinsmith.interval.data.DataExporter
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.fakes.RecordingCuePlayer
-import dev.justinsmith.interval.fakes.RecordingHealthStore
-import dev.justinsmith.interval.fakes.RecordingSharer
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.platform.Beep
-import dev.justinsmith.interval.platform.Haptic
-import dev.justinsmith.interval.platform.HealthStatus
-import dev.justinsmith.interval.platform.ShareableFile
-import dev.justinsmith.interval.platform.Speech
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.timer.fromKg
+import dev.justinsmith.bellcrush.data.Backups
+import dev.justinsmith.bellcrush.data.DataExporter
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.RecordingCuePlayer
+import dev.justinsmith.bellcrush.fakes.RecordingHealthStore
+import dev.justinsmith.bellcrush.fakes.RecordingSharer
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.platform.Beep
+import dev.justinsmith.bellcrush.platform.Haptic
+import dev.justinsmith.bellcrush.platform.HealthStatus
+import dev.justinsmith.bellcrush.platform.ShareableFile
+import dev.justinsmith.bellcrush.platform.Speech
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.fromKg
 import dev.justinsmith.lift.data.LiftLogging
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,12 +35,12 @@ class SettingsViewModelTest : MainDispatcherTest() {
     private val storage = FakeStorage()
     private val repository = storage.repository()
     private val player = RecordingCuePlayer()
-    private val export = ShareableFile("interval-2026-10-15.json", "application/json", "{}")
+    private val export = ShareableFile("bellcrush-2026-10-15.json", "application/json", "{}")
     private val sharer = RecordingSharer()
     private val health = RecordingHealthStore()
     private val importer = FakeImporter()
     private val lift = RecordingLiftLogging()
-    private val sheet = ShareableFile("interval-log-2026-10-15.csv", "text/csv", "Date")
+    private val sheet = ShareableFile("bellcrush-log-2026-10-15.csv", "text/csv", "Date")
     private val now = 1_000_000L
 
     private fun settings(exporter: DataExporter = DataExporter { export }) = SettingsViewModel(
@@ -127,7 +127,7 @@ class SettingsViewModelTest : MainDispatcherTest() {
 
     @Test
     fun `an import is reviewed first and imported once confirmed`() {
-        val file = ShareableFile("interval.json", "application/json", "{}")
+        val file = ShareableFile("bellcrush.json", "application/json", "{}")
         importer.review = ImportReview.Ready(0, "0.2.0", ImportCounts(workouts = 2), alreadyHere = 5)
         viewModel.reviewImport(file)
 
@@ -155,14 +155,14 @@ class SettingsViewModelTest : MainDispatcherTest() {
     @Test
     fun `an import that fails says so`() {
         importer.failing = true
-        viewModel.reviewImport(ShareableFile("interval.json", "application/json", "{}"))
+        viewModel.reviewImport(ShareableFile("bellcrush.json", "application/json", "{}"))
         viewModel.confirmImport(withSettings = false)
         assertEquals(ImportStep.Failed, viewModel.import.value)
     }
 
     @Test
     fun `a review that fails says so and another file can be chosen after`() {
-        val file = ShareableFile("interval.json", "application/json", "{}")
+        val file = ShareableFile("bellcrush.json", "application/json", "{}")
         importer.reviewFailing = true
         viewModel.reviewImport(file)
         assertEquals(ImportStep.Failed, viewModel.import.value)

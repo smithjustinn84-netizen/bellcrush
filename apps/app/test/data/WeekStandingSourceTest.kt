@@ -1,16 +1,16 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.fakes.deferredStorageScope
-import dev.justinsmith.interval.fakes.noonOf
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.platform.DAY_CHECK_MILLIS
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.WeekStanding
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.fakes.deferredStorageScope
+import dev.justinsmith.bellcrush.fakes.noonOf
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.platform.DAY_CHECK_MILLIS
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.WeekStanding
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi

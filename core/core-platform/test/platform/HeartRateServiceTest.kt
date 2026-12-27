@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.platform.LiveHeartRateState.Reading
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState.Reading
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

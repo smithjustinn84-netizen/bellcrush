@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.storage.SerialWriter
-import dev.justinsmith.interval.storage.orEmptyOnError
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.builtInFlows
+import dev.justinsmith.bellcrush.storage.SerialWriter
+import dev.justinsmith.bellcrush.storage.orEmptyOnError
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.builtInFlows
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.trends
+package dev.justinsmith.bellcrush.trends
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,20 +8,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.SummaryCard
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.trends_against_better
-import dev.justinsmith.interval.history.resources.trends_against_even
-import dev.justinsmith.interval.history.resources.trends_against_newer
-import dev.justinsmith.interval.history.resources.trends_stuck
-import dev.justinsmith.interval.history.resources.trends_stuck_title
-import dev.justinsmith.interval.history.roundsWent
-import dev.justinsmith.interval.history.stuckWord
-import dev.justinsmith.interval.model.Partner
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.history.SummaryCard
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.trends_against_better
+import dev.justinsmith.bellcrush.history.resources.trends_against_even
+import dev.justinsmith.bellcrush.history.resources.trends_against_newer
+import dev.justinsmith.bellcrush.history.resources.trends_stuck
+import dev.justinsmith.bellcrush.history.resources.trends_stuck_title
+import dev.justinsmith.bellcrush.history.roundsWent
+import dev.justinsmith.bellcrush.history.stuckWord
+import dev.justinsmith.bellcrush.model.Partner
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.Spacing
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
 
@@ -64,10 +64,17 @@ private fun Stuck(stuck: List<StuckRounds>) {
  */
 @Composable
 private fun TagLine(label: String, line: String) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
-        Text(label, style = IntervalTheme.type.label, color = palette.text, modifier = Modifier.semantics { heading() })
-        JoinedText(line, style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(
+            label,
+            style = BellcrushTheme.type.label,
+            color = palette.text,
+            modifier = Modifier.semantics {
+                heading()
+            },
+        )
+        JoinedText(line, style = BellcrushTheme.type.meta, color = palette.textDim)
     }
 }
 

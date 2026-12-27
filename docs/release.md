@@ -1,6 +1,6 @@
 # Release Guide
 
-This document describes the release procedure for Interval, including version bumping, R8 minification smoke
+This document describes the release procedure for Bellcrush, including version bumping, R8 minification smoke
 tests, keystore setup, Play Console configuration, and CI automation. What landed in each version is
 tracked in [CHANGELOG.md](../CHANGELOG.md).
 
@@ -70,7 +70,7 @@ input, so nothing is printed or kept in the shell's history. `gh` needs to be si
 administers the repository (`gh auth status`).
 
 ```sh
-REPO=smithjustinn84-netizen/interval
+REPO=smithjustinn84-netizen/bellcrush
 PROPS=~/.keystores/interval.properties
 base64 < ~/.keystores/interval-release.keystore | gh secret set ANDROID_KEYSTORE_BASE64 --repo $REPO
 printf %s "$(sed -n 's/^storePassword=//p' $PROPS)" | gh secret set ANDROID_STORE_PASSWORD --repo $REPO
@@ -87,7 +87,7 @@ encoded keystore with `base64 < ~/.keystores/interval-release.keystore | pbcopy`
 trailing space.
 
 **Check them.**
-1. `gh secret list --repo smithjustinn84-netizen/interval` names all four, with today's date. GitHub never
+1. `gh secret list --repo smithjustinn84-netizen/bellcrush` names all four, with today's date. GitHub never
    shows a secret's value again, so this is as far as the list goes.
 2. The values are right only if they open the key: `keytool -list -keystore
    ~/.keystores/interval-release.keystore -alias interval` asks for the store password and prints the key's
@@ -107,7 +107,7 @@ To change one later (a new password, say), run its command again: `gh secret set
    ```sh
    ./kotlin build -m androidApp -v release
    android emulator start amper-37
-   adb -s emulator-5554 uninstall dev.justinsmith.interval
+   adb -s emulator-5554 uninstall dev.justinsmith.bellcrush
    adb -s emulator-5554 install build/tasks/_androidApp_buildAndroidRelease/gradle-project-release.apk
    ```
    then run `journeys/start-workout.xml`, `journeys/lift-equipment.xml`, `journeys/widget.xml`, and any journeys
@@ -136,14 +136,14 @@ To change one later (a new password, say), run its command again: `gh secret set
      and Export, which offered `interval-2026-12-03.json` and, closed with nothing picked, left "Not backed up yet".
      No crash from the app in the whole run.
 3. **On-device checks CI cannot run.**
-   - `journeys/settings.xml`: Export opens the share sheet with `interval-<date>.json`.
+   - `journeys/settings.xml`: Export opens the share sheet with `bellcrush-<date>.json`.
    - `journeys/lift-rest-alert.xml` and `journeys/lift-emom-screen-off.xml`: a rest and an EMOM keep counting on the lock screen and beep with the screen off.
-   - Backup: `adb shell bmgr backupnow dev.justinsmith.interval`, then `pm clear` and a restore, brings history
+   - Backup: `adb shell bmgr backupnow dev.justinsmith.bellcrush`, then `pm clear` and a restore, brings history
      and presets back.
    - TalkBack's headings navigation reaches every section of Today, Train, Log and Settings.
 4. **Health Connect on Play.** The listing needs a privacy policy URL whose words match the app's Privacy page
    (`apps/app/src/about/PrivacyScreen.kt`): `PRIVACY.md`, at the repository's root, is that text, and its GitHub
-   page (https://github.com/smithjustinn84-netizen/interval/blob/main/PRIVACY.md) is the URL to give Play. And
+   page (https://github.com/smithjustinn84-netizen/bellcrush/blob/main/PRIVACY.md) is the URL to give Play. And
    the Play Console's Health apps declaration must name the four data types in the manifest: exercise and total
    calories burned (write), and body weight and heart rate (read). Without the declaration Play blocks the release's
    review.
@@ -154,7 +154,7 @@ To change one later (a new password, say), run its command again: `gh secret set
    release build with a sensor paired before the first release that carries it.
 5. **Tag and upload.** `git tag v<version> && git push origin v<version>` (jj has no tags). The tag must be `v` +
    `versionName` (`tools/check_versions.py --tag` fails the job before anything is signed). CI attaches
-   `interval-v<version>.aab` to the workflow run; upload it to the Play Console's internal testing track. Play
+   `bellcrush-v<version>.aab` to the workflow run; upload it to the Play Console's internal testing track. Play
    vitals reports crashes and ANRs for a signed upload, so no crash-reporting SDK is needed.
 
 ## Sprints and the backlog

@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.PlanWorkout
 
 // A routine described in words on Plan, beside the driver, which is at its size limit.
 

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.fixtures
+package dev.justinsmith.bellcrush.fixtures
 
 /**
  * An export as 0.2's first builds wrote it, schema 1: a plan was always an interval workout, with no `lift`, and
@@ -58,7 +58,7 @@ const val SCHEMA_1_EXPORT = """
 """
 
 /** A file from a build newer than any this one knows. */
-const val SCHEMA_17_EXPORT = """{ "schema": 17, "app": "interval", "version": "0.9.0", "exportedAtEpochMillis": 0 }"""
+const val SCHEMA_17_EXPORT = """{ "schema": 17, "app": "bellcrush", "version": "0.9.0", "exportedAtEpochMillis": 0 }"""
 
 /** Some other app's JSON. */
 const val FOREIGN_JSON = """{ "schema": 1, "app": "someone-else", "workouts": [] }"""

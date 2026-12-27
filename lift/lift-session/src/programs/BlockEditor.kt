@@ -6,15 +6,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RepeatButton
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.ToggleRow
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RepeatButton
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.ToggleRow
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BlockKind
@@ -152,8 +152,8 @@ internal fun BlockLoad(
         )
         Text(
             stringResource(Res.string.load_last_time_hint),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
         )
     }
 }
@@ -288,14 +288,14 @@ internal fun StepperRow(
     step: Int = 1,
     shown: (Int) -> String = Int::toString,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
     ) {
-        Text(label, style = IntervalTheme.type.label, color = palette.text, modifier = Modifier.weight(1f))
-        Text(shown(value), style = IntervalTheme.type.value, color = palette.text)
+        Text(label, style = BellcrushTheme.type.label, color = palette.text, modifier = Modifier.weight(1f))
+        Text(shown(value), style = BellcrushTheme.type.value, color = palette.text)
         RepeatButton(
             "−",
             stringResource(Res.string.editor_fewer_cd, label),
@@ -381,8 +381,8 @@ internal fun SupersetPicker(
     )
     Text(
         stringResource(Res.string.superset_hint),
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.meta,
+        color = BellcrushTheme.palette.textDim,
     )
     if (offer.rest == SupersetRest.Shared) {
         GroupLabel(stringResource(Res.string.superset_switch_title))

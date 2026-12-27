@@ -1,13 +1,13 @@
 package dev.justinsmith.lift.session
 
 import androidx.compose.runtime.key
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.formatElapsed
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.formatElapsed
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.DensityDone

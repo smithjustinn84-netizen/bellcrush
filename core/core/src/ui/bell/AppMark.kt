@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Icon
@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.justinsmith.interval.ui.field
+import dev.justinsmith.bellcrush.ui.field
 
 /** The bell the app is known by, on its icon, its launch screen and its opening: a 16, the one most people start on. */
 val MarkBell = BellBody(16.0)

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,11 +16,11 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Constraints
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Opacity
-import dev.justinsmith.interval.ui.PhaseColors
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Opacity
+import dev.justinsmith.bellcrush.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
 import kotlin.math.roundToInt
 
 /**
@@ -74,7 +74,7 @@ fun Pile(layers: List<PileLayer>, modifier: Modifier = Modifier) = Layout(
 
 @Composable
 private fun Aside(words: String, color: Color) = TextScaleAtMost(1f) {
-    Text(words, color = color, style = IntervalTheme.type.caption, maxLines = 1, softWrap = false)
+    Text(words, color = color, style = BellcrushTheme.type.caption, maxLines = 1, softWrap = false)
 }
 
 @Composable

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid

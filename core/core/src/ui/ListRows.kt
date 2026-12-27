@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -45,8 +45,8 @@ import androidx.compose.ui.unit.dp
 import com.composeunstyled.Thumb
 import com.composeunstyled.Track
 import com.composeunstyled.UnstyledSwitch
-import dev.justinsmith.interval.ui.bell.BellThumb
-import dev.justinsmith.interval.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.bell.BellThumb
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -63,8 +63,8 @@ fun GroupLabel(text: String, modifier: Modifier = Modifier, icon: DrawableResour
     if (icon == null) {
         Text(
             text,
-            style = IntervalTheme.type.section,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.section,
+            color = BellcrushTheme.palette.text,
             modifier = labelModifier.semantics { heading() },
         )
     } else {
@@ -76,10 +76,10 @@ fun GroupLabel(text: String, modifier: Modifier = Modifier, icon: DrawableResour
             Icon(
                 vectorResource(icon),
                 contentDescription = null,
-                tint = IntervalTheme.palette.text,
+                tint = BellcrushTheme.palette.text,
                 modifier = Modifier.size(Sizes.iconInline),
             )
-            Text(text, style = IntervalTheme.type.section, color = IntervalTheme.palette.text)
+            Text(text, style = BellcrushTheme.type.section, color = BellcrushTheme.palette.text)
         }
     }
 }
@@ -91,10 +91,10 @@ fun GroupLabel(text: String, modifier: Modifier = Modifier, icon: DrawableResour
 @Composable
 fun ListCard(
     modifier: Modifier = Modifier,
-    fill: Color = IntervalTheme.palette.surface,
+    fill: Color = BellcrushTheme.palette.surface,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val inset = if (fill == IntervalTheme.palette.surface) LocalRowInset.current else Spacing.space16
+    val inset = if (fill == BellcrushTheme.palette.surface) LocalRowInset.current else Spacing.space16
     CompositionLocalProvider(LocalRowInset provides inset) {
         Column(modifier.fillMaxWidth().tile(fill = fill), content = content)
     }
@@ -113,7 +113,7 @@ fun Modifier.cardRow(first: Boolean, last: Boolean, fill: Color): Modifier {
 /** The hairline between rows in a [ListCard], inset from the leading edge. */
 @Composable
 fun RowDivider(modifier: Modifier = Modifier) {
-    HorizontalDivider(modifier.padding(start = LocalRowInset.current), color = IntervalTheme.palette.line)
+    HorizontalDivider(modifier.padding(start = LocalRowInset.current), color = BellcrushTheme.palette.line)
 }
 
 /**
@@ -130,7 +130,7 @@ fun LinkRow(
     onClickLabel: String? = null,
     figure: String? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val inset = LocalRowInset.current
     val under = isLargeText()
@@ -152,13 +152,13 @@ fun LinkRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = IntervalTheme.type.label, color = palette.text)
-            if (subtitle != null) Text(subtitle, style = IntervalTheme.type.meta, color = palette.textDim)
-            if (figure != null && under) Text(figure, style = IntervalTheme.type.value, color = palette.text)
+            Text(title, style = BellcrushTheme.type.label, color = palette.text)
+            if (subtitle != null) Text(subtitle, style = BellcrushTheme.type.meta, color = palette.textDim)
+            if (figure != null && under) Text(figure, style = BellcrushTheme.type.value, color = palette.text)
         }
-        if (figure != null && !under) Text(figure, style = IntervalTheme.type.value, color = palette.text)
+        if (figure != null && !under) Text(figure, style = BellcrushTheme.type.value, color = palette.text)
         Icon(
-            IntervalIcons.Chevron,
+            BellcrushIcons.Chevron,
             contentDescription = null,
             tint = palette.textDim,
             modifier = Modifier.size(Sizes.icon),
@@ -181,7 +181,7 @@ fun ToggleRow(
     enabled: Boolean = true,
     note: String? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val haptics = LocalHapticFeedback.current
     // On, the coach is up and about on black; on a page that is black already, it is the black bell on its own paint.
     val paint = CoachLight.paint
@@ -216,9 +216,9 @@ fun ToggleRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = IntervalTheme.type.label, color = palette.text)
-            if (subtitle != null) Text(subtitle, style = IntervalTheme.type.meta, color = palette.textDim)
-            if (note != null) Text(note, style = IntervalTheme.type.meta, color = palette.accent)
+            Text(title, style = BellcrushTheme.type.label, color = palette.text)
+            if (subtitle != null) Text(subtitle, style = BellcrushTheme.type.meta, color = palette.textDim)
+            if (note != null) Text(note, style = BellcrushTheme.type.meta, color = palette.accent)
         }
         SwitchMark(checked, track, if (checked) awake else palette.textDim)
     }
@@ -258,8 +258,8 @@ fun FieldToggle(
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = IntervalTheme.type.label, color = field.ink)
-            if (subtitle != null) Text(subtitle, style = IntervalTheme.type.meta, color = field.dim)
+            Text(title, style = BellcrushTheme.type.label, color = field.ink)
+            if (subtitle != null) Text(subtitle, style = BellcrushTheme.type.meta, color = field.dim)
         }
         SwitchMark(checked, track, if (checked) field.onInk else field.ink)
     }
@@ -296,7 +296,7 @@ private const val HALF = 0.5f
  */
 @Composable
 fun EmptyState(icon: ImageVector, title: String, text: String, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     AnimatedVisibility(rememberEntrance(), modifier, enter = risingEnter()) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = Spacing.space24, vertical = Spacing.space32),
@@ -309,8 +309,8 @@ fun EmptyState(icon: ImageVector, title: String, text: String, modifier: Modifie
                 tint = palette.text,
                 modifier = Modifier.padding(bottom = Spacing.space8).size(Sizes.emptyIcon),
             )
-            Text(title, style = IntervalTheme.type.section, color = palette.text, textAlign = TextAlign.Center)
-            Text(text, style = IntervalTheme.type.body, color = palette.textDim, textAlign = TextAlign.Center)
+            Text(title, style = BellcrushTheme.type.section, color = palette.text, textAlign = TextAlign.Center)
+            Text(text, style = BellcrushTheme.type.body, color = palette.textDim, textAlign = TextAlign.Center)
         }
     }
 }

@@ -1,14 +1,14 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.BodyPose
-import dev.justinsmith.interval.ui.Celebration
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.KettlebellReps
-import dev.justinsmith.interval.ui.RepHold
-import dev.justinsmith.interval.ui.athlete.jointsInTheRound
-import dev.justinsmith.interval.ui.celebrating
-import dev.justinsmith.interval.ui.celebration
-import dev.justinsmith.interval.ui.nearestTurn
+import dev.justinsmith.bellcrush.ui.BodyPose
+import dev.justinsmith.bellcrush.ui.Celebration
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.KettlebellReps
+import dev.justinsmith.bellcrush.ui.RepHold
+import dev.justinsmith.bellcrush.ui.athlete.jointsInTheRound
+import dev.justinsmith.bellcrush.ui.celebrating
+import dev.justinsmith.bellcrush.ui.celebration
+import dev.justinsmith.bellcrush.ui.nearestTurn
 import dev.justinsmith.lift.domain.BuiltInExercise
 import kotlin.math.abs
 import kotlin.test.Test

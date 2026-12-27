@@ -1,8 +1,8 @@
 package dev.justinsmith.lift.platform
 
-import dev.justinsmith.interval.platform.LiveActivityContent
-import dev.justinsmith.interval.platform.LiveActivitySegment
-import dev.justinsmith.interval.platform.LiveActivitySpan
+import dev.justinsmith.bellcrush.platform.LiveActivityContent
+import dev.justinsmith.bellcrush.platform.LiveActivitySegment
+import dev.justinsmith.bellcrush.platform.LiveActivitySpan
 import dev.justinsmith.lift.domain.EmomClock
 import dev.justinsmith.lift.domain.HoldClock
 

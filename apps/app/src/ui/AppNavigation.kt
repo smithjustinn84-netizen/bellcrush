@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -11,13 +11,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import dev.justinsmith.interval.nav.HistoryTab
-import dev.justinsmith.interval.nav.Tab
-import dev.justinsmith.interval.nav.TodayTab
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.nav_history
-import dev.justinsmith.interval.resources.nav_today
-import dev.justinsmith.interval.resources.nav_train
+import dev.justinsmith.bellcrush.nav.HistoryTab
+import dev.justinsmith.bellcrush.nav.Tab
+import dev.justinsmith.bellcrush.nav.TodayTab
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.nav_history
+import dev.justinsmith.bellcrush.resources.nav_today
+import dev.justinsmith.bellcrush.resources.nav_train
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -27,9 +27,9 @@ private data class TabSpec(val tabs: List<Tab>, val label: StringResource, val i
 }
 
 private val Tabs = listOf(
-    TabSpec(TodayTab, Res.string.nav_today, IntervalIcons.Today),
-    TabSpec(TrainPillars, Res.string.nav_train, IntervalIcons.Bell),
-    TabSpec(HistoryTab, Res.string.nav_history, IntervalIcons.History),
+    TabSpec(TodayTab, Res.string.nav_today, BellcrushIcons.Today),
+    TabSpec(TrainPillars, Res.string.nav_train, BellcrushIcons.Bell),
+    TabSpec(HistoryTab, Res.string.nav_history, BellcrushIcons.History),
 )
 
 /**
@@ -39,7 +39,7 @@ private val Tabs = listOf(
 @Suppress("detekt.MultipleEmitters", "detekt.ModifierMissing") // The scaffold's item slot: one item per tab.
 @Composable
 fun NavigationItems(current: Tab, type: NavigationSuiteType, pillar: Tab, onSelect: (Tab) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val colors = ShortNavigationBarItemDefaults.colors(
         selectedIconColor = palette.onAccent,
         selectedTextColorTopIconPosition = palette.text,
@@ -63,7 +63,7 @@ fun NavigationItems(current: Tab, type: NavigationSuiteType, pillar: Tab, onSele
                 selected = selected,
                 onClick = select,
                 icon = { Icon(spec.icon, contentDescription = null, modifier = Modifier.size(Sizes.icon)) },
-                label = { Text(label, style = IntervalTheme.type.caption) },
+                label = { Text(label, style = BellcrushTheme.type.caption) },
                 navigationSuiteType = type,
                 colors = colors,
             )

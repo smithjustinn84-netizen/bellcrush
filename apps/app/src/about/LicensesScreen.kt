@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.about
+package dev.justinsmith.bellcrush.about
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -31,30 +31,30 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.common_joined
-import dev.justinsmith.interval.resources.licenses_fonts
-import dev.justinsmith.interval.resources.licenses_hide
-import dev.justinsmith.interval.resources.licenses_libraries
-import dev.justinsmith.interval.resources.licenses_show
-import dev.justinsmith.interval.resources.licenses_title
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.EnterEasing
-import dev.justinsmith.interval.ui.ExitEasing
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.ScrollPage
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.settleSpring
-import dev.justinsmith.interval.ui.surfaceButton
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.common_joined
+import dev.justinsmith.bellcrush.resources.licenses_fonts
+import dev.justinsmith.bellcrush.resources.licenses_hide
+import dev.justinsmith.bellcrush.resources.licenses_libraries
+import dev.justinsmith.bellcrush.resources.licenses_show
+import dev.justinsmith.bellcrush.resources.licenses_title
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.EnterEasing
+import dev.justinsmith.bellcrush.ui.ExitEasing
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.ScrollPage
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.settleSpring
+import dev.justinsmith.bellcrush.ui.surfaceButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
@@ -94,7 +94,7 @@ private fun CreditList(title: String, credits: List<Credit>, modifier: Modifier 
  */
 @Composable
 private fun CreditRow(credit: Credit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     var expanded by rememberSaveable { mutableStateOf(false) }
     val file = credit.file
     val licenseName = stringResource(credit.license.nameRes)
@@ -112,12 +112,12 @@ private fun CreditRow(credit: Credit, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(credit.name, style = IntervalTheme.type.label, color = palette.text)
-                Text(line, style = IntervalTheme.type.meta, color = palette.textDim)
+                Text(credit.name, style = BellcrushTheme.type.label, color = palette.text)
+                Text(line, style = BellcrushTheme.type.meta, color = palette.textDim)
             }
             if (file != null) {
                 Icon(
-                    IntervalIcons.ChevronDown,
+                    BellcrushIcons.ChevronDown,
                     contentDescription = null,
                     tint = palette.textDim,
                     modifier = Modifier.size(Sizes.icon).graphicsLayer { rotationZ = turn },
@@ -178,8 +178,8 @@ private fun LicenseText(file: String, modifier: Modifier = Modifier) {
     }
     Text(
         text.orEmpty(),
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.meta,
+        color = BellcrushTheme.palette.textDim,
         modifier = modifier
             .fillMaxWidth()
             .padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
@@ -192,7 +192,7 @@ private const val CHEVRON_OPEN_DEGREES = 180f
 @PreviewFormFactors
 @Composable
 private fun LicensesScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         LicensesScreen(onBack = {})
     }
 }

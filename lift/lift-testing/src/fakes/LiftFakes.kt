@@ -1,14 +1,14 @@
 package dev.justinsmith.lift.fakes
 
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.RecordingSharer
-import dev.justinsmith.interval.fakes.RecordingSpeaker
-import dev.justinsmith.interval.fakes.fakeCorePlatformModule
-import dev.justinsmith.interval.platform.IdGenerator
-import dev.justinsmith.interval.platform.Sharer
-import dev.justinsmith.interval.platform.Speaker
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.RecordingSharer
+import dev.justinsmith.bellcrush.fakes.RecordingSpeaker
+import dev.justinsmith.bellcrush.fakes.fakeCorePlatformModule
+import dev.justinsmith.bellcrush.platform.IdGenerator
+import dev.justinsmith.bellcrush.platform.Sharer
+import dev.justinsmith.bellcrush.platform.Speaker
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import dev.justinsmith.lift.data.BandDao
 import dev.justinsmith.lift.data.BandEntity
 import dev.justinsmith.lift.data.BarEntity

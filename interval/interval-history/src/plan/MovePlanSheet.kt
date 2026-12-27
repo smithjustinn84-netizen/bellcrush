@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,20 +13,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.move_plan_free
-import dev.justinsmith.interval.history.resources.move_plan_title
-import dev.justinsmith.interval.history.resources.move_plan_to
-import dev.justinsmith.interval.history.resources.move_plan_today
-import dev.justinsmith.interval.history.resources.notice_plan_moved
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.weekdayText
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.move_plan_free
+import dev.justinsmith.bellcrush.history.resources.move_plan_title
+import dev.justinsmith.bellcrush.history.resources.move_plan_to
+import dev.justinsmith.bellcrush.history.resources.move_plan_today
+import dev.justinsmith.bellcrush.history.resources.notice_plan_moved
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.weekdayText
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -40,15 +40,15 @@ fun MovePlanSheet(
     onMove: (toDay: Long, movedText: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = planName(sheet.plan.workout)
     var picked by rememberSaveable { mutableStateOf(sheet.suggested) }
     val title = stringResource(Res.string.move_plan_title, name)
-    IntervalSheet(title = title, onDismiss = onDismiss) { hide ->
+    BellcrushSheet(title = title, onDismiss = onDismiss) { hide ->
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
             Text(
                 title,
-                style = IntervalTheme.type.title,
+                style = BellcrushTheme.type.title,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )

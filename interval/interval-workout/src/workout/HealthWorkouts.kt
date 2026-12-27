@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
-import dev.justinsmith.interval.model.CourseSpan
-import dev.justinsmith.interval.platform.HealthMove
-import dev.justinsmith.interval.platform.HealthSegment
-import dev.justinsmith.interval.platform.HealthWorkout
-import dev.justinsmith.interval.platform.HealthWorkoutKind
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.model.CourseSpan
+import dev.justinsmith.bellcrush.platform.HealthMove
+import dev.justinsmith.bellcrush.platform.HealthSegment
+import dev.justinsmith.bellcrush.platform.HealthWorkout
+import dev.justinsmith.bellcrush.platform.HealthWorkoutKind
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Phase
 
 /**
  * A finished interval workout as the health store takes it: one high-intensity session (a stretching one, of

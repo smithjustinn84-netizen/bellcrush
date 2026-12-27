@@ -14,16 +14,16 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.ui.DemoDisplayMode
-import dev.justinsmith.interval.ui.ExerciseDemoCanvas
-import dev.justinsmith.interval.ui.ExerciseDemoColors
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.KettlebellReps
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.rememberRepPlayer
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.DemoDisplayMode
+import dev.justinsmith.bellcrush.ui.ExerciseDemoCanvas
+import dev.justinsmith.bellcrush.ui.ExerciseDemoColors
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.KettlebellReps
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.rememberRepPlayer
 
 /**
  * [rep] done over and over as a ghost beside a running timer ([DemoDisplayMode.Ghost]): the figure and what it
@@ -95,10 +95,10 @@ private fun ExerciseGhostPreview() {
         BarbellBackSquatDemo,
         HaloDemo,
     )
-    IntervalTheme {
+    BellcrushTheme {
         Column {
-            GhostRows(reps, IntervalTheme.palette.surface, ExerciseDemoColors.theme())
-            GhostRows(reps, IntervalTheme.workout.ground, ExerciseDemoColors.workout())
+            GhostRows(reps, BellcrushTheme.palette.surface, ExerciseDemoColors.theme())
+            GhostRows(reps, BellcrushTheme.workout.ground, ExerciseDemoColors.workout())
         }
     }
 }

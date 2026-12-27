@@ -1,15 +1,15 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
-import dev.justinsmith.interval.fakes.DAY_MILLIS
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.history.TrainingLog
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.platform.PlanReminder
-import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.bellcrush.fakes.DAY_MILLIS
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.history.TrainingLog
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.platform.PlanReminder
+import dev.justinsmith.bellcrush.timer.IntervalConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

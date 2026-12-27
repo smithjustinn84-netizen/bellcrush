@@ -1,6 +1,6 @@
 @file:Suppress("detekt.MagicNumber") // A face small enough for a switch, in shares of its ball.
 
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -14,8 +14,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.ui.Motion
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.ui.Motion
 
 /**
  * The coach as the thumb of a switch: a ball of [paint] with its two clocks for eyes in [ink]. [awake] is on; off, its

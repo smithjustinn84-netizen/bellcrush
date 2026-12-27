@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.acceptance
 
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import dev.justinsmith.lift.fakes.FakeIntervalActivity
 import kotlin.test.Test
 

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState

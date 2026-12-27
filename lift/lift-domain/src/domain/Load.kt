@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.domain
 
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 
 /**
  * What a set is done with, and how heavy: a bell or a pair of them, a dumbbell or two, a bar as loaded, weight added to

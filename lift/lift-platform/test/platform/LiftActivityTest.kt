@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.platform
 
-import dev.justinsmith.interval.platform.LiveActivitySegment
-import dev.justinsmith.interval.platform.LiveActivitySpan
+import dev.justinsmith.bellcrush.platform.LiveActivitySegment
+import dev.justinsmith.bellcrush.platform.LiveActivitySpan
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

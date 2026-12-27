@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.widget
+package dev.justinsmith.bellcrush.widget
 
 import android.content.Context
 import android.content.Intent
@@ -42,13 +42,13 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import dev.justinsmith.interval.R
-import dev.justinsmith.interval.ShortcutActivity
-import dev.justinsmith.interval.data.WeekStandingSource
-import dev.justinsmith.interval.nav.Shortcut
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.ui.PhaseColors
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.R
+import dev.justinsmith.bellcrush.ShortcutActivity
+import dev.justinsmith.bellcrush.data.WeekStandingSource
+import dev.justinsmith.bellcrush.nav.Shortcut
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.Spacing
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import org.koin.core.component.KoinComponent
@@ -60,7 +60,7 @@ import org.koin.core.component.inject
  * shortcuts do (through [ShortcutActivity], so a workout already running is kept). Its words are the host's
  * resources, its colours the workout page's ([PhaseColors]) on every theme: a widget sits on the wallpaper, as the
  * workout sits on its dark ground. The standing comes from the container's [WeekStandingSource], which
- * `IntervalApplication` started before any receiver ran; it draws once the stores are read, Glance's loading layout
+ * `BellcrushApplication` started before any receiver ran; it draws once the stores are read, Glance's loading layout
  * showing until then. One layout per size: a row for a short widget, the week over the buttons for a tall one, beside
  * them for a wide one. The picker's preview (Android 15 and up, published by [WidgetPreview]) is the same content
  * over a sample week.
@@ -94,7 +94,7 @@ class WeekWidget :
         actionStartActivity(
             Intent(context, ShortcutActivity::class.java)
                 .setAction(Intent.ACTION_VIEW)
-                .setData(Uri.parse("interval://shortcut/${shortcut.id}"))
+                .setData(Uri.parse("bellcrush://shortcut/${shortcut.id}"))
                 .putExtra(ShortcutActivity.EXTRA_SHORTCUT, shortcut.id)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )

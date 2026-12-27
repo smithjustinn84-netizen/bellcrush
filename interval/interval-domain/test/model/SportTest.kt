@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

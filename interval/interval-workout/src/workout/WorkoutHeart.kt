@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -11,18 +11,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.inUse
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.HeartZoneScale
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LiveHeartTrace
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.workout_heart_show_scale
-import dev.justinsmith.interval.workout.resources.workout_heart_show_trace
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.inUse
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.HeartZoneScale
+import dev.justinsmith.bellcrush.ui.LiveHeartTrace
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.workout_heart_show_scale
+import dev.justinsmith.bellcrush.workout.resources.workout_heart_show_trace
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -34,7 +34,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun WorkoutHeart(state: WorkoutUiState, onToggle: () -> Unit, modifier: Modifier = Modifier) {
     if (!state.liveHeartRate.inUse) return
-    val workout = IntervalTheme.workout
+    val workout = BellcrushTheme.workout
     val turning = modifier
         .fillMaxWidth()
         .clip(Corners.tile)

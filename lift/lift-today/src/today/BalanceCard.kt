@@ -6,11 +6,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.Bar
-import dev.justinsmith.interval.ui.Bars
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.ui.Bar
+import dev.justinsmith.bellcrush.ui.Bars
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.GRIP_WEEKS
 import dev.justinsmith.lift.domain.GripLoad
 import dev.justinsmith.lift.domain.MuscleBalance
@@ -35,25 +35,25 @@ import kotlin.math.roundToInt
  */
 @Composable
 internal fun GripCard(grip: GripLoad, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ListCard(modifier) {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             Text(
                 stringResource(Res.string.today_grip_week, grip.acute.roundToInt()),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.text,
             )
             grip.ballisticShare?.let { share ->
                 Text(
                     stringResource(Res.string.today_grip_thrown, (share * PERCENT).roundToInt()),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }
             if (grip.overreached) {
                 Text(
                     stringResource(Res.string.today_grip_overreached),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.accent,
                 )
             }
@@ -84,8 +84,8 @@ private fun GripWeeks(grip: GripLoad, modifier: Modifier = Modifier) {
         )
         Text(
             stringResource(if (usual == null) Res.string.today_grip_weeks else Res.string.today_grip_weeks_usual),
-            style = IntervalTheme.type.caption,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.caption,
+            color = BellcrushTheme.palette.textDim,
         )
     }
 }

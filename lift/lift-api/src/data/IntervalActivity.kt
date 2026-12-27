@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.data
 
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import dev.justinsmith.lift.domain.HeartLoad
 import dev.justinsmith.lift.domain.IntervalSetGroup
 import dev.justinsmith.lift.domain.IntervalSnatches

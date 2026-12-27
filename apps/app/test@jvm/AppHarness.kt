@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -15,19 +15,19 @@ import androidx.navigationevent.NavigationEvent
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
-import dev.justinsmith.interval.data.IntervalRepository
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.RecordingFileOpener
-import dev.justinsmith.interval.fakes.testKoin
-import dev.justinsmith.interval.nav.Shortcut
-import dev.justinsmith.interval.platform.LocalFileOpener
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.ui.UI_TEST_TIMEOUT
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.bell.LocalSolidBells
-import dev.justinsmith.interval.ui.onMainThread
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.runUiTest
+import dev.justinsmith.bellcrush.data.IntervalRepository
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.RecordingFileOpener
+import dev.justinsmith.bellcrush.fakes.testKoin
+import dev.justinsmith.bellcrush.nav.Shortcut
+import dev.justinsmith.bellcrush.platform.LocalFileOpener
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.ui.UI_TEST_TIMEOUT
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.bell.LocalSolidBells
+import dev.justinsmith.bellcrush.ui.onMainThread
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.runUiTest
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import org.koin.core.KoinApplication
 import java.util.concurrent.atomic.AtomicLong

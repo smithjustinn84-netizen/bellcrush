@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.builtInFlows
 
 // A flow drawn as what is done in it: the moves themselves.
 
@@ -82,7 +82,7 @@ private const val SECONDS_IN_MINUTE = 60f
 @PreviewFormFactors
 @Composable
 private fun FlowFilmPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             builtInFlows.forEach { FlowFilm(it) }
             Box(Modifier.fillMaxWidth().height(IntervalSizes.trainArtHeight).field(Fields.mobility)) {

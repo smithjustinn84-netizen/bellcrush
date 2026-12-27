@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -63,7 +63,7 @@ fun RepeatButton(
     modifier: Modifier = Modifier,
     field: Field? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val ink = field?.ink ?: palette.text
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -217,7 +217,7 @@ fun QuietTextButton(
     destructive: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val ink = if (destructive) palette.danger else palette.text
     val haptic = if (destructive) HapticFeedbackType.Reject else null
     Row(
@@ -253,7 +253,7 @@ fun QuietTextButton(
     ) {
         Text(
             text,
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = ink,
             modifier = Modifier.offset(y = LocalTitleBarGlyphShift.current),
         )
@@ -264,7 +264,7 @@ fun QuietTextButton(
                 label = "chevron",
             )
             Icon(
-                IntervalIcons.ChevronDown,
+                BellcrushIcons.ChevronDown,
                 contentDescription = null,
                 tint = ink,
                 modifier = Modifier.size(Sizes.icon).graphicsLayer { rotationZ = turn },
@@ -288,7 +288,7 @@ private fun ModalButton(
     enabled: Boolean = true,
     destructive: Boolean = false,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val fill = when {
         primary && destructive -> palette.danger
         primary -> palette.accent
@@ -337,7 +337,7 @@ fun Slab(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         icon?.let { Icon(it, contentDescription = null, tint = ink.copy(alpha = shown)) }
-        NameText(text, IntervalTheme.type.button.copy(textAlign = TextAlign.Center), color = ink.copy(alpha = shown))
+        NameText(text, BellcrushTheme.type.button.copy(textAlign = TextAlign.Center), color = ink.copy(alpha = shown))
     }
 }
 
@@ -372,7 +372,7 @@ fun FieldLink(text: String, onClick: () -> Unit, field: Field, modifier: Modifie
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.space16),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = IntervalTheme.type.button, color = field.ink) }
+    ) { Text(text, style = BellcrushTheme.type.button, color = field.ink) }
 }
 
 /**

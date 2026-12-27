@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import kotlin.math.PI
 import kotlin.math.roundToInt

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -23,8 +23,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.common_start_workout
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.common_start_workout
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -37,9 +37,9 @@ fun StartButton(
     modifier: Modifier = Modifier,
     label: String = stringResource(Res.string.common_start_workout),
     trailing: String? = null,
-    color: Color = IntervalTheme.palette.accent,
+    color: Color = BellcrushTheme.palette.accent,
 ) {
-    val ink = IntervalTheme.palette.onFill(color)
+    val ink = BellcrushTheme.palette.onFill(color)
     val interaction = remember { MutableInteractionSource() }
     val haptics = LocalHapticFeedback.current
     val large = isLargeText()
@@ -62,23 +62,23 @@ fun StartButton(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            IntervalIcons.Play,
+            BellcrushIcons.Play,
             contentDescription = null,
             tint = ink,
             modifier = Modifier.size(IntervalSizes.playIcon),
         )
         when {
-            trailing == null -> Text(label, style = IntervalTheme.type.button, color = ink)
+            trailing == null -> Text(label, style = BellcrushTheme.type.button, color = ink)
 
             // Too wide to stand beside the label with large text: the length goes under it.
             large -> Column(Modifier.weight(1f)) {
-                Text(label, style = IntervalTheme.type.button, color = ink)
-                Text(trailing, style = IntervalTheme.type.value, color = ink)
+                Text(label, style = BellcrushTheme.type.button, color = ink)
+                Text(trailing, style = BellcrushTheme.type.value, color = ink)
             }
 
             else -> {
-                Text(label, style = IntervalTheme.type.button, color = ink, modifier = Modifier.weight(1f))
-                Text(trailing, style = IntervalTheme.type.value, color = ink, softWrap = false)
+                Text(label, style = BellcrushTheme.type.button, color = ink, modifier = Modifier.weight(1f))
+                Text(trailing, style = BellcrushTheme.type.value, color = ink, softWrap = false)
             }
         }
     }

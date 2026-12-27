@@ -2,7 +2,7 @@ package dev.justinsmith.lift.ui
 
 import androidx.compose.ui.unit.dp
 
-/** Lift's own fixed dimensions, beside core's [dev.justinsmith.interval.ui.Sizes]. */
+/** Lift's own fixed dimensions, beside core's [dev.justinsmith.bellcrush.ui.Sizes]. */
 object LiftSizes {
     /** A program's name, left standing by a light week and pressed flat by a heavy one. */
     val nameStanding = 52.dp

@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
-import dev.justinsmith.interval.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlanWorkout
 import dev.justinsmith.lift.data.LiftActivity
 
 // Log's week and the look before Start, beside the driver, which is at its size limit.

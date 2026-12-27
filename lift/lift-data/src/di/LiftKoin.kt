@@ -2,7 +2,7 @@ package dev.justinsmith.lift.di
 
 import androidx.room.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
-import dev.justinsmith.interval.storage.storageScope
+import dev.justinsmith.bellcrush.storage.storageScope
 import dev.justinsmith.lift.data.ExerciseFilterStore
 import dev.justinsmith.lift.data.ExerciseStore
 import dev.justinsmith.lift.data.GearStore
@@ -86,8 +86,8 @@ val liftDataModule: Module = module {
 /**
  * Lift's part of the app's container. [platformModule] supplies the database builder, the `Beeper` and the
  * `SessionKeepAlive` (`lift-platform`'s `liftPlatformModule`); [storage] what is built from them. Core's
- * `corePlatformModule` supplies the [dev.justinsmith.interval.platform.WallClock], the
- * [dev.justinsmith.interval.platform.TimestampFormatter] and the [dev.justinsmith.interval.platform.Sharer];
+ * `corePlatformModule` supplies the [dev.justinsmith.bellcrush.platform.WallClock], the
+ * [dev.justinsmith.bellcrush.platform.TimestampFormatter] and the [dev.justinsmith.bellcrush.platform.Sharer];
  * the app, the [dev.justinsmith.lift.data.IntervalActivity].
  */
 fun liftModules(platformModule: Module, storage: Module = liftStorageModule): List<Module> =

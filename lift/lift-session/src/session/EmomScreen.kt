@@ -3,14 +3,14 @@ package dev.justinsmith.lift.session
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.ui.HeartBeatBadge
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.bell.Moment
-import dev.justinsmith.interval.ui.bell.Press
-import dev.justinsmith.interval.ui.bell.StagePile
-import dev.justinsmith.interval.ui.bell.StageScene
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.HeartBeatBadge
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.bell.Moment
+import dev.justinsmith.bellcrush.ui.bell.Press
+import dev.justinsmith.bellcrush.ui.bell.StagePile
+import dev.justinsmith.bellcrush.ui.bell.StageScene
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.EmomClock
 import dev.justinsmith.lift.domain.EmomPhase
@@ -121,7 +121,7 @@ internal val minuteSeconds: Int = (EmomClock.MINUTE_MILLIS / EmomClock.SECOND_MI
 @PreviewFormFactors
 @Composable
 private fun EmomScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         EmomScreen(
             EmomRun(
                 BuiltInExercise.TwoHandSwing,
@@ -141,7 +141,7 @@ private fun EmomScreenPreview() {
 @PreviewFormFactors
 @Composable
 private fun EmomScreenHeartPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         EmomScreen(
             EmomRun(
                 BuiltInExercise.TwoHandSwing,
@@ -162,7 +162,7 @@ private fun EmomScreenHeartPreview() {
 @PreviewFormFactors
 @Composable
 private fun EmomScreenRestPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         EmomScreen(
             EmomRun(
                 BuiltInExercise.Press,

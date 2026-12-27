@@ -1,15 +1,15 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
-import dev.justinsmith.interval.model.ClassRound
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.RoundWent
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.MoveSheet
-import dev.justinsmith.interval.plan.PlanChoice
-import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.bellcrush.model.ClassRound
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.RoundWent
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.MoveSheet
+import dev.justinsmith.bellcrush.plan.PlanChoice
+import dev.justinsmith.bellcrush.timer.IntervalConfig
 import dev.justinsmith.lift.domain.ProgramDay
-import dev.justinsmith.interval.timer.Flow as MobilityFlow
+import dev.justinsmith.bellcrush.timer.Flow as MobilityFlow
 
 /** A kind or milestone filter on the All-time log. */
 enum class LogFilter { Strength, Conditioning, Mobility, Sport, Prs }

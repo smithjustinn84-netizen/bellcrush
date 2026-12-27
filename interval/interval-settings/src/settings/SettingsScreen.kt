@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
@@ -19,61 +19,61 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.platform.AppIcon
-import dev.justinsmith.interval.platform.AppIconSwitcher
-import dev.justinsmith.interval.platform.BatteryCheck
-import dev.justinsmith.interval.platform.BatteryUse
-import dev.justinsmith.interval.platform.HealthStatus
-import dev.justinsmith.interval.platform.HealthStore
-import dev.justinsmith.interval.platform.NearbySensor
-import dev.justinsmith.interval.platform.NotificationCheck
-import dev.justinsmith.interval.platform.SensorFailure
-import dev.justinsmith.interval.platform.SensorStatus
-import dev.justinsmith.interval.platform.ShareableFile
-import dev.justinsmith.interval.platform.rememberBluetoothAccess
-import dev.justinsmith.interval.platform.rememberFileOpener
-import dev.justinsmith.interval.platform.rememberHealthConnector
-import dev.justinsmith.interval.settings.resources.Res
-import dev.justinsmith.interval.settings.resources.import_failed
-import dev.justinsmith.interval.settings.resources.notice_sensor_failed
-import dev.justinsmith.interval.settings.resources.notice_sensor_no_access
-import dev.justinsmith.interval.settings.resources.notice_sensor_none_nearby
-import dev.justinsmith.interval.settings.resources.settings_app_icon_confirm
-import dev.justinsmith.interval.settings.resources.settings_app_icon_confirm_text
-import dev.justinsmith.interval.settings.resources.settings_app_icon_confirm_title
-import dev.justinsmith.interval.settings.resources.settings_cancel
-import dev.justinsmith.interval.settings.resources.settings_clear_log_confirm
-import dev.justinsmith.interval.settings.resources.settings_clear_log_text
-import dev.justinsmith.interval.settings.resources.settings_clear_log_title
-import dev.justinsmith.interval.settings.resources.settings_close_cd
-import dev.justinsmith.interval.settings.resources.settings_sensor_choose_note
-import dev.justinsmith.interval.settings.resources.settings_sensor_choose_title
-import dev.justinsmith.interval.settings.resources.settings_sensor_forget
-import dev.justinsmith.interval.settings.resources.settings_sensor_forget_text
-import dev.justinsmith.interval.settings.resources.settings_sensor_forget_title
-import dev.justinsmith.interval.settings.resources.settings_title
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.ScrollPage
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.ValueSheet
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.platform.AppIcon
+import dev.justinsmith.bellcrush.platform.AppIconSwitcher
+import dev.justinsmith.bellcrush.platform.BatteryCheck
+import dev.justinsmith.bellcrush.platform.BatteryUse
+import dev.justinsmith.bellcrush.platform.HealthStatus
+import dev.justinsmith.bellcrush.platform.HealthStore
+import dev.justinsmith.bellcrush.platform.NearbySensor
+import dev.justinsmith.bellcrush.platform.NotificationCheck
+import dev.justinsmith.bellcrush.platform.SensorFailure
+import dev.justinsmith.bellcrush.platform.SensorStatus
+import dev.justinsmith.bellcrush.platform.ShareableFile
+import dev.justinsmith.bellcrush.platform.rememberBluetoothAccess
+import dev.justinsmith.bellcrush.platform.rememberFileOpener
+import dev.justinsmith.bellcrush.platform.rememberHealthConnector
+import dev.justinsmith.bellcrush.settings.resources.Res
+import dev.justinsmith.bellcrush.settings.resources.import_failed
+import dev.justinsmith.bellcrush.settings.resources.notice_sensor_failed
+import dev.justinsmith.bellcrush.settings.resources.notice_sensor_no_access
+import dev.justinsmith.bellcrush.settings.resources.notice_sensor_none_nearby
+import dev.justinsmith.bellcrush.settings.resources.settings_app_icon_confirm
+import dev.justinsmith.bellcrush.settings.resources.settings_app_icon_confirm_text
+import dev.justinsmith.bellcrush.settings.resources.settings_app_icon_confirm_title
+import dev.justinsmith.bellcrush.settings.resources.settings_cancel
+import dev.justinsmith.bellcrush.settings.resources.settings_clear_log_confirm
+import dev.justinsmith.bellcrush.settings.resources.settings_clear_log_text
+import dev.justinsmith.bellcrush.settings.resources.settings_clear_log_title
+import dev.justinsmith.bellcrush.settings.resources.settings_close_cd
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_choose_note
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_choose_title
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_forget
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_forget_text
+import dev.justinsmith.bellcrush.settings.resources.settings_sensor_forget_title
+import dev.justinsmith.bellcrush.settings.resources.settings_title
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.ScrollPage
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.ValueSheet
+import dev.justinsmith.bellcrush.ui.seam
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
@@ -254,8 +254,8 @@ fun SettingsScreen(
         // Beside the Timer: one column, a line along the edge it shares with the Timer.
         ScrollPage(
             stringResource(Res.string.settings_title),
-            modifier = modifier.hairlineAtStart(IntervalTheme.palette.line),
-            actions = { IconAction(IntervalIcons.Close, stringResource(Res.string.settings_close_cd), onBack) },
+            modifier = modifier.hairlineAtStart(BellcrushTheme.palette.line),
+            actions = { IconAction(BellcrushIcons.Close, stringResource(Res.string.settings_close_cd), onBack) },
         ) {
             groups.forEach { group -> Column(Modifier.seam()) { group.content() } }
         }
@@ -368,14 +368,14 @@ private fun ForgetSensorDialog(onForget: () -> Unit, onDismiss: () -> Unit) {
  */
 @Composable
 private fun SensorChoiceSheet(sensors: List<NearbySensor>, onChoose: (NearbySensor?) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     var picked by remember { mutableStateOf<NearbySensor?>(null) }
     val title = stringResource(Res.string.settings_sensor_choose_title)
-    IntervalSheet(title = title, onDismiss = { onChoose(picked) }) { hide ->
-        Text(title, style = IntervalTheme.type.title, color = palette.text)
+    BellcrushSheet(title = title, onDismiss = { onChoose(picked) }) { hide ->
+        Text(title, style = BellcrushTheme.type.title, color = palette.text)
         Text(
             stringResource(Res.string.settings_sensor_choose_note),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
         ListCard {
@@ -424,7 +424,7 @@ private fun Modifier.hairlineAtStart(color: Color): Modifier = drawWithContent {
 @PreviewFormFactors
 @Composable
 private fun SettingsScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         SettingsScreen(
             state = SettingsUiState(CueSettings(vibrate = false), prepSeconds = 10, app = AppSettings()),
             onBack = {},
@@ -442,7 +442,7 @@ private fun SettingsScreenPreview() {
 @PreviewFormFactors
 @Composable
 private fun SettingsScreenConnectedPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         SettingsScreen(
             state = SettingsUiState(
                 CueSettings(vibrate = false),
@@ -466,7 +466,7 @@ private fun SettingsScreenConnectedPreview() {
 @PreviewFormFactors
 @Composable
 private fun SettingsScreenNotificationsOffPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         SettingsScreen(
             state = SettingsUiState(CueSettings(vibrate = false), prepSeconds = 10, app = AppSettings()),
             onBack = {},
@@ -486,7 +486,7 @@ private fun SettingsScreenNotificationsOffPreview() {
 @PreviewFormFactors
 @Composable
 private fun SettingsImportPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         SettingsScreen(
             state = SettingsUiState(CueSettings(vibrate = false), prepSeconds = 10, app = AppSettings()),
             onBack = {},
@@ -497,7 +497,7 @@ private fun SettingsImportPreview() {
             onSetTheme = {},
             onShowAbout = {},
             importStep = ImportStep.Review(
-                ShareableFile("interval-2026-12-05.json", "application/json", ""),
+                ShareableFile("bellcrush-2026-12-05.json", "application/json", ""),
                 ImportReview.Ready(
                     exportedAtEpochMillis = 0,
                     version = "0.6.0",

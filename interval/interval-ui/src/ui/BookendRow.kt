@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -16,10 +16,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.valueOf
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.valueOf
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.domain.sets
 import org.jetbrains.compose.resources.stringResource
 
@@ -66,7 +66,7 @@ private fun BookendChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
     val valueColor by animateColorAsState(if (off) palette.textDim else palette.text, spec, label = "value")
     val interaction = remember { MutableInteractionSource() }
@@ -85,14 +85,14 @@ private fun BookendChip(
     ) {
         Text(
             stringResource(field.labelRes),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = palette.textDim,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
             text,
-            style = IntervalTheme.type.value,
+            style = BellcrushTheme.type.value,
             color = valueColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -16,17 +16,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.HeartCard
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.RollingText
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.rememberRising
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.HeartCard
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.RollingText
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.rememberRising
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.tonnage
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.session_moved
@@ -110,7 +110,7 @@ internal fun SessionNumbers(
         shown.forEach { stat ->
             Column(Modifier.semantics(mergeDescendants = true) {}) {
                 StatValue(stat, field.ink)
-                Text(stat.label, style = IntervalTheme.type.caption, color = field.dim, maxLines = 1)
+                Text(stat.label, style = BellcrushTheme.type.caption, color = field.dim, maxLines = 1)
             }
         }
     }
@@ -119,9 +119,9 @@ internal fun SessionNumbers(
 @Composable
 private fun StatValue(stat: SessionStat, ink: Color) {
     if (stat.rank != null) {
-        RollingText(stat.value, rising = rememberRising(stat.rank), style = IntervalTheme.type.control, color = ink)
+        RollingText(stat.value, rising = rememberRising(stat.rank), style = BellcrushTheme.type.control, color = ink)
     } else {
-        Text(stat.value, style = IntervalTheme.type.control, color = ink)
+        Text(stat.value, style = BellcrushTheme.type.control, color = ink)
     }
 }
 
@@ -137,7 +137,7 @@ private fun TileRow(stats: List<SessionStat>) {
  */
 @Composable
 private fun StatRows(stats: List<SessionStat>) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(
         Modifier.fillMaxWidth().tile().padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         verticalArrangement = Arrangement.spacedBy(Spacing.space4),
@@ -148,7 +148,7 @@ private fun StatRows(stats: List<SessionStat>) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
             ) {
-                Text(stat.label, Modifier.weight(1f), style = IntervalTheme.type.caption, color = palette.textDim)
+                Text(stat.label, Modifier.weight(1f), style = BellcrushTheme.type.caption, color = palette.textDim)
                 StatValue(stat, palette.text)
             }
         }

@@ -5,7 +5,7 @@ package dev.justinsmith.lift.ui.demo
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.ExerciseRep
 
 // The band lifts. The band is drawn from the hands to whatever it is tied to or stood on, so it stretches as the
 // lift does. A post off to one side (the Pallof press's, the woodchop's) is drawn behind the figure.

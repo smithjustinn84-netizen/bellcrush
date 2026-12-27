@@ -8,9 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import dev.justinsmith.interval.nav.push
-import dev.justinsmith.interval.ui.PageKind
-import dev.justinsmith.interval.ui.pageKind
+import dev.justinsmith.bellcrush.nav.push
+import dev.justinsmith.bellcrush.ui.PageKind
+import dev.justinsmith.bellcrush.ui.pageKind
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.TestId
 import dev.justinsmith.lift.gear.GearRoute

@@ -1,19 +1,19 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.home
+package dev.justinsmith.bellcrush.home
 
-import dev.justinsmith.interval.fakes.InMemoryPresetStore
-import dev.justinsmith.interval.fakes.InMemorySettingsStore
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.model.BodySettings
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.estimateCalories
-import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.bellcrush.fakes.InMemoryPresetStore
+import dev.justinsmith.bellcrush.fakes.InMemorySettingsStore
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.model.BodySettings
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.estimateCalories
+import dev.justinsmith.bellcrush.timer.formatClock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlin.test.Test
 import kotlin.test.assertEquals

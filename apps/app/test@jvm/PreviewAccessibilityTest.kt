@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.currentComposer
@@ -12,8 +12,8 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.unit.Density
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
 import kotlin.test.Test
 import kotlin.test.assertTrue
 

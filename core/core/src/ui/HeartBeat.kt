@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -21,6 +21,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.heart_rate_badge_cd
 import dev.justinsmith.core.resources.heart_rate_connecting
@@ -32,11 +37,6 @@ import dev.justinsmith.core.resources.heart_rate_zone_3
 import dev.justinsmith.core.resources.heart_rate_zone_4
 import dev.justinsmith.core.resources.heart_rate_zone_5
 import dev.justinsmith.core.resources.heart_rate_zone_number
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.platform.prefersReducedMotion
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import org.jetbrains.compose.resources.stringResource
@@ -95,8 +95,8 @@ private fun BadgeFor(
 
 @Composable
 private fun StatusPill(text: String, onWorkoutGround: Boolean, modifier: Modifier = Modifier) {
-    val bg = if (onWorkoutGround) IntervalTheme.workout.control else IntervalTheme.palette.surfaceVariant
-    val fg = if (onWorkoutGround) IntervalTheme.workout.onGroundDim else IntervalTheme.palette.textDim
+    val bg = if (onWorkoutGround) BellcrushTheme.workout.control else BellcrushTheme.palette.surfaceVariant
+    val fg = if (onWorkoutGround) BellcrushTheme.workout.onGroundDim else BellcrushTheme.palette.textDim
     Row(
         modifier
             .clip(Corners.control)
@@ -106,22 +106,22 @@ private fun StatusPill(text: String, onWorkoutGround: Boolean, modifier: Modifie
         horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
     ) {
         Box(Modifier.size(Sizes.heartBadgeDot).clip(Corners.full).background(fg))
-        Text(text, style = IntervalTheme.type.caption, color = fg)
+        Text(text, style = BellcrushTheme.type.caption, color = fg)
     }
 }
 
 @Composable
 private fun ReadingPill(bpm: Int, maxBpm: Int, onWorkoutGround: Boolean, modifier: Modifier = Modifier) {
     val zone = heartRateZone(bpm, maxBpm, LocalRestingHeartRate.current)
-    val zones = if (onWorkoutGround) IntervalTheme.workout.heartZones else IntervalTheme.palette.heartZones
+    val zones = if (onWorkoutGround) BellcrushTheme.workout.heartZones else BellcrushTheme.palette.heartZones
     val zoneColor by animateColorAsState(
         zones.of(zone),
         tween(Motion.STATE_MILLIS, easing = StandardEasing),
         label = "hrZone",
     )
-    val bg = if (onWorkoutGround) IntervalTheme.workout.control else IntervalTheme.palette.surfaceVariant
-    val text = if (onWorkoutGround) IntervalTheme.workout.onGround else IntervalTheme.palette.text
-    val dim = if (onWorkoutGround) IntervalTheme.workout.onGroundDim else IntervalTheme.palette.textDim
+    val bg = if (onWorkoutGround) BellcrushTheme.workout.control else BellcrushTheme.palette.surfaceVariant
+    val text = if (onWorkoutGround) BellcrushTheme.workout.onGround else BellcrushTheme.palette.text
+    val dim = if (onWorkoutGround) BellcrushTheme.workout.onGroundDim else BellcrushTheme.palette.textDim
     val description = stringResource(Res.string.heart_rate_badge_cd, bpm, zone.number)
 
     Row(
@@ -137,7 +137,7 @@ private fun ReadingPill(bpm: Int, maxBpm: Int, onWorkoutGround: Boolean, modifie
         BadgeBpm(bpm, text, dim)
         Text(
             stringResource(Res.string.heart_rate_zone_number, zone.number),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = dim,
         )
     }
@@ -164,11 +164,11 @@ fun ZoneDot(color: Color, bpm: Int, modifier: Modifier = Modifier) {
 @Composable
 fun BadgeBpm(bpm: Int, text: Color, dim: Color, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.space4)) {
-        Text("$bpm", Modifier.alignByBaseline(), style = IntervalTheme.type.label, color = text)
+        Text("$bpm", Modifier.alignByBaseline(), style = BellcrushTheme.type.label, color = text)
         Text(
             stringResource(Res.string.heart_rate_unit_caps),
             Modifier.alignByBaseline(),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = dim,
         )
     }
@@ -220,7 +220,7 @@ private const val MIN_PAUSE_MILLIS = 120L
 @PreviewFormFactors
 @Composable
 private fun HeartBeatBadgePreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             HeartBeatBadge(LiveHeartRateState.Reading(bpm = 158))
             HeartBeatBadge(LiveHeartRateState.Connecting)

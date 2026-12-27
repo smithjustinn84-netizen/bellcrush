@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.ExerciseRep
 
 /** The farmer's walk: a bell hanging at each side, walking tall with short, steady steps. */
 val FarmersWalkDemo: ExerciseRep = walk(

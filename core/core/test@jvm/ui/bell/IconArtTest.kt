@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.draw.alpha
@@ -18,10 +18,10 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import dev.justinsmith.interval.ui.BellPaint
-import dev.justinsmith.interval.ui.PhaseColors
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.shaderProgram
+import dev.justinsmith.bellcrush.ui.BellPaint
+import dev.justinsmith.bellcrush.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.shaderProgram
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 import java.io.File

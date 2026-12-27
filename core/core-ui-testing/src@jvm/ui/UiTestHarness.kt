@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -16,7 +16,7 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performScrollToNode
-import dev.justinsmith.interval.ui.bell.LocalSolidBells
+import dev.justinsmith.bellcrush.ui.bell.LocalSolidBells
 import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
@@ -64,7 +64,7 @@ fun runUiTest(
 
 /** Sets [content] inside the app theme, light unless [dark], so tests don't depend on the machine's appearance. */
 fun DesktopComposeUiTest.setThemedContent(dark: Boolean = false, content: @Composable () -> Unit) {
-    setContent { FlatBells { IntervalTheme(darkTheme = dark, content = content) } }
+    setContent { FlatBells { BellcrushTheme(darkTheme = dark, content = content) } }
 }
 
 /** [content] with its bells drawn flat ([LocalSolidBells]), as every UI test's are. */
@@ -111,7 +111,7 @@ class StateRestoration(private val test: DesktopComposeUiTest) {
         test.setContent {
             if (shown) {
                 CompositionLocalProvider(LocalSaveableStateRegistry provides registry) {
-                    FlatBells { IntervalTheme(darkTheme = false, content = content) }
+                    FlatBells { BellcrushTheme(darkTheme = false, content = content) }
                 }
             }
         }

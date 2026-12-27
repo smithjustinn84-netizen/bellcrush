@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,17 +10,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.backup_body
-import dev.justinsmith.interval.today.resources.backup_export
-import dev.justinsmith.interval.today.resources.backup_later
-import dev.justinsmith.interval.today.resources.backup_title
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.backup_body
+import dev.justinsmith.bellcrush.today.resources.backup_export
+import dev.justinsmith.bellcrush.today.resources.backup_later
+import dev.justinsmith.bellcrush.today.resources.backup_title
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -37,14 +37,14 @@ internal fun BackupCard(onBackUp: () -> Unit, onLater: () -> Unit, modifier: Mod
         ) {
             Text(
                 stringResource(Res.string.backup_title),
-                style = IntervalTheme.type.label,
-                color = IntervalTheme.palette.text,
+                style = BellcrushTheme.type.label,
+                color = BellcrushTheme.palette.text,
                 modifier = Modifier.semantics { heading() },
             )
             Text(
                 stringResource(Res.string.backup_body),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
         Row(
@@ -61,7 +61,7 @@ internal fun BackupCard(onBackUp: () -> Unit, onLater: () -> Unit, modifier: Mod
 @PreviewFormFactors
 @Composable
 private fun BackupCardPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         BackupCard({}, {}, Modifier.padding(Spacing.space16))
     }
 }

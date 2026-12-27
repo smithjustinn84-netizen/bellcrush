@@ -14,14 +14,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.TestMeasure
 import dev.justinsmith.lift.domain.TestResult
 import dev.justinsmith.lift.domain.strengthTest
@@ -117,7 +117,7 @@ private fun testLine(result: TestResult): String {
 /** A line of the card, with a check when it is a mark set; a density block's rounds short of its best has none. */
 @Composable
 private fun BestRow(line: String, checked: Boolean) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         Modifier
             .fillMaxWidth()
@@ -128,10 +128,10 @@ private fun BestRow(line: String, checked: Boolean) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         if (checked) {
-            Icon(IntervalIcons.Check, null, tint = palette.accent, modifier = Modifier.size(Sizes.chipIcon))
+            Icon(BellcrushIcons.Check, null, tint = palette.accent, modifier = Modifier.size(Sizes.chipIcon))
         } else {
             Spacer(Modifier.size(Sizes.chipIcon))
         }
-        Text(line, style = IntervalTheme.type.label, color = palette.text)
+        Text(line, style = BellcrushTheme.type.label, color = palette.text)
     }
 }

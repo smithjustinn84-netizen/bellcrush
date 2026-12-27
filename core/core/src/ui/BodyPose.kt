@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.Offset

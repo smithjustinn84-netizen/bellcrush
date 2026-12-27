@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -20,14 +20,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.archivo_regular
 import dev.justinsmith.core.resources.archivo_semibold
-import dev.justinsmith.core.resources.interval_tall
-import dev.justinsmith.core.resources.interval_wide
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.core.resources.bellcrush_tall
+import dev.justinsmith.core.resources.bellcrush_wide
 import org.jetbrains.compose.resources.Font
 
 /** Five heart-rate training zone colours, tuned for contrast on either dark or light grounds. */
@@ -71,7 +71,7 @@ private val lightHeartZones = HeartZoneColors(
  * that is not is told apart from it by being light, dark or grey.
  */
 @Immutable
-data class IntervalPalette(
+data class BellcrushPalette(
     val background: Color,
     val surface: Color,
     /** A fill pressed into a tile: a field, a stepper, a choice not picked. */
@@ -110,7 +110,7 @@ data class IntervalPalette(
     val dark: Boolean get() = background.luminance() < DARK_LUMINANCE
 
     /** This with [coach]'s paint for its colour. */
-    internal fun paintedAs(coach: BellBody): IntervalPalette = copy(workMark = coach.paint.body.readOn(surface, text))
+    internal fun paintedAs(coach: BellBody): BellcrushPalette = copy(workMark = coach.paint.body.readOn(surface, text))
 
     private companion object {
         const val TINT_STRENGTH = 0.1f
@@ -201,7 +201,7 @@ data class WorkoutColors(
 internal fun WorkoutColors.paintedAs(coach: BellBody): WorkoutColors =
     copy(work = coach.paint.body.readOn(ground, onGround))
 
-/** What [content] draws of a workout is on a [field]: [IntervalTheme.workout] is that field's ([WorkoutColors.on]). */
+/** What [content] draws of a workout is on a [field]: [BellcrushTheme.workout] is that field's ([WorkoutColors.on]). */
 @Composable
 fun OnField(field: Field, content: @Composable () -> Unit) {
     val workout = LocalWorkoutColors.current
@@ -233,7 +233,7 @@ object PhaseColors {
     val ink = Color(0xFF151617)
 }
 
-internal val lightPalette = IntervalPalette(
+internal val lightPalette = BellcrushPalette(
     background = Color(0xFFD5D6D2),
     surface = Color(0xFFF5F5F1),
     surfaceVariant = Color(0xFFE3E4DF),
@@ -251,7 +251,7 @@ internal val lightPalette = IntervalPalette(
     heartZones = lightHeartZones,
 )
 
-internal val darkPalette = IntervalPalette(
+internal val darkPalette = BellcrushPalette(
     background = Color(0xFF0C0D0E),
     surface = Color(0xFF1C1E20),
     surfaceVariant = Color(0xFF2A2D30),
@@ -298,12 +298,12 @@ internal val lightWorkoutColors = WorkoutColors(
 )
 
 /**
- * The app's text styles. Three voices: Interval Wide, a very wide face, says what a thing is called, as a gym's wall
- * and a bell's label do; Interval Tall, a very tall one, says every number, so a clock fills the screen and reads
+ * The app's text styles. Three voices: Bellcrush Wide, a very wide face, says what a thing is called, as a gym's wall
+ * and a bell's label do; Bellcrush Tall, a very tall one, says every number, so a clock fills the screen and reads
  * from across the room; Archivo says the sentences. Every style is built from the theme's `bodyLarge`.
  */
 @Immutable
-data class IntervalType(
+data class BellcrushType(
     /** The workout countdown; callers size it to the window with `copy(fontSize, lineHeight)`. */
     val clock: TextStyle,
     /** A number that is what its board is for, across a phone: the reps of the set to do. */
@@ -339,7 +339,7 @@ data class IntervalType(
     val caption: TextStyle,
 )
 
-private fun intervalType(body: TextStyle, wide: FontFamily, tall: FontFamily): IntervalType {
+private fun intervalType(body: TextStyle, wide: FontFamily, tall: FontFamily): BellcrushType {
     fun number(size: TextUnit) =
         body.copy(fontFamily = tall, fontWeight = FontWeight.ExtraBold, fontSize = size, letterSpacing = 0.sp)
 
@@ -350,7 +350,7 @@ private fun intervalType(body: TextStyle, wide: FontFamily, tall: FontFamily): I
         lineHeight = line,
         letterSpacing = WIDE_TRACKING,
     )
-    return IntervalType(
+    return BellcrushType(
         clock = number(240.sp).copy(lineHeight = 240.sp),
         numeral = number(148.sp),
         display = number(104.sp).copy(lineHeight = 100.sp),
@@ -375,15 +375,15 @@ private fun intervalType(body: TextStyle, wide: FontFamily, tall: FontFamily): I
 private val WIDE_TRACKING = (-0.015).em
 private val POSTER_TRACKING = (-0.035).em
 
-private val LocalIntervalPalette = staticCompositionLocalOf { lightPalette }
+private val LocalBellcrushPalette = staticCompositionLocalOf { lightPalette }
 private val LocalWorkoutColors = staticCompositionLocalOf { lightWorkoutColors }
-private val LocalIntervalType = staticCompositionLocalOf<IntervalType> {
-    error("IntervalType is provided by IntervalTheme")
+private val LocalBellcrushType = staticCompositionLocalOf<BellcrushType> {
+    error("BellcrushType is provided by BellcrushTheme")
 }
 
 /** The app's single theme entry point: its surfaces by day or night, and its colour, which is [coach]'s paint. */
 @Composable
-fun IntervalTheme(
+fun BellcrushTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     coach: BellBody = LocalCoach.current,
     content: @Composable () -> Unit,
@@ -396,8 +396,8 @@ fun IntervalTheme(
         Font(Res.font.archivo_regular, FontWeight.Normal),
         Font(Res.font.archivo_semibold, FontWeight.SemiBold),
     )
-    val wide = FontFamily(Font(Res.font.interval_wide, FontWeight.ExtraBold))
-    val tall = FontFamily(Font(Res.font.interval_tall, FontWeight.ExtraBold))
+    val wide = FontFamily(Font(Res.font.bellcrush_wide, FontWeight.ExtraBold))
+    val tall = FontFamily(Font(Res.font.bellcrush_tall, FontWeight.ExtraBold))
     // Built once per theme and font set, not on every recomposition. The families compare equal from
     // one composition to the next (Font is cached), so they can key what is built from them.
     val colors = remember(darkTheme) {
@@ -433,9 +433,9 @@ fun IntervalTheme(
     }
     val type = remember(typography, wide, tall) { intervalType(typography.bodyLarge, wide, tall) }
     CompositionLocalProvider(
-        LocalIntervalPalette provides palette,
+        LocalBellcrushPalette provides palette,
         LocalWorkoutColors provides workout,
-        LocalIntervalType provides type,
+        LocalBellcrushType provides type,
         LocalCoach provides coach,
     ) {
         // MaterialTheme provides bodyLarge as the default text style, so unstyled Text is Archivo too.
@@ -444,19 +444,19 @@ fun IntervalTheme(
 }
 
 /** Theme accessors, mirroring `MaterialTheme.colorScheme`. */
-object IntervalTheme {
-    val palette: IntervalPalette
+object BellcrushTheme {
+    val palette: BellcrushPalette
         @Composable @ReadOnlyComposable
-        get() = LocalIntervalPalette.current
+        get() = LocalBellcrushPalette.current
 
     /** The workout's colours: the timer, its summary, an EMOM. */
     val workout: WorkoutColors
         @Composable @ReadOnlyComposable
         get() = LocalWorkoutColors.current
 
-    val type: IntervalType
+    val type: BellcrushType
         @Composable @ReadOnlyComposable
-        get() = LocalIntervalType.current
+        get() = LocalBellcrushType.current
 }
 
 /**
@@ -465,7 +465,7 @@ object IntervalTheme {
  */
 @Composable
 fun InkedFor(field: Field, content: @Composable () -> Unit) = CompositionLocalProvider(
-    LocalIntervalPalette provides if (field.lightInk) darkPalette else lightPalette,
+    LocalBellcrushPalette provides if (field.lightInk) darkPalette else lightPalette,
     LocalWorkoutColors provides if (field.lightInk) darkWorkoutColors else lightWorkoutColors,
     content = content,
 )

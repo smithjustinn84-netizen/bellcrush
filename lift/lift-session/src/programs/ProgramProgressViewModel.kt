@@ -3,7 +3,7 @@ package dev.justinsmith.lift.programs
 import androidx.compose.runtime.key
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
 import dev.justinsmith.lift.data.GearStore
 import dev.justinsmith.lift.data.ProgramStore
 import dev.justinsmith.lift.data.SessionStore

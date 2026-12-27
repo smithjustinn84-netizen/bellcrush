@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
@@ -7,17 +7,17 @@ import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.BodySettings
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.platform.MAX_BPM_RANGE
-import dev.justinsmith.interval.platform.RESTING_BPM_RANGE
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.BodySettings
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.platform.MAX_BPM_RANGE
+import dev.justinsmith.bellcrush.platform.RESTING_BPM_RANGE
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.WeightUnit
 
 // How the settings map onto DataStore preference keys. A missing key reads as the data class's default.
 

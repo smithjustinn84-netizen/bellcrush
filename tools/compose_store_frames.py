@@ -105,9 +105,9 @@ def wrapped(draw: ImageDraw.ImageDraw, words: str, face: ImageFont.FreeTypeFont,
 def say(picture: Image.Image, copy: Copy, origin: tuple[int, int], unit: float, width: int, middle: bool) -> None:
     """The headline and the line under it from [origin], or about its height where [middle], at most [unit] px a line."""
     draw = ImageDraw.Draw(picture)
-    trial = font("interval_wide.ttf", unit)
+    trial = font("bellcrush_wide.ttf", unit)
     unit = min(unit, unit * width / max(draw.textlength(line, font=trial) for line in copy.headline))
-    display, body = font("interval_wide.ttf", unit), font("archivo_semibold.ttf", unit * 0.36)
+    display, body = font("bellcrush_wide.ttf", unit), font("archivo_semibold.ttf", unit * 0.36)
     rows = wrapped(draw, copy.line, body, width)
     x, y = origin
     if middle:

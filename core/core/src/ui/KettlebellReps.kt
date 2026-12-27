@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 // The kettlebell lifts as keyframes: the stances each rests in or passes through (KettlebellPoses, GetUpPoses) and
 // the reps put together from them (KettlebellReps). The angles are worked out so that what should touch does: a

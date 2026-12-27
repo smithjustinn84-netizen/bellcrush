@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.geometry.Offset
-import dev.justinsmith.interval.ui.KettlebellPoses.halfKneeling
+import dev.justinsmith.bellcrush.ui.KettlebellPoses.halfKneeling
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals

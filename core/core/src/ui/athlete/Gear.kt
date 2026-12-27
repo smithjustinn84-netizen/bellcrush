@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.ui.athlete
+package dev.justinsmith.bellcrush.ui.athlete
 
-import dev.justinsmith.interval.ui.BodyProportions
-import dev.justinsmith.interval.ui.RepBench
-import dev.justinsmith.interval.ui.RepRail
+import dev.justinsmith.bellcrush.ui.BodyProportions
+import dev.justinsmith.bellcrush.ui.RepBench
+import dev.justinsmith.bellcrush.ui.RepRail
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos

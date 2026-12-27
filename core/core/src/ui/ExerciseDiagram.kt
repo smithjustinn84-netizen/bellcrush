@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
@@ -29,6 +29,7 @@ import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.rep_pause_cd
 import dev.justinsmith.core.resources.rep_pause_rep_cd
@@ -41,7 +42,6 @@ import dev.justinsmith.core.resources.rep_speed_slow_cd
 import dev.justinsmith.core.resources.rep_step
 import dev.justinsmith.core.resources.rep_track_cd
 import dev.justinsmith.core.resources.rep_track_rep_cd
-import dev.justinsmith.interval.platform.prefersReducedMotion
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -278,10 +278,10 @@ private fun DiagramHeader(
 /** The name of the part of a rep a diagram is in, as a tag in the bell's colour. */
 @Composable
 private fun PhaseBadge(phase: RepPhase) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Text(
         stringResource(phase.label),
-        style = IntervalTheme.type.caption,
+        style = BellcrushTheme.type.caption,
         color = palette.accent,
         maxLines = 1,
         modifier = Modifier
@@ -297,17 +297,17 @@ private fun PhaseBadge(phase: RepPhase) {
  */
 @Composable
 private fun PhaseCue(rep: ExerciseRep, phase: RepPhase?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val others = remember(rep) { rep.phases.map { it.phase }.distinct() }
     Box(Modifier.padding(top = Spacing.space4)) {
         others.forEach { other ->
             Text(
                 stringResource(other.cue),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 modifier = Modifier.drawWithContent {}.clearAndSetSemantics {},
             )
         }
-        phase?.let { Text(stringResource(it.cue), style = IntervalTheme.type.meta, color = palette.text) }
+        phase?.let { Text(stringResource(it.cue), style = BellcrushTheme.type.meta, color = palette.text) }
     }
 }
 
@@ -336,7 +336,7 @@ private fun RepControls(
         else -> Res.string.rep_play_rep_cd
     }
     IconAction(
-        if (playing) IntervalIcons.Pause else IntervalIcons.Play,
+        if (playing) BellcrushIcons.Pause else BellcrushIcons.Play,
         stringResource(playPauseLabel),
         onClick = onTogglePlaying,
     )
@@ -347,8 +347,8 @@ private const val SLOW = 0.5f
 
 @Composable
 private fun DiagramSheet(rep: ExerciseRep, moments: List<Float>) {
-    IntervalTheme {
-        val palette = IntervalTheme.palette
+    BellcrushTheme {
+        val palette = BellcrushTheme.palette
         Column(
             Modifier.fillMaxSize().background(palette.background).padding(Spacing.space12),
             verticalArrangement = Arrangement.spacedBy(Spacing.space8),
@@ -385,8 +385,8 @@ private fun ExerciseDiagramGetUpPreview() {
 @PreviewFormFactors
 @Composable
 private fun ExerciseDiagramScrubbablePreview() {
-    IntervalTheme {
-        val palette = IntervalTheme.palette
+    BellcrushTheme {
+        val palette = BellcrushTheme.palette
         Column(
             Modifier.fillMaxSize().background(palette.background).padding(Spacing.space12),
             verticalArrangement = Arrangement.spacedBy(Spacing.space8),

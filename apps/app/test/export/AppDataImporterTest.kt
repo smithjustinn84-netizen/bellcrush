@@ -1,40 +1,40 @@
-package dev.justinsmith.interval.export
+package dev.justinsmith.bellcrush.export
 
-import dev.justinsmith.interval.data.IntervalRepository
-import dev.justinsmith.interval.fakes.FakeAppInfo
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.fakes.noonOf
-import dev.justinsmith.interval.fakes.sparringRecording
-import dev.justinsmith.interval.fixtures.DAMAGED_EXPORT
-import dev.justinsmith.interval.fixtures.FOREIGN_JSON
-import dev.justinsmith.interval.fixtures.SCHEMA_17_EXPORT
-import dev.justinsmith.interval.fixtures.SCHEMA_1_EXPORT
-import dev.justinsmith.interval.model.CapRound
-import dev.justinsmith.interval.model.ClassRound
-import dev.justinsmith.interval.model.Partner
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Position
-import dev.justinsmith.interval.model.RoundTags
-import dev.justinsmith.interval.model.RoundWent
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.SportClass
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.ShareableFile
-import dev.justinsmith.interval.settings.ImportCounts
-import dev.justinsmith.interval.settings.ImportReview
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.SparringSetup
+import dev.justinsmith.bellcrush.data.IntervalRepository
+import dev.justinsmith.bellcrush.fakes.FakeAppInfo
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.fakes.noonOf
+import dev.justinsmith.bellcrush.fakes.sparringRecording
+import dev.justinsmith.bellcrush.fixtures.DAMAGED_EXPORT
+import dev.justinsmith.bellcrush.fixtures.FOREIGN_JSON
+import dev.justinsmith.bellcrush.fixtures.SCHEMA_17_EXPORT
+import dev.justinsmith.bellcrush.fixtures.SCHEMA_1_EXPORT
+import dev.justinsmith.bellcrush.model.CapRound
+import dev.justinsmith.bellcrush.model.ClassRound
+import dev.justinsmith.bellcrush.model.Partner
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Position
+import dev.justinsmith.bellcrush.model.RoundTags
+import dev.justinsmith.bellcrush.model.RoundWent
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.SportClass
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.ShareableFile
+import dev.justinsmith.bellcrush.settings.ImportCounts
+import dev.justinsmith.bellcrush.settings.ImportReview
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.SparringSetup
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.domain.BandColour
 import dev.justinsmith.lift.domain.Block
@@ -57,7 +57,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import dev.justinsmith.interval.timer.Block as IntervalBlock
+import dev.justinsmith.bellcrush.timer.Block as IntervalBlock
 
 /** A phone's two repositories over fakes, and its export and import. */
 private class Phone(val now: Long) {
@@ -461,6 +461,20 @@ class AppDataImporterTest {
         assertEquals(ImportReview.TooNew("0.9.0"), target.importer.review(file))
         assertFailsWith<IllegalArgumentException> { target.importer.import(file, withSettings = true) }
         assertTrue(target.intervals.history.history.value.isEmpty())
+    }
+
+    /** The app was called Interval when the files people have kept were written, and each says so. */
+    @Test
+    fun `a file from when the app was called Interval brings everything it holds`() = runTest {
+        val source = stocked()
+        val file = source.file().content
+        val old = file.replace("\"app\": \"bellcrush\"", "\"app\": \"interval\"")
+        assertTrue(old != file)
+        val target = Phone(now)
+
+        target.importer.import(ShareableFile("interval-2026-12-27.json", "application/json", old), withSettings = true)
+
+        assertEquals(source.contents(), target.contents())
     }
 
     @Test

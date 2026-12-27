@@ -1,6 +1,6 @@
 @file:Suppress("detekt.MagicNumber") // A curve's own proportions.
 
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import kotlin.math.hypot
 import kotlin.math.min

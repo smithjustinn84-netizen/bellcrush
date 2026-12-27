@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.session
 
 import androidx.compose.runtime.key
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import dev.justinsmith.lift.data.GearStore
 import dev.justinsmith.lift.data.ProgramStore
 import dev.justinsmith.lift.data.SetStore

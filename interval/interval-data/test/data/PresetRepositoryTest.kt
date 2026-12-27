@@ -1,14 +1,14 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.deferredStorageScope
-import dev.justinsmith.interval.fakes.saveCurrentAsPreset
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.builtInPresets
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.deferredStorageScope
+import dev.justinsmith.bellcrush.fakes.saveCurrentAsPreset
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.builtInPresets
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch

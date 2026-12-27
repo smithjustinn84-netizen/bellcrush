@@ -20,11 +20,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Opacity
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.Opacity
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.MuscleBalance
 import dev.justinsmith.lift.domain.MuscleGroup
 import dev.justinsmith.lift.domain.MuscleLoad
@@ -59,16 +59,16 @@ fun BalanceBars(
     untrained: StringResource,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space12)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(Res.string.balance_title),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.textDim,
                 modifier = Modifier.weight(1f),
             )
-            Text(stringResource(span), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(stringResource(span), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         if (!balance.muscles.isEmpty) {
             MuscleBodyMap(balance.muscles, height = LiftSizes.bodyMapCompact, describe = false)
@@ -82,7 +82,7 @@ fun BalanceBars(
         if (balance.untrained.isNotEmpty()) {
             val names = balance.untrained.map { groupName(it) }
                 .reduce { joined, name -> stringResource(Res.string.balance_joined, joined, name) }
-            Text(stringResource(untrained, names), style = IntervalTheme.type.meta, color = palette.text)
+            Text(stringResource(untrained, names), style = BellcrushTheme.type.meta, color = palette.text)
         }
     }
 }
@@ -90,7 +90,7 @@ fun BalanceBars(
 /** A group's name and the sets that worked it, most or assisting, over its bar, read as one line. */
 @Composable
 private fun LoadRow(load: MuscleLoad, max: Double) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = groupName(load.group)
     val worked = load.worked.roundToInt()
     val description = pluralStringResource(
@@ -105,11 +105,11 @@ private fun LoadRow(load: MuscleLoad, max: Double) {
         verticalArrangement = Arrangement.spacedBy(Spacing.space4),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(name, style = IntervalTheme.type.meta, color = palette.text, modifier = Modifier.weight(1f))
+            Text(name, style = BellcrushTheme.type.meta, color = palette.text, modifier = Modifier.weight(1f))
             // The whole bar's sets: the dark part's alone read low beside a bar the light part fills.
             Text(
                 load.total.roundToInt().toString(),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         }
@@ -158,6 +158,6 @@ fun Legend(color: Color, text: String, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.space4),
     ) {
         Box(Modifier.size(Sizes.legendSwatch).clip(Corners.full).background(color))
-        Text(text, style = IntervalTheme.type.caption, color = IntervalTheme.palette.textDim)
+        Text(text, style = BellcrushTheme.type.caption, color = BellcrushTheme.palette.textDim)
     }
 }

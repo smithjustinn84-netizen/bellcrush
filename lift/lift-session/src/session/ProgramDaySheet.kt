@@ -20,18 +20,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalRowInset
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalRowInset
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.Program
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.domain.ProgramKey
@@ -64,7 +64,7 @@ internal fun ProgramDaySheet(state: SessionUiState, onPick: (Program, Int) -> Un
     // The program open on its days, by its stored key: a plain string saves on every platform. Null for the list.
     var opened by rememberSaveable { mutableStateOf<String?>(null) }
     val program = opened?.let { key -> state.programs.firstOrNull { it.key.stored == key } }
-    IntervalSheet(
+    BellcrushSheet(
         title = program?.let { programName(it) } ?: stringResource(Res.string.pick_day_title),
         onDismiss = onDismiss,
     ) { hide ->
@@ -107,7 +107,7 @@ private fun ProgramGroup(title: String, programs: List<Program>, onOpen: (Progra
     Column {
         GroupLabel(title)
         // On the sheet's own surface a card needs the variant fill to show as one.
-        ListCard(fill = IntervalTheme.palette.surfaceVariant) {
+        ListCard(fill = BellcrushTheme.palette.surfaceVariant) {
             programs.forEachIndexed { i, program ->
                 if (i > 0) RowDivider()
                 LinkRow(programName(program), programSummary(program), onClick = { onOpen(program) })
@@ -122,7 +122,7 @@ private fun ProgramGroup(title: String, programs: List<Program>, onOpen: (Progra
  */
 @Composable
 private fun DayChoices(program: Program, next: ProgramDay?, restSeconds: Int, onPick: (Int) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val nextIndex = next?.takeIf { it.program.key == program.key }?.dayIndex
     ListCard(fill = palette.surfaceVariant) {
         program.days.indices.forEach { i ->
@@ -141,20 +141,20 @@ private fun DayChoices(program: Program, next: ProgramDay?, restSeconds: Int, on
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(Res.string.program_preview_day, i + 1),
-                        style = IntervalTheme.type.label,
+                        style = BellcrushTheme.type.label,
                         color = palette.text,
                     )
-                    Text(programDayLifts(day), style = IntervalTheme.type.meta, color = palette.textDim)
-                    Text(estimateLine(minutes), style = IntervalTheme.type.meta, color = palette.textDim)
+                    Text(programDayLifts(day), style = BellcrushTheme.type.meta, color = palette.textDim)
+                    Text(estimateLine(minutes), style = BellcrushTheme.type.meta, color = palette.textDim)
                 }
                 if (i == nextIndex) {
                     Text(
                         stringResource(Res.string.pick_day_next),
-                        style = IntervalTheme.type.caption,
+                        style = BellcrushTheme.type.caption,
                         color = palette.accent,
                     )
                 }
-                Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
+                Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
             }
         }
     }

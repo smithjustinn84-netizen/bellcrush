@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.platform.DAY_CHECK_MILLIS
-import dev.justinsmith.interval.platform.TimestampFormatter
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.weekStanding
+import dev.justinsmith.bellcrush.platform.DAY_CHECK_MILLIS
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.weekStanding
 import dev.justinsmith.lift.data.LiftActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted

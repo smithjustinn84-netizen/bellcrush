@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -34,14 +34,14 @@ import com.composeunstyled.UnstyledDropdownMenuItem
  * only Start workout is raised. Back, Esc and a tap outside close it.
  */
 @Composable
-fun IntervalMenu(
+fun BellcrushMenu(
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     items: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     anchor: @Composable () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     UnstyledDropdownMenu(
         expanded = expanded,
         onExpandedChange = onExpandedChange,
@@ -65,15 +65,15 @@ fun IntervalMenu(
     )
 }
 
-/** A row of an [IntervalMenu]; it closes the menu, then runs [onClick]. */
+/** A row of an [BellcrushMenu]; it closes the menu, then runs [onClick]. */
 @Composable
-fun IntervalMenuItem(
+fun BellcrushMenuItem(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     destructive: Boolean = false,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val haptics = LocalHapticFeedback.current
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
@@ -97,7 +97,7 @@ fun IntervalMenuItem(
         ) {
             Text(
                 text,
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = if (destructive) palette.danger else palette.text,
             )
         }

@@ -4,22 +4,22 @@ package dev.justinsmith.lift.ui.demo
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import dev.justinsmith.interval.ui.Angles
-import dev.justinsmith.interval.ui.BodyPose
-import dev.justinsmith.interval.ui.ExerciseKeyframe
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.RepBand
-import dev.justinsmith.interval.ui.RepBandEnd
-import dev.justinsmith.interval.ui.RepBeat
-import dev.justinsmith.interval.ui.RepBench
-import dev.justinsmith.interval.ui.RepDepth
-import dev.justinsmith.interval.ui.RepFacing
-import dev.justinsmith.interval.ui.RepHold
-import dev.justinsmith.interval.ui.RepProp
-import dev.justinsmith.interval.ui.RepRail
-import dev.justinsmith.interval.ui.RepRoot
-import dev.justinsmith.interval.ui.RepSpan
-import dev.justinsmith.interval.ui.RepWall
+import dev.justinsmith.bellcrush.ui.Angles
+import dev.justinsmith.bellcrush.ui.BodyPose
+import dev.justinsmith.bellcrush.ui.ExerciseKeyframe
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.RepBand
+import dev.justinsmith.bellcrush.ui.RepBandEnd
+import dev.justinsmith.bellcrush.ui.RepBeat
+import dev.justinsmith.bellcrush.ui.RepBench
+import dev.justinsmith.bellcrush.ui.RepDepth
+import dev.justinsmith.bellcrush.ui.RepFacing
+import dev.justinsmith.bellcrush.ui.RepHold
+import dev.justinsmith.bellcrush.ui.RepProp
+import dev.justinsmith.bellcrush.ui.RepRail
+import dev.justinsmith.bellcrush.ui.RepRoot
+import dev.justinsmith.bellcrush.ui.RepSpan
+import dev.justinsmith.bellcrush.ui.RepWall
 import kotlin.math.abs
 
 // Lightweight data-table builder that converts side/front/above pose tables and Rig-unit prop coordinates

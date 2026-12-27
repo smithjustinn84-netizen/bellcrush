@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Interval</string>
+    <string name="app_name">Bellcrush</string>
     <!-- The launcher shortcuts (res/xml/shortcuts.xml): short labels fit about ten characters. -->
     <string name="shortcut_start_workout">Workout</string>
     <string name="shortcut_start_workout_long">Start a workout</string>

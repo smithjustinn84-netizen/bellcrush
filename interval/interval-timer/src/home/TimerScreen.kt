@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.home
+package dev.justinsmith.bellcrush.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -26,38 +26,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.home.resources.Res
-import dev.justinsmith.interval.home.resources.timer_add_block
-import dev.justinsmith.interval.home.resources.timer_make_cap
-import dev.justinsmith.interval.home.resources.timer_make_intervals
-import dev.justinsmith.interval.presets.EditorMode
-import dev.justinsmith.interval.presets.PresetDraft
-import dev.justinsmith.interval.presets.PresetEditorHost
-import dev.justinsmith.interval.presets.rememberPresetDraft
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.valueOf
-import dev.justinsmith.interval.timer.withBlockAdded
-import dev.justinsmith.interval.ui.ActivitySheet
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
-import dev.justinsmith.interval.ui.LadderField
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SheetField
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.ValueSheet
-import dev.justinsmith.interval.ui.bell.BellSpot
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.tallBy
-import dev.justinsmith.interval.ui.bell.wideBy
-import dev.justinsmith.interval.ui.isLandscape
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.home.resources.Res
+import dev.justinsmith.bellcrush.home.resources.timer_add_block
+import dev.justinsmith.bellcrush.home.resources.timer_make_cap
+import dev.justinsmith.bellcrush.home.resources.timer_make_intervals
+import dev.justinsmith.bellcrush.presets.EditorMode
+import dev.justinsmith.bellcrush.presets.PresetDraft
+import dev.justinsmith.bellcrush.presets.PresetEditorHost
+import dev.justinsmith.bellcrush.presets.rememberPresetDraft
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.valueOf
+import dev.justinsmith.bellcrush.timer.withBlockAdded
+import dev.justinsmith.bellcrush.ui.ActivitySheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.LARGE_FONT_SCALE
+import dev.justinsmith.bellcrush.ui.LadderField
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.SheetField
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.ValueSheet
+import dev.justinsmith.bellcrush.ui.bell.BellSpot
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.tallBy
+import dev.justinsmith.bellcrush.ui.bell.wideBy
+import dev.justinsmith.bellcrush.ui.isLandscape
+import dev.justinsmith.bellcrush.ui.isLargeText
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -116,7 +116,7 @@ fun TimerScreen(
     var draft by rememberPresetDraft()
     val onSave = { draft = PresetDraft.saveCurrent(state.config) }
     val onEditBlocks = { draft = PresetDraft.timer(state.config) }
-    BoxWithConstraints(modifier.fillMaxSize().background(IntervalTheme.palette.background)) {
+    BoxWithConstraints(modifier.fillMaxSize().background(BellcrushTheme.palette.background)) {
         if (isLandscape) {
             // Sideways: the total and Start on the left, the three rows on the right.
             Row(Modifier.fillMaxSize().safeDrawingPadding(), horizontalArrangement = Arrangement.Center) {
@@ -297,7 +297,7 @@ private fun TotalUnderCoach(state: TimerUiState, onEditActivity: () -> Unit) {
 @Composable
 private fun TimerPreview() {
     val config = IntervalConfig(prepSeconds = 10, workSeconds = 20, restSeconds = 10, rounds = 8)
-    IntervalTheme {
+    BellcrushTheme {
         TimerScreen(
             state = TimerUiState(
                 config = config,

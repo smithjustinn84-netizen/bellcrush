@@ -1,17 +1,17 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
-import dev.justinsmith.interval.fakes.FakeLiveHeartRate
-import dev.justinsmith.interval.fakes.RecordingClassSensor
-import dev.justinsmith.interval.fakes.SENSOR_NAME
-import dev.justinsmith.interval.fakes.sparringRecording
-import dev.justinsmith.interval.platform.ClassSensor
-import dev.justinsmith.interval.platform.LiveHeartRate
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.SensorFailure
-import dev.justinsmith.interval.platform.SensorStatus
+import dev.justinsmith.bellcrush.fakes.FakeLiveHeartRate
+import dev.justinsmith.bellcrush.fakes.RecordingClassSensor
+import dev.justinsmith.bellcrush.fakes.SENSOR_NAME
+import dev.justinsmith.bellcrush.fakes.sparringRecording
+import dev.justinsmith.bellcrush.platform.ClassSensor
+import dev.justinsmith.bellcrush.platform.LiveHeartRate
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.SensorFailure
+import dev.justinsmith.bellcrush.platform.SensorStatus
 
 // A class recorded on the heart-rate sensor, beside the driver, which is at its size limit. Only a phone reaches a
 // real sensor, so the JVM's is one in memory: these steps say what it finds and what it holds.

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,14 +19,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.platform.inUse
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.heart_rate_connecting
 import dev.justinsmith.core.resources.heart_rate_disconnected
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.platform.inUse
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -44,7 +44,7 @@ fun LiveHeartTrace(
     marks: List<ClosedFloatingPointRange<Float>> = emptyList(),
 ) {
     if (!state.inUse) return
-    val workout = IntervalTheme.workout
+    val workout = BellcrushTheme.workout
     val reading = (state as? LiveHeartRateState.Reading)?.takeIf { it.contact }
     Column(
         modifier.widthIn(max = Sizes.zoneScale).fillMaxWidth(),
@@ -89,7 +89,7 @@ fun HeartCard(
     maxBpm: Int = DEFAULT_MAX_BPM,
 ) {
     if (!state.inUse) return
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val reading = (state as? LiveHeartRateState.Reading)?.takeIf { it.contact }
     Column(
         modifier
@@ -120,7 +120,7 @@ fun HeartCard(
                             Res.string.heart_rate_disconnected
                         },
                     ),
-                    style = IntervalTheme.type.section,
+                    style = BellcrushTheme.type.section,
                     color = palette.textDim,
                 )
             }
@@ -153,9 +153,9 @@ internal val previewTrace = listOf(
 @Composable
 private fun LiveHeartTracePreview() {
     val marks = listOf(0.1f..0.36f, 0.5f..0.77f, 0.9f..1f)
-    IntervalTheme {
+    BellcrushTheme {
         Column(
-            Modifier.background(IntervalTheme.workout.ground).padding(Spacing.space16),
+            Modifier.background(BellcrushTheme.workout.ground).padding(Spacing.space16),
             verticalArrangement = Arrangement.spacedBy(Spacing.space24),
         ) {
             LiveHeartTrace(LiveHeartRateState.Reading(bpm = 158), previewTrace, marks = marks)
@@ -167,9 +167,9 @@ private fun LiveHeartTracePreview() {
 @PreviewFormFactors
 @Composable
 private fun HeartCardPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(
-            Modifier.background(IntervalTheme.palette.background).padding(Spacing.space16),
+            Modifier.background(BellcrushTheme.palette.background).padding(Spacing.space16),
             verticalArrangement = Arrangement.spacedBy(Spacing.space12),
         ) {
             HeartCard(LiveHeartRateState.Reading(bpm = 142), previewTrace)

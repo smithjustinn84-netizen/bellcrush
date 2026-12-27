@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.session
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.bellcrush.timer.formatClock
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.domain.MIN_SUPERSET
 import dev.justinsmith.lift.domain.SupersetPlace

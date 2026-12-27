@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.home
+package dev.justinsmith.bellcrush.home
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -46,60 +46,60 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import dev.justinsmith.interval.home.resources.Res
-import dev.justinsmith.interval.home.resources.activity_choose_cd
-import dev.justinsmith.interval.home.resources.activity_title
-import dev.justinsmith.interval.home.resources.common_calories_estimate
-import dev.justinsmith.interval.home.resources.common_joined
-import dev.justinsmith.interval.home.resources.common_prep_line
-import dev.justinsmith.interval.home.resources.timer_block
-import dev.justinsmith.interval.home.resources.timer_block_rest
-import dev.justinsmith.interval.home.resources.timer_edit_blocks
-import dev.justinsmith.interval.home.resources.timer_save_as_preset_cd
-import dev.justinsmith.interval.home.resources.timer_title
-import dev.justinsmith.interval.home.resources.timer_total
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.valueOf
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.BookendRow
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.FieldStepButton
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.RollingText
-import dev.justinsmith.interval.ui.SettingsAction
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StartButton
-import dev.justinsmith.interval.ui.TitleBar
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.bell.PressedFigures
-import dev.justinsmith.interval.ui.bell.pressedWidth
-import dev.justinsmith.interval.ui.bell.stageFigures
-import dev.justinsmith.interval.ui.blockDescription
-import dev.justinsmith.interval.ui.displayText
-import dev.justinsmith.interval.ui.editRes
-import dev.justinsmith.interval.ui.enterExpanding
-import dev.justinsmith.interval.ui.exitShrinking
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.labelRes
-import dev.justinsmith.interval.ui.ladderNote
-import dev.justinsmith.interval.ui.landingSpring
-import dev.justinsmith.interval.ui.presetNameOrCustom
-import dev.justinsmith.interval.ui.rememberRising
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.shortDurationText
-import dev.justinsmith.interval.ui.surfaceButton
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.ui.windowIsRoomy
+import dev.justinsmith.bellcrush.home.resources.Res
+import dev.justinsmith.bellcrush.home.resources.activity_choose_cd
+import dev.justinsmith.bellcrush.home.resources.activity_title
+import dev.justinsmith.bellcrush.home.resources.common_calories_estimate
+import dev.justinsmith.bellcrush.home.resources.common_joined
+import dev.justinsmith.bellcrush.home.resources.common_prep_line
+import dev.justinsmith.bellcrush.home.resources.timer_block
+import dev.justinsmith.bellcrush.home.resources.timer_block_rest
+import dev.justinsmith.bellcrush.home.resources.timer_edit_blocks
+import dev.justinsmith.bellcrush.home.resources.timer_save_as_preset_cd
+import dev.justinsmith.bellcrush.home.resources.timer_title
+import dev.justinsmith.bellcrush.home.resources.timer_total
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.valueOf
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BookendRow
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.FieldStepButton
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.RollingText
+import dev.justinsmith.bellcrush.ui.SettingsAction
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StartButton
+import dev.justinsmith.bellcrush.ui.TitleBar
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.bell.PressedFigures
+import dev.justinsmith.bellcrush.ui.bell.pressedWidth
+import dev.justinsmith.bellcrush.ui.bell.stageFigures
+import dev.justinsmith.bellcrush.ui.blockDescription
+import dev.justinsmith.bellcrush.ui.displayText
+import dev.justinsmith.bellcrush.ui.editRes
+import dev.justinsmith.bellcrush.ui.enterExpanding
+import dev.justinsmith.bellcrush.ui.exitShrinking
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.labelRes
+import dev.justinsmith.bellcrush.ui.ladderNote
+import dev.justinsmith.bellcrush.ui.landingSpring
+import dev.justinsmith.bellcrush.ui.presetNameOrCustom
+import dev.justinsmith.bellcrush.ui.rememberRising
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.shortDurationText
+import dev.justinsmith.bellcrush.ui.surfaceButton
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.ui.windowIsRoomy
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -123,7 +123,7 @@ internal fun TimerTitleBar(
                 shrinkHorizontally(tween(Motion.STATE_MILLIS)),
         ) {
             IconAction(
-                IntervalIcons.Add,
+                BellcrushIcons.Add,
                 stringResource(Res.string.timer_save_as_preset_cd),
                 onClick = onSave,
             )
@@ -139,7 +139,7 @@ internal fun TimerTitleBar(
  */
 @Composable
 internal fun Total(state: TimerUiState, onEditActivity: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val seconds = state.config.totalSeconds
     val rising = rememberRising(seconds)
     // The line keeps its last countdown while it shrinks away, rather than reading "0:00" as it goes.
@@ -153,10 +153,10 @@ internal fun Total(state: TimerUiState, onEditActivity: () -> Unit, modifier: Mo
                 presetNameOrCustom(state.presetName),
                 stringResource(Res.string.timer_total),
             ),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = palette.textDim,
         )
-        RollingText(state.total, rising, style = IntervalTheme.type.display, color = palette.text)
+        RollingText(state.total, rising, style = BellcrushTheme.type.display, color = palette.text)
         AnimatedVisibility(
             prep > 0,
             enter = enterExpanding(),
@@ -164,7 +164,7 @@ internal fun Total(state: TimerUiState, onEditActivity: () -> Unit, modifier: Mo
         ) {
             Text(
                 stringResource(Res.string.common_prep_line, formatClock(if (prep > 0) prep else lastPrep)),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         }
@@ -178,7 +178,7 @@ internal fun Total(state: TimerUiState, onEditActivity: () -> Unit, modifier: Mo
                 RollingText(
                     stringResource(Res.string.common_calories_estimate, calories),
                     rising,
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }
@@ -192,7 +192,7 @@ internal fun Total(state: TimerUiState, onEditActivity: () -> Unit, modifier: Mo
  */
 @Composable
 private fun ActivityPill(activity: Activity, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val label = stringResource(activity.labelRes)
     val description = stringResource(Res.string.activity_choose_cd, label)
@@ -208,13 +208,13 @@ private fun ActivityPill(activity: Activity, onClick: () -> Unit, modifier: Modi
         // Named, since "General" alone says nothing of what it is.
         Text(
             stringResource(Res.string.activity_title),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
             modifier = Modifier.padding(end = Spacing.space4),
         )
-        Text(label, style = IntervalTheme.type.label, color = palette.text)
+        Text(label, style = BellcrushTheme.type.label, color = palette.text)
         Icon(
-            IntervalIcons.Chevron,
+            BellcrushIcons.Chevron,
             contentDescription = null,
             tint = palette.textDim,
             modifier = Modifier.size(Sizes.icon),
@@ -290,7 +290,7 @@ internal fun ColumnScope.SequenceRows(
     onEdit: (ConfigField) -> Unit,
     fillHeight: Boolean = true,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     // Sharing the height, a long sequence scrolls within its card; in a page that scrolls, the page does.
     val height = if (fillHeight) Modifier.weight(1f).verticalScroll(rememberScrollState()) else Modifier
@@ -312,16 +312,16 @@ internal fun ColumnScope.SequenceRows(
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
                 Text(
                     stringResource(Res.string.timer_block, index + 1),
-                    style = IntervalTheme.type.label,
+                    style = BellcrushTheme.type.label,
                     color = palette.textDim,
                 )
-                Text(blockDescription(block), style = IntervalTheme.type.section, color = palette.text)
+                Text(blockDescription(block), style = BellcrushTheme.type.section, color = palette.text)
             }
         }
         if (config.blockRestSeconds > 0) {
             Text(
                 stringResource(Res.string.timer_block_rest, shortDurationText(config.blockRestSeconds)),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.textDim,
             )
         }
@@ -330,9 +330,13 @@ internal fun ColumnScope.SequenceRows(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.space4),
         ) {
-            Text(stringResource(Res.string.timer_edit_blocks), style = IntervalTheme.type.label, color = palette.accent)
+            Text(
+                stringResource(Res.string.timer_edit_blocks),
+                style = BellcrushTheme.type.label,
+                color = palette.accent,
+            )
             Icon(
-                IntervalIcons.Chevron,
+                BellcrushIcons.Chevron,
                 contentDescription = null,
                 tint = palette.accent,
                 modifier = Modifier.size(Sizes.icon),
@@ -384,7 +388,7 @@ private fun StepperRow(
         ) {
             Text(
                 label,
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = ground.dim,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

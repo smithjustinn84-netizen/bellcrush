@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
-import dev.justinsmith.interval.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FakeStorage
 import kotlin.test.Test
 
 /**

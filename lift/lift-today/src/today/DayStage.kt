@@ -18,24 +18,24 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
-import dev.justinsmith.interval.ui.LapBar
-import dev.justinsmith.interval.ui.NameText
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.GripStage
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.SetOnStage
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StagePoster
-import dev.justinsmith.interval.ui.bell.StageShare
-import dev.justinsmith.interval.ui.evenLines
-import dev.justinsmith.interval.ui.windowDpSize
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LARGE_FONT_SCALE
+import dev.justinsmith.bellcrush.ui.LapBar
+import dev.justinsmith.bellcrush.ui.NameText
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.GripStage
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.SetOnStage
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StagePoster
+import dev.justinsmith.bellcrush.ui.bell.StageShare
+import dev.justinsmith.bellcrush.ui.evenLines
+import dev.justinsmith.bellcrush.ui.windowDpSize
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.Program
 import dev.justinsmith.lift.domain.ProgramKey
@@ -150,14 +150,14 @@ internal fun StageTitle(title: String, detail: String, field: Field, modifier: M
             val narrow = windowDpSize().height < Sizes.posterBeside
             NameText(
                 title,
-                if (narrow) IntervalTheme.type.headline else IntervalTheme.type.poster,
+                if (narrow) BellcrushTheme.type.headline else BellcrushTheme.type.poster,
                 Modifier.evenLines(),
                 field.ink,
                 heading = true,
             )
             JoinedText(
                 detail,
-                style = IntervalTheme.type.body,
+                style = BellcrushTheme.type.body,
                 color = field.ink,
                 modifier = Modifier.padding(top = Spacing.space4),
             )

@@ -11,17 +11,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Slab
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.StagePile
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Slab
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.StagePile
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.DEFAULT_BAR_KG
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.Load
@@ -149,14 +149,14 @@ internal fun ColumnScope.UpNextTiles(
 /** One more thing to do with the set up next: a slab across its own tile. */
 @Composable
 internal fun ActionTile(text: String, onClick: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Slab(text, onClick, palette.surface, palette.text, Modifier.fillMaxWidth())
 }
 
 /** Change and Skip lift, a tile each in a row; one over the other with large text. */
 @Composable
 private fun PlanActions(next: UpNext, actions: SessionActions, onChange: (Int) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val notices = LocalNotices.current
     val undo = stringResource(Res.string.session_undo)
     val skipped = stringResource(Res.string.notice_block_skipped, liftName(next.set.exercise, next.set.double))

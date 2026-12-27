@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * One interval of a workout's [Course]: its phase, the block (0-based), set and round it falls in, and its planned

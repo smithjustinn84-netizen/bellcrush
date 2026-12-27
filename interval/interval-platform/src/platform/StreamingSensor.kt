@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.model.ClassRecording
-import dev.justinsmith.interval.storage.catchingFailures
+import dev.justinsmith.bellcrush.model.ClassRecording
+import dev.justinsmith.bellcrush.storage.catchingFailures
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope

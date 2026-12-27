@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
-// Fixed design tokens: the same in light and dark. Names mirror the Interval design system
+// Fixed design tokens: the same in light and dark. Names mirror the Bellcrush design system
 // (`space-16` → Spacing.space16, `radius-18` → Radius.tile, `size-stepper` → Sizes.stepper).
 
 /** Gaps and padding: the design system's `space-*` tokens, on a 4dp grid. */

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import androidx.room.AutoMigration
 import androidx.room.ConstructedBy

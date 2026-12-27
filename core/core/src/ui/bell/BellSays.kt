@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.heightIn
@@ -17,6 +17,13 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.LARGE_FONT_SCALE
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.athlete.Held
+import dev.justinsmith.bellcrush.ui.evenLines
+import dev.justinsmith.bellcrush.ui.longestWordWidth
+import dev.justinsmith.bellcrush.ui.windowIsRoomy
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.coach_dry_done
 import dev.justinsmith.core.resources.coach_dry_held
@@ -63,13 +70,6 @@ import dev.justinsmith.core.resources.coach_still_rest
 import dev.justinsmith.core.resources.coach_still_short
 import dev.justinsmith.core.resources.coach_still_today
 import dev.justinsmith.core.resources.coach_still_work
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
-import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.athlete.Held
-import dev.justinsmith.interval.ui.evenLines
-import dev.justinsmith.interval.ui.longestWordWidth
-import dev.justinsmith.interval.ui.windowIsRoomy
 import org.jetbrains.compose.resources.StringArrayResource
 import org.jetbrains.compose.resources.stringArrayResource
 
@@ -168,7 +168,7 @@ private val SENTENCE_END = Regex("([.?!]) ")
 
 /** How large what a bell says is set under its stage: read from across the room wherever the window has the room. */
 @Composable
-fun saidStyle(): TextStyle = IntervalTheme.type.run { if (windowIsRoomy()) billboard else poster }
+fun saidStyle(): TextStyle = BellcrushTheme.type.run { if (windowIsRoomy()) billboard else poster }
 
 private fun linesOf(temper: Temper, moment: Moment): StringArrayResource = when (temper) {
     Temper.Eager -> when (moment) {

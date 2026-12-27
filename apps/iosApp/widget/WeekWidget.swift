@@ -3,7 +3,7 @@ import WidgetKit
 
 // The Home Screen widget, Android's `WeekWidget` on iOS: the app's bell standing on this week's days trained, both
 // kinds, on its own yellow, with how far the goal set on Plan is, the streak, and Workout and Strength, which
-// open the app as its quick actions do (`interval://shortcut/<id>`, handled by `SceneDelegate`, so a workout
+// open the app as its quick actions do (`bellcrush://shortcut/<id>`, handled by `SceneDelegate`, so a workout
 // already running is kept). Swift alone: the extension can't link the app's Kotlin, so the app writes each
 // standing to the App Group as a `WeekSnapshot` (`WidgetFeed.kt`) and asks WidgetKit to redraw.
 
@@ -15,7 +15,7 @@ struct WeekSnapshot: Decodable, Equatable {
     /// The Monday of the week it stands for, an epoch day in the phone's time zone.
     let weekStart: Int
 
-    static let appGroup = "group.dev.justinsmith.interval"
+    static let appGroup = "group.dev.justinsmith.bellcrush"
     static let key = "week"
 
     /// What the app last wrote, or nil before it has run.
@@ -107,8 +107,8 @@ enum Start {
 
     var url: URL {
         switch self {
-        case .workout: URL(string: "interval://shortcut/start-workout")!
-        case .lift: URL(string: "interval://shortcut/lift-session")!
+        case .workout: URL(string: "bellcrush://shortcut/start-workout")!
+        case .lift: URL(string: "bellcrush://shortcut/lift-session")!
         }
     }
 
@@ -350,7 +350,7 @@ struct StartButton: View {
 
 /// The extension's widgets: the week, and the Live Activity of the workout or a Lift run (`WorkoutLiveActivity.swift`).
 @main
-struct IntervalWidgets: WidgetBundle {
+struct BellcrushWidgets: WidgetBundle {
     var body: some Widget {
         WeekWidget()
         WorkoutLiveActivity()

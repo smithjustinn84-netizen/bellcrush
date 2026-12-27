@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.sensor
+package dev.justinsmith.bellcrush.sensor
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,26 +9,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.platform.SensorFailure
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.notice_sensor_failed
-import dev.justinsmith.interval.today.resources.notice_sensor_no_access
-import dev.justinsmith.interval.today.resources.notice_sensor_not_found
-import dev.justinsmith.interval.today.resources.notice_sensor_nothing
-import dev.justinsmith.interval.today.resources.sensor_battery_low
-import dev.justinsmith.interval.today.resources.sensor_ready_text
-import dev.justinsmith.interval.today.resources.sensor_ready_title
-import dev.justinsmith.interval.today.resources.sensor_record
-import dev.justinsmith.interval.today.resources.sensor_recording_text
-import dev.justinsmith.interval.today.resources.sensor_recording_title
-import dev.justinsmith.interval.today.resources.sensor_sync
-import dev.justinsmith.interval.today.resources.sensor_working
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.platform.SensorFailure
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.notice_sensor_failed
+import dev.justinsmith.bellcrush.today.resources.notice_sensor_no_access
+import dev.justinsmith.bellcrush.today.resources.notice_sensor_not_found
+import dev.justinsmith.bellcrush.today.resources.notice_sensor_nothing
+import dev.justinsmith.bellcrush.today.resources.sensor_battery_low
+import dev.justinsmith.bellcrush.today.resources.sensor_ready_text
+import dev.justinsmith.bellcrush.today.resources.sensor_ready_title
+import dev.justinsmith.bellcrush.today.resources.sensor_record
+import dev.justinsmith.bellcrush.today.resources.sensor_recording_text
+import dev.justinsmith.bellcrush.today.resources.sensor_recording_title
+import dev.justinsmith.bellcrush.today.resources.sensor_sync
+import dev.justinsmith.bellcrush.today.resources.sensor_working
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -45,7 +45,7 @@ fun ClassSensorCard(
     onSync: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val working = stringResource(Res.string.sensor_working)
     ListCard(modifier) {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
@@ -60,15 +60,15 @@ fun ClassSensorCard(
             }
             Text(
                 title,
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(text, style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(text, style = BellcrushTheme.type.meta, color = palette.textDim)
             (card as? SensorCard.Ready)?.lowBattery?.let { battery ->
                 Text(
                     stringResource(Res.string.sensor_battery_low, battery),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.text,
                 )
             }
@@ -103,7 +103,7 @@ val SensorFailure.words: StringResource
 @PreviewFormFactors
 @Composable
 private fun ClassSensorCardPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             ClassSensorCard(SensorCard.Ready("Polar Sense 1A2B3C4D"), busy = false, onRecord = {}, onSync = {})
             ClassSensorCard(

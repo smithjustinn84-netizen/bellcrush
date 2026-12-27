@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.domain
 
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 
 /**
  * The day of its program each session of it was, from [days], the day each finished session was logged as,

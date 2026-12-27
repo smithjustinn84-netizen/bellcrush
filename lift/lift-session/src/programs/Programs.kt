@@ -22,29 +22,29 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SheetColumns
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.sheetIsSideways
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SheetColumns
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.sheetIsSideways
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Load
@@ -323,10 +323,10 @@ private fun ProgramSheet(
     onCopy: (() -> Unit)?,
     onDismiss: () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = programName(program)
     val sideways = sheetIsSideways()
-    IntervalSheet(
+    BellcrushSheet(
         title = name,
         onDismiss = onDismiss,
         // In view from the name to the last day; on a phone on its side there is no room under them for it.
@@ -338,7 +338,7 @@ private fun ProgramSheet(
             first = {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
                     if (sideways) {
-                        Text(name, style = IntervalTheme.type.title, color = palette.text)
+                        Text(name, style = BellcrushTheme.type.title, color = palette.text)
                     } else {
                         // The field it had on the page, carried on to its sheet.
                         ProgramPlate(
@@ -348,8 +348,8 @@ private fun ProgramSheet(
                             Modifier.padding(bottom = Spacing.space8).clip(Corners.tile),
                         )
                     }
-                    programFor(program)?.let { Text(it, style = IntervalTheme.type.label, color = palette.text) }
-                    JoinedText(programSummary(program), style = IntervalTheme.type.body, color = palette.textDim)
+                    programFor(program)?.let { Text(it, style = BellcrushTheme.type.label, color = palette.text) }
+                    JoinedText(programSummary(program), style = BellcrushTheme.type.body, color = palette.textDim)
                 }
                 if (sideways) {
                     FollowButtons(current, replacing, onFollow, onOpenProgress)
@@ -380,7 +380,7 @@ private fun WeekBalance(program: Program) {
 /** Each day of [program], its blocks in a card, under its number and about how long it takes. */
 @Composable
 private fun ProgramDays(program: Program, restSeconds: Int) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     program.days.forEachIndexed { i, blocks ->
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -388,7 +388,7 @@ private fun ProgramDays(program: Program, restSeconds: Int) {
                 val minutes = remember(program, i, restSeconds) { program.day(i + 1).estimatedMinutes(restSeconds) }
                 Text(
                     estimateLine(minutes),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                     modifier = Modifier.padding(end = Spacing.space4),
                 )
@@ -402,7 +402,7 @@ private fun ProgramDays(program: Program, restSeconds: Int) {
 /** A day's [blocks] as rows: each lift, its place in a superset, and how much of it. */
 @Composable
 internal fun DayBlocks(blocks: List<Block>) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     // Each block's place in a superset, A1 or A2, so a pair reads as one before it is done.
     val places = remember(blocks) { blocks.indices.map(blocks::supersetPlace) }
     blocks.forEachIndexed { i, block ->
@@ -413,15 +413,15 @@ internal fun DayBlocks(blocks: List<Block>) {
                 .semantics(mergeDescendants = true) {}
                 .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         ) {
-            Text(liftName(block.exercise, block.double), style = IntervalTheme.type.label, color = palette.text)
+            Text(liftName(block.exercise, block.double), style = BellcrushTheme.type.label, color = palette.text)
             places[i]?.let {
                 JoinedText(
                     supersetLine(it, toNext = false),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.accent,
                 )
             }
-            Text(blockLine(block), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(blockLine(block), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
     }
 }
@@ -438,12 +438,12 @@ private fun MakeItYours(onCopy: () -> Unit) {
  */
 @Composable
 private fun FollowButtons(current: Boolean, replacing: ProgramDay?, onFollow: () -> Unit, onOpenProgress: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     if (current) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             Text(
                 stringResource(Res.string.program_following),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.accent,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
@@ -460,7 +460,7 @@ private fun FollowButtons(current: Boolean, replacing: ProgramDay?, onFollow: ()
                         day.number,
                         day.program.totalDays,
                     ),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
@@ -559,7 +559,7 @@ private fun ProgramsScreenPreview() {
         weeks = 4,
         name = "Garage mornings",
     )
-    IntervalTheme {
+    BellcrushTheme {
         ProgramsScreen(
             following = following.key,
             custom = listOf(mine),

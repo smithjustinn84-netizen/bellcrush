@@ -1,7 +1,7 @@
 /* The app's own letters (tools/mkdocs_hooks.py publishes its font). */
 @font-face {
-  font-family: "Interval Wide";
-  src: url("fonts/interval_wide.ttf") format("truetype");
+  font-family: "Bellcrush Wide";
+  src: url("fonts/bellcrush_wide.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -10,7 +10,7 @@
 .md-typeset .hero__title,
 .md-typeset .hero__tagline,
 .md-header__title {
-  font-family: "Interval Wide", var(--md-text-font-family), sans-serif;
+  font-family: "Bellcrush Wide", var(--md-text-font-family), sans-serif;
 }
 
 .md-typeset h1,

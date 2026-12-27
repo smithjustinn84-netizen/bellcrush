@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -22,40 +22,40 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
-import dev.justinsmith.interval.AppFixture
-import dev.justinsmith.interval.appTest
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.RecordingBatteryCheck
-import dev.justinsmith.interval.fakes.RecordingCuePlayer
-import dev.justinsmith.interval.fakes.RecordingHealthStore
-import dev.justinsmith.interval.fakes.RecordingNotificationCheck
-import dev.justinsmith.interval.fakes.RecordingSharer
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.nav.Shortcut
-import dev.justinsmith.interval.platform.AppIcon
-import dev.justinsmith.interval.platform.AppIconSwitcher
-import dev.justinsmith.interval.platform.BatteryCheck
-import dev.justinsmith.interval.platform.BatteryUse
-import dev.justinsmith.interval.platform.CuePlayer
-import dev.justinsmith.interval.platform.HealthSegment
-import dev.justinsmith.interval.platform.HealthStatus
-import dev.justinsmith.interval.platform.HealthStore
-import dev.justinsmith.interval.platform.HealthWorkoutKind
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.NotificationCheck
-import dev.justinsmith.interval.platform.ShareableFile
-import dev.justinsmith.interval.platform.Sharer
-import dev.justinsmith.interval.platform.Speech
-import dev.justinsmith.interval.tab
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.matching
-import dev.justinsmith.interval.ui.AcceptanceSteps
-import dev.justinsmith.interval.ui.JOURNEY_TIMEOUT
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.performClick
+import dev.justinsmith.bellcrush.AppFixture
+import dev.justinsmith.bellcrush.appTest
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.RecordingBatteryCheck
+import dev.justinsmith.bellcrush.fakes.RecordingCuePlayer
+import dev.justinsmith.bellcrush.fakes.RecordingHealthStore
+import dev.justinsmith.bellcrush.fakes.RecordingNotificationCheck
+import dev.justinsmith.bellcrush.fakes.RecordingSharer
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.nav.Shortcut
+import dev.justinsmith.bellcrush.platform.AppIcon
+import dev.justinsmith.bellcrush.platform.AppIconSwitcher
+import dev.justinsmith.bellcrush.platform.BatteryCheck
+import dev.justinsmith.bellcrush.platform.BatteryUse
+import dev.justinsmith.bellcrush.platform.CuePlayer
+import dev.justinsmith.bellcrush.platform.HealthSegment
+import dev.justinsmith.bellcrush.platform.HealthStatus
+import dev.justinsmith.bellcrush.platform.HealthStore
+import dev.justinsmith.bellcrush.platform.HealthWorkoutKind
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.NotificationCheck
+import dev.justinsmith.bellcrush.platform.ShareableFile
+import dev.justinsmith.bellcrush.platform.Sharer
+import dev.justinsmith.bellcrush.platform.Speech
+import dev.justinsmith.bellcrush.tab
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.MILLIS_PER_SECOND
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.matching
+import dev.justinsmith.bellcrush.ui.AcceptanceSteps
+import dev.justinsmith.bellcrush.ui.JOURNEY_TIMEOUT
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.performClick
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeLiftStorage
@@ -786,7 +786,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
 
     /** Under Your data: Import, picking a file that holds [content] in the system's picker. */
     fun importFile(content: String) {
-        app.files.next = ShareableFile("interval.json", "application/json", content)
+        app.files.next = ShareableFile("bellcrush.json", "application/json", content)
         scrollTo("Import")
         tap(hasText("Import") and hasClickAction())
     }

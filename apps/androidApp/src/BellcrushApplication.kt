@@ -1,12 +1,12 @@
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import android.app.Application
 import androidx.glance.appwidget.updateAll
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.data.WeekStandingSource
-import dev.justinsmith.interval.di.initAppKoin
-import dev.justinsmith.interval.widget.WeekWidget
-import dev.justinsmith.interval.widget.WidgetPreview
+import dev.justinsmith.bellcrush.data.WeekStandingSource
+import dev.justinsmith.bellcrush.di.initAppKoin
+import dev.justinsmith.bellcrush.widget.WeekWidget
+import dev.justinsmith.bellcrush.widget.WidgetPreview
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -20,20 +20,20 @@ import kotlinx.coroutines.launch
  * recorded, a session finished, the goal moved. With none placed, drawing is nothing. The widget's preview for
  * the picker is published once per version of the app ([WidgetPreview]).
  */
-class IntervalApplication : Application() {
-    private val log = Logger.withTag("IntervalApplication")
+class BellcrushApplication : Application() {
+    private val log = Logger.withTag("BellcrushApplication")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun onCreate() {
         super.onCreate()
         val koin = initAppKoin(this).koin
         scope.launch {
-            runCatching { WidgetPreview.publish(this@IntervalApplication) }
+            runCatching { WidgetPreview.publish(this@BellcrushApplication) }
                 .onFailure { log.w(it) { "Couldn't publish the widget's preview" } }
         }
         scope.launch {
             koin.get<WeekStandingSource>().standing.filterNotNull().collect {
-                runCatching { WeekWidget().updateAll(this@IntervalApplication) }
+                runCatching { WeekWidget().updateAll(this@BellcrushApplication) }
                     .onFailure { log.w(it) { "Couldn't draw the widget" } }
             }
         }

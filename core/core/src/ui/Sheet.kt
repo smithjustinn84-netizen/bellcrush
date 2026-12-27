@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -79,7 +79,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A modal sheet drawn from Interval tokens: the surface, and [content] spaced as a form under a way
+ * A modal sheet drawn from Bellcrush tokens: the surface, and [content] spaced as a form under a way
  * out. The content gets [hide] for its own way out (Done, Cancel, Save). Every way out, back, Esc
  * and a tap on the scrim included, ends with the sheet slid away, and only then does the caller hear
  * [onDismiss]. Screen readers announce it by [title].
@@ -92,7 +92,7 @@ import org.jetbrains.compose.resources.stringResource
  * stays in view under them.
  */
 @Composable
-fun IntervalSheet(
+fun BellcrushSheet(
     title: String,
     onDismiss: () -> Unit,
     list: SheetList? = null,
@@ -152,7 +152,7 @@ private fun BottomSheet(
     foot: (@Composable (hide: () -> Unit) -> Unit)?,
     content: @Composable ColumnScope.(hide: () -> Unit) -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val dragHandle = stringResource(Res.string.sheet_drag_handle_cd)
     // No half-open stop: a sheet opens whole, and scrolls inside when it has less room than it needs.
     // It arrives as anything arriving does, and leaves quicker, whether by a way out or a tap outside.
@@ -234,7 +234,7 @@ private fun SideSheet(
     foot: (@Composable (hide: () -> Unit) -> Unit)?,
     content: @Composable ColumnScope.(hide: () -> Unit) -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     // Opened after the first frame, so the slide in plays.
     var visible by remember { mutableStateOf(false) }
@@ -282,7 +282,7 @@ private fun SideSheet(
                         ),
                 ) {
                     IconAction(
-                        IntervalIcons.Close,
+                        BellcrushIcons.Close,
                         stringResource(Res.string.sheet_close_cd),
                         onClick = hide,
                         modifier = Modifier.align(Alignment.End),

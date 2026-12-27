@@ -7,9 +7,9 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import dev.justinsmith.interval.ui.UI_TEST_TIMEOUT
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.waitForText
+import dev.justinsmith.bellcrush.ui.UI_TEST_TIMEOUT
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.waitForText
 import dev.justinsmith.lift.data.SessionEntity
 import dev.justinsmith.lift.data.SetEntity
 import dev.justinsmith.lift.domain.BuiltInExercise

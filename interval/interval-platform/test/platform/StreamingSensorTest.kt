@@ -1,8 +1,8 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.platform.LiveHeartRateState.Reading
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState.Reading
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel

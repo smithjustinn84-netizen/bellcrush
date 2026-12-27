@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.athlete
+package dev.justinsmith.bellcrush.ui.athlete
 
 import kotlin.io.encoding.Base64
 import kotlin.math.abs

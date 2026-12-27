@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -11,7 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
 
 // Content arriving as a screen opens: once, rising in (`risingEnter`, Motion.kt), and never leaving.
 

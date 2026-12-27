@@ -1,14 +1,14 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.deferredStorageScope
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.builtInFlows
-import dev.justinsmith.interval.timer.ownFlowKey
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.deferredStorageScope
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.ownFlowKey
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch

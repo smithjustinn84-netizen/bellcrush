@@ -52,7 +52,7 @@
     <!-- Backup and device transfer carry history, presets, the plan, settings and Lift's data: the rules
          in res/xml name what stays behind. -->
     <application
-            android:name=".IntervalApplication"
+            android:name=".BellcrushApplication"
             android:allowBackup="true"
             android:dataExtractionRules="@xml/data_extraction_rules"
             android:fullBackupContent="@xml/backup_rules"
@@ -60,7 +60,7 @@
             android:label="@string/app_name"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:supportsRtl="true"
-            android:theme="@style/Theme.Interval.Starting">
+            android:theme="@style/Theme.Bellcrush.Starting">
         <!-- The app's one screen. Only the app starts it by name (the shortcuts, the notifications); the launcher
              comes through the aliases below. -->
         <activity
@@ -117,7 +117,7 @@
         <activity
                 android:exported="true"
                 android:name=".PrivacyActivity"
-                android:theme="@style/Theme.Interval">
+                android:theme="@style/Theme.Bellcrush">
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/>
                 <!-- What an implicit start adds anyway; the toolchain's run task also can't read a filter without one. -->
@@ -138,7 +138,7 @@
         <service
                 android:exported="false"
                 android:foregroundServiceType="specialUse"
-                android:name="dev.justinsmith.interval.platform.WorkoutService">
+                android:name="dev.justinsmith.bellcrush.platform.WorkoutService">
             <property
                     android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                     android:value="Keeps an interval-training timer the user started counting, and shows its clock, phase and round with Pause and End, while the app is off screen."/>
@@ -157,7 +157,7 @@
 
         <!-- Exported files are offered to the share sheet through this provider (paths in res/xml/file_paths.xml). -->
         <provider
-                android:authorities="dev.justinsmith.interval.files"
+                android:authorities="dev.justinsmith.bellcrush.files"
                 android:exported="false"
                 android:grantUriPermissions="true"
                 android:name="androidx.core.content.FileProvider">
@@ -183,7 +183,7 @@
         <!-- The plan's reminders: each alarm lands here, as do the reboots and clock changes they are set again after. -->
         <receiver
                 android:exported="false"
-                android:name="dev.justinsmith.interval.platform.PlanReminderReceiver">
+                android:name="dev.justinsmith.bellcrush.platform.PlanReminderReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>

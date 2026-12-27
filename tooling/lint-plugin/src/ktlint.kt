@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.lint
+package dev.justinsmith.bellcrush.lint
 
 import com.pinterest.ktlint.rule.engine.api.Code
 import com.pinterest.ktlint.rule.engine.api.KtLintRuleEngine

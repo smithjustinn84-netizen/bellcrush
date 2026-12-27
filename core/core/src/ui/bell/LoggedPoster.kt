@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,10 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.windowDpSize
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.windowDpSize
 
 /** What the words of a [LoggedPoster] are written on: the [body]'s wall with the lights down. */
 fun loggedField(body: BellBody): Field = StageLight.night(body).field

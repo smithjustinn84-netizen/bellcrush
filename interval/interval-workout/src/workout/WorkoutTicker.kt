@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope

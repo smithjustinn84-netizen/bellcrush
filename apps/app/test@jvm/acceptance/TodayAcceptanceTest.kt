@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.runtime.key
 import androidx.compose.ui.test.hasText
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.timer.snatchIntervals
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.timer.snatchIntervals
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.data.SessionEntity
 import dev.justinsmith.lift.data.SetEntity
@@ -15,7 +15,7 @@ import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import kotlin.test.Test
-import dev.justinsmith.interval.model.PerceivedEffort as IntervalEffort
+import dev.justinsmith.bellcrush.model.PerceivedEffort as IntervalEffort
 
 /**
  * `journeys/today.xml`: the app opens on Today, which leads to the plan, starts what is up next, or starts a

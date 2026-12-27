@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -25,36 +25,36 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.activity_barbell
+import dev.justinsmith.bellcrush.ui.resources.activity_barbell_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_bike
+import dev.justinsmith.bellcrush.ui.resources.activity_bike_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_bodyweight
+import dev.justinsmith.bellcrush.ui.resources.activity_bodyweight_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_climbing
+import dev.justinsmith.bellcrush.ui.resources.activity_climbing_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_general
+import dev.justinsmith.bellcrush.ui.resources.activity_general_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_grappling
+import dev.justinsmith.bellcrush.ui.resources.activity_grappling_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_jump_rope
+import dev.justinsmith.bellcrush.ui.resources.activity_jump_rope_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_kettlebell
+import dev.justinsmith.bellcrush.ui.resources.activity_kettlebell_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_mobility
+import dev.justinsmith.bellcrush.ui.resources.activity_mobility_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_rower
+import dev.justinsmith.bellcrush.ui.resources.activity_rower_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_running
+import dev.justinsmith.bellcrush.ui.resources.activity_running_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_sheet_note
+import dev.justinsmith.bellcrush.ui.resources.activity_ski_erg
+import dev.justinsmith.bellcrush.ui.resources.activity_ski_erg_hint
+import dev.justinsmith.bellcrush.ui.resources.activity_title
 import dev.justinsmith.core.resources.ic_equip_jump_rope
 import dev.justinsmith.core.resources.ic_equip_kettlebell
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.activity_barbell
-import dev.justinsmith.interval.ui.resources.activity_barbell_hint
-import dev.justinsmith.interval.ui.resources.activity_bike
-import dev.justinsmith.interval.ui.resources.activity_bike_hint
-import dev.justinsmith.interval.ui.resources.activity_bodyweight
-import dev.justinsmith.interval.ui.resources.activity_bodyweight_hint
-import dev.justinsmith.interval.ui.resources.activity_climbing
-import dev.justinsmith.interval.ui.resources.activity_climbing_hint
-import dev.justinsmith.interval.ui.resources.activity_general
-import dev.justinsmith.interval.ui.resources.activity_general_hint
-import dev.justinsmith.interval.ui.resources.activity_grappling
-import dev.justinsmith.interval.ui.resources.activity_grappling_hint
-import dev.justinsmith.interval.ui.resources.activity_jump_rope
-import dev.justinsmith.interval.ui.resources.activity_jump_rope_hint
-import dev.justinsmith.interval.ui.resources.activity_kettlebell
-import dev.justinsmith.interval.ui.resources.activity_kettlebell_hint
-import dev.justinsmith.interval.ui.resources.activity_mobility
-import dev.justinsmith.interval.ui.resources.activity_mobility_hint
-import dev.justinsmith.interval.ui.resources.activity_rower
-import dev.justinsmith.interval.ui.resources.activity_rower_hint
-import dev.justinsmith.interval.ui.resources.activity_running
-import dev.justinsmith.interval.ui.resources.activity_running_hint
-import dev.justinsmith.interval.ui.resources.activity_sheet_note
-import dev.justinsmith.interval.ui.resources.activity_ski_erg
-import dev.justinsmith.interval.ui.resources.activity_ski_erg_hint
-import dev.justinsmith.interval.ui.resources.activity_title
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -67,10 +67,10 @@ import dev.justinsmith.core.resources.Res as CoreRes
  */
 @Composable
 fun ActivitySheet(selected: Activity, onSelect: (Activity) -> Unit, onDismiss: () -> Unit) {
-    val palette = IntervalTheme.palette
-    IntervalSheet(title = stringResource(Res.string.activity_title), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.activity_title), style = IntervalTheme.type.title, color = palette.text)
-        Text(stringResource(Res.string.activity_sheet_note), style = IntervalTheme.type.meta, color = palette.textDim)
+    val palette = BellcrushTheme.palette
+    BellcrushSheet(title = stringResource(Res.string.activity_title), onDismiss = onDismiss) { hide ->
+        Text(stringResource(Res.string.activity_title), style = BellcrushTheme.type.title, color = palette.text)
+        Text(stringResource(Res.string.activity_sheet_note), style = BellcrushTheme.type.meta, color = palette.textDim)
         ListCard(Modifier.selectableGroup()) {
             Activity.entries.forEachIndexed { index, activity ->
                 if (index > 0) RowDivider()
@@ -90,7 +90,7 @@ fun ActivitySheet(selected: Activity, onSelect: (Activity) -> Unit, onDismiss: (
 /** One choice of [ActivitySheet]: its name and what it covers, with a check when it is the one chosen. */
 @Composable
 private fun ActivityRow(activity: Activity, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val haptics = LocalHapticFeedback.current
     val interaction = remember { MutableInteractionSource() }
     Row(
@@ -116,7 +116,7 @@ private fun ActivityRow(activity: Activity, selected: Boolean, onClick: () -> Un
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
             ) {
-                Text(stringResource(activity.labelRes), style = IntervalTheme.type.label, color = palette.text)
+                Text(stringResource(activity.labelRes), style = BellcrushTheme.type.label, color = palette.text)
                 activity.iconRes?.let { glyph ->
                     Icon(
                         vectorResource(glyph),
@@ -126,11 +126,11 @@ private fun ActivityRow(activity: Activity, selected: Boolean, onClick: () -> Un
                     )
                 }
             }
-            Text(stringResource(activity.hintRes), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(stringResource(activity.hintRes), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         val check by animateFloatAsState(if (selected) 1f else 0f, tween(Motion.STATE_MILLIS), label = "check")
         Icon(
-            IntervalIcons.Check,
+            BellcrushIcons.Check,
             contentDescription = null,
             tint = palette.accent,
             modifier = Modifier.size(Sizes.icon).graphicsLayer { alpha = check },

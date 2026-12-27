@@ -2,7 +2,7 @@ package dev.justinsmith.lift.library
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.ExerciseDraft

@@ -9,11 +9,11 @@ import WidgetKit
 // that end (the activity's stale date) the phase is no longer known, so its line
 // says to open the app; the workout's clock and bar carry on.
 
-typealias ActivityState = IntervalActivityAttributes.ContentState
+typealias ActivityState = BellcrushActivityAttributes.ContentState
 
 struct WorkoutLiveActivity: Widget {
     var body: some WidgetConfiguration {
-        ActivityConfiguration(for: IntervalActivityAttributes.self) { context in
+        ActivityConfiguration(for: BellcrushActivityAttributes.self) { context in
             ActivityLockScreen(state: context.state, stale: context.isStale)
                 .activityBackgroundTint(Palette.card)
                 .activitySystemActionForegroundColor(Palette.onGround)

@@ -1,10 +1,10 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.RepBench
-import dev.justinsmith.interval.ui.RepFacing
-import dev.justinsmith.interval.ui.RepRail
-import dev.justinsmith.interval.ui.athlete.heightsOffFloor
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.RepBench
+import dev.justinsmith.bellcrush.ui.RepFacing
+import dev.justinsmith.bellcrush.ui.RepRail
+import dev.justinsmith.bellcrush.ui.athlete.heightsOffFloor
 import dev.justinsmith.lift.domain.BuiltInExercise
 import kotlin.test.Test
 import kotlin.test.assertTrue

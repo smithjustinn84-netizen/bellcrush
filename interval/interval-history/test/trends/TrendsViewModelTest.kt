@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.trends
+package dev.justinsmith.bellcrush.trends
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.fakes.noonOf
-import dev.justinsmith.interval.platform.heartLoad
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.fakes.noonOf
+import dev.justinsmith.bellcrush.platform.heartLoad
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import dev.justinsmith.lift.domain.bellWeight
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import kotlinx.coroutines.Dispatchers

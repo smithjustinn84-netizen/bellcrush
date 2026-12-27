@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.platform.LiveActivityContent
+import dev.justinsmith.bellcrush.platform.LiveActivityContent
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 

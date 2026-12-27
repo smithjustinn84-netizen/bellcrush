@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
@@ -27,29 +27,29 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.NameText
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.fadeThroughContent
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.surfaceButton
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.workout_add_time
-import dev.justinsmith.interval.workout.resources.workout_add_time_cd
-import dev.justinsmith.interval.workout.resources.workout_back
-import dev.justinsmith.interval.workout.resources.workout_back_cd
-import dev.justinsmith.interval.workout.resources.workout_end
-import dev.justinsmith.interval.workout.resources.workout_end_cd
-import dev.justinsmith.interval.workout.resources.workout_pause
-import dev.justinsmith.interval.workout.resources.workout_resume
-import dev.justinsmith.interval.workout.resources.workout_skip
-import dev.justinsmith.interval.workout.resources.workout_skip_cd
+import dev.justinsmith.bellcrush.timer.MILLIS_PER_SECOND
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.NameText
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.fadeThroughContent
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.surfaceButton
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.workout_add_time
+import dev.justinsmith.bellcrush.workout.resources.workout_add_time_cd
+import dev.justinsmith.bellcrush.workout.resources.workout_back
+import dev.justinsmith.bellcrush.workout.resources.workout_back_cd
+import dev.justinsmith.bellcrush.workout.resources.workout_end
+import dev.justinsmith.bellcrush.workout.resources.workout_end_cd
+import dev.justinsmith.bellcrush.workout.resources.workout_pause
+import dev.justinsmith.bellcrush.workout.resources.workout_resume
+import dev.justinsmith.bellcrush.workout.resources.workout_skip
+import dev.justinsmith.bellcrush.workout.resources.workout_skip_cd
 import org.jetbrains.compose.resources.stringResource
 
 /** End pauses the workout and asks before throwing it away (see [WorkoutScreen]). */
@@ -68,7 +68,7 @@ internal fun EndPill(onEnd: () -> Unit, modifier: Modifier = Modifier) {
 internal fun SkipButton(onSkip: () -> Unit, modifier: Modifier = Modifier) {
     StepButton(
         stringResource(Res.string.workout_skip),
-        IntervalIcons.Chevron,
+        BellcrushIcons.Chevron,
         iconFirst = false,
         onSkip,
         stringResource(Res.string.workout_skip_cd),
@@ -84,7 +84,7 @@ internal fun SkipButton(onSkip: () -> Unit, modifier: Modifier = Modifier) {
 internal fun BackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
     StepButton(
         stringResource(Res.string.workout_back),
-        IntervalIcons.ChevronBack,
+        BellcrushIcons.ChevronBack,
         iconFirst = true,
         onBack,
         stringResource(Res.string.workout_back_cd),
@@ -105,7 +105,7 @@ private fun StepButton(
     description: String,
     modifier: Modifier = Modifier,
 ) {
-    val ink = IntervalTheme.workout.onGround
+    val ink = BellcrushTheme.workout.onGround
     BigButton(
         onClick,
         modifier.semantics { contentDescription = description },
@@ -121,7 +121,7 @@ private fun StepButton(
             } else {
                 val arrow = @Composable { Icon(icon, null, tint = ink, modifier = Modifier.size(Sizes.chipIcon)) }
                 if (iconFirst) arrow()
-                Text(text, style = IntervalTheme.type.button, color = ink)
+                Text(text, style = BellcrushTheme.type.button, color = ink)
                 if (!iconFirst) arrow()
             }
         }
@@ -186,7 +186,7 @@ internal fun PrimaryButton(
         AnimatedContent(state.running, transitionSpec = { fadeThroughContent() }, label = "pauseResume") { running ->
             NameText(
                 stringResource(if (running) Res.string.workout_pause else Res.string.workout_resume),
-                IntervalTheme.type.headline,
+                BellcrushTheme.type.headline,
                 color = if (quiet) field.ink else field.onInk,
             )
         }
@@ -198,9 +198,9 @@ internal fun BigButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    background: Color = IntervalTheme.workout.control,
-    content: Color = IntervalTheme.workout.onGround,
-    style: TextStyle = IntervalTheme.type.button,
+    background: Color = BellcrushTheme.workout.control,
+    content: Color = BellcrushTheme.workout.onGround,
+    style: TextStyle = BellcrushTheme.type.button,
     description: String? = null,
     haptic: HapticFeedbackType? = null,
     shape: Shape = Corners.control,
@@ -221,7 +221,7 @@ internal fun BigButton(
 internal fun BigButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    background: Color = IntervalTheme.workout.control,
+    background: Color = BellcrushTheme.workout.control,
     haptic: HapticFeedbackType? = null,
     shape: Shape = Corners.control,
     content: @Composable () -> Unit,
@@ -247,7 +247,7 @@ private fun PillButton(
 ) {
     val interaction = remember { MutableInteractionSource() }
     // Solid, so that nothing of the bell's handle behind it shows through.
-    val fill = IntervalTheme.workout.run { control.compositeOver(ground) }
+    val fill = BellcrushTheme.workout.run { control.compositeOver(ground) }
     Box(
         modifier
             .sizeIn(minWidth = Sizes.pillWidth, minHeight = Sizes.pillHeight)
@@ -258,8 +258,8 @@ private fun PillButton(
     ) {
         Text(
             text,
-            style = IntervalTheme.type.button,
-            color = IntervalTheme.workout.onGround,
+            style = BellcrushTheme.type.button,
+            color = BellcrushTheme.workout.onGround,
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

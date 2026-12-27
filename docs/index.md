@@ -1,5 +1,5 @@
 ---
-title: Interval
+title: Bellcrush
 hide:
   - navigation
   - toc
@@ -28,7 +28,7 @@ hide:
       />
     </video>
     <div class="hero__copy">
-      <h1 class="hero__title">Interval</h1>
+      <h1 class="hero__title">Bellcrush</h1>
       <p class="hero__tagline">Kettlebells and a&nbsp;clock.</p>
     </div>
   </div>
@@ -41,7 +41,7 @@ analytics, no ads.
 [Install](guide/install.md){ .md-button .md-button--primary }
 [Get started](guide/getting-started.md){ .md-button }
 [Read the guide](guide/index.md){ .md-button }
-[Source on GitHub](https://github.com/smithjustinn84-netizen/interval){ .md-button }
+[Source on GitHub](https://github.com/smithjustinn84-netizen/bellcrush){ .md-button }
 
 ## Three tabs
 

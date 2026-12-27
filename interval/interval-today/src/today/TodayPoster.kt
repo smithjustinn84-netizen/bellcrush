@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,63 +24,63 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.StartPreview
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.history.preview
-import dev.justinsmith.interval.history.shortDay
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.today.LeadActions
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.history_edit_plan
-import dev.justinsmith.interval.today.resources.history_empty_plan
-import dev.justinsmith.interval.today.resources.history_start
-import dev.justinsmith.interval.today.resources.home_about_minutes
-import dev.justinsmith.interval.today.resources.home_done_text
-import dev.justinsmith.interval.today.resources.home_done_title
-import dev.justinsmith.interval.today.resources.home_done_today
-import dev.justinsmith.interval.today.resources.home_easier_title
-import dev.justinsmith.interval.today.resources.home_easier_what
-import dev.justinsmith.interval.today.resources.home_empty_line
-import dev.justinsmith.interval.today.resources.home_empty_title
-import dev.justinsmith.interval.today.resources.home_follow_program
-import dev.justinsmith.interval.today.resources.home_lift_me
-import dev.justinsmith.interval.today.resources.home_minutes_unit
-import dev.justinsmith.interval.today.resources.home_not_today
-import dev.justinsmith.interval.today.resources.home_rest_until
-import dev.justinsmith.interval.today.resources.home_setup
-import dev.justinsmith.interval.today.resources.home_spare
-import dev.justinsmith.interval.today.resources.home_title
-import dev.justinsmith.interval.today.resources.notice_program_put_off
-import dev.justinsmith.interval.today.resources.preview_open_cd
-import dev.justinsmith.interval.today.resources.sport_log_it
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.FieldLink
-import dev.justinsmith.interval.ui.FieldSlab
-import dev.justinsmith.interval.ui.FieldToggle
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.Poster
-import dev.justinsmith.interval.ui.SettingsAction
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StartButton
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.GripStage
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.Moment
-import dev.justinsmith.interval.ui.bell.Said
-import dev.justinsmith.interval.ui.bell.SetOnStage
-import dev.justinsmith.interval.ui.bell.StageCaption
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StagePoster
-import dev.justinsmith.interval.ui.bell.StageShare
-import dev.justinsmith.interval.ui.bell.bellLine
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.minutesTrained
-import dev.justinsmith.interval.ui.weekdayText
-import dev.justinsmith.interval.ui.wholeMinutes
+import dev.justinsmith.bellcrush.history.StartPreview
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.history.preview
+import dev.justinsmith.bellcrush.history.shortDay
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.today.LeadActions
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.history_edit_plan
+import dev.justinsmith.bellcrush.today.resources.history_empty_plan
+import dev.justinsmith.bellcrush.today.resources.history_start
+import dev.justinsmith.bellcrush.today.resources.home_about_minutes
+import dev.justinsmith.bellcrush.today.resources.home_done_text
+import dev.justinsmith.bellcrush.today.resources.home_done_title
+import dev.justinsmith.bellcrush.today.resources.home_done_today
+import dev.justinsmith.bellcrush.today.resources.home_easier_title
+import dev.justinsmith.bellcrush.today.resources.home_easier_what
+import dev.justinsmith.bellcrush.today.resources.home_empty_line
+import dev.justinsmith.bellcrush.today.resources.home_empty_title
+import dev.justinsmith.bellcrush.today.resources.home_follow_program
+import dev.justinsmith.bellcrush.today.resources.home_lift_me
+import dev.justinsmith.bellcrush.today.resources.home_minutes_unit
+import dev.justinsmith.bellcrush.today.resources.home_not_today
+import dev.justinsmith.bellcrush.today.resources.home_rest_until
+import dev.justinsmith.bellcrush.today.resources.home_setup
+import dev.justinsmith.bellcrush.today.resources.home_spare
+import dev.justinsmith.bellcrush.today.resources.home_title
+import dev.justinsmith.bellcrush.today.resources.notice_program_put_off
+import dev.justinsmith.bellcrush.today.resources.preview_open_cd
+import dev.justinsmith.bellcrush.today.resources.sport_log_it
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.FieldLink
+import dev.justinsmith.bellcrush.ui.FieldSlab
+import dev.justinsmith.bellcrush.ui.FieldToggle
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.Poster
+import dev.justinsmith.bellcrush.ui.SettingsAction
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StartButton
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.GripStage
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.Moment
+import dev.justinsmith.bellcrush.ui.bell.Said
+import dev.justinsmith.bellcrush.ui.bell.SetOnStage
+import dev.justinsmith.bellcrush.ui.bell.StageCaption
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StagePoster
+import dev.justinsmith.bellcrush.ui.bell.StageShare
+import dev.justinsmith.bellcrush.ui.bell.bellLine
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.minutesTrained
+import dev.justinsmith.bellcrush.ui.weekdayText
+import dev.justinsmith.bellcrush.ui.wholeMinutes
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.ui.field
 import kotlinx.coroutines.flow.flow
@@ -227,7 +227,7 @@ private fun DayBar(state: HomeUiState, field: Field, actions: HomeActions) {
     val said = weekday?.let { weekdayText(it) } ?: stringResource(Res.string.home_title)
     Text(
         weekday?.let { weekdayText(it, WeekdayForm.Short) } ?: stringResource(Res.string.home_title),
-        style = IntervalTheme.type.section,
+        style = BellcrushTheme.type.section,
         color = field.ink,
         modifier = Modifier.semantics {
             heading()
@@ -264,18 +264,18 @@ private fun LeadWords(
             else -> null
         }
         over?.let {
-            Text(it, Modifier.padding(bottom = Spacing.space4), style = IntervalTheme.type.label, color = field.ink)
+            Text(it, Modifier.padding(bottom = Spacing.space4), style = BellcrushTheme.type.label, color = field.ink)
         }
         SpokenTitle(upNextTitle(item), line, field, unit)
         Row(Modifier.padding(top = Spacing.space8), verticalAlignment = Alignment.CenterVertically) {
             JoinedText(
                 upNextDetail(item, withLength = false, withLifts = false),
-                style = IntervalTheme.type.body,
+                style = BellcrushTheme.type.body,
                 color = field.ink,
                 modifier = Modifier.weight(1f, fill = false),
             )
             if (onLook != null) {
-                Icon(IntervalIcons.Chevron, null, tint = field.ink, modifier = Modifier.size(Sizes.icon))
+                Icon(BellcrushIcons.Chevron, null, tint = field.ink, modifier = Modifier.size(Sizes.icon))
             }
         }
     }
@@ -393,7 +393,7 @@ private fun DayWords(
             Text(
                 stringResource(Res.string.home_done_text),
                 Modifier.padding(top = Spacing.space8),
-                style = IntervalTheme.type.body,
+                style = BellcrushTheme.type.body,
                 color = field.ink,
             )
             EditPlan(field, actions)

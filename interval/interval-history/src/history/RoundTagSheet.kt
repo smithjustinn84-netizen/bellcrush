@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -24,53 +24,53 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.class_partner_better
-import dev.justinsmith.interval.history.resources.class_partner_better_row
-import dev.justinsmith.interval.history.resources.class_partner_even
-import dev.justinsmith.interval.history.resources.class_partner_even_row
-import dev.justinsmith.interval.history.resources.class_partner_newer
-import dev.justinsmith.interval.history.resources.class_partner_newer_row
-import dev.justinsmith.interval.history.resources.class_round
-import dev.justinsmith.interval.history.resources.class_stuck_back_taken
-import dev.justinsmith.interval.history.resources.class_stuck_back_taken_row
-import dev.justinsmith.interval.history.resources.class_stuck_closed_guard
-import dev.justinsmith.interval.history.resources.class_stuck_closed_guard_row
-import dev.justinsmith.interval.history.resources.class_stuck_half_guard
-import dev.justinsmith.interval.history.resources.class_stuck_half_guard_row
-import dev.justinsmith.interval.history.resources.class_stuck_passing
-import dev.justinsmith.interval.history.resources.class_stuck_passing_row
-import dev.justinsmith.interval.history.resources.class_stuck_standing
-import dev.justinsmith.interval.history.resources.class_stuck_standing_row
-import dev.justinsmith.interval.history.resources.class_stuck_under_mount
-import dev.justinsmith.interval.history.resources.class_stuck_under_mount_row
-import dev.justinsmith.interval.history.resources.class_stuck_under_side_control
-import dev.justinsmith.interval.history.resources.class_stuck_under_side_control_row
-import dev.justinsmith.interval.history.resources.class_tag_partner
-import dev.justinsmith.interval.history.resources.class_tag_stuck
-import dev.justinsmith.interval.history.resources.class_tag_went
-import dev.justinsmith.interval.history.resources.class_tags_hint
-import dev.justinsmith.interval.history.resources.class_went_even
-import dev.justinsmith.interval.history.resources.class_went_even_row
-import dev.justinsmith.interval.history.resources.class_went_rough
-import dev.justinsmith.interval.history.resources.class_went_rough_row
-import dev.justinsmith.interval.history.resources.class_went_well
-import dev.justinsmith.interval.history.resources.class_went_well_row
-import dev.justinsmith.interval.history.resources.common_done
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.model.Partner
-import dev.justinsmith.interval.model.Position
-import dev.justinsmith.interval.model.RoundTags
-import dev.justinsmith.interval.model.RoundWent
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.surfaceButton
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.class_partner_better
+import dev.justinsmith.bellcrush.history.resources.class_partner_better_row
+import dev.justinsmith.bellcrush.history.resources.class_partner_even
+import dev.justinsmith.bellcrush.history.resources.class_partner_even_row
+import dev.justinsmith.bellcrush.history.resources.class_partner_newer
+import dev.justinsmith.bellcrush.history.resources.class_partner_newer_row
+import dev.justinsmith.bellcrush.history.resources.class_round
+import dev.justinsmith.bellcrush.history.resources.class_stuck_back_taken
+import dev.justinsmith.bellcrush.history.resources.class_stuck_back_taken_row
+import dev.justinsmith.bellcrush.history.resources.class_stuck_closed_guard
+import dev.justinsmith.bellcrush.history.resources.class_stuck_closed_guard_row
+import dev.justinsmith.bellcrush.history.resources.class_stuck_half_guard
+import dev.justinsmith.bellcrush.history.resources.class_stuck_half_guard_row
+import dev.justinsmith.bellcrush.history.resources.class_stuck_passing
+import dev.justinsmith.bellcrush.history.resources.class_stuck_passing_row
+import dev.justinsmith.bellcrush.history.resources.class_stuck_standing
+import dev.justinsmith.bellcrush.history.resources.class_stuck_standing_row
+import dev.justinsmith.bellcrush.history.resources.class_stuck_under_mount
+import dev.justinsmith.bellcrush.history.resources.class_stuck_under_mount_row
+import dev.justinsmith.bellcrush.history.resources.class_stuck_under_side_control
+import dev.justinsmith.bellcrush.history.resources.class_stuck_under_side_control_row
+import dev.justinsmith.bellcrush.history.resources.class_tag_partner
+import dev.justinsmith.bellcrush.history.resources.class_tag_stuck
+import dev.justinsmith.bellcrush.history.resources.class_tag_went
+import dev.justinsmith.bellcrush.history.resources.class_tags_hint
+import dev.justinsmith.bellcrush.history.resources.class_went_even
+import dev.justinsmith.bellcrush.history.resources.class_went_even_row
+import dev.justinsmith.bellcrush.history.resources.class_went_rough
+import dev.justinsmith.bellcrush.history.resources.class_went_rough_row
+import dev.justinsmith.bellcrush.history.resources.class_went_well
+import dev.justinsmith.bellcrush.history.resources.class_went_well_row
+import dev.justinsmith.bellcrush.history.resources.common_done
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.model.Partner
+import dev.justinsmith.bellcrush.model.Position
+import dev.justinsmith.bellcrush.model.RoundTags
+import dev.justinsmith.bellcrush.model.RoundWent
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.surfaceButton
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -81,19 +81,19 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun RoundTagSheet(round: RoundLine, offersStuck: Boolean, onTag: (RoundTags) -> Unit, onDismiss: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val tags = round.tags
-    IntervalSheet(title = stringResource(Res.string.class_round, round.number), onDismiss = onDismiss) { hide ->
+    BellcrushSheet(title = stringResource(Res.string.class_round, round.number), onDismiss = onDismiss) { hide ->
         Text(
             stringResource(
                 Res.string.common_joined,
                 stringResource(Res.string.class_round, round.number),
                 round.length,
             ),
-            style = IntervalTheme.type.title,
+            style = BellcrushTheme.type.title,
             color = palette.text,
         )
-        Text(stringResource(Res.string.class_tags_hint), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(stringResource(Res.string.class_tags_hint), style = BellcrushTheme.type.meta, color = palette.textDim)
         TagChoices(Res.string.class_tag_partner, Partner.entries, tags.partner, ::partnerWord) {
             onTag(tags.copy(partner = it))
         }
@@ -121,8 +121,8 @@ private fun <T> TagChoices(
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         Text(
             stringResource(label),
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.label,
+            color = BellcrushTheme.palette.textDim,
             modifier = Modifier.semantics { heading() },
         )
         FlowRow(
@@ -141,7 +141,7 @@ private fun <T> TagChoices(
 
 @Composable
 private fun TagChip(text: String, selected: Boolean, onClick: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val shape = Corners.control
     val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
     val fill by animateColorAsState(if (selected) palette.accentTint else palette.surface, spec, label = "fill")
@@ -164,7 +164,7 @@ private fun TagChip(text: String, selected: Boolean, onClick: () -> Unit) {
             .padding(horizontal = Spacing.space16, vertical = Spacing.space8),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = IntervalTheme.type.label, color = palette.text)
+        Text(text, style = BellcrushTheme.type.label, color = palette.text)
     }
 }
 

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,23 +11,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.detail_heart_average_peak
-import dev.justinsmith.interval.history.resources.detail_heart_load_value
-import dev.justinsmith.interval.history.resources.detail_heart_recovery
-import dev.justinsmith.interval.history.resources.detail_max_nudge
-import dev.justinsmith.interval.history.resources.detail_max_use
-import dev.justinsmith.interval.history.resources.detail_recovery_fading
-import dev.justinsmith.interval.history.resources.detail_recovery_holding
-import dev.justinsmith.interval.platform.Recovery
-import dev.justinsmith.interval.platform.RecoveryTrend
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.detail_heart_average_peak
+import dev.justinsmith.bellcrush.history.resources.detail_heart_load_value
+import dev.justinsmith.bellcrush.history.resources.detail_heart_recovery
+import dev.justinsmith.bellcrush.history.resources.detail_max_nudge
+import dev.justinsmith.bellcrush.history.resources.detail_max_use
+import dev.justinsmith.bellcrush.history.resources.detail_recovery_fading
+import dev.justinsmith.bellcrush.history.resources.detail_recovery_holding
+import dev.justinsmith.bellcrush.platform.Recovery
+import dev.justinsmith.bellcrush.platform.RecoveryTrend
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -43,14 +43,14 @@ internal fun HeartInsights(peak: Int?, recovery: Recovery?, load: Int?, modifier
         load?.let { stringResource(Res.string.detail_heart_load_value, it) },
     )
     if (parts.isEmpty()) return
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(
         modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(Spacing.space8),
     ) {
         JoinedText(
             parts.reduce { line, part -> stringResource(Res.string.common_joined, line, part) },
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
         recovery?.trend?.let { trend ->
@@ -64,7 +64,7 @@ internal fun HeartInsights(peak: Int?, recovery: Recovery?, load: Int?, modifier
                         recovery.drops.last(),
                     )
                 },
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         }
@@ -77,7 +77,7 @@ internal fun HeartInsights(peak: Int?, recovery: Recovery?, load: Int?, modifier
  */
 @Composable
 internal fun MaxNudge(peak: Int, max: Int, onUse: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         modifier
             .fillMaxWidth()
@@ -89,7 +89,7 @@ internal fun MaxNudge(peak: Int, max: Int, onUse: () -> Unit, modifier: Modifier
     ) {
         Text(
             stringResource(Res.string.detail_max_nudge, peak, max),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.text,
             modifier = Modifier.weight(1f).padding(vertical = Spacing.space8),
         )
@@ -102,9 +102,9 @@ internal fun MaxNudge(peak: Int, max: Int, onUse: () -> Unit, modifier: Modifier
 private fun HeartInsightsPreview() {
     val holding = Recovery(listOf(34, 31, 29, 30), seconds = 60)
     val fading = Recovery(listOf(34, 28, 22, 19), seconds = 60)
-    IntervalTheme {
+    BellcrushTheme {
         Column(
-            Modifier.background(IntervalTheme.palette.surface).padding(Spacing.space16),
+            Modifier.background(BellcrushTheme.palette.surface).padding(Spacing.space16),
             verticalArrangement = Arrangement.spacedBy(Spacing.space16),
         ) {
             HeartInsights(peak = 171, recovery = holding, load = 86)

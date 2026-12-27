@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * A named configuration. Built-ins ship with the app; custom ones are saved by the user and carry the

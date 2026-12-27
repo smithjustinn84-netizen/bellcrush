@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.athlete
+package dev.justinsmith.bellcrush.ui.athlete
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb

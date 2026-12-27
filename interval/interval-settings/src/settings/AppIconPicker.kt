@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -27,29 +27,29 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.platform.AppIcon
-import dev.justinsmith.interval.settings.resources.Res
-import dev.justinsmith.interval.settings.resources.settings_app_icon
-import dev.justinsmith.interval.settings.resources.settings_app_icon_closes
-import dev.justinsmith.interval.settings.resources.settings_app_icon_hint
-import dev.justinsmith.interval.settings.resources.settings_app_icon_kettlebell
-import dev.justinsmith.interval.settings.resources.settings_app_icon_ring
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.Squircle
-import dev.justinsmith.interval.ui.Tilt
-import dev.justinsmith.interval.ui.bell.AppMark
-import dev.justinsmith.interval.ui.rememberTilt
-import dev.justinsmith.interval.ui.sheen
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.ui.tilting
+import dev.justinsmith.bellcrush.platform.AppIcon
+import dev.justinsmith.bellcrush.settings.resources.Res
+import dev.justinsmith.bellcrush.settings.resources.settings_app_icon
+import dev.justinsmith.bellcrush.settings.resources.settings_app_icon_closes
+import dev.justinsmith.bellcrush.settings.resources.settings_app_icon_hint
+import dev.justinsmith.bellcrush.settings.resources.settings_app_icon_kettlebell
+import dev.justinsmith.bellcrush.settings.resources.settings_app_icon_ring
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.Squircle
+import dev.justinsmith.bellcrush.ui.Tilt
+import dev.justinsmith.bellcrush.ui.bell.AppMark
+import dev.justinsmith.bellcrush.ui.rememberTilt
+import dev.justinsmith.bellcrush.ui.sheen
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.ui.tilting
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -73,11 +73,11 @@ internal fun AppIconPicker(
         verticalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Column(Modifier.semantics(mergeDescendants = true) {}) {
-            Text(title, style = IntervalTheme.type.label, color = IntervalTheme.palette.text)
+            Text(title, style = BellcrushTheme.type.label, color = BellcrushTheme.palette.text)
             Text(
                 stringResource(Res.string.settings_app_icon_hint),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
         Row(
@@ -101,7 +101,7 @@ private fun AppIconCard(
     modifier: Modifier = Modifier,
     tilt: Tilt = rememberTilt(),
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val haptics = LocalHapticFeedback.current
     val ring by animateColorAsState(
         if (selected) palette.accent else Color.Transparent,
@@ -141,13 +141,13 @@ private fun AppIconCard(
         ) {
             if (selected) {
                 Icon(
-                    IntervalIcons.Check,
+                    BellcrushIcons.Check,
                     contentDescription = null,
                     tint = palette.accent,
                     modifier = Modifier.size(IntervalSizes.appIconCheck),
                 )
             }
-            Text(stringResource(icon.labelRes), style = IntervalTheme.type.label, color = name)
+            Text(stringResource(icon.labelRes), style = BellcrushTheme.type.label, color = name)
         }
     }
 }
@@ -155,7 +155,7 @@ private fun AppIconCard(
 /** Says, before an icon is picked, that picking one closes the app: quiet, on the card, under the icons. */
 @Composable
 private fun ClosesAppPill(modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         modifier
             .clip(Corners.full)
@@ -167,7 +167,7 @@ private fun ClosesAppPill(modifier: Modifier = Modifier) {
         Box(Modifier.size(Sizes.coachDot).clip(Corners.full).background(palette.accent))
         Text(
             stringResource(Res.string.settings_app_icon_closes),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = palette.textDim,
         )
     }
@@ -183,7 +183,7 @@ internal val AppIcon.labelRes: StringResource
 @PreviewFormFactors
 @Composable
 private fun AppIconPickerPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space12)) {
             ListCard { AppIconPicker(AppIcon.Kettlebell, closesApp = true, onSelect = {}) }
             ListCard {

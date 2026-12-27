@@ -3,7 +3,7 @@
     A Polar Verity Sense paired in Settings records a class on its own memory while the phone is in the bag; synced
     after, the class is logged and opens with its rounds. Needs a real phone on Android 12 or later with Bluetooth on
     and the sensor charged, switched on and worn: the emulator has no Bluetooth, so this one is run by hand, not on
-    amper-37. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    amper-37. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

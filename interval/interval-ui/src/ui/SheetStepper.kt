@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,11 +33,11 @@ fun SheetStepper(
     onStep: (Int) -> Unit,
     hint: String,
     modifier: Modifier = Modifier,
-    style: TextStyle = IntervalTheme.type.display,
-    color: Color = IntervalTheme.palette.text,
+    style: TextStyle = BellcrushTheme.type.display,
+    color: Color = BellcrushTheme.palette.text,
     label: String? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val rising = rememberRising(value)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -62,10 +62,10 @@ fun SheetStepper(
                 modifier = Modifier.size(IntervalSizes.sheetStepper),
             )
         }
-        label?.let { Text(it, style = IntervalTheme.type.section, color = palette.textDim) }
+        label?.let { Text(it, style = BellcrushTheme.type.section, color = palette.textDim) }
         Text(
             hint,
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
             modifier = Modifier.padding(top = Spacing.space8),
         )

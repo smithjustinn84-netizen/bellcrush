@@ -3,11 +3,11 @@ package dev.justinsmith.lift.history
 import androidx.compose.runtime.key
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HealthStore
-import dev.justinsmith.interval.platform.TimestampFormatter
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.weekStanding
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HealthStore
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.weekStanding
 import dev.justinsmith.lift.data.GearStore
 import dev.justinsmith.lift.data.IntervalActivity
 import dev.justinsmith.lift.data.IntervalWorkout

@@ -3,8 +3,8 @@
 package dev.justinsmith.lift.platform
 
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.platform.LiveActivities
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.platform.LiveActivities
+import dev.justinsmith.bellcrush.platform.WallClock
 import dev.justinsmith.lift.platform.resources.Res
 import dev.justinsmith.lift.platform.resources.density_over
 import dev.justinsmith.lift.platform.resources.density_title

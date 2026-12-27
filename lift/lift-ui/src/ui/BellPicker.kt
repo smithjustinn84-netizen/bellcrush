@@ -31,16 +31,16 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
-import dev.justinsmith.interval.ui.BellPaint
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellSpot
-import dev.justinsmith.interval.ui.bell.handIn
-import dev.justinsmith.interval.ui.bell.tallBy
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.BellPaint
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellSpot
+import dev.justinsmith.bellcrush.ui.bell.handIn
+import dev.justinsmith.bellcrush.ui.bell.tallBy
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.standardBells
 
@@ -101,7 +101,7 @@ private fun BellPlace(
     pair: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val haptics = LocalHapticFeedback.current
     val interaction = remember { MutableInteractionSource() }
     val number by animateColorAsState(
@@ -129,7 +129,7 @@ private fun BellPlace(
         Text(
             bellNumber(kg),
             Modifier.padding(vertical = Spacing.space8).clearAndSetSemantics {},
-            style = IntervalTheme.type.value,
+            style = BellcrushTheme.type.value,
             color = number,
         )
     }
@@ -139,7 +139,7 @@ private fun BellPlace(
 @Composable
 private fun EmptyPlace(tall: Dp, modifier: Modifier = Modifier) = Column(modifier) {
     Spacer(Modifier.fillMaxWidth().height(tall))
-    Spacer(Modifier.fillMaxWidth().height(LiftSizes.shelf).background(IntervalTheme.palette.text))
+    Spacer(Modifier.fillMaxWidth().height(LiftSizes.shelf).background(BellcrushTheme.palette.text))
 }
 
 private const val BELLS_ACROSS = 4
@@ -148,8 +148,8 @@ private const val BELLS_ACROSS = 4
 @Composable
 private fun BellPickerPreview() {
     var owned by remember { mutableStateOf(BellPaint.sizes.filterIndexed { i, _ -> i % 2 == 0 }.toSet()) }
-    IntervalTheme {
-        Column(Modifier.background(IntervalTheme.palette.surface)) {
+    BellcrushTheme {
+        Column(Modifier.background(BellcrushTheme.palette.surface)) {
             BellPicker(owned, { owned = if (it in owned) owned - it else owned + it })
             BellPicker(owned.take(1).toSet(), {}, sizes = owned.toList(), pairs = true)
         }

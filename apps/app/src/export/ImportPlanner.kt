@@ -1,29 +1,29 @@
-package dev.justinsmith.interval.export
+package dev.justinsmith.bellcrush.export
 
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.BodySettings
-import dev.justinsmith.interval.model.CapRound
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.LoggedSport
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.model.SportClass
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.settings.ImportCounts
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.timer.toKg
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.BodySettings
+import dev.justinsmith.bellcrush.model.CapRound
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.LoggedSport
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.model.SportClass
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.settings.ImportCounts
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.MILLIS_PER_SECOND
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.toKg
 import dev.justinsmith.lift.data.LiftImport
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BandColour
@@ -54,7 +54,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
-import dev.justinsmith.interval.timer.Block as IntervalBlock
+import dev.justinsmith.bellcrush.timer.Block as IntervalBlock
 import dev.justinsmith.lift.domain.PerceivedEffort as LiftEffort
 
 /** What both sides hold now, as an import is weighed against it. */
@@ -135,7 +135,7 @@ private val json = Json { ignoreUnknownKeys = true }
 fun readImport(content: String, holdings: Holdings): ImportReading {
     val tree = runCatching { json.parseToJsonElement(content) as? JsonObject }.getOrNull()
         ?: return ImportReading.Unreadable
-    if (tree["app"]?.jsonPrimitive?.content != ExportBundle.APP) return ImportReading.Unreadable
+    if (tree["app"]?.jsonPrimitive?.content !in ExportBundle.APPS) return ImportReading.Unreadable
     val schema = runCatching { tree["schema"]?.jsonPrimitive?.intOrNull }.getOrNull() ?: return ImportReading.Unreadable
     if (schema > ExportBundle.SCHEMA) {
         return ImportReading.TooNew(runCatching { tree["version"]?.jsonPrimitive?.content }.getOrNull())
@@ -386,8 +386,8 @@ private fun SettingsExport.toDomain(): AppSettings {
             weightKg,
             unit,
             enumNamed<Effort>(effort),
-            maxHeartRate = maxHeartRate?.coerceIn(dev.justinsmith.interval.platform.MAX_BPM_RANGE),
-            restingHeartRate = restingHeartRate?.coerceIn(dev.justinsmith.interval.platform.RESTING_BPM_RANGE),
+            maxHeartRate = maxHeartRate?.coerceIn(dev.justinsmith.bellcrush.platform.MAX_BPM_RANGE),
+            restingHeartRate = restingHeartRate?.coerceIn(dev.justinsmith.bellcrush.platform.RESTING_BPM_RANGE),
         ),
         // A goal from before it counted days may be past a week's: as many days as a week has.
         weeklyGoal = weeklyGoal?.coerceAtMost(AppSettings.WEEKLY_GOAL_RANGE.last),

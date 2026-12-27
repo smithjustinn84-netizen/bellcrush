@@ -1,21 +1,21 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.SequentialIds
-import dev.justinsmith.interval.fakes.saveCurrentAsPreset
-import dev.justinsmith.interval.fakes.sparringRecording
-import dev.justinsmith.interval.model.BodySettings
-import dev.justinsmith.interval.model.CapRound
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Block
-import dev.justinsmith.interval.timer.Effort
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.estimateCalories
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.SequentialIds
+import dev.justinsmith.bellcrush.fakes.saveCurrentAsPreset
+import dev.justinsmith.bellcrush.fakes.sparringRecording
+import dev.justinsmith.bellcrush.model.BodySettings
+import dev.justinsmith.bellcrush.model.CapRound
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Block
+import dev.justinsmith.bellcrush.timer.Effort
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.estimateCalories
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest

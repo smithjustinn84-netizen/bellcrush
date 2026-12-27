@@ -1,4 +1,4 @@
-# What Interval and its sibling apps share: the theme and tokens, motion, the page, sheet, dialog and
+# What Bellcrush and its sibling apps share: the theme and tokens, motion, the page, sheet, dialog and
 # button components, the lanes artwork, the platform hooks the UI needs, and (from `core-platform`, exported)
 # the clocks, the timestamp formatter, a repository's plumbing and calendar and clock maths. Nothing here
 # knows about workouts' storage or an app's screens.

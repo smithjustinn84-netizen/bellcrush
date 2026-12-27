@@ -21,20 +21,20 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.lerp
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.FieldPlate
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LapBar
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.PressedName
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.FieldPlate
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LapBar
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.PressedName
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.Program
 import dev.justinsmith.lift.domain.ProgramDay
@@ -76,7 +76,7 @@ internal fun FollowingCard(
     actions: ProgramsActions,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ListCard(modifier.semantics { selected = true }) {
         Column(Modifier.clickable(role = Role.Button) { onOpen(program.key) }) {
             ProgramPlate(
@@ -98,7 +98,7 @@ internal fun FollowingCard(
                 ) {
                     JoinedText(
                         day?.let { programDayLine(it) } ?: stringResource(Res.string.program_finished),
-                        style = IntervalTheme.type.label,
+                        style = BellcrushTheme.type.label,
                         color = palette.text,
                     )
                     LapBar(
@@ -148,7 +148,7 @@ internal fun ProgramRow(
     onOpen: (ProgramKey) -> Unit,
     actions: ProgramsActions,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = programName(program)
     val custom = program.key is ProgramKey.Custom
     val minutes = remember(program, restSeconds) { program.dayMinutes(restSeconds) }
@@ -166,10 +166,10 @@ internal fun ProgramRow(
                     Column {
                         Text(
                             programFor(program) ?: programAbout(program),
-                            style = IntervalTheme.type.meta,
+                            style = BellcrushTheme.type.meta,
                             color = palette.text,
                         )
-                        JoinedText(programPace(program), style = IntervalTheme.type.meta, color = palette.textDim)
+                        JoinedText(programPace(program), style = BellcrushTheme.type.meta, color = palette.textDim)
                     }
                 },
                 trailing = { DayMinutes(minutes) },
@@ -205,11 +205,11 @@ private fun DayMinutes(minutes: IntRange, modifier: Modifier = Modifier) {
         modifier.clearAndSetSemantics { contentDescription = spoken },
         horizontalAlignment = if (isLargeText()) Alignment.Start else Alignment.End,
     ) {
-        Text(figure, style = IntervalTheme.type.value, color = IntervalTheme.palette.text)
+        Text(figure, style = BellcrushTheme.type.value, color = BellcrushTheme.palette.text)
         Text(
             stringResource(Res.string.programs_minutes_unit),
-            style = IntervalTheme.type.caption,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.caption,
+            color = BellcrushTheme.palette.textDim,
         )
     }
 }
@@ -219,14 +219,14 @@ private fun DayMinutes(minutes: IntRange, modifier: Modifier = Modifier) {
 private fun RowEnd(program: Program, actions: ProgramsActions) {
     val key = program.key
     if (key is ProgramKey.Custom) {
-        IconAction(IntervalIcons.Describe, stringResource(Res.string.programs_edit_cd, programName(program)), {
+        IconAction(BellcrushIcons.Describe, stringResource(Res.string.programs_edit_cd, programName(program)), {
             actions.onEdit(key.uid)
         })
     } else {
         Icon(
-            IntervalIcons.Chevron,
+            BellcrushIcons.Chevron,
             contentDescription = null,
-            tint = IntervalTheme.palette.textDim,
+            tint = BellcrushTheme.palette.textDim,
             modifier = Modifier.padding(horizontal = Spacing.space12).size(Sizes.icon),
         )
     }

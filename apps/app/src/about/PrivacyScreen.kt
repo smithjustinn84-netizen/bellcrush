@@ -1,27 +1,27 @@
-package dev.justinsmith.interval.about
+package dev.justinsmith.bellcrush.about
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.platform.healthStoreName
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.privacy_health
-import dev.justinsmith.interval.resources.privacy_sensor
-import dev.justinsmith.interval.resources.privacy_sensor_title
-import dev.justinsmith.interval.resources.privacy_sharing
-import dev.justinsmith.interval.resources.privacy_sharing_title
-import dev.justinsmith.interval.resources.privacy_stored
-import dev.justinsmith.interval.resources.privacy_stored_title
-import dev.justinsmith.interval.resources.privacy_summary
-import dev.justinsmith.interval.resources.privacy_title
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.ScrollPage
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.platform.healthStoreName
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.privacy_health
+import dev.justinsmith.bellcrush.resources.privacy_sensor
+import dev.justinsmith.bellcrush.resources.privacy_sensor_title
+import dev.justinsmith.bellcrush.resources.privacy_sharing
+import dev.justinsmith.bellcrush.resources.privacy_sharing_title
+import dev.justinsmith.bellcrush.resources.privacy_stored
+import dev.justinsmith.bellcrush.resources.privacy_stored_title
+import dev.justinsmith.bellcrush.resources.privacy_summary
+import dev.justinsmith.bellcrush.resources.privacy_title
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.ScrollPage
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.seam
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -35,8 +35,8 @@ fun PrivacyScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ScrollPage(stringResource(Res.string.privacy_title), modifier = modifier, navigation = { BackAction(onBack) }) {
         Text(
             stringResource(Res.string.privacy_summary),
-            style = IntervalTheme.type.body,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.body,
+            color = BellcrushTheme.palette.text,
             modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space16),
         )
         Section(stringResource(Res.string.privacy_stored_title), stringResource(Res.string.privacy_stored))
@@ -49,11 +49,11 @@ fun PrivacyScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
 @Composable
 private fun Section(title: String, body: String, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     TitledTile(title, modifier.seam()) {
         Text(
             body,
-            style = IntervalTheme.type.body,
+            style = BellcrushTheme.type.body,
             color = palette.text,
             modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space20),
         )
@@ -63,7 +63,7 @@ private fun Section(title: String, body: String, modifier: Modifier = Modifier) 
 @PreviewFormFactors
 @Composable
 private fun PrivacyScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         PrivacyScreen(onBack = {})
     }
 }

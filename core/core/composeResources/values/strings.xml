@@ -125,7 +125,7 @@
     <string name="share_as_text">Share as text</string>
     <string name="share_card_cd">The picture that will be shared</string>
     <!-- The app's name at the foot of a shared picture. -->
-    <string name="share_card_mark">Interval</string>
+    <string name="share_card_mark">Bellcrush</string>
     <string name="share_card_toggle_hr">Heart</string>
     <string name="share_card_toggle_week">Week</string>
     <string name="share_card_toggle_figure">Figure</string>

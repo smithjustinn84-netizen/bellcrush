@@ -5,7 +5,7 @@
     whose live heart rate now comes over Android's own Bluetooth rather than Polar's SDK. Needs a real phone on Android
     12 or later with Bluetooth on (once on 12, once on 13 or later if both are to hand: each hears the strap through
     callbacks of its own), and a strap that isn't Polar's, charged and worn: the emulator has no Bluetooth, so this
-    one is run by hand. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    one is run by hand. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

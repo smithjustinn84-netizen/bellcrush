@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
-import dev.justinsmith.interval.timer.Course
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.plannedWorkSeconds
+import dev.justinsmith.bellcrush.timer.Course
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.MILLIS_PER_SECOND
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.plannedWorkSeconds
 import kotlin.time.Duration.Companion.seconds
 
 /**

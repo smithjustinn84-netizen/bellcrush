@@ -1,7 +1,7 @@
 // The two previews and their sample state take it past a screen file's fifteen.
 @file:Suppress("detekt.TooManyFunctions")
 
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,81 +28,81 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.data.FlowStore
-import dev.justinsmith.interval.history.DayCell
-import dev.justinsmith.interval.history.DayState
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.PreviewHost
-import dev.justinsmith.interval.history.StartPreview
-import dev.justinsmith.interval.history.Streak
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.history.WeekGoal
-import dev.justinsmith.interval.history.WorkoutKind
-import dev.justinsmith.interval.history.dayHeading
-import dev.justinsmith.interval.history.flowKeyOf
-import dev.justinsmith.interval.history.preview
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.MovePlanSheet
-import dev.justinsmith.interval.plan.sportTitle
-import dev.justinsmith.interval.platform.SensorFailure
-import dev.justinsmith.interval.platform.rememberBluetoothAccess
-import dev.justinsmith.interval.sensor.ClassSensorCard
-import dev.justinsmith.interval.sensor.ClassSensorEvent
-import dev.justinsmith.interval.sensor.ClassSensorUiState
-import dev.justinsmith.interval.sensor.ClassSensorViewModel
-import dev.justinsmith.interval.sensor.words
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.flowBefore
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.restDayFlow
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.history_kind_conditioning
-import dev.justinsmith.interval.today.resources.history_kind_mobility
-import dev.justinsmith.interval.today.resources.history_kind_strength
-import dev.justinsmith.interval.today.resources.history_lift_any
-import dev.justinsmith.interval.today.resources.history_lift_session
-import dev.justinsmith.interval.today.resources.history_up_next
-import dev.justinsmith.interval.today.resources.home_before_class
-import dev.justinsmith.interval.today.resources.home_before_climbing
-import dev.justinsmith.interval.today.resources.home_before_run
-import dev.justinsmith.interval.today.resources.home_before_sport
-import dev.justinsmith.interval.today.resources.home_minutes
-import dev.justinsmith.interval.today.resources.home_no_pick
-import dev.justinsmith.interval.today.resources.home_no_pick_hint
-import dev.justinsmith.interval.today.resources.home_pick_by_time
-import dev.justinsmith.interval.today.resources.home_pick_time
-import dev.justinsmith.interval.today.resources.home_something_else
-import dev.justinsmith.interval.today.resources.home_title
-import dev.justinsmith.interval.today.resources.notice_sensor_started
-import dev.justinsmith.interval.today.resources.notice_undo
-import dev.justinsmith.interval.today.resources.preview_open_cd
-import dev.justinsmith.interval.today.resources.sport_counts
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.SettingsAction
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StripeMark
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.WorkoutShape
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.configDescription
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.data.FlowStore
+import dev.justinsmith.bellcrush.history.DayCell
+import dev.justinsmith.bellcrush.history.DayState
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.PreviewHost
+import dev.justinsmith.bellcrush.history.StartPreview
+import dev.justinsmith.bellcrush.history.Streak
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.history.WeekGoal
+import dev.justinsmith.bellcrush.history.WorkoutKind
+import dev.justinsmith.bellcrush.history.dayHeading
+import dev.justinsmith.bellcrush.history.flowKeyOf
+import dev.justinsmith.bellcrush.history.preview
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.MovePlanSheet
+import dev.justinsmith.bellcrush.plan.sportTitle
+import dev.justinsmith.bellcrush.platform.SensorFailure
+import dev.justinsmith.bellcrush.platform.rememberBluetoothAccess
+import dev.justinsmith.bellcrush.sensor.ClassSensorCard
+import dev.justinsmith.bellcrush.sensor.ClassSensorEvent
+import dev.justinsmith.bellcrush.sensor.ClassSensorUiState
+import dev.justinsmith.bellcrush.sensor.ClassSensorViewModel
+import dev.justinsmith.bellcrush.sensor.words
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.flowBefore
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.restDayFlow
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.today.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.today.resources.history_kind_strength
+import dev.justinsmith.bellcrush.today.resources.history_lift_any
+import dev.justinsmith.bellcrush.today.resources.history_lift_session
+import dev.justinsmith.bellcrush.today.resources.history_up_next
+import dev.justinsmith.bellcrush.today.resources.home_before_class
+import dev.justinsmith.bellcrush.today.resources.home_before_climbing
+import dev.justinsmith.bellcrush.today.resources.home_before_run
+import dev.justinsmith.bellcrush.today.resources.home_before_sport
+import dev.justinsmith.bellcrush.today.resources.home_minutes
+import dev.justinsmith.bellcrush.today.resources.home_no_pick
+import dev.justinsmith.bellcrush.today.resources.home_no_pick_hint
+import dev.justinsmith.bellcrush.today.resources.home_pick_by_time
+import dev.justinsmith.bellcrush.today.resources.home_pick_time
+import dev.justinsmith.bellcrush.today.resources.home_something_else
+import dev.justinsmith.bellcrush.today.resources.home_title
+import dev.justinsmith.bellcrush.today.resources.notice_sensor_started
+import dev.justinsmith.bellcrush.today.resources.notice_undo
+import dev.justinsmith.bellcrush.today.resources.preview_open_cd
+import dev.justinsmith.bellcrush.today.resources.sport_counts
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.SettingsAction
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StripeMark
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.WorkoutShape
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.configDescription
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
@@ -560,7 +560,7 @@ private fun Picks(
  */
 @Composable
 private fun StrengthRow(pick: StrengthPick, onLook: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = programName(pick.day.program)
     val described = stringResource(Res.string.preview_open_cd, name)
     val detail = joined(listOf(stringResource(Res.string.history_kind_strength), programDayLine(pick.day)))
@@ -576,15 +576,15 @@ private fun StrengthRow(pick: StrengthPick, onLook: () -> Unit, modifier: Modifi
         // The accent, as Lift's sessions are marked everywhere.
         StripeMark(palette.accent, height = IntervalSizes.historyMarkHeight)
         Column(Modifier.weight(1f)) {
-            Text(name, style = IntervalTheme.type.label, color = palette.text)
-            Text(detail, style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(name, style = BellcrushTheme.type.label, color = palette.text)
+            Text(detail, style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         Text(
             stringResource(Res.string.home_minutes, pick.minutes),
-            style = IntervalTheme.type.value,
+            style = BellcrushTheme.type.value,
             color = palette.text,
         )
-        Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
+        Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
     }
 }
 
@@ -595,7 +595,7 @@ private fun StrengthRow(pick: StrengthPick, onLook: () -> Unit, modifier: Modifi
  */
 @Composable
 private fun PickRow(pick: QuickPick, onLook: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val described = stringResource(Res.string.preview_open_cd, pick.preset.name)
     val kind = stringResource(
         if (pick.mobility) Res.string.history_kind_mobility else Res.string.history_kind_conditioning,
@@ -615,17 +615,17 @@ private fun PickRow(pick: QuickPick, onLook: () -> Unit, modifier: Modifier = Mo
             height = IntervalSizes.historyMarkHeight,
         )
         Column(Modifier.weight(1f)) {
-            Text(pick.preset.name, style = IntervalTheme.type.label, color = palette.text)
+            Text(pick.preset.name, style = BellcrushTheme.type.label, color = palette.text)
             // An interval preset's shape at a glance; a flow's moves are its words.
             val words = joined(listOf(kind, configDescription(pick.preset.config)))
             if (pick.mobility) {
-                Text(words, style = IntervalTheme.type.meta, color = palette.textDim)
+                Text(words, style = BellcrushTheme.type.meta, color = palette.textDim)
             } else {
                 WorkoutShape(pick.preset.config, words)
             }
         }
-        Text(formatClock(pick.offeredSeconds), style = IntervalTheme.type.value, color = palette.text)
-        Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
+        Text(formatClock(pick.offeredSeconds), style = BellcrushTheme.type.value, color = palette.text)
+        Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
     }
 }
 
@@ -676,7 +676,7 @@ private fun previewState(today: DayState, upNext: List<UpNextItem>, done: List<D
 private fun HomeScreenPreview() {
     val (tabata, hiit) = builtInPresets
     val flow = restDayFlow
-    IntervalTheme {
+    BellcrushTheme {
         HomeScreen(
             previewState(
                 today = DayState.Done,
@@ -700,7 +700,7 @@ private fun HomeScreenPreview() {
 private fun HomeScreenIntervalDayPreview() {
     val swings = builtInPresets.first { it.name == "Swings on the minute" }
     val tabata = builtInPresets.first()
-    IntervalTheme {
+    BellcrushTheme {
         HomeScreen(
             previewState(
                 today = DayState.Planned,
@@ -720,7 +720,7 @@ private fun HomeScreenIntervalDayPreview() {
 @Composable
 private fun HomeScreenRestDayPreview() {
     val hiit = builtInPresets[1]
-    IntervalTheme {
+    BellcrushTheme {
         HomeScreen(
             previewState(
                 today = DayState.Rest,
@@ -740,7 +740,7 @@ private fun HomeScreenRestDayPreview() {
 private fun HomeScreenClassDayPreview() {
     val flow = flowBefore(Sport.Bjj)
     val hiit = builtInPresets[1]
-    IntervalTheme {
+    BellcrushTheme {
         HomeScreen(
             previewState(
                 today = DayState.Planned,
@@ -764,7 +764,7 @@ private fun HomeScreenClassDayPreview() {
 @Composable
 private fun HomeScreenDonePreview() {
     val tabata = builtInPresets[0]
-    IntervalTheme {
+    BellcrushTheme {
         HomeScreen(
             previewState(
                 today = DayState.Done,
@@ -784,7 +784,7 @@ private fun HomeScreenDonePreview() {
 @PreviewFormFactors
 @Composable
 private fun HomeScreenNothingDuePreview() {
-    IntervalTheme {
+    BellcrushTheme {
         HomeScreen(
             previewState(
                 today = DayState.Done,
@@ -800,7 +800,7 @@ private fun HomeScreenNothingDuePreview() {
 @PreviewFormFactors
 @Composable
 private fun HomeScreenDoneNoPlanPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         HomeScreen(
             previewState(
                 today = DayState.Done,
@@ -816,7 +816,7 @@ private fun HomeScreenDoneNoPlanPreview() {
 @PreviewFormFactors
 @Composable
 private fun HomeScreenEmptyPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         HomeScreen(
             HomeUiState(
                 week = PreviewWeek.map { it.copy(state = DayState.Rest, seconds = 0) },

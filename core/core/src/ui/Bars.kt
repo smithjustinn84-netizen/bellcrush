@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,9 +42,9 @@ fun Bars(
     modifier: Modifier = Modifier,
     line: Float? = null,
     height: Dp = Sizes.weeksChart,
-    tone: Color = IntervalTheme.palette.accent,
+    tone: Color = BellcrushTheme.palette.accent,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val top = max.coerceAtLeast(MIN_MAX)
     Row(
         modifier
@@ -78,7 +78,7 @@ fun Bars(
 
 @Composable
 private fun RowScope.BarBox(bar: Bar, top: Float, chart: Dp, tone: Color) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val height = (chart * (bar.value / top)).coerceAtLeast(Sizes.weekBarEmpty)
     val shape = Modifier.weight(1f).height(height)
     Box(
@@ -98,7 +98,7 @@ private const val MIN_MAX = 1f
 fun ChartEnds(first: String, last: String, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().clearAndSetSemantics {}, horizontalArrangement = Arrangement.SpaceBetween) {
         listOf(first, last).distinct().forEach {
-            Text(it, style = IntervalTheme.type.caption, color = IntervalTheme.palette.textDim)
+            Text(it, style = BellcrushTheme.type.caption, color = BellcrushTheme.palette.textDim)
         }
     }
 }

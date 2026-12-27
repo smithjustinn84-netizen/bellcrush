@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
@@ -6,11 +6,11 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.model.WorkoutProgress
-import dev.justinsmith.interval.storage.SerialWriter
-import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.model.WorkoutProgress
+import dev.justinsmith.bellcrush.storage.SerialWriter
+import dev.justinsmith.bellcrush.timer.IntervalConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -9,13 +9,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SheetColumns
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.sheetIsSideways
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.SheetColumns
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.sheetIsSideways
 import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.domain.Side
 import dev.justinsmith.lift.domain.band
@@ -63,7 +63,7 @@ internal fun EditSetSheet(
             modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.space8),
         )
     }
-    IntervalSheet(
+    BellcrushSheet(
         title = stringResource(Res.string.log_edit_title),
         onDismiss = onDismiss,
         foot = if (sideways) null else save,

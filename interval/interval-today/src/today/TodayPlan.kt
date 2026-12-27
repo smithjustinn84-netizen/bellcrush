@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.TodayAgenda
-import dev.justinsmith.interval.history.TrainingDay
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.sensor.SensorCard
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.nameOf
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.TodayAgenda
+import dev.justinsmith.bellcrush.history.TrainingDay
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.sensor.SensorCard
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.nameOf
 import dev.justinsmith.lift.domain.ReadinessReason
 import kotlinx.coroutines.flow.map
 

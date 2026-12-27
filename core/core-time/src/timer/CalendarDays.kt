@@ -1,6 +1,6 @@
 @file:Suppress("detekt.MagicNumber")
 
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * A day on the Gregorian calendar: [month] 1 for January to 12, [day] from 1. Days are counted as epoch

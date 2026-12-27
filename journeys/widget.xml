@@ -2,14 +2,14 @@
   <description>
     The week widget: this week's workouts against the goal, the streak, and Workout and Strength buttons that start one
     as the launcher's shortcuts do, a workout already running kept. Run on a fresh install (adb shell pm clear
-    dev.justinsmith.interval). The widget is placed from the launcher's widget picker (a long-press on the
-    wallpaper, then Widgets, then Interval); the "This week" widget is the only one. Clearing the data leaves a
+    dev.justinsmith.bellcrush). The widget is placed from the launcher's widget picker (a long-press on the
+    wallpaper, then Widgets, then Bellcrush); the "This week" widget is the only one. Clearing the data leaves a
     widget placed before on the home screen: remove it first.
   </description>
   <actions>
     <action>Open the app, tap "Skip to Set up" on the welcome, which a fresh install opens on, then "Skip for now" on "Set up", and on Today tap "Set a weekly goal" beside "This week" and set the goal to 3</action>
     <action>Open the Timer (the "Train" tab, "Conditioning", then "Timer"), start a workout, let a round finish, press the system back button and tap "End workout", then "Close" on the summary</action>
-    <action>Press Home, long-press the wallpaper, tap "Widgets" and find "Interval"</action>
+    <action>Press Home, long-press the wallpaper, tap "Widgets" and find "Bellcrush"</action>
     <action>Verify that its "This week" widget is previewed drawn, a yellow kettlebell standing on a "3", with "2 to go" and "2-week streak" beside it, and "Workout" and "Strength" buttons (Android 15 and up; the picker shows the app's icon before)</action>
     <action>Place the widget at its offered size (two cells by two)</action>
     <action>Verify that the widget shows the bell on a "1", "2 to go", and "Workout" and "Strength" buttons</action>

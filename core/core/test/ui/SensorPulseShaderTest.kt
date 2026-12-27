@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.graphics.Color
-import dev.justinsmith.interval.platform.HeartRateZone
+import dev.justinsmith.bellcrush.platform.HeartRateZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

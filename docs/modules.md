@@ -16,7 +16,7 @@ core/
                      `rememberBluetoothAccess` (the leave to reach a sensor); the 3D athlete every exercise is shown by
                      (`ui/athlete/`: the mesh, its pose, its camera, and the renderer it is drawn with); exports
                      `core-platform` and `core-time`.
-                     Packages `dev.justinsmith.interval.ui`, `.platform`, `.nav`; resources
+                     Packages `dev.justinsmith.bellcrush.ui`, `.platform`, `.nav`; resources
                      `dev.justinsmith.core.resources`
   core-platform      what the platform gives that isn't drawing, with no Compose: the clocks (`WallClock`,
                      `epochMillisNow`, `realElapsedTime`, `days`), `IdGenerator` (`Ids.kt`), `TimestampFormatter`,
@@ -95,7 +95,7 @@ interval/            the interval timer
   interval-testing   `FakeStorage` and the fake DAOs, `RecordingCuePlayer`, `RecordingBackgroundWorkout`,
                      `RecordingPlanReminders`, `fakePlatformModule`/`fakeStorageModule`, the presets tests lean on
   interval-timer     the Timer, a page pushed over Train's Conditioning pillar, and its describe sheet (package
-                     `dev.justinsmith.interval.home`)
+                     `dev.justinsmith.bellcrush.home`)
   interval-workout   the running workout, its readout, controls and summary; a flow's move's figure over the clock
   interval-presets   the presets, sheet and editor (`PresetEditorHost`, `PresetDraft`): Train's Conditioning
                      pillar, a tab's page (`PresetsTab`), with the row that opens the Timer, saying what is on it,
@@ -232,7 +232,7 @@ apps/
                      new install opens on: the app in four pages, then Set up), weeksetup/
                      (Set up, the one page that writes both sides' stores, so the one feature the app holds),
                      `app_name` and `app_icon`. What `androidApp`, `iosApp` and `desktopApp` depend on
-  androidApp         Android host application: `IntervalApplication` (starts the container, and keeps the widget
+  androidApp         Android host application: `BellcrushApplication` (starts the container, and keeps the widget
                      drawn), `AppActivity` (the one screen, behind the launcher's two aliases, one an app icon),
                      AndroidManifest.xml, res/, launch theme, ProGuard rules, keystore, `ShortcutActivity`,
                      and the home-screen widget (`widget/`: Glance's `WeekWidget` and its receiver, the bell on the days trained, `WidgetSizes`, `WidgetDayAlarm` for the day's turn, `WidgetPreview`
@@ -242,12 +242,12 @@ apps/
                      integration, window sizing. It owes the phone apps no feature parity
   iosApp             iOS host application: ViewController.kt (and `openShortcut`, the quick actions' and the widget's
                      links'), iosApp.swift, Xcode project, Info.plist (the quick actions, as `UIApplicationShortcutItems`;
-                     the `interval://` scheme), Assets, and the Home Screen and Lock Screen widget:
+                     the `bellcrush://` scheme), Assets, and the Home Screen and Lock Screen widget:
                      `widget/WeekWidget.swift`, a Swift-only WidgetKit target beside `app` (the toolchain allows one
                      target with its Kotlin phase), fed the week by
                      `WidgetFeed.kt` as a `WeekSnapshot` (app's `data/`) JSON in the App Group's defaults; and the
                      Live Activity of the workout or a Lift run (`widget/WorkoutLiveActivity.swift`, drawn from
-                     `shared/IntervalActivity.swift`, the one file both targets compile), which `src/LiveActivities.swift`
+                     `shared/BellcrushActivity.swift`, the one file both targets compile), which `src/LiveActivities.swift`
                      starts, changes and ends as `WidgetFeed.kt` hands it a `LiveActivityState` (app's `data/`) JSON
 
 tooling/

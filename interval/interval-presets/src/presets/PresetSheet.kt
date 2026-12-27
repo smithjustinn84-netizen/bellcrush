@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.presets
+package dev.justinsmith.bellcrush.presets
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,28 +7,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.presets.resources.Res
-import dev.justinsmith.interval.presets.resources.common_calories_estimate
-import dev.justinsmith.interval.presets.resources.common_prep_line
-import dev.justinsmith.interval.presets.resources.preset_copy_name
-import dev.justinsmith.interval.presets.resources.presets_built_in
-import dev.justinsmith.interval.presets.resources.presets_calories_estimate_as
-import dev.justinsmith.interval.presets.resources.presets_delete
-import dev.justinsmith.interval.presets.resources.presets_edit
-import dev.justinsmith.interval.presets.resources.presets_put_on_timer
-import dev.justinsmith.interval.presets.resources.presets_replaces_unsaved
-import dev.justinsmith.interval.presets.resources.presets_save_copy
-import dev.justinsmith.interval.presets.resources.presets_yours
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StartButton
-import dev.justinsmith.interval.ui.Timeline
-import dev.justinsmith.interval.ui.labelRes
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.presets.resources.Res
+import dev.justinsmith.bellcrush.presets.resources.common_calories_estimate
+import dev.justinsmith.bellcrush.presets.resources.common_prep_line
+import dev.justinsmith.bellcrush.presets.resources.preset_copy_name
+import dev.justinsmith.bellcrush.presets.resources.presets_built_in
+import dev.justinsmith.bellcrush.presets.resources.presets_calories_estimate_as
+import dev.justinsmith.bellcrush.presets.resources.presets_delete
+import dev.justinsmith.bellcrush.presets.resources.presets_edit
+import dev.justinsmith.bellcrush.presets.resources.presets_put_on_timer
+import dev.justinsmith.bellcrush.presets.resources.presets_replaces_unsaved
+import dev.justinsmith.bellcrush.presets.resources.presets_save_copy
+import dev.justinsmith.bellcrush.presets.resources.presets_yours
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StartButton
+import dev.justinsmith.bellcrush.ui.Timeline
+import dev.justinsmith.bellcrush.ui.labelRes
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -50,44 +50,44 @@ internal fun PresetSheet(
     onDelete: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val preset = row.preset
     val copyName = stringResource(Res.string.preset_copy_name, preset.name).take(Preset.MAX_NAME_LENGTH)
-    IntervalSheet(title = preset.name, onDismiss = onDismiss) {
+    BellcrushSheet(title = preset.name, onDismiss = onDismiss) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             Text(
                 stringResource(if (preset.custom) Res.string.presets_yours else Res.string.presets_built_in),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.textDim,
             )
-            Text(preset.name, style = IntervalTheme.type.title, color = palette.text)
+            Text(preset.name, style = BellcrushTheme.type.title, color = palette.text)
         }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
                 Text(
                     row.total,
-                    style = IntervalTheme.type.display,
+                    style = BellcrushTheme.type.display,
                     color = palette.text,
                     modifier = Modifier.alignByBaseline(),
                 )
                 if (prepSeconds > 0) {
                     Text(
                         stringResource(Res.string.common_prep_line, formatClock(prepSeconds)),
-                        style = IntervalTheme.type.meta,
+                        style = BellcrushTheme.type.meta,
                         color = palette.textDim,
                         modifier = Modifier.alignByBaseline(),
                     )
                 }
             }
             Timeline(preset.config, Modifier.fillMaxWidth(), showPrep = false)
-            Text(workoutDescription(preset.config), style = IntervalTheme.type.body, color = palette.textDim)
-            estimateText(row)?.let { Text(it, style = IntervalTheme.type.meta, color = palette.textDim) }
+            Text(workoutDescription(preset.config), style = BellcrushTheme.type.body, color = palette.textDim)
+            estimateText(row)?.let { Text(it, style = BellcrushTheme.type.meta, color = palette.textDim) }
         }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             if (replacesUnsaved) {
                 Text(
                     stringResource(Res.string.presets_replaces_unsaved),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }

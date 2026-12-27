@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -25,58 +25,58 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_calories
-import dev.justinsmith.interval.history.resources.history_days_trained
-import dev.justinsmith.interval.history.resources.history_goal_met
-import dev.justinsmith.interval.history.resources.history_goal_set
-import dev.justinsmith.interval.history.resources.history_goal_to_go
-import dev.justinsmith.interval.history.resources.history_kind_cd
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_mobility
-import dev.justinsmith.interval.history.resources.history_kind_sport_days
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.history_kind_tally
-import dev.justinsmith.interval.history.resources.history_month_next_cd
-import dev.justinsmith.interval.history.resources.history_month_previous_cd
-import dev.justinsmith.interval.history.resources.history_planned_done
-import dev.justinsmith.interval.history.resources.history_planned_done_value
-import dev.justinsmith.interval.history.resources.history_range_all
-import dev.justinsmith.interval.history.resources.history_range_month
-import dev.justinsmith.interval.history.resources.history_range_week
-import dev.justinsmith.interval.history.resources.history_streak
-import dev.justinsmith.interval.history.resources.history_time
-import dev.justinsmith.interval.history.resources.history_week_conditioning
-import dev.justinsmith.interval.history.resources.history_week_days
-import dev.justinsmith.interval.history.resources.history_week_days_cd
-import dev.justinsmith.interval.history.resources.history_week_mobility
-import dev.justinsmith.interval.history.resources.history_week_of
-import dev.justinsmith.interval.history.resources.history_week_of_cd
-import dev.justinsmith.interval.history.resources.history_week_sports
-import dev.justinsmith.interval.history.resources.history_week_strength
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.timer.formatCount
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.InkedFor
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ProgressBar
-import dev.justinsmith.interval.ui.RollingText
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.rememberRising
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.surfaceButton
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_calories
+import dev.justinsmith.bellcrush.history.resources.history_days_trained
+import dev.justinsmith.bellcrush.history.resources.history_goal_met
+import dev.justinsmith.bellcrush.history.resources.history_goal_set
+import dev.justinsmith.bellcrush.history.resources.history_goal_to_go
+import dev.justinsmith.bellcrush.history.resources.history_kind_cd
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.history.resources.history_kind_sport_days
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.history_kind_tally
+import dev.justinsmith.bellcrush.history.resources.history_month_next_cd
+import dev.justinsmith.bellcrush.history.resources.history_month_previous_cd
+import dev.justinsmith.bellcrush.history.resources.history_planned_done
+import dev.justinsmith.bellcrush.history.resources.history_planned_done_value
+import dev.justinsmith.bellcrush.history.resources.history_range_all
+import dev.justinsmith.bellcrush.history.resources.history_range_month
+import dev.justinsmith.bellcrush.history.resources.history_range_week
+import dev.justinsmith.bellcrush.history.resources.history_streak
+import dev.justinsmith.bellcrush.history.resources.history_time
+import dev.justinsmith.bellcrush.history.resources.history_week_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_week_days
+import dev.justinsmith.bellcrush.history.resources.history_week_days_cd
+import dev.justinsmith.bellcrush.history.resources.history_week_mobility
+import dev.justinsmith.bellcrush.history.resources.history_week_of
+import dev.justinsmith.bellcrush.history.resources.history_week_of_cd
+import dev.justinsmith.bellcrush.history.resources.history_week_sports
+import dev.justinsmith.bellcrush.history.resources.history_week_strength
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.timer.formatCount
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.InkedFor
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.ProgressBar
+import dev.justinsmith.bellcrush.ui.RollingText
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.rememberRising
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.surfaceButton
+import dev.justinsmith.bellcrush.ui.tile
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -160,7 +160,7 @@ internal fun WeekSummary(
  */
 @Composable
 private fun KindBars(tallies: List<KindTally>, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         tallies.forEach { tally ->
             val name = stringResource(
@@ -179,7 +179,7 @@ private fun KindBars(tallies: List<KindTally>, modifier: Modifier = Modifier) {
             ) {
                 Text(
                     name,
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.text,
                     // At its width at least, so the bars line up; wider with a large font, rather than wrapping.
                     modifier = Modifier.widthIn(min = IntervalSizes.kindLabel),
@@ -187,7 +187,7 @@ private fun KindBars(tallies: List<KindTally>, modifier: Modifier = Modifier) {
                 ProgressBar(tally.done.toFloat() / tally.of, kindColor(tally.kind), Modifier.weight(1f), growIn = true)
                 Text(
                     stringResource(Res.string.history_kind_tally, tally.done, tally.of),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                     textAlign = TextAlign.End,
                     modifier = Modifier.widthIn(min = IntervalSizes.kindTally),
@@ -200,7 +200,7 @@ private fun KindBars(tallies: List<KindTally>, modifier: Modifier = Modifier) {
 /** The mark of a kind, as the log's rows stripe it: ink for strength, the coach's for conditioning, else greys. */
 @Composable
 fun kindColor(kind: WorkoutKind): Color {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     return when (kind) {
         WorkoutKind.Strength -> palette.accent
         WorkoutKind.Conditioning -> CoachLight.paint
@@ -215,7 +215,7 @@ fun kindColor(kind: WorkoutKind): Color {
  */
 @Composable
 internal fun GoalRow(week: WeekGoal, onSetGoal: () -> Unit, split: Boolean = true) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val goal = week.goal
     val said = if (goal == null) {
         pluralStringResource(Res.plurals.history_week_days_cd, week.count, week.count)
@@ -235,7 +235,7 @@ internal fun GoalRow(week: WeekGoal, onSetGoal: () -> Unit, split: Boolean = tru
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
                 Text(
                     "${week.count} $days",
-                    style = IntervalTheme.type.poster,
+                    style = BellcrushTheme.type.poster,
                     color = palette.text,
                     modifier = Modifier.semantics {
                         heading()
@@ -250,7 +250,7 @@ internal fun GoalRow(week: WeekGoal, onSetGoal: () -> Unit, split: Boolean = tru
                         } else {
                             pluralStringResource(Res.plurals.history_goal_to_go, left, left)
                         },
-                        style = IntervalTheme.type.meta,
+                        style = BellcrushTheme.type.meta,
                         color = palette.textDim,
                     )
                 }
@@ -272,8 +272,8 @@ internal fun GoalRow(week: WeekGoal, onSetGoal: () -> Unit, split: Boolean = tru
 fun StreakText(weeks: Int, modifier: Modifier = Modifier) = Text(
     pluralStringResource(Res.plurals.history_streak, weeks, weeks),
     modifier,
-    style = IntervalTheme.type.label,
-    color = IntervalTheme.palette.textDim,
+    style = BellcrushTheme.type.label,
+    color = BellcrushTheme.palette.textDim,
 )
 
 /**
@@ -293,8 +293,8 @@ private fun WeekSplit(week: WeekGoal) {
     )
     Text(
         joined(parts),
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.meta,
+        color = BellcrushTheme.palette.textDim,
     )
 }
 
@@ -320,13 +320,13 @@ internal fun StatRow(modifier: Modifier = Modifier, content: @Composable RowScop
  */
 @Composable
 internal fun RowScope.Stat(caption: String, value: String, rank: Int = 0) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(Modifier.weight(1f)) {
-        Text(caption, style = IntervalTheme.type.caption, color = palette.textDim)
+        Text(caption, style = BellcrushTheme.type.caption, color = palette.textDim)
         RollingText(
             value,
             rising = rememberRising(rank),
-            style = IntervalTheme.type.stat,
+            style = BellcrushTheme.type.stat,
             color = palette.text,
         )
     }
@@ -344,20 +344,20 @@ internal fun MonthSummary(
     onDay: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) = InkedFor(Fields.iron) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(modifier.fillMaxWidth().field(Fields.iron).padding(top = Spacing.space8)) {
         Row(Modifier.padding(horizontal = Spacing.space4), verticalAlignment = Alignment.CenterVertically) {
-            IconAction(IntervalIcons.ChevronBack, stringResource(Res.string.history_month_previous_cd), {
+            IconAction(BellcrushIcons.ChevronBack, stringResource(Res.string.history_month_previous_cd), {
                 onShiftMonth(-1)
             })
             Text(
                 month.title,
-                style = IntervalTheme.type.headline,
+                style = BellcrushTheme.type.headline,
                 color = palette.text,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
-            IconAction(IntervalIcons.Chevron, stringResource(Res.string.history_month_next_cd), { onShiftMonth(1) })
+            IconAction(BellcrushIcons.Chevron, stringResource(Res.string.history_month_next_cd), { onShiftMonth(1) })
         }
         MonthCalendar(month.cells, onDay, Modifier.padding(horizontal = Spacing.space8).padding(top = Spacing.space8))
         StatRow(
@@ -385,7 +385,7 @@ private const val SECONDS_PER_MINUTE = 60
 /** A quiet action as wide as its words, such as "Set a weekly goal". */
 @Composable
 fun ChipButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     Box(
         modifier
@@ -394,6 +394,6 @@ fun ChipButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier)
             .padding(horizontal = Spacing.space16),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = IntervalTheme.type.label, color = palette.text)
+        Text(text, style = BellcrushTheme.type.label, color = palette.text)
     }
 }

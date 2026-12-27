@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,26 +25,26 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_heatmap_cd
-import dev.justinsmith.interval.history.resources.history_heatmap_day_cd
-import dev.justinsmith.interval.history.resources.history_heatmap_title
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_mobility
-import dev.justinsmith.interval.history.resources.history_kind_sport
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.weekStartOf
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.weekdayText
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_heatmap_cd
+import dev.justinsmith.bellcrush.history.resources.history_heatmap_day_cd
+import dev.justinsmith.bellcrush.history.resources.history_heatmap_title
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.history.resources.history_kind_sport
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.weekStartOf
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.weekdayText
 import org.jetbrains.compose.resources.stringResource
 
 /** One day on the 12-week training heatmap: its duration split by pillar, whether a sport was logged, and its date. */
@@ -113,14 +113,14 @@ internal fun TrainingHeatmap(
     if (days.isEmpty()) return
     val weeks = days.chunked(DAYS_PER_WEEK)
     val maxSeconds = days.maxOfOrNull { it.totalSeconds }?.coerceAtLeast(1) ?: 1
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val conditioning = CoachLight.paint
     val activeCount = days.count { it.active }
     val summaryCd = stringResource(Res.string.history_heatmap_cd, activeCount, weeks.size)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         Text(
             stringResource(Res.string.history_heatmap_title),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = palette.textDim,
         )
         Column(
@@ -138,7 +138,7 @@ internal fun TrainingHeatmap(
                         if (weekday in LABELED_WEEKDAYS) {
                             Text(
                                 weekdayText(weekday, WeekdayForm.Initial),
-                                style = IntervalTheme.type.caption,
+                                style = BellcrushTheme.type.caption,
                                 color = palette.textDim,
                             )
                         }
@@ -239,7 +239,7 @@ private fun tileColors(
 
 @Composable
 private fun HeatmapLegend(strength: Color, conditioning: Color, mobility: Color, sport: Color) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
         verticalArrangement = Arrangement.spacedBy(Spacing.space4),
@@ -262,7 +262,7 @@ private fun LegendDot(color: Color, label: String, textColor: Color) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.space4),
     ) {
         Box(Modifier.size(Sizes.legendSwatch).background(color))
-        Text(label, style = IntervalTheme.type.caption, color = textColor)
+        Text(label, style = BellcrushTheme.type.caption, color = textColor)
     }
 }
 
@@ -301,7 +301,7 @@ internal val previewHeatmap = List(previewWeeks.size * DAYS_PER_WEEK) { i ->
 @PreviewFormFactors
 @Composable
 private fun TrainingHeatmapPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         ListCard(Modifier.padding(Spacing.space16)) {
             TrainingHeatmap(previewHeatmap, onDay = {}, modifier = Modifier.padding(Spacing.space16))
         }

@@ -24,17 +24,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.enterExpanding
-import dev.justinsmith.interval.ui.exitShrinking
-import dev.justinsmith.interval.ui.pressScale
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.enterExpanding
+import dev.justinsmith.bellcrush.ui.exitShrinking
+import dev.justinsmith.bellcrush.ui.pressScale
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.library.resources.Res
 import dev.justinsmith.lift.library.resources.exercise_figure
@@ -57,7 +57,7 @@ internal fun FigureChoice(
     onChoose: (BuiltInExercise?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     var open by rememberSaveable { mutableStateOf(false) }
     Column(modifier) {
         GroupLabel(stringResource(Res.string.exercise_figure))
@@ -72,10 +72,10 @@ internal fun FigureChoice(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(figureName(chosen), style = IntervalTheme.type.label, color = palette.text)
+                    Text(figureName(chosen), style = BellcrushTheme.type.label, color = palette.text)
                     Text(
                         stringResource(Res.string.exercise_figure_hint),
-                        style = IntervalTheme.type.meta,
+                        style = BellcrushTheme.type.meta,
                         color = palette.textDim,
                     )
                 }
@@ -103,7 +103,7 @@ private fun figureName(figure: BuiltInExercise?): String =
 
 @Composable
 private fun FigureRow(figure: BuiltInExercise?, selected: Boolean, onPick: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     Row(
         Modifier
@@ -115,11 +115,16 @@ private fun FigureRow(figure: BuiltInExercise?, selected: Boolean, onPick: () ->
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
-        Text(figureName(figure), style = IntervalTheme.type.label, color = palette.text, modifier = Modifier.weight(1f))
+        Text(
+            figureName(figure),
+            style = BellcrushTheme.type.label,
+            color = palette.text,
+            modifier = Modifier.weight(1f),
+        )
         figure?.rep?.let { ExerciseThumb(it) }
         // Room for the check on every row, so the stills line up.
         Box(Modifier.size(Sizes.icon)) {
-            if (selected) Icon(IntervalIcons.Check, contentDescription = null, tint = palette.accent)
+            if (selected) Icon(BellcrushIcons.Check, contentDescription = null, tint = palette.accent)
         }
     }
 }

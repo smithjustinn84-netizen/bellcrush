@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellBody
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.Load

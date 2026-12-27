@@ -2,7 +2,7 @@
 
 package dev.justinsmith.lift.data
 
-import dev.justinsmith.interval.fakes.CountingList
+import dev.justinsmith.bellcrush.fakes.CountingList
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import kotlinx.coroutines.CoroutineScope

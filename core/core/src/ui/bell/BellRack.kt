@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -20,11 +20,11 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Opacity
-import dev.justinsmith.interval.ui.Sizes
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Opacity
+import dev.justinsmith.bellcrush.ui.Sizes
 import kotlinx.coroutines.delay
 import kotlin.math.cos
 import kotlin.math.exp
@@ -45,7 +45,7 @@ data class RackBell(val body: BellBody, val place: RackPlace)
 fun BellRack(
     bells: List<RackBell>,
     modifier: Modifier = Modifier,
-    ink: Color = IntervalTheme.workout.onGround,
+    ink: Color = BellcrushTheme.workout.onGround,
     lands: Boolean = false,
 ) {
     val painter = rememberBellPainter()

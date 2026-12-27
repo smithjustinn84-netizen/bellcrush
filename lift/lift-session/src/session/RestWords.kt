@@ -21,25 +21,25 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.ui.BadgeBpm
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.FieldSlab
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.OnField
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RepeatButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.ZoneDot
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellLine
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.restMoment
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.ui.BadgeBpm
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.FieldSlab
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.OnField
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RepeatButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.ZoneDot
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellLine
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.restMoment
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.domain.DEFAULT_BELL_KG
 import dev.justinsmith.lift.domain.RestClock
 import dev.justinsmith.lift.domain.RestState
@@ -87,7 +87,7 @@ internal fun RestWords(rest: SessionRest, bell: BellBody, turn: Int, modifier: M
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
             ) {
-                Text(stringResource(Res.string.session_rest), style = IntervalTheme.type.section, color = field.ink)
+                Text(stringResource(Res.string.session_rest), style = BellcrushTheme.type.section, color = field.ink)
                 if (!large) rest.heart?.let { RestHeartLine(it) }
             }
             // With large text it has a line of its own, which the number and BPM would break in beside another.
@@ -113,7 +113,7 @@ internal fun RestWords(rest: SessionRest, bell: BellBody, turn: Int, modifier: M
  */
 @Composable
 private fun RestHeartLine(heart: RestHeart) {
-    val workout = IntervalTheme.workout
+    val workout = BellcrushTheme.workout
     val ready = heart.standing == RestHeart.Standing.Ready
     val haptics = LocalHapticFeedback.current
     LaunchedEffect(ready) { if (ready) haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
@@ -144,7 +144,7 @@ private fun RestHeartLine(heart: RestHeart) {
         BadgeBpm(heart.bpm, workout.onGround, workout.onGroundDim)
         Text(
             standing,
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = ink,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -189,7 +189,7 @@ private fun RestWordsPreview() {
         RestState(90, 12, 0.85f) to RestHeart(112, RestHeart.Standing.Ready, HeartRateZone.Zone2),
     )
     val bell = BellBody(DEFAULT_BELL_KG)
-    IntervalTheme {
+    BellcrushTheme {
         Column(Modifier.background(StageLight.night(bell).field.fill)) {
             rests.forEachIndexed { turn, (state, heart) ->
                 RestWords(

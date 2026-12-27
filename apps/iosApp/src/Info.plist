@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Interval</string>
+	<string>Bellcrush</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -22,31 +22,31 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<!-- The Home Screen widget's links (interval://shortcut/<Shortcut.id>), which SceneDelegate opens. -->
+	<!-- The Home Screen widget's links (bellcrush://shortcut/<Shortcut.id>), which SceneDelegate opens. -->
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>dev.justinsmith.interval</string>
+			<string>dev.justinsmith.bellcrush</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>interval</string>
+				<string>bellcrush</string>
 			</array>
 		</dict>
 	</array>
 	<!-- Apple Health (HealthKitStore, in core-platform): what its permission sheet says the app reads and writes. -->
 	<key>NSHealthShareUsageDescription</key>
-	<string>Interval reads your latest body weight, to offer it for the calorie estimate, and your heart rate during a workout you finished, to show on its summary.</string>
+	<string>Bellcrush reads your latest body weight, to offer it for the calorie estimate, and your heart rate during a workout you finished, to show on its summary.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Interval saves each workout and strength session you finish to Apple Health, with its calorie estimate.</string>
+	<string>Bellcrush saves each workout and strength session you finish to Apple Health, with its calorie estimate.</string>
 	<!-- A heart-rate strap or armband paired in Settings (IosHeartRateLink, in core-platform): without it the app is
 	     ended as Bluetooth is first used. Foreground only: no bluetooth-central background mode. -->
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Interval uses Bluetooth to read your heart rate live from a strap or armband you pair.</string>
+	<string>Bellcrush uses Bluetooth to read your heart rate live from a strap or armband you pair.</string>
 	<!-- The share sheet's Save Image, for a summary shared as a picture (IosSharer.shareImage, in core): without
 	     it the app is ended as the picture is saved. -->
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Interval saves the picture of a workout or session you share to your photos when you ask it to.</string>
+	<string>Bellcrush saves the picture of a workout or session you share to your photos when you ask it to.</string>
 	<!-- The Home Screen's quick actions (a long-press on the icon), Android's launcher shortcuts: each type is a
 	     Shortcut.id (apps/app/src/nav/Shortcut.kt), which SceneDelegate hands to the app. -->
 	<key>NSSupportsLiveActivities</key>

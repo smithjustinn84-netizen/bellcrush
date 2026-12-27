@@ -1,11 +1,11 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.BodyPose
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.KettlebellPoses
-import dev.justinsmith.interval.ui.KettlebellReps
-import dev.justinsmith.interval.ui.RepHold
-import dev.justinsmith.interval.ui.RepPhase
+import dev.justinsmith.bellcrush.ui.BodyPose
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.KettlebellPoses
+import dev.justinsmith.bellcrush.ui.KettlebellReps
+import dev.justinsmith.bellcrush.ui.RepHold
+import dev.justinsmith.bellcrush.ui.RepPhase
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Exercise

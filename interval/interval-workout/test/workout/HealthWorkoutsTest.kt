@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
-import dev.justinsmith.interval.model.CourseSpan
-import dev.justinsmith.interval.platform.HealthMove
-import dev.justinsmith.interval.platform.HealthSegment
-import dev.justinsmith.interval.platform.HealthWorkoutKind
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.model.CourseSpan
+import dev.justinsmith.bellcrush.platform.HealthMove
+import dev.justinsmith.bellcrush.platform.HealthSegment
+import dev.justinsmith.bellcrush.platform.HealthWorkoutKind
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Phase
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

@@ -36,24 +36,24 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.ExerciseDemoColors
-import dev.justinsmith.interval.ui.ExerciseDiagram
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.KettlebellReps
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RepPhase
-import dev.justinsmith.interval.ui.RepPlayer
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.rememberRepPlayer
-import dev.justinsmith.interval.ui.sheetIsSideways
-import dev.justinsmith.interval.ui.showingRepPlayer
-import dev.justinsmith.interval.ui.surfaceButton
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.ExerciseDemoColors
+import dev.justinsmith.bellcrush.ui.ExerciseDiagram
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.KettlebellReps
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RepPhase
+import dev.justinsmith.bellcrush.ui.RepPlayer
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.rememberRepPlayer
+import dev.justinsmith.bellcrush.ui.sheetIsSideways
+import dev.justinsmith.bellcrush.ui.showingRepPlayer
+import dev.justinsmith.bellcrush.ui.surfaceButton
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Fault
 import dev.justinsmith.lift.domain.faults
@@ -115,7 +115,7 @@ private fun DemonstrationCard(
         wrong != null -> Res.string.demo_done_wrong_figure
         else -> Res.string.demo
     }
-    ListCard(modifier.showingRepPlayer(player), fill = IntervalTheme.palette.surfaceVariant) {
+    ListCard(modifier.showingRepPlayer(player), fill = BellcrushTheme.palette.surfaceVariant) {
         PathBesideNotes(
             path = {
                 Box {
@@ -247,8 +247,8 @@ private fun PathBesideNotes(path: @Composable () -> Unit, notes: @Composable () 
 internal fun CueGroupLabel(text: String) {
     Text(
         text,
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.meta,
+        color = BellcrushTheme.palette.textDim,
         modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, top = Spacing.space12),
     )
 }
@@ -259,7 +259,7 @@ internal fun CueGroupLabel(text: String) {
  */
 @Composable
 internal fun CueRow(line: String, current: Boolean, lit: Color, onShow: (() -> Unit)?, showLabel: String) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val bar by animateColorAsState(if (current) lit else palette.line, label = "cue bar")
     val ink by animateColorAsState(if (current) palette.text else palette.textDim, label = "cue ink")
     val interaction = remember { MutableInteractionSource() }
@@ -286,7 +286,7 @@ internal fun CueRow(line: String, current: Boolean, lit: Color, onShow: (() -> U
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Box(Modifier.width(LiftSizes.cueBar).fillMaxHeight().clip(Corners.full).background(bar))
-        Text(line, style = IntervalTheme.type.body, color = ink)
+        Text(line, style = BellcrushTheme.type.body, color = ink)
     }
 }
 
@@ -296,7 +296,7 @@ private const val SET_UP_STILL = -0.5f
 @PreviewFormFactors
 @Composable
 private fun DemonstrationPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Box(Modifier.padding(Spacing.space16)) {
             DemonstrationCard(
                 KettlebellReps.Swing,
@@ -312,7 +312,7 @@ private fun DemonstrationPreview() {
 @PreviewFormFactors
 @Composable
 private fun DemonstrationDoneWrongPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Box(Modifier.padding(Spacing.space16)) {
             DemonstrationCard(
                 KettlebellReps.Swing,

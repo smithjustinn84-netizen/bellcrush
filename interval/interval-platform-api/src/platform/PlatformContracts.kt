@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.timer.Block
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowSide
-import dev.justinsmith.interval.timer.FlowStep
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.UpcomingChange
-import dev.justinsmith.interval.timer.WorkoutOutline
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.timer.Block
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowSide
+import dev.justinsmith.bellcrush.timer.FlowStep
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.UpcomingChange
+import dev.justinsmith.bellcrush.timer.WorkoutOutline
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -144,7 +144,7 @@ interface ActiveWorkout {
 
     /**
      * Every change of phase ahead of the workout as it stands this instant, nearest first, down to the end
-     * ([WorkoutEngine.upcomingChanges][dev.justinsmith.interval.timer.WorkoutEngine.upcomingChanges]). Empty
+     * ([WorkoutEngine.upcomingChanges][dev.justinsmith.bellcrush.timer.WorkoutEngine.upcomingChanges]). Empty
      * while it is paused or over: nothing is coming.
      */
     fun upcomingChanges(): List<UpcomingChange>

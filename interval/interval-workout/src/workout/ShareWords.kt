@@ -1,16 +1,16 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.presetNameOrCustom
-import dev.justinsmith.interval.ui.workoutDescription
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.common_joined
-import dev.justinsmith.interval.workout.resources.share_workout
-import dev.justinsmith.interval.workout.resources.share_workout_calories
-import dev.justinsmith.interval.workout.resources.share_workout_figures
-import dev.justinsmith.interval.workout.resources.share_workout_moves
-import dev.justinsmith.interval.workout.resources.workout_stat_rounds_value
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.presetNameOrCustom
+import dev.justinsmith.bellcrush.ui.workoutDescription
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.common_joined
+import dev.justinsmith.bellcrush.workout.resources.share_workout
+import dev.justinsmith.bellcrush.workout.resources.share_workout_calories
+import dev.justinsmith.bellcrush.workout.resources.share_workout_figures
+import dev.justinsmith.bellcrush.workout.resources.share_workout_moves
+import dev.justinsmith.bellcrush.workout.resources.workout_stat_rounds_value
 import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.stringResource
 

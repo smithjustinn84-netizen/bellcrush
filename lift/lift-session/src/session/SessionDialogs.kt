@@ -9,12 +9,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.DialogChoice
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.DialogChoice
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.session.resources.Res
@@ -147,7 +147,7 @@ private fun FinishEarlyDialog(
 @PreviewFormFactors
 @Composable
 private fun LeaveDialogPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         // A page for it to open over.
         Spacer(Modifier.fillMaxSize())
         LeaveDialog(running = null, hasSets = true, onLeave = {}, onDiscard = {}, onDismiss = {})
@@ -157,7 +157,7 @@ private fun LeaveDialogPreview() {
 @PreviewFormFactors
 @Composable
 private fun FinishEarlyDialogPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         // A page for it to open over.
         Spacer(Modifier.fillMaxSize())
         FinishEarlyDialog(setsToGo = 4 to 12, onFinish = {}, onDismiss = {})

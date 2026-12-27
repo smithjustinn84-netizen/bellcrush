@@ -117,13 +117,13 @@ that depends on the data module.
   - `runUiTest(Window.Phone | PhoneSideways | Tablet | TabletPortrait | Desktop)`: sized windows that match the previews. The
     window size drives the same layout decisions as on a device (bar vs rail, Settings as a
     supporting pane).
-  - `setThemedContent { }`: content inside `IntervalTheme`, light (`dark = true` for dark).
+  - `setThemedContent { }`: content inside `BellcrushTheme`, light (`dark = true` for dark).
   - `waitForText`, `scrollToText`: for whole-app tests, whose ViewModels emit on Swing's thread.
 - **`core/core-ui-testing/src@jvm/ui/RecordingHaptics.kt`**: `RecordingHaptics` records what a screen performs through
   `LocalHapticFeedback`, provided by `WithHaptics(haptics) { … }` round the content under test.
 - **`core/core-ui-testing/src@jvm/ui/MainThreadInput.kt`**: input on the app's main thread, Swing's.
   - `performClick`: Compose's, made on the main thread. Every test over `appTest` or `liftAppTest` imports
-    `dev.justinsmith.interval.ui.performClick` rather than `androidx.compose.ui.test.performClick` (the
+    `dev.justinsmith.bellcrush.ui.performClick` rather than `androidx.compose.ui.test.performClick` (the
     whole of `apps/app/test@jvm/` and `lift/lift-nav/test@jvm/` does), so a tap never runs beside the app's
     timers. Why: driver rule 5, below.
   - `onMainThread { }`: anything else a test hands the app directly, such as a back gesture driven step by
@@ -132,7 +132,7 @@ that depends on the data module.
     `StateRestorationTester`, which throws `NotImplementedError` on desktop.
   - It exports `$compose.uiTest` and carries Skiko's natives (`$compose.desktop.currentOs`, see KTC-5525)
     and `kotlinx-coroutines-swing` (`Dispatchers.Main` for `viewModelScope` when real routes are composed).
-- **`interval-testing`** (`dev.justinsmith.interval.fakes`):
+- **`interval-testing`** (`dev.justinsmith.bellcrush.fakes`):
   - `FakeStorage`: an `InMemoryDataStore` plus `FakeHistoryDao`, `FakePresetDao`, `FakePlannedDao` and `FakeSportLogDao` (alongside narrow `InMemorySettingsStore` and `InMemoryPresetStore` fakes for isolated ViewModel tests). Its
     `repository()` runs writes unconfined over fakes that never suspend, so a write has landed by the
     time the call returns. Two repositories over one `FakeStorage` are the app before and after a
@@ -198,15 +198,15 @@ that depends on the data module.
 ```kotlin
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -342,7 +342,7 @@ not run in CI, but every journey that needs no device has a spec that is (the la
 ./kotlin build -m androidApp
 android emulator start amper-37
 android run --apks=build/tasks/_androidApp_buildAndroidDebug/gradle-project-debug.apk
-adb shell pm clear dev.justinsmith.interval      # Most journeys expect a fresh install
+adb shell pm clear dev.justinsmith.bellcrush      # Most journeys expect a fresh install
 ```
 
 A fresh install opens on the welcome, once, which ends on Set up: a journey that starts from one taps "Skip to Set

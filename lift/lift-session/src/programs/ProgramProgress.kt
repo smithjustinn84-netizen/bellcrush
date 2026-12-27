@@ -34,41 +34,41 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.timer.formatCount
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Arrival
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.Poster
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellDay
-import dev.justinsmith.interval.ui.bell.BellDays
-import dev.justinsmith.interval.ui.bell.DayStands
-import dev.justinsmith.interval.ui.bell.GripStage
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.SetOnStage
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StagePoster
-import dev.justinsmith.interval.ui.bell.StageShare
-import dev.justinsmith.interval.ui.bell.markInk
-import dev.justinsmith.interval.ui.effortWord
-import dev.justinsmith.interval.ui.evenLines
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.rememberEntrance
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.windowDpSize
+import dev.justinsmith.bellcrush.timer.formatCount
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.Arrival
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.Poster
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellDay
+import dev.justinsmith.bellcrush.ui.bell.BellDays
+import dev.justinsmith.bellcrush.ui.bell.DayStands
+import dev.justinsmith.bellcrush.ui.bell.GripStage
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.SetOnStage
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StagePoster
+import dev.justinsmith.bellcrush.ui.bell.StageShare
+import dev.justinsmith.bellcrush.ui.bell.markInk
+import dev.justinsmith.bellcrush.ui.effortWord
+import dev.justinsmith.bellcrush.ui.evenLines
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.rememberEntrance
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.windowDpSize
 import dev.justinsmith.lift.domain.DayStanding
 import dev.justinsmith.lift.domain.Followed
 import dev.justinsmith.lift.domain.Load
@@ -294,17 +294,17 @@ private fun ProgramPoster(
     ) {
         Text(
             programName(program),
-            style = IntervalTheme.type.title,
+            style = BellcrushTheme.type.title,
             color = field.ink,
             modifier = Modifier.evenLines().semantics { heading() },
         )
         if (next == null) {
             Text(
                 "${progress.lastDay} ${pluralStringResource(Res.plurals.program_days_total, progress.lastDay)}",
-                style = IntervalTheme.type.section,
+                style = BellcrushTheme.type.section,
                 color = field.ink,
             )
-            Text(stringResource(Res.string.program_finished), style = IntervalTheme.type.label, color = field.ink)
+            Text(stringResource(Res.string.program_finished), style = BellcrushTheme.type.label, color = field.ink)
         } else {
             // The day it is at, named as one: "Day 3 of 30". The number alone would read as days done.
             JoinedText(
@@ -314,7 +314,7 @@ private fun ProgramPoster(
                         stringResource(Res.string.program_day_out_of, program.totalDays),
                     stringResource(Res.string.program_week, next.week),
                 ),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = field.ink,
             )
         }
@@ -370,8 +370,8 @@ private fun ProgramWeek(week: Int, days: List<Pair<Int, DayStanding>>, body: Bel
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         Text(
             stringResource(Res.string.program_week, week),
-            style = IntervalTheme.type.caption,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.caption,
+            color = BellcrushTheme.palette.textDim,
             modifier = Modifier.widthIn(min = LiftSizes.programWeek),
         )
         Column(Modifier.weight(1f)) {
@@ -410,8 +410,8 @@ private fun DayNumber(number: Int, standing: DayStanding, modifier: Modifier = M
     val ahead = standing == DayStanding.ToCome || standing == DayStanding.Missed
     Text(
         number.toString(),
-        style = IntervalTheme.type.label,
-        color = if (ahead) IntervalTheme.palette.textDim else IntervalTheme.palette.text,
+        style = BellcrushTheme.type.label,
+        color = if (ahead) BellcrushTheme.palette.textDim else BellcrushTheme.palette.text,
         textDecoration = TextDecoration.LineThrough.takeIf { standing == DayStanding.Missed },
         textAlign = TextAlign.Center,
         modifier = modifier.clearAndSetSemantics { contentDescription = description },
@@ -425,7 +425,7 @@ private fun DaysDone(
     onOpenSession: (uid: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val before = remember(state.rows) { state.rows.count { it.day.session == null } }
     val logged = remember(state.rows) { state.rows.filter { it.day.session != null } }
     TitledTile(stringResource(Res.string.program_days_done), modifier) {
@@ -437,12 +437,12 @@ private fun DaysDone(
                     } else {
                         stringResource(Res.string.program_days_before_copy, before)
                     },
-                    style = IntervalTheme.type.label,
+                    style = BellcrushTheme.type.label,
                     color = palette.text,
                 )
                 Text(
                     stringResource(Res.string.program_day_before_copy),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }
@@ -457,7 +457,7 @@ private fun DaysDone(
 /** "Day 7" over its date, "9 of 9 sets" and how hard it felt when that was said, opened by a tap. */
 @Composable
 private fun DoneRow(row: DoneRow, onOpenSession: (uid: String) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val uid = row.day.session?.uid ?: return
     val interaction = remember { MutableInteractionSource() }
     Row(
@@ -477,7 +477,7 @@ private fun DoneRow(row: DoneRow, onOpenSession: (uid: String) -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.program_preview_day, row.day.number),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.text,
             )
             val sets = stringResource(
@@ -488,12 +488,12 @@ private fun DoneRow(row: DoneRow, onOpenSession: (uid: String) -> Unit) {
             val effort = row.day.session?.effort?.let { effortWord(it.level) }
             Text(
                 effort?.let { stringResource(Res.string.common_joined, sets, it) } ?: sets,
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         }
         Icon(
-            IntervalIcons.Chevron,
+            BellcrushIcons.Chevron,
             contentDescription = null,
             tint = palette.textDim,
             modifier = Modifier.size(Sizes.icon),
@@ -507,7 +507,7 @@ private const val PREVIEW_BELL = 24.0
 @PreviewFormFactors
 @Composable
 private fun ProgramProgressPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         ProgramProgressScreen(
             ProgramProgressUiState(
                 programProgress(Followed(builtInPrograms.first(), 0), emptyList()),

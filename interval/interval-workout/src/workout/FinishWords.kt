@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,24 +10,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.BellRack
-import dev.justinsmith.interval.ui.bell.RackBell
-import dev.justinsmith.interval.ui.bell.RackPlace
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.history_streak
-import dev.justinsmith.interval.workout.resources.summary_goal_met
-import dev.justinsmith.interval.workout.resources.summary_week_count
-import dev.justinsmith.interval.workout.resources.summary_week_of_goal
-import dev.justinsmith.interval.workout.resources.workout_summary_ended
-import dev.justinsmith.interval.workout.resources.workout_summary_finished
-import dev.justinsmith.interval.workout.resources.workout_summary_moves
-import dev.justinsmith.interval.workout.resources.workout_summary_moves_ended
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.BellRack
+import dev.justinsmith.bellcrush.ui.bell.RackBell
+import dev.justinsmith.bellcrush.ui.bell.RackPlace
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.history_streak
+import dev.justinsmith.bellcrush.workout.resources.summary_goal_met
+import dev.justinsmith.bellcrush.workout.resources.summary_week_count
+import dev.justinsmith.bellcrush.workout.resources.summary_week_of_goal
+import dev.justinsmith.bellcrush.workout.resources.workout_summary_ended
+import dev.justinsmith.bellcrush.workout.resources.workout_summary_finished
+import dev.justinsmith.bellcrush.workout.resources.workout_summary_moves
+import dev.justinsmith.bellcrush.workout.resources.workout_summary_moves_ended
 import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -79,16 +79,16 @@ internal fun FinishWeek(state: WorkoutUiState, modifier: Modifier = Modifier) {
             List(maxOf(week.count, week.goal ?: 0)) { day ->
                 RackBell(state.bell, if (day < week.count) RackPlace.Lifted else RackPlace.Ahead)
             },
-            ink = IntervalTheme.palette.text,
+            ink = BellcrushTheme.palette.text,
             lands = true,
         )
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(weekText(week), style = IntervalTheme.type.label, color = IntervalTheme.palette.text)
+            Text(weekText(week), style = BellcrushTheme.type.label, color = BellcrushTheme.palette.text)
             if (week.streak > 1) {
                 Text(
                     pluralStringResource(Res.plurals.history_streak, week.streak, week.streak),
-                    style = IntervalTheme.type.label,
-                    color = IntervalTheme.palette.textDim,
+                    style = BellcrushTheme.type.label,
+                    color = BellcrushTheme.palette.textDim,
                 )
             }
         }

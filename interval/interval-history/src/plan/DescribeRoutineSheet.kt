@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,38 +14,38 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.dayHeading
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.history_goal_line
-import dev.justinsmith.interval.history.resources.plan_add_confirm
-import dev.justinsmith.interval.history.resources.plan_describe_field_label
-import dev.justinsmith.interval.history.resources.plan_describe_hint
-import dev.justinsmith.interval.history.resources.plan_describe_no_day
-import dev.justinsmith.interval.history.resources.plan_describe_placeholder
-import dev.justinsmith.interval.history.resources.plan_describe_title
-import dev.justinsmith.interval.history.resources.plan_describe_unrecognized
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.dateOfEpochDay
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.DescribeHint
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalRowInset
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StripeMark
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.weekdayText
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.dayHeading
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.history_goal_line
+import dev.justinsmith.bellcrush.history.resources.plan_add_confirm
+import dev.justinsmith.bellcrush.history.resources.plan_describe_field_label
+import dev.justinsmith.bellcrush.history.resources.plan_describe_hint
+import dev.justinsmith.bellcrush.history.resources.plan_describe_no_day
+import dev.justinsmith.bellcrush.history.resources.plan_describe_placeholder
+import dev.justinsmith.bellcrush.history.resources.plan_describe_title
+import dev.justinsmith.bellcrush.history.resources.plan_describe_unrecognized
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.dateOfEpochDay
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.DescribeHint
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalRowInset
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StripeMark
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.weekdayText
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -58,7 +58,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun DescribeRoutineSheet(state: PlanUiState, onPlan: (DescribedRoutine) -> Unit, onDismiss: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val haptics = LocalHapticFeedback.current
     val title = stringResource(Res.string.plan_describe_title)
     val words = rememberTextFieldState()
@@ -71,7 +71,7 @@ internal fun DescribeRoutineSheet(state: PlanUiState, onPlan: (DescribedRoutine)
         val presets = state.choices.filterNot { it.onTimer }.map { it.preset }
         describeRoutine(text, current, presets, state.today)
     }
-    IntervalSheet(title = title, onDismiss = onDismiss) { hide ->
+    BellcrushSheet(title = title, onDismiss = onDismiss) { hide ->
         val plan = {
             described?.takeIf { it.addsAnything }?.let {
                 haptics.performHapticFeedback(HapticFeedbackType.Confirm)
@@ -79,7 +79,7 @@ internal fun DescribeRoutineSheet(state: PlanUiState, onPlan: (DescribedRoutine)
                 hide()
             }
         }
-        Text(title, style = IntervalTheme.type.title, color = palette.text)
+        Text(title, style = BellcrushTheme.type.title, color = palette.text)
         NameField(
             words,
             placeholder = stringResource(Res.string.plan_describe_placeholder),
@@ -113,7 +113,7 @@ private val DescribedRoutine.addsAnything: Boolean get() = goal != null || plans
 /** One row per workout, its days or that it has none, then the goal if the words gave one. */
 @Composable
 private fun DescribedRoutinePreview(routine: DescribedRoutine, today: Long) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ListCard {
         routine.plans.forEachIndexed { index, plan ->
             if (index > 0) RowDivider()
@@ -132,7 +132,7 @@ private fun DescribedRoutinePreview(routine: DescribedRoutine, today: Long) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         planName(plan.workout),
-                        style = IntervalTheme.type.label,
+                        style = BellcrushTheme.type.label,
                         color = if (plan.scheduled) palette.text else palette.textDim,
                     )
                     val days = if (plan.scheduled) {
@@ -143,7 +143,7 @@ private fun DescribedRoutinePreview(routine: DescribedRoutine, today: Long) {
                     val shape = (plan.workout as? PlanWorkout.Interval)?.let { workoutDescription(it.config) }
                     Text(
                         joined(listOfNotNull(days, shape)),
-                        style = IntervalTheme.type.meta,
+                        style = BellcrushTheme.type.meta,
                         color = palette.textDim,
                     )
                 }
@@ -153,7 +153,7 @@ private fun DescribedRoutinePreview(routine: DescribedRoutine, today: Long) {
             if (routine.plans.isNotEmpty()) RowDivider()
             Text(
                 pluralStringResource(Res.plurals.history_goal_line, goal, goal),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.text,
                 modifier = Modifier
                     .fillMaxWidth()

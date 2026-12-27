@@ -36,4 +36,4 @@ settings:
   compose:
     enabled: true
     resources:
-      packageName: dev.justinsmith.interval.platform.resources
+      packageName: dev.justinsmith.bellcrush.platform.resources

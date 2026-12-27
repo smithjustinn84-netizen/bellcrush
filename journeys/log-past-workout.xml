@@ -4,7 +4,7 @@
     sheet, today or a day gone by, or from the title bar's +: a preset, a flow, a sport day or the followed program's next day done as
     planned, logged in full on that day with Undo. A
     workout planned that day and still to do, or missed, is logged from its own row. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

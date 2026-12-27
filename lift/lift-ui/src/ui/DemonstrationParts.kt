@@ -6,10 +6,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.Fault
 import dev.justinsmith.lift.ui.resources.Res
 import dev.justinsmith.lift.ui.resources.demo_done_wrong
@@ -32,7 +32,7 @@ internal fun FaultRows(faults: List<Fault>, showable: List<Boolean>, shown: Int,
         CueRow(
             stringResource(fault.words()),
             current = i == shown,
-            lit = IntervalTheme.palette.danger,
+            lit = BellcrushTheme.palette.danger,
             onShow = if (showable[i]) {
                 { onToggle(i) }
             } else {
@@ -49,10 +49,10 @@ internal fun FaultRows(faults: List<Fault>, showable: List<Boolean>, shown: Int,
  */
 @Composable
 internal fun DoneWrongMark(modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Text(
         stringResource(Res.string.demo_done_wrong),
-        style = IntervalTheme.type.meta,
+        style = BellcrushTheme.type.meta,
         color = palette.onDanger,
         modifier = modifier
             .clearAndSetSemantics { }

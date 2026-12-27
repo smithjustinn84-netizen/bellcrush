@@ -49,29 +49,29 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.StatusBarOver
-import dev.justinsmith.interval.ui.bell.RestOnStage
-import dev.justinsmith.interval.ui.bell.SetStage
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.WordsBeside
-import dev.justinsmith.interval.ui.bell.paintedWall
-import dev.justinsmith.interval.ui.enterExpanding
-import dev.justinsmith.interval.ui.exitShrinking
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.isLandscape
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.StatusBarOver
+import dev.justinsmith.bellcrush.ui.bell.RestOnStage
+import dev.justinsmith.bellcrush.ui.bell.SetStage
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.WordsBeside
+import dev.justinsmith.bellcrush.ui.bell.paintedWall
+import dev.justinsmith.bellcrush.ui.enterExpanding
+import dev.justinsmith.bellcrush.ui.exitShrinking
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.isLandscape
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.density_start
 import dev.justinsmith.lift.session.resources.hold_time_it
@@ -144,7 +144,7 @@ internal fun SessionLayout(parts: SessionParts, modifier: Modifier = Modifier) {
     )
     val low = remember(night) { { night.value } }
     BoxWithConstraints(
-        modifier.fillMaxSize().background(IntervalTheme.palette.background),
+        modifier.fillMaxSize().background(BellcrushTheme.palette.background),
         contentAlignment = Alignment.TopCenter,
     ) {
         if (isLandscape) SessionOnItsSide(parts, low) else UprightSession(parts, low, maxHeight, wide = isWideUpright)
@@ -256,7 +256,7 @@ private fun UprightSession(parts: SessionParts, night: () -> Float, tall: Dp, wi
 /** The bar, clear on the wall while the page is at its top, on a ground of the same once anything goes under it. */
 @Composable
 private fun BarOver(parts: SessionParts, scrolled: () -> Boolean) {
-    val field = parts.field ?: Field(IntervalTheme.palette.background)
+    val field = parts.field ?: Field(BellcrushTheme.palette.background)
     val under by remember(scrolled) { derivedStateOf(scrolled) }
     val ground = animateFloatAsState(if (under) 1f else 0f, tween(Motion.CONTENT_MILLIS), label = "bar")
     val insets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)

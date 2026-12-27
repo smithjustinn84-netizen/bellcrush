@@ -1,42 +1,42 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.of
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.next_block
-import dev.justinsmith.interval.workout.resources.next_block_rest
-import dev.justinsmith.interval.workout.resources.next_cool_down
-import dev.justinsmith.interval.workout.resources.next_last_round
-import dev.justinsmith.interval.workout.resources.next_rest
-import dev.justinsmith.interval.workout.resources.next_round
-import dev.justinsmith.interval.workout.resources.next_round_clock
-import dev.justinsmith.interval.workout.resources.next_set
-import dev.justinsmith.interval.workout.resources.next_set_clock
-import dev.justinsmith.interval.workout.resources.next_set_rest
-import dev.justinsmith.interval.workout.resources.next_warm_up
-import dev.justinsmith.interval.workout.resources.next_work
-import dev.justinsmith.interval.workout.resources.phase_block_rest
-import dev.justinsmith.interval.workout.resources.phase_cool_down
-import dev.justinsmith.interval.workout.resources.phase_done
-import dev.justinsmith.interval.workout.resources.phase_get_ready
-import dev.justinsmith.interval.workout.resources.phase_rest
-import dev.justinsmith.interval.workout.resources.phase_roll
-import dev.justinsmith.interval.workout.resources.phase_set_rest
-import dev.justinsmith.interval.workout.resources.phase_warm_up
-import dev.justinsmith.interval.workout.resources.phase_work
-import dev.justinsmith.interval.workout.resources.workout_paused
-import dev.justinsmith.interval.workout.resources.workout_status
-import dev.justinsmith.interval.workout.resources.workout_status_block
-import dev.justinsmith.interval.workout.resources.workout_status_cap
-import dev.justinsmith.interval.workout.resources.workout_status_left
-import dev.justinsmith.interval.workout.resources.workout_status_move
-import dev.justinsmith.interval.workout.resources.workout_status_set
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.of
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.next_block
+import dev.justinsmith.bellcrush.workout.resources.next_block_rest
+import dev.justinsmith.bellcrush.workout.resources.next_cool_down
+import dev.justinsmith.bellcrush.workout.resources.next_last_round
+import dev.justinsmith.bellcrush.workout.resources.next_rest
+import dev.justinsmith.bellcrush.workout.resources.next_round
+import dev.justinsmith.bellcrush.workout.resources.next_round_clock
+import dev.justinsmith.bellcrush.workout.resources.next_set
+import dev.justinsmith.bellcrush.workout.resources.next_set_clock
+import dev.justinsmith.bellcrush.workout.resources.next_set_rest
+import dev.justinsmith.bellcrush.workout.resources.next_warm_up
+import dev.justinsmith.bellcrush.workout.resources.next_work
+import dev.justinsmith.bellcrush.workout.resources.phase_block_rest
+import dev.justinsmith.bellcrush.workout.resources.phase_cool_down
+import dev.justinsmith.bellcrush.workout.resources.phase_done
+import dev.justinsmith.bellcrush.workout.resources.phase_get_ready
+import dev.justinsmith.bellcrush.workout.resources.phase_rest
+import dev.justinsmith.bellcrush.workout.resources.phase_roll
+import dev.justinsmith.bellcrush.workout.resources.phase_set_rest
+import dev.justinsmith.bellcrush.workout.resources.phase_warm_up
+import dev.justinsmith.bellcrush.workout.resources.phase_work
+import dev.justinsmith.bellcrush.workout.resources.workout_paused
+import dev.justinsmith.bellcrush.workout.resources.workout_status
+import dev.justinsmith.bellcrush.workout.resources.workout_status_block
+import dev.justinsmith.bellcrush.workout.resources.workout_status_cap
+import dev.justinsmith.bellcrush.workout.resources.workout_status_left
+import dev.justinsmith.bellcrush.workout.resources.workout_status_move
+import dev.justinsmith.bellcrush.workout.resources.workout_status_set
 import dev.justinsmith.lift.domain.sets
 import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.StringResource
@@ -79,8 +79,8 @@ internal fun RoundStatus(state: WorkoutUiState, modifier: Modifier = Modifier) {
         } else {
             rounds
         },
-        style = IntervalTheme.type.label,
-        color = IntervalTheme.workout.onGround,
+        style = BellcrushTheme.type.label,
+        color = BellcrushTheme.workout.onGround,
         modifier = modifier,
     )
 }

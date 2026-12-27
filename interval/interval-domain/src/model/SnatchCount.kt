@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
 /**
  * About how many snatches a set the lifter did in a workout of kettlebell intervals that switch hands (15:15 MVO2,

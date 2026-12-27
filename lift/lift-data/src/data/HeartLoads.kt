@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.data
 
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.heartLoad
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.heartLoad
 import dev.justinsmith.lift.domain.HeartLoad
 import dev.justinsmith.lift.domain.LiftSession
 

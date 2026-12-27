@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 APK=build/tasks/_androidApp_buildAndroidDebug/gradle-project-debug.apk
-PACKAGE=dev.justinsmith.interval
+PACKAGE=dev.justinsmith.bellcrush
 
 serial="${1:-${ANDROID_SERIAL:-}}"
 if [[ -z "$serial" ]]; then

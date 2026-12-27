@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -33,6 +33,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.platform.inUse
+import dev.justinsmith.bellcrush.platform.startShare
+import dev.justinsmith.bellcrush.platform.zoneCutoff
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.heart_rate_connecting
 import dev.justinsmith.core.resources.heart_rate_disconnected
@@ -41,13 +48,6 @@ import dev.justinsmith.core.resources.heart_rate_scale_cd
 import dev.justinsmith.core.resources.heart_rate_unit_caps
 import dev.justinsmith.core.resources.heart_rate_zone_named
 import dev.justinsmith.core.resources.heart_rate_zone_number
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.platform.inUse
-import dev.justinsmith.interval.platform.startShare
-import dev.justinsmith.interval.platform.zoneCutoff
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
 
@@ -102,9 +102,9 @@ fun HeartReading(
     beating: Boolean = true,
     keepsHeight: Boolean = onWorkoutGround,
 ) {
-    val text = if (onWorkoutGround) IntervalTheme.workout.onGround else IntervalTheme.palette.text
-    val dim = if (onWorkoutGround) IntervalTheme.workout.onGroundDim else IntervalTheme.palette.textDim
-    val zones = if (onWorkoutGround) IntervalTheme.workout.heartZones else IntervalTheme.palette.heartZones
+    val text = if (onWorkoutGround) BellcrushTheme.workout.onGround else BellcrushTheme.palette.text
+    val dim = if (onWorkoutGround) BellcrushTheme.workout.onGroundDim else BellcrushTheme.palette.textDim
+    val zones = if (onWorkoutGround) BellcrushTheme.workout.heartZones else BellcrushTheme.palette.heartZones
     val zoneColor by animateColorAsState(
         zones.of(zone),
         tween(Motion.STATE_MILLIS, easing = StandardEasing),
@@ -134,11 +134,11 @@ fun HeartReading(
                     .background(zoneColor),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-                Text("$bpm", Modifier.alignByBaseline(), style = IntervalTheme.type.stat, color = text)
+                Text("$bpm", Modifier.alignByBaseline(), style = BellcrushTheme.type.stat, color = text)
                 Text(
                     stringResource(Res.string.heart_rate_unit_caps),
                     Modifier.alignByBaseline(),
-                    style = IntervalTheme.type.body,
+                    style = BellcrushTheme.type.body,
                     color = dim,
                 )
             }
@@ -156,14 +156,14 @@ fun HeartReading(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     reading()
-                    JoinedText(if (brief) numbered else named, style = IntervalTheme.type.body, color = dim)
+                    JoinedText(if (brief) numbered else named, style = BellcrushTheme.type.body, color = dim)
                 }
             }
         }
 
         large -> Column(described, verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             reading()
-            JoinedText(named, style = IntervalTheme.type.body, color = dim)
+            JoinedText(named, style = BellcrushTheme.type.body, color = dim)
         }
 
         else -> Row(
@@ -172,7 +172,7 @@ fun HeartReading(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             reading()
-            JoinedText(named, style = IntervalTheme.type.body, color = dim)
+            JoinedText(named, style = BellcrushTheme.type.body, color = dim)
         }
     }
 }
@@ -182,7 +182,7 @@ fun HeartReading(
 internal fun StatusRow(connecting: Boolean, lastBpm: Int?) {
     // As the reading's row: the card keeps its height.
     TextScaleAtMost(LARGE_FONT_SCALE) {
-        val dim = IntervalTheme.workout.onGroundDim
+        val dim = BellcrushTheme.workout.onGroundDim
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -197,12 +197,12 @@ internal fun StatusRow(connecting: Boolean, lastBpm: Int?) {
                     stringResource(
                         if (connecting) Res.string.heart_rate_connecting else Res.string.heart_rate_disconnected,
                     ),
-                    style = IntervalTheme.type.section,
+                    style = BellcrushTheme.type.section,
                     color = dim,
                 )
             }
             if (!connecting && lastBpm != null) {
-                Text(stringResource(Res.string.heart_rate_last, lastBpm), style = IntervalTheme.type.meta, color = dim)
+                Text(stringResource(Res.string.heart_rate_last, lastBpm), style = BellcrushTheme.type.meta, color = dim)
             }
         }
     }
@@ -214,7 +214,7 @@ internal fun StatusRow(connecting: Boolean, lastBpm: Int?) {
  */
 @Composable
 fun HeartZoneBars(zone: HeartRateZone?, onWorkoutGround: Boolean, modifier: Modifier = Modifier) {
-    val zones = if (onWorkoutGround) IntervalTheme.workout.heartZones else IntervalTheme.palette.heartZones
+    val zones = if (onWorkoutGround) BellcrushTheme.workout.heartZones else BellcrushTheme.palette.heartZones
     val fills = HeartRateZone.entries.map { each ->
         val full = zones.of(each)
         animateColorAsState(
@@ -270,9 +270,9 @@ private val STILL: () -> Float = { 1f }
 @PreviewFormFactors
 @Composable
 private fun HeartZoneScalePreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(
-            Modifier.background(IntervalTheme.workout.ground).padding(Spacing.space16),
+            Modifier.background(BellcrushTheme.workout.ground).padding(Spacing.space16),
             verticalArrangement = Arrangement.spacedBy(Spacing.space24),
         ) {
             HeartZoneScale(LiveHeartRateState.Reading(bpm = 158))

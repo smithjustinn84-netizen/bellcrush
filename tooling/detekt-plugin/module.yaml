@@ -7,7 +7,7 @@ dependencies:
   - $libs.compose.rules.detekt
 
 pluginInfo:
-  settingsClass: dev.justinsmith.interval.detekt.Settings
+  settingsClass: dev.justinsmith.bellcrush.detekt.Settings
 
 settings:
   kotlin:

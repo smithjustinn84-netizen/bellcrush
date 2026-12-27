@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * [count] of the [free] weekdays (1 for Monday), as evenly round the week as they go: the days whose gaps, the

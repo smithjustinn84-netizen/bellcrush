@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
 /** Days between asks to back up: about a month. */
 const val BACKUP_DAYS = 30

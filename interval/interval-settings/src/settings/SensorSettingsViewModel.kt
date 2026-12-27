@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.platform.ClassSensor
-import dev.justinsmith.interval.platform.NearbySensor
-import dev.justinsmith.interval.platform.SensorFailure
-import dev.justinsmith.interval.platform.SensorStatus
+import dev.justinsmith.bellcrush.platform.ClassSensor
+import dev.justinsmith.bellcrush.platform.NearbySensor
+import dev.justinsmith.bellcrush.platform.SensorFailure
+import dev.justinsmith.bellcrush.platform.SensorStatus
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow

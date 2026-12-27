@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.fakes.RecordingCuePlayer
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.timer.Cue
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.fakes.RecordingCuePlayer
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.timer.Cue
+import dev.justinsmith.bellcrush.timer.Phase
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

@@ -18,7 +18,7 @@ and reviews are in [archive/](archive/).
   team above, and a push service to update it at each change.
 - **The Live Activity's stale view, checked on an iPhone.** Once the interval it counts ends with the app
   suspended, the activity should drop the phase and its clock for "back in the app" over the whole workout's
-  (`staleDate` is the interval's end, `IntervalActivity.swift`). On the simulator (2026-11-17, the app stopped with
+  (`staleDate` is the interval's end, `BellcrushActivity.swift`). On the simulator (2026-11-17, the app stopped with
   SIGSTOP) it never did: the Lock Screen sat in always-on display with the backlight off, which only steps the
   timers, and kept "Work 0:00" until the app ran again and caught it up. *Brings it in:* a phone with the app on it
   (a personal team in Xcode is enough to install). Start a workout, lock, wait past the interval with the screen

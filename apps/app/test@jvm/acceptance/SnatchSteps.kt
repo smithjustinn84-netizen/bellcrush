@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
-import dev.justinsmith.interval.model.SnatchCount
+import dev.justinsmith.bellcrush.model.SnatchCount
 import kotlin.math.abs
 
 // 15:15's snatches, counted on the summary and seen on Lift's side, beside the driver, which is at its size limit.

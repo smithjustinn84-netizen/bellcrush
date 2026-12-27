@@ -5,10 +5,10 @@ package dev.justinsmith.lift.ui.demo
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.KettlebellReps
-import dev.justinsmith.interval.ui.RepDepth
-import dev.justinsmith.interval.ui.RepImplement
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.KettlebellReps
+import dev.justinsmith.bellcrush.ui.RepDepth
+import dev.justinsmith.bellcrush.ui.RepImplement
 import dev.justinsmith.lift.ui.demo.BarbellPoses.atKnee
 import dev.justinsmith.lift.ui.demo.BarbellPoses.bar
 import dev.justinsmith.lift.ui.demo.BarbellPoses.extended

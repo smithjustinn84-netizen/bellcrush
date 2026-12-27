@@ -1,11 +1,11 @@
 # The documentation site, published to GitHub Pages by .github/workflows/pages.yml.
 # Preview: uv run --with-requirements tools/docs-requirements.txt mkdocs serve
-site_name: Interval
+site_name: Bellcrush
 site_description: >-
   An offline training companion for interval conditioning, kettlebell strength, mobility flows and the week's plan.
   Android and iOS.
-site_url: https://smithjustinn84-netizen.github.io/interval/
-repo_url: https://github.com/smithjustinn84-netizen/interval
+site_url: https://smithjustinn84-netizen.github.io/bellcrush/
+repo_url: https://github.com/smithjustinn84-netizen/bellcrush
 repo_name: interval
 edit_uri: edit/main/docs/
 copyright: No accounts, no analytics, no ads.

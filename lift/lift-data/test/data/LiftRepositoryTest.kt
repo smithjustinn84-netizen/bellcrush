@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.data
 
-import dev.justinsmith.interval.fakes.SequentialIds
-import dev.justinsmith.interval.storage.StorageError
+import dev.justinsmith.bellcrush.fakes.SequentialIds
+import dev.justinsmith.bellcrush.storage.StorageError
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BandColour
 import dev.justinsmith.lift.domain.BandLevel

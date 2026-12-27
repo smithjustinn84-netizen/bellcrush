@@ -7,10 +7,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.Trend
 import dev.justinsmith.lift.domain.TrendMeasure
@@ -41,20 +41,20 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun TrendCard(trend: Trend, equipment: Equipment, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val values = trend.points.map { trendValue(trend.measure, it, equipment) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         GroupLabel(stringResource(Res.string.detail_trend))
         Row(Modifier.fillMaxWidth()) {
             Text(
                 pluralStringResource(Res.plurals.detail_trend_span, trend.points.size, trend.points.size),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.textDim,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 stringResource(Res.string.detail_trend_latest, values.last()),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.accent,
             )
         }
@@ -72,7 +72,7 @@ internal fun TrendCard(trend: Trend, equipment: Equipment, modifier: Modifier = 
                 if (trend.bellChanges.isEmpty()) Res.string.detail_trend_from else Res.string.detail_trend_from_bells,
                 values.first(),
             ),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = palette.textDim,
         )
     }

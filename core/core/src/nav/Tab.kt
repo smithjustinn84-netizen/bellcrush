@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.nav
+package dev.justinsmith.bellcrush.nav
 
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey

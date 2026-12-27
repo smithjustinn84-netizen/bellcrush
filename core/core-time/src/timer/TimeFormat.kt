@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 const val MILLIS_PER_SECOND = 1000L
 const val SECONDS_PER_MINUTE = 60

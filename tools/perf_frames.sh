@@ -13,7 +13,7 @@
 # their own; compare a before and an after on the same device and build (docs/archive/sprint-performance.md).
 set -euo pipefail
 
-PACKAGE=dev.justinsmith.interval
+PACKAGE=dev.justinsmith.bellcrush
 serial="${ANDROID_SERIAL:-}"
 seconds=60
 label=stretch

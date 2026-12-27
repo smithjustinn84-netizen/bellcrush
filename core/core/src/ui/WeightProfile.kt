@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.runtime.compositionLocalOf
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 
 /**
  * The weight unit set in Settings (kg or lb): every bell, bar, plate, tonnage, PR and benchmark reads this.

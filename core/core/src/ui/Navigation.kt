@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.defaultPopTransitionSpec
 import androidx.navigation3.ui.defaultTransitionSpec
-import dev.justinsmith.interval.platform.platformPageTransitions
+import dev.justinsmith.bellcrush.platform.platformPageTransitions
 
 /**
  * The navigation area for a window of [width] × [height]: a bottom bar only for portrait windows
@@ -181,8 +181,8 @@ private fun exitSpec() = tween<Float>(Motion.PAGE_MILLIS, easing = StandardEasin
 /** The bar's and the rail's containers in the app's colours. */
 @Composable
 fun navigationSuiteColors(): NavigationSuiteColors = NavigationSuiteDefaults.colors(
-    navigationBarContainerColor = IntervalTheme.palette.surface,
-    navigationRailContainerColor = IntervalTheme.palette.surface,
+    navigationBarContainerColor = BellcrushTheme.palette.surface,
+    navigationRailContainerColor = BellcrushTheme.palette.surface,
 )
 
 /** Wider than tall: where the screens put their parts side by side. */

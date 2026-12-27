@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import android.content.ComponentName
 import android.content.Context
@@ -59,5 +59,5 @@ class AndroidAppIconSwitcher(private val context: Context) : AppIconSwitcher {
 }
 
 // The aliases' names, as `apps/androidApp/src/AndroidManifest.xml` declares them.
-private const val KETTLEBELL_ALIAS = "dev.justinsmith.interval.MainActivity"
-private const val RING_ALIAS = "dev.justinsmith.interval.MainActivityRing"
+private const val KETTLEBELL_ALIAS = "dev.justinsmith.bellcrush.MainActivity"
+private const val RING_ALIAS = "dev.justinsmith.bellcrush.MainActivityRing"

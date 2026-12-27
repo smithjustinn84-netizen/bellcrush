@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
@@ -15,8 +15,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.compose.ui.unit.width
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.PhaseColors
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -29,7 +29,7 @@ class SaidTest {
         var size = 0f to 0f
         runComposeUiTest {
             setContent {
-                IntervalTheme {
+                BellcrushTheme {
                     Box(Modifier.width(column)) { Said(line, PhaseColors.ink, Modifier.testTag("said"), lines) }
                 }
             }
@@ -68,7 +68,7 @@ class SaidTest {
     @Test
     fun `it is read out as it is written`() = runComposeUiTest {
         setContent {
-            IntervalTheme { Box(Modifier.width(COLUMN)) { Said("I'll keep count. You lift.", PhaseColors.ink) } }
+            BellcrushTheme { Box(Modifier.width(COLUMN)) { Said("I'll keep count. You lift.", PhaseColors.ink) } }
         }
         onNodeWithText("I'll keep count. You lift.").assertExists()
     }

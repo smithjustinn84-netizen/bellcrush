@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.sparringRecording
-import dev.justinsmith.interval.model.ClassRound
-import dev.justinsmith.interval.model.Partner
-import dev.justinsmith.interval.model.Position
-import dev.justinsmith.interval.model.RoundTags
-import dev.justinsmith.interval.model.RoundWent
-import dev.justinsmith.interval.model.Sport
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.sparringRecording
+import dev.justinsmith.bellcrush.model.ClassRound
+import dev.justinsmith.bellcrush.model.Partner
+import dev.justinsmith.bellcrush.model.Position
+import dev.justinsmith.bellcrush.model.RoundTags
+import dev.justinsmith.bellcrush.model.RoundWent
+import dev.justinsmith.bellcrush.model.Sport
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

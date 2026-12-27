@@ -4,7 +4,7 @@
     typed in, or from a copy of a shipped flow ("Make it yours"). It is listed under "Yours", over the shipped
     flows, and runs on the workout screen as they do, with its moves named aloud and in the notification, and Log
     names it. Two flows with the same moves and times can't both be kept. Run on a fresh install (adb shell pm clear
-    dev.justinsmith.interval), with the voice on and the sound up.
+    dev.justinsmith.bellcrush), with the voice on and the sound up.
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

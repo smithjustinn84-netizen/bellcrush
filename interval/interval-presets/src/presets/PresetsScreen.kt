@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.presets
+package dev.justinsmith.bellcrush.presets
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -30,59 +30,59 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.presets.resources.Res
-import dev.justinsmith.interval.presets.resources.common_cancel
-import dev.justinsmith.interval.presets.resources.notice_preset_deleted
-import dev.justinsmith.interval.presets.resources.notice_undo
-import dev.justinsmith.interval.presets.resources.preset_save_title
-import dev.justinsmith.interval.presets.resources.presets_anywhere
-import dev.justinsmith.interval.presets.resources.presets_delete
-import dev.justinsmith.interval.presets.resources.presets_delete_text
-import dev.justinsmith.interval.presets.resources.presets_delete_title
-import dev.justinsmith.interval.presets.resources.presets_mat_wall
-import dev.justinsmith.interval.presets.resources.presets_new_cd
-import dev.justinsmith.interval.presets.resources.presets_on_timer
-import dev.justinsmith.interval.presets.resources.presets_open_cd
-import dev.justinsmith.interval.presets.resources.presets_save_current_hint
-import dev.justinsmith.interval.presets.resources.presets_timer
-import dev.justinsmith.interval.presets.resources.presets_title
-import dev.justinsmith.interval.presets.resources.presets_with_bell
-import dev.justinsmith.interval.presets.resources.presets_yours
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.PresetPurpose
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalArt
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.PairBoard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SettingsAction
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.WorkoutShape
-import dev.justinsmith.interval.ui.artBars
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.pair
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.rememberArrival
-import dev.justinsmith.interval.ui.risingEnter
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.presets.resources.Res
+import dev.justinsmith.bellcrush.presets.resources.common_cancel
+import dev.justinsmith.bellcrush.presets.resources.notice_preset_deleted
+import dev.justinsmith.bellcrush.presets.resources.notice_undo
+import dev.justinsmith.bellcrush.presets.resources.preset_save_title
+import dev.justinsmith.bellcrush.presets.resources.presets_anywhere
+import dev.justinsmith.bellcrush.presets.resources.presets_delete
+import dev.justinsmith.bellcrush.presets.resources.presets_delete_text
+import dev.justinsmith.bellcrush.presets.resources.presets_delete_title
+import dev.justinsmith.bellcrush.presets.resources.presets_mat_wall
+import dev.justinsmith.bellcrush.presets.resources.presets_new_cd
+import dev.justinsmith.bellcrush.presets.resources.presets_on_timer
+import dev.justinsmith.bellcrush.presets.resources.presets_open_cd
+import dev.justinsmith.bellcrush.presets.resources.presets_save_current_hint
+import dev.justinsmith.bellcrush.presets.resources.presets_timer
+import dev.justinsmith.bellcrush.presets.resources.presets_title
+import dev.justinsmith.bellcrush.presets.resources.presets_with_bell
+import dev.justinsmith.bellcrush.presets.resources.presets_yours
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.PresetPurpose
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.IntervalArt
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.PairBoard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SettingsAction
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.WorkoutShape
+import dev.justinsmith.bellcrush.ui.artBars
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.pair
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.rememberArrival
+import dev.justinsmith.bellcrush.ui.risingEnter
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import kotlinx.coroutines.flow.onStart
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -246,7 +246,7 @@ private fun PresetsList(
         navigation = onBack?.let { back -> { BackAction(back) } },
         actions = {
             IconAction(
-                IntervalIcons.Add,
+                BellcrushIcons.Add,
                 stringResource(Res.string.presets_new_cd),
                 onClick = onNew,
             )
@@ -324,7 +324,7 @@ private fun PresetGroup(
  */
 @Composable
 private fun PresetRow(item: PresetRowItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     // A line each, so the cards keep one height; with large text, as many as it takes to say them whole.
     val lines = if (isLargeText()) Int.MAX_VALUE else 1
@@ -349,13 +349,13 @@ private fun PresetRow(item: PresetRowItem, onClick: () -> Unit, modifier: Modifi
             if (item.selected) {
                 Text(
                     stringResource(Res.string.presets_on_timer),
-                    style = IntervalTheme.type.caption,
+                    style = BellcrushTheme.type.caption,
                     color = palette.workMark,
                 )
             }
             Text(
                 item.preset.name,
-                style = IntervalTheme.type.section,
+                style = BellcrushTheme.type.section,
                 color = palette.text,
                 maxLines = lines,
                 overflow = TextOverflow.Ellipsis,
@@ -363,7 +363,7 @@ private fun PresetRow(item: PresetRowItem, onClick: () -> Unit, modifier: Modifi
             // Its shape at a glance, so Tabata and 15:15 differ before a word is read.
             WorkoutShape(item.preset.config, workoutDescription(item.preset.config))
         }
-        Text(item.total, style = IntervalTheme.type.value, color = palette.text)
+        Text(item.total, style = BellcrushTheme.type.value, color = palette.text)
     }
 }
 
@@ -399,7 +399,7 @@ private fun TimerCard(
  */
 @Composable
 private fun TimerLead(state: PresetsUiState, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val onTimer = state.rows.firstOrNull { it.selected }?.preset?.name
     val config = state.current
@@ -433,16 +433,16 @@ private fun TimerLead(state: PresetsUiState, onOpen: () -> Unit, modifier: Modif
             horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(Res.string.presets_timer), style = IntervalTheme.type.title, color = palette.text)
+                Text(stringResource(Res.string.presets_timer), style = BellcrushTheme.type.title, color = palette.text)
                 Text(
                     onTimer ?: workoutDescription(config),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }
-            Text(formatClock(config.totalSeconds), style = IntervalTheme.type.stat, color = palette.text)
+            Text(formatClock(config.totalSeconds), style = BellcrushTheme.type.stat, color = palette.text)
             Icon(
-                IntervalIcons.Chevron,
+                BellcrushIcons.Chevron,
                 contentDescription = null,
                 tint = palette.textDim,
                 modifier = Modifier.size(Sizes.icon),
@@ -460,7 +460,7 @@ private fun PresetsScreenPreview() {
     val current = builtInPresets.first().config.copy(workSeconds = 25)
     fun row(preset: Preset, selected: Boolean = false) =
         PresetRowItem(preset, formatClock(preset.config.offeredSeconds), selected)
-    IntervalTheme {
+    BellcrushTheme {
         PresetsScreen(
             state = PresetsUiState(
                 custom = listOf(

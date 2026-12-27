@@ -1,15 +1,15 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.platform.resources.Res
-import dev.justinsmith.interval.platform.resources.common_joined
-import dev.justinsmith.interval.platform.resources.cue_left_side
-import dev.justinsmith.interval.platform.resources.cue_next_move
-import dev.justinsmith.interval.platform.resources.cue_right_side
-import dev.justinsmith.interval.platform.resources.cue_switch_sides
-import dev.justinsmith.interval.platform.resources.flow_move_count
-import dev.justinsmith.interval.timer.FlowSide
-import dev.justinsmith.interval.timer.FlowStep
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.platform.resources.Res
+import dev.justinsmith.bellcrush.platform.resources.common_joined
+import dev.justinsmith.bellcrush.platform.resources.cue_left_side
+import dev.justinsmith.bellcrush.platform.resources.cue_next_move
+import dev.justinsmith.bellcrush.platform.resources.cue_right_side
+import dev.justinsmith.bellcrush.platform.resources.cue_switch_sides
+import dev.justinsmith.bellcrush.platform.resources.flow_move_count
+import dev.justinsmith.bellcrush.timer.FlowSide
+import dev.justinsmith.bellcrush.timer.FlowStep
+import dev.justinsmith.bellcrush.timer.Phase
 import org.jetbrains.compose.resources.getString
 
 /**

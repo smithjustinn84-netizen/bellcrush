@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
-import dev.justinsmith.interval.timer.OutlinedInterval
-import dev.justinsmith.interval.timer.UpcomingChange
-import dev.justinsmith.interval.timer.WorkoutOutline
+import dev.justinsmith.bellcrush.timer.MILLIS_PER_SECOND
+import dev.justinsmith.bellcrush.timer.OutlinedInterval
+import dev.justinsmith.bellcrush.timer.UpcomingChange
+import dev.justinsmith.bellcrush.timer.WorkoutOutline
 
 /** The words a workout's Live Activity shows, read from the platform's strings. */
 data class WorkoutActivityWords(

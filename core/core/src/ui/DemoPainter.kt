@@ -1,17 +1,17 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.toArgb
-import dev.justinsmith.interval.ui.athlete.AthletePose
-import dev.justinsmith.interval.ui.athlete.Easel
-import dev.justinsmith.interval.ui.athlete.Floor
-import dev.justinsmith.interval.ui.athlete.Gear
-import dev.justinsmith.interval.ui.athlete.Held
-import dev.justinsmith.interval.ui.athlete.Limb
-import dev.justinsmith.interval.ui.athlete.Vec
+import dev.justinsmith.bellcrush.ui.athlete.AthletePose
+import dev.justinsmith.bellcrush.ui.athlete.Easel
+import dev.justinsmith.bellcrush.ui.athlete.Floor
+import dev.justinsmith.bellcrush.ui.athlete.Gear
+import dev.justinsmith.bellcrush.ui.athlete.Held
+import dev.justinsmith.bellcrush.ui.athlete.Limb
+import dev.justinsmith.bellcrush.ui.athlete.Vec
 import kotlin.math.hypot
 import kotlin.math.sqrt
 

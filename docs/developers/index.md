@@ -1,6 +1,6 @@
 # Developers
 
-Interval is a Compose Multiplatform app for Android and iOS, with a desktop (JVM) host kept as the development
+Bellcrush is a Compose Multiplatform app for Android and iOS, with a desktop (JVM) host kept as the development
 harness, built with the
 [Kotlin Toolchain](https://kotlin-toolchain.org/0.14/) (Amper). **There is no Gradle**: build configuration lives
 in `project.yaml` and each module's `module.yaml`.
@@ -81,7 +81,7 @@ point toward `core/`, and `tools/check_module_rules.py` keeps them that way in C
 </div>
 
 The conventions in full are in
-[CLAUDE.md](https://github.com/smithjustinn84-netizen/interval/blob/main/CLAUDE.md).
+[CLAUDE.md](https://github.com/smithjustinn84-netizen/bellcrush/blob/main/CLAUDE.md).
 
 ## The exercise athlete
 

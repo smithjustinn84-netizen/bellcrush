@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.field
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.field
 
 /**
  * The bell that speaks for the app, wherever no other is being lifted: the one its user would reach for first of those

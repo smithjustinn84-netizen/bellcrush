@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.MINUTES_PER_HOUR
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.dateOfEpochDay
-import dev.justinsmith.interval.timer.defaultPresetName
-import dev.justinsmith.interval.timer.matching
-import dev.justinsmith.interval.timer.weekdayOf
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.MINUTES_PER_HOUR
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.dateOfEpochDay
+import dev.justinsmith.bellcrush.timer.defaultPresetName
+import dev.justinsmith.bellcrush.timer.matching
+import dev.justinsmith.bellcrush.timer.weekdayOf
 
 /** A workout the add sheet offers: a preset, or whatever is on the Timer. */
 data class PlanChoice(val preset: Preset, val onTimer: Boolean = false)

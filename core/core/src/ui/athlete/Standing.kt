@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.ui.athlete
+package dev.justinsmith.bellcrush.ui.athlete
 
-import dev.justinsmith.interval.ui.BodyFrame
-import dev.justinsmith.interval.ui.BodyPose
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.RepFacing
+import dev.justinsmith.bellcrush.ui.BodyFrame
+import dev.justinsmith.bellcrush.ui.BodyPose
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.RepFacing
 
 /**
  * How high off the floor the lowest of the athlete is at each of [moments] of this rep, in shares of its height and

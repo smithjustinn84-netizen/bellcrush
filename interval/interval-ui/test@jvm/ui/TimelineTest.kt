@@ -1,11 +1,11 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
-import dev.justinsmith.interval.timer.Block
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.timer.Block
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Phase
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

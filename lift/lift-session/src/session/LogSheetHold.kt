@@ -22,13 +22,13 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.RollingText
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.RollingText
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.HoldPhase
 import dev.justinsmith.lift.domain.HoldState
 import dev.justinsmith.lift.domain.Side
@@ -78,7 +78,7 @@ internal fun CloseWhenTimed(timing: Boolean, offering: Boolean, hide: () -> Unit
  */
 @Composable
 internal fun HoldCountdown(run: HoldRun, state: HoldState, onStop: () -> Unit) {
-    val colors = IntervalTheme.workout
+    val colors = BellcrushTheme.workout
     val phaseColor = when (state.phase) {
         HoldPhase.GetReady -> colors.prep
         HoldPhase.Hold -> colors.work
@@ -100,15 +100,15 @@ internal fun HoldCountdown(run: HoldRun, state: HoldState, onStop: () -> Unit) {
                     HoldPhase.Done -> Res.string.summary_done
                 },
             ),
-            style = IntervalTheme.type.stat,
+            style = BellcrushTheme.type.stat,
             color = color,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
         RollingText(
             formatClock(state.secondsLeft),
             rising = false,
-            style = IntervalTheme.type.display,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.display,
+            color = BellcrushTheme.palette.text,
         )
         val set = run.set
         Text(
@@ -117,8 +117,8 @@ internal fun HoldCountdown(run: HoldRun, state: HoldState, onStop: () -> Unit) {
             } else {
                 exerciseName(set.exercise)
             },
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.label,
+            color = BellcrushTheme.palette.textDim,
         )
         SecondaryButton(
             stringResource(Res.string.hold_stop),
@@ -127,8 +127,8 @@ internal fun HoldCountdown(run: HoldRun, state: HoldState, onStop: () -> Unit) {
         )
         Text(
             stringResource(Res.string.hold_stop_note),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
         )
     }
 }

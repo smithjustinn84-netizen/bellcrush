@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -21,25 +21,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.plan_on_timer
-import dev.justinsmith.interval.history.resources.plan_sport_name_label
-import dev.justinsmith.interval.history.resources.plan_sport_name_placeholder
-import dev.justinsmith.interval.history.resources.plan_sport_text
-import dev.justinsmith.interval.history.resources.plan_sport_which
-import dev.justinsmith.interval.history.resources.plan_workout
-import dev.justinsmith.interval.history.resources.sport_other
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.plan_on_timer
+import dev.justinsmith.bellcrush.history.resources.plan_sport_name_label
+import dev.justinsmith.bellcrush.history.resources.plan_sport_name_placeholder
+import dev.justinsmith.bellcrush.history.resources.plan_sport_text
+import dev.justinsmith.bellcrush.history.resources.plan_sport_which
+import dev.justinsmith.bellcrush.history.resources.plan_workout
+import dev.justinsmith.bellcrush.history.resources.sport_other
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import org.jetbrains.compose.resources.stringResource
 
 // What the add sheet's and the log sheet's lists are made of, and their Sport side.
@@ -102,21 +102,21 @@ internal fun SportChoiceList(picked: Int, name: TextFieldState, onPick: (Int) ->
         }
         Text(
             stringResource(Res.string.plan_sport_text),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
         )
     }
 }
 
 @Composable
 internal fun Caption(text: String) {
-    Text(text, style = IntervalTheme.type.caption, color = IntervalTheme.palette.textDim)
+    Text(text, style = BellcrushTheme.type.caption, color = BellcrushTheme.palette.textDim)
 }
 
 /** One choice of a group: its [name] over a line of [detail], if it has one, checked when [selected]. */
 @Composable
 internal fun PickRow(name: String, detail: String?, selected: Boolean, onPick: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     Row(
         Modifier
@@ -129,11 +129,11 @@ internal fun PickRow(name: String, detail: String?, selected: Boolean, onPick: (
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Box(Modifier.size(Sizes.icon), contentAlignment = Alignment.Center) {
-            if (selected) Icon(IntervalIcons.Check, null, tint = palette.accent, modifier = Modifier.size(Sizes.icon))
+            if (selected) Icon(BellcrushIcons.Check, null, tint = palette.accent, modifier = Modifier.size(Sizes.icon))
         }
         Column(Modifier.weight(1f)) {
-            Text(name, style = IntervalTheme.type.label, color = palette.text)
-            if (detail != null) Text(detail, style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(name, style = BellcrushTheme.type.label, color = palette.text)
+            if (detail != null) Text(detail, style = BellcrushTheme.type.meta, color = palette.textDim)
         }
     }
 }

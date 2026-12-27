@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
 /** A finished workout of either kind, as History lists them side by side. */
 sealed interface LoggedWorkout {

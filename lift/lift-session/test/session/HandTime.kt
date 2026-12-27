@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.platform.WallClock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TestTimeSource
 

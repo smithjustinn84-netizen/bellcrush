@@ -1,8 +1,8 @@
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.platform.HealthMove
-import dev.justinsmith.interval.platform.HealthSegment
-import dev.justinsmith.interval.platform.HealthWorkoutKind
+import dev.justinsmith.bellcrush.platform.HealthMove
+import dev.justinsmith.bellcrush.platform.HealthSegment
+import dev.justinsmith.bellcrush.platform.HealthWorkoutKind
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Equipment

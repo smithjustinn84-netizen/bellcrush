@@ -11,9 +11,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.log_fewer_reps
 import dev.justinsmith.lift.session.resources.log_more_reps
@@ -32,8 +32,8 @@ internal fun PartRound(round: Int, onAdd: (Int) -> Unit, modifier: Modifier = Mo
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
         Text(
             stringResource(Res.string.session_test_part_round),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,

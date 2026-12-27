@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.splash
+package dev.justinsmith.bellcrush.splash
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -21,13 +21,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.justinsmith.interval.platform.SystemBarIcons
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PhaseColors
-import dev.justinsmith.interval.ui.bell.OpeningStage
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.app_name
+import dev.justinsmith.bellcrush.platform.SystemBarIcons
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.bell.OpeningStage
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.app_name
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 
@@ -85,7 +85,7 @@ internal fun Splash(ready: Boolean, onFinish: () -> Unit, modifier: Modifier = M
     // Before the app below is ready, nothing else sets the bars; once it is, it defers to the intro.
     SystemBarIcons(lightIcons = true)
     // Its own theme: the app's is inside AppContent, under this, and follows the saved setting.
-    IntervalTheme(darkTheme = true) {
+    BellcrushTheme(darkTheme = true) {
         Box(
             modifier
                 .fillMaxSize()

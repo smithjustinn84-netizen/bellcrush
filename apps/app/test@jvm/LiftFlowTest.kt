@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsSelected
@@ -12,12 +12,12 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
-import dev.justinsmith.interval.appTest
-import dev.justinsmith.interval.tab
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.scrollToText
-import dev.justinsmith.interval.ui.waitForText
+import dev.justinsmith.bellcrush.appTest
+import dev.justinsmith.bellcrush.tab
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.scrollToText
+import dev.justinsmith.bellcrush.ui.waitForText
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.data.SessionEntity
 import dev.justinsmith.lift.fakes.FakeLiftStorage

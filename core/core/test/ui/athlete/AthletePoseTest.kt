@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.ui.athlete
+package dev.justinsmith.bellcrush.ui.athlete
 
-import dev.justinsmith.interval.ui.BodyFrame
-import dev.justinsmith.interval.ui.BodyPose
-import dev.justinsmith.interval.ui.BodyProportions
-import dev.justinsmith.interval.ui.ExerciseKeyframe
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.KettlebellReps
+import dev.justinsmith.bellcrush.ui.BodyFrame
+import dev.justinsmith.bellcrush.ui.BodyPose
+import dev.justinsmith.bellcrush.ui.BodyProportions
+import dev.justinsmith.bellcrush.ui.ExerciseKeyframe
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.KettlebellReps
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals

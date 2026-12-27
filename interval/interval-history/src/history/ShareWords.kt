@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.share_detail
-import dev.justinsmith.interval.history.resources.share_detail_calories
-import dev.justinsmith.interval.history.resources.share_detail_figures
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.share_detail
+import dev.justinsmith.bellcrush.history.resources.share_detail_calories
+import dev.justinsmith.bellcrush.history.resources.share_detail_figures
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import org.jetbrains.compose.resources.stringResource
 
 /**

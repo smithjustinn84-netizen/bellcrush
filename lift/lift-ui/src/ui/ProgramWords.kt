@@ -1,8 +1,8 @@
 package dev.justinsmith.lift.ui
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.timer.formatClock
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BlockKind

@@ -13,9 +13,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.Doubles
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.Side
@@ -131,7 +131,7 @@ private fun DraftOptions(draft: SetDraft, actions: SessionActions) {
 @Composable
 internal fun ExercisePickerSheet(state: SessionUiState, actions: SessionActions, onDismiss: () -> Unit) {
     var adding by rememberSaveable { mutableStateOf<String?>(null) }
-    IntervalSheet(
+    BellcrushSheet(
         stringResource(if (adding == null) Res.string.library_title else Res.string.exercise_editor_new),
         onDismiss,
         list = if (adding == null) {

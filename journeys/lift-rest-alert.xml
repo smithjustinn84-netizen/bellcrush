@@ -3,7 +3,7 @@
     A rest between sets keeps counting on the lock screen and beeps as it ends while the screen is off, and so
     does a second rest started over the first, the phone held awake to its end and let go after; a rest comes back
     still counting after the system kills the app in the background.
-    Run on a fresh install (adb shell pm clear dev.justinsmith.interval), with the emulator's volume up.
+    Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush), with the emulator's volume up.
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>
@@ -26,8 +26,8 @@
     <action>Wait ten seconds and verify with adb shell dumpsys power that no wake lock tagged "interval:timer" is held</action>
     <action>Turn the screen on (adb shell input keyevent KEYCODE_WAKEUP) and swipe to unlock</action>
     <action>Tap "Log set", tap "+" until the rest reads "2:00" or more, and press Home</action>
-    <action>Note the app's PID (adb shell pidof dev.justinsmith.interval), then kill it as the system would (adb root, then adb shell kill -9 PID); never force-stop, which drops the saved screen</action>
-    <action>Wait twenty seconds, return to the app through its launcher intent (the launcher icon, Recents, or adb shell monkey -p dev.justinsmith.interval -c android.intent.category.LAUNCHER 1; never am start -n, which stacks a fresh activity over the restored one), wait for it to load, and verify that adb shell pidof gives a new PID</action>
+    <action>Note the app's PID (adb shell pidof dev.justinsmith.bellcrush), then kill it as the system would (adb root, then adb shell kill -9 PID); never force-stop, which drops the saved screen</action>
+    <action>Wait twenty seconds, return to the app through its launcher intent (the launcher icon, Recents, or adb shell monkey -p dev.justinsmith.bellcrush -c android.intent.category.LAUNCHER 1; never am start -n, which stacks a fresh activity over the restored one), wait for it to load, and verify that adb shell pidof gives a new PID</action>
     <action>Verify that the session is the page on top, its rest still counting, about twenty seconds less than before the kill, and that the "Resting" notification is back</action>
   </actions>
 </journey>

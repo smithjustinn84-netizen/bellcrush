@@ -20,18 +20,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SheetColumns
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.sheetIsSideways
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SheetColumns
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.sheetIsSideways
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BlockKind
@@ -104,7 +104,7 @@ internal val SessionUiState.blockChoices: BlockChoices
  */
 @Composable
 internal fun TodaysPlan(state: SessionUiState, onOpen: (Int) -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     TitledTile(stringResource(Res.string.session_plan_title), modifier) {
         state.plan.forEachIndexed { i, row ->
             if (i > 0) RowDivider()
@@ -113,7 +113,7 @@ internal fun TodaysPlan(state: SessionUiState, onOpen: (Int) -> Unit, modifier: 
         if (state.plan.any { it.changed || it.entry.skipped }) {
             Text(
                 stringResource(Res.string.plan_hint),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
                 modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12),
             )
@@ -124,7 +124,7 @@ internal fun TodaysPlan(state: SessionUiState, onOpen: (Int) -> Unit, modifier: 
 /** A block of today's plan: its lift, what it asks for and how much of it is done. */
 @Composable
 private fun PlanBlockRow(row: PlanRow, bands: List<Band>, onOpen: (() -> Unit)?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val over = row.entry.skipped || row.done >= row.total
     Row(
         Modifier
@@ -140,25 +140,25 @@ private fun PlanBlockRow(row: PlanRow, bands: List<Band>, onOpen: (() -> Unit)?)
         Column(Modifier.weight(1f)) {
             Text(
                 liftName(row.block.exercise, row.block.double),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = if (over) palette.textDim else palette.text,
             )
             row.superset?.let { place ->
                 JoinedText(
                     supersetLine(place, toNext = false),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.accent,
                 )
             }
-            Text(blockLine(row.block, bands), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(blockLine(row.block, bands), style = BellcrushTheme.type.meta, color = palette.textDim)
             // None of a skipped one is planned any more: its tag says what became of it.
             if (!row.entry.skipped) {
-                Text(row.doneText(), style = IntervalTheme.type.meta, color = palette.textDim)
+                Text(row.doneText(), style = BellcrushTheme.type.meta, color = palette.textDim)
             }
         }
         PlanTag(row)
         if (onOpen != null) {
-            Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
+            Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
         }
     }
 }
@@ -166,17 +166,17 @@ private fun PlanBlockRow(row: PlanRow, bands: List<Band>, onOpen: (() -> Unit)?)
 /** Skipped or Changed, beside a block of today's plan that is. */
 @Composable
 private fun PlanTag(row: PlanRow) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     when {
         row.entry.skipped -> Text(
             stringResource(Res.string.plan_skipped),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = palette.textDim,
         )
 
         row.changed -> Text(
             stringResource(Res.string.plan_changed),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = palette.accent,
         )
     }
@@ -221,7 +221,7 @@ internal fun PlanBlockSheet(
     } else {
         null
     }
-    IntervalSheet(stringResource(Res.string.plan_block_title), onDismiss = onDismiss, list = list) { hide ->
+    BellcrushSheet(stringResource(Res.string.plan_block_title), onDismiss = onDismiss, list = list) { hide ->
         if (row.entry.skipped) {
             Column(
                 Modifier.padding(vertical = Spacing.space8),
@@ -229,14 +229,14 @@ internal fun PlanBlockSheet(
             ) {
                 Text(
                     liftName(row.block.exercise, row.block.double),
-                    style = IntervalTheme.type.section,
-                    color = IntervalTheme.palette.text,
+                    style = BellcrushTheme.type.section,
+                    color = BellcrushTheme.palette.text,
                     modifier = Modifier.semantics { heading() },
                 )
                 Text(
                     row.doneText(of = row.entry.copy(kept = null).plannedSets().size),
-                    style = IntervalTheme.type.meta,
-                    color = IntervalTheme.palette.textDim,
+                    style = BellcrushTheme.type.meta,
+                    color = BellcrushTheme.palette.textDim,
                 )
                 AccentButton(
                     stringResource(Res.string.plan_unskip),
@@ -247,7 +247,7 @@ internal fun PlanBlockSheet(
                     Modifier.fillMaxWidth().padding(top = Spacing.space16),
                 )
             }
-            return@IntervalSheet
+            return@BellcrushSheet
         }
         // What the block is, then how much of it and the way out, side by side on a phone on its side.
         SheetColumns(

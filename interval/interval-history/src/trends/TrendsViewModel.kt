@@ -1,15 +1,15 @@
-package dev.justinsmith.interval.trends
+package dev.justinsmith.bellcrush.trends
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.data.HistoryStore
-import dev.justinsmith.interval.data.SettingsStore
-import dev.justinsmith.interval.platform.DAY_CHECK_MILLIS
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.TimestampFormatter
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.data.HistoryStore
+import dev.justinsmith.bellcrush.data.SettingsStore
+import dev.justinsmith.bellcrush.platform.DAY_CHECK_MILLIS
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import dev.justinsmith.lift.data.LiftActivity
 import dev.justinsmith.lift.domain.TestId
 import kotlinx.coroutines.CoroutineDispatcher

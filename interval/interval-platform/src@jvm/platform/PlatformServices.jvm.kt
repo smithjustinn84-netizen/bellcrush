@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import dev.justinsmith.interval.data.AppDatabase
+import dev.justinsmith.bellcrush.data.AppDatabase
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import java.io.File
@@ -31,7 +31,7 @@ private object NoBackgroundWorkout : BackgroundWorkout {
 
 /** The OS's per-user app-data directory, created on first use. */
 private class DesktopStorage : PlatformStorage {
-    private val directory: File = appDataDirectory().resolve("interval").apply { mkdirs() }
+    private val directory: File = appDataDirectory().resolve("bellcrush").apply { mkdirs() }
 
     override fun databaseBuilder(): RoomDatabase.Builder<AppDatabase> =
         Room.databaseBuilder<AppDatabase>(name = directory.resolve(DATABASE_NAME).absolutePath)

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.justinsmith.interval.ui.IntervalTheme
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
 
 /**
  * A bell on its own, as large as the room it is given, with its foot at the foot of it: wide awake, or [asleep]; two of
@@ -25,7 +25,7 @@ fun BellPortrait(
     val pose = remember(body, asleep) {
         BellPose.awake(body).let { if (asleep) it.copy(lidLeft = 1f, lidRight = 1f, gone = 0f, roll = LEANS) else it }
     }
-    val sky = IntervalTheme.palette.surface
+    val sky = BellcrushTheme.palette.surface
     Spacer(
         modifier.clearAndSetSemantics {}.drawBehind {
             val across = if (pair) 2 else 1

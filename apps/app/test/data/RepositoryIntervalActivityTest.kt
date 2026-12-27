@@ -1,14 +1,14 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.snatchIntervals
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.snatchIntervals
 import dev.justinsmith.lift.data.IntervalWorkout
 import dev.justinsmith.lift.data.SportDay
 import dev.justinsmith.lift.data.efforts
@@ -22,7 +22,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import dev.justinsmith.interval.model.PerceivedEffort as IntervalEffort
+import dev.justinsmith.bellcrush.model.PerceivedEffort as IntervalEffort
 
 class RepositoryIntervalActivityTest {
     private val storage = FakeStorage()

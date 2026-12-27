@@ -1,11 +1,11 @@
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import dev.justinsmith.interval.about.PrivacyScreen
-import dev.justinsmith.interval.ui.IntervalTheme
+import dev.justinsmith.bellcrush.about.PrivacyScreen
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
 
 /**
  * The privacy policy on its own, as Health Connect opens it: from its permission sheet's "privacy policy"
@@ -19,7 +19,7 @@ class PrivacyActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            IntervalTheme {
+            BellcrushTheme {
                 PrivacyScreen(onBack = ::finish)
             }
         }

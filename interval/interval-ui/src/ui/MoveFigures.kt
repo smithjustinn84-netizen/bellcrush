@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.border
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.move_figure_cd
-import dev.justinsmith.interval.ui.resources.move_show_how
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.move_figure_cd
+import dev.justinsmith.bellcrush.ui.resources.move_show_how
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.ui.demo.ExerciseBand
@@ -39,8 +39,8 @@ fun MoveFigureBand(
     paused: Boolean,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
-    fill: Color = IntervalTheme.palette.surfaceVariant,
-    border: Color = IntervalTheme.palette.line,
+    fill: Color = BellcrushTheme.palette.surfaceVariant,
+    border: Color = BellcrushTheme.palette.line,
     colors: ExerciseDemoColors = ExerciseDemoColors.theme(),
 ) {
     ExerciseBand(

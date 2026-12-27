@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -271,7 +271,7 @@ private fun areaFade() = tween<Float>(Motion.PAGE_MILLIS, easing = StandardEasin
 /** The bar's [items], each an equal share of the window's width, down to its foot. */
 @Composable
 private fun TabRow(modifier: Modifier = Modifier, items: @Composable () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Layout(
         content = items,
         modifier = modifier
@@ -297,7 +297,7 @@ private fun TabRow(modifier: Modifier = Modifier, items: @Composable () -> Unit)
  */
 @Composable
 fun TabTile(icon: ImageVector, label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
     val fill by animateColorAsState(if (selected) palette.accent else palette.surface, spec, label = "tab")
     val ink by animateColorAsState(if (selected) palette.onAccent else palette.textDim, spec, label = "tabInk")
@@ -313,6 +313,6 @@ fun TabTile(icon: ImageVector, label: String, selected: Boolean, onClick: () -> 
         verticalArrangement = Arrangement.spacedBy(Spacing.space4, Alignment.CenterVertically),
     ) {
         Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(Sizes.icon))
-        Text(label, style = IntervalTheme.type.caption, color = ink, maxLines = 1, softWrap = false)
+        Text(label, style = BellcrushTheme.type.caption, color = ink, maxLines = 1, softWrap = false)
     }
 }

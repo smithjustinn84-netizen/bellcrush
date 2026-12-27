@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,45 +14,45 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_add_workout
-import dev.justinsmith.interval.history.resources.history_day_nothing
-import dev.justinsmith.interval.history.resources.history_day_planned
-import dev.justinsmith.interval.history.resources.history_every
-import dev.justinsmith.interval.history.resources.history_log_workout
-import dev.justinsmith.interval.history.resources.history_moved_from
-import dev.justinsmith.interval.history.resources.history_moved_to
-import dev.justinsmith.interval.history.resources.history_once
-import dev.justinsmith.interval.history.resources.history_open_plan
-import dev.justinsmith.interval.history.resources.history_remove_cd
-import dev.justinsmith.interval.history.resources.history_routine_note
-import dev.justinsmith.interval.history.resources.history_state_done
-import dev.justinsmith.interval.history.resources.history_state_missed
-import dev.justinsmith.interval.history.resources.move_plan
-import dev.justinsmith.interval.history.resources.notice_plan_removed
-import dev.justinsmith.interval.history.resources.notice_sport_logged
-import dev.justinsmith.interval.history.resources.notice_workout_logged
-import dev.justinsmith.interval.history.resources.sport_log_it
-import dev.justinsmith.interval.history.resources.sport_state_passed
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.plan.planMark
-import dev.justinsmith.interval.plan.planName
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.DialogButton
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalRowInset
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StripeMark
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.weekdayText
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_add_workout
+import dev.justinsmith.bellcrush.history.resources.history_day_nothing
+import dev.justinsmith.bellcrush.history.resources.history_day_planned
+import dev.justinsmith.bellcrush.history.resources.history_every
+import dev.justinsmith.bellcrush.history.resources.history_log_workout
+import dev.justinsmith.bellcrush.history.resources.history_moved_from
+import dev.justinsmith.bellcrush.history.resources.history_moved_to
+import dev.justinsmith.bellcrush.history.resources.history_once
+import dev.justinsmith.bellcrush.history.resources.history_open_plan
+import dev.justinsmith.bellcrush.history.resources.history_remove_cd
+import dev.justinsmith.bellcrush.history.resources.history_routine_note
+import dev.justinsmith.bellcrush.history.resources.history_state_done
+import dev.justinsmith.bellcrush.history.resources.history_state_missed
+import dev.justinsmith.bellcrush.history.resources.move_plan
+import dev.justinsmith.bellcrush.history.resources.notice_plan_removed
+import dev.justinsmith.bellcrush.history.resources.notice_sport_logged
+import dev.justinsmith.bellcrush.history.resources.notice_workout_logged
+import dev.justinsmith.bellcrush.history.resources.sport_log_it
+import dev.justinsmith.bellcrush.history.resources.sport_state_passed
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.plan.planMark
+import dev.justinsmith.bellcrush.plan.planName
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.DialogButton
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalRowInset
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StripeMark
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.weekdayText
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.ui.programName
@@ -75,14 +75,14 @@ internal fun DaySheetContent(
     programDay: ProgramDay? = null,
 ) {
     val title = dayHeading(sheet.day)
-    IntervalSheet(title = title, onDismiss = { actions.onOpenDay(null) }) { hide ->
+    BellcrushSheet(title = title, onDismiss = { actions.onOpenDay(null) }) { hide ->
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
             DayTitle(title, sheet)
             if (sheet.plans.isEmpty() && sheet.workouts.isEmpty() && sheet.sports.isEmpty()) {
                 Text(
                     stringResource(Res.string.history_day_nothing),
-                    style = IntervalTheme.type.body,
-                    color = IntervalTheme.palette.textDim,
+                    style = BellcrushTheme.type.body,
+                    color = BellcrushTheme.palette.textDim,
                 )
             }
             if (sheet.plans.isNotEmpty()) DayPlans(sheet, programDay, actions, hide)
@@ -95,18 +95,18 @@ internal fun DaySheetContent(
 /** The day's heading, and how many plans it holds. */
 @Composable
 private fun DayTitle(title: String, sheet: DaySheet, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(modifier) {
         Text(
             title,
-            style = IntervalTheme.type.title,
+            style = BellcrushTheme.type.title,
             color = palette.text,
             modifier = Modifier.semantics { heading() },
         )
         if (sheet.plans.isNotEmpty()) {
             Text(
                 pluralStringResource(Res.plurals.history_day_planned, sheet.plans.size, sheet.plans.size),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         }
@@ -132,8 +132,8 @@ private fun DayPlans(
         if (sheet.plans.any { it.weekly }) {
             Text(
                 stringResource(Res.string.history_routine_note),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
     }
@@ -217,7 +217,7 @@ private fun PlanRow(
     actions: HistoryActions,
     hide: () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val workout = plan.workout
     val name = planName(workout)
     Row(
@@ -236,10 +236,10 @@ private fun PlanRow(
         StripeMark(planMark(workout), height = IntervalSizes.historyMarkHeight)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             Column {
-                Text(name, style = IntervalTheme.type.label, color = palette.text)
+                Text(name, style = BellcrushTheme.type.label, color = palette.text)
                 Text(
                     joined(planLine(plan, sheet)),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }
@@ -256,7 +256,7 @@ private fun PlanRow(
         if (!plan.weekly && plan.state != PlanState.Done && plan.state != PlanState.Moved) {
             val removed = stringResource(Res.string.notice_plan_removed, name)
             IconAction(
-                IntervalIcons.Close,
+                BellcrushIcons.Close,
                 stringResource(Res.string.history_remove_cd, name),
                 { actions.onRemovePlanned(plan.planId, removed) },
                 haptic = HapticFeedbackType.SegmentTick,

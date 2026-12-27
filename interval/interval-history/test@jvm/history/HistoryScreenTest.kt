@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,24 +18,24 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import dev.justinsmith.interval.fakes.hangboardPreset
-import dev.justinsmith.interval.fakes.hiitPreset
-import dev.justinsmith.interval.fakes.tabataPreset
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.PlanChoice
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.builtInFlows
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellDay
-import dev.justinsmith.interval.ui.bell.DayStands
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.fakes.hangboardPreset
+import dev.justinsmith.bellcrush.fakes.hiitPreset
+import dev.justinsmith.bellcrush.fakes.tabataPreset
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.PlanChoice
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellDay
+import dev.justinsmith.bellcrush.ui.bell.DayStands
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.program
 import kotlinx.coroutines.test.advanceTimeBy

@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_today
-import dev.justinsmith.interval.history.resources.history_tomorrow
-import dev.justinsmith.interval.history.resources.history_yesterday
-import dev.justinsmith.interval.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_today
+import dev.justinsmith.bellcrush.history.resources.history_tomorrow
+import dev.justinsmith.bellcrush.history.resources.history_yesterday
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
 import org.jetbrains.compose.resources.stringResource
 
 /** The heading over one day: "Today", "Yesterday", "Tomorrow", or its date. */

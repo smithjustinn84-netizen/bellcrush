@@ -1,7 +1,7 @@
 <journey name="Warm-up and cool-down">
   <description>
     Set a warm-up and a cool-down on the Timer, run the workout through both, and save its shape as a preset.
-    Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

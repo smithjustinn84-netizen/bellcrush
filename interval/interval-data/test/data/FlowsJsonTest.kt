@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.timer.Move
+import dev.justinsmith.bellcrush.timer.Move
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

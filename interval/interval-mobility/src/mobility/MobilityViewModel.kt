@@ -1,15 +1,15 @@
-package dev.justinsmith.interval.mobility
+package dev.justinsmith.bellcrush.mobility
 
 import androidx.compose.runtime.key
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.data.FlowStore
-import dev.justinsmith.interval.data.SettingsStore
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.timer.builtInFlows
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.restDayFlow
+import dev.justinsmith.bellcrush.data.FlowStore
+import dev.justinsmith.bellcrush.data.SettingsStore
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.restDayFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine

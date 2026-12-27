@@ -2,7 +2,7 @@ package dev.justinsmith.lift.domain
 
 /**
  * How hard a finished session felt, as the user says on its summary: five words, stored as their [level], 1 to 5.
- * The interval side's workouts keep the same five (`dev.justinsmith.interval.model.PerceivedEffort`): the sides
+ * The interval side's workouts keep the same five (`dev.justinsmith.bellcrush.model.PerceivedEffort`): the sides
  * share no domain.
  */
 enum class PerceivedEffort {

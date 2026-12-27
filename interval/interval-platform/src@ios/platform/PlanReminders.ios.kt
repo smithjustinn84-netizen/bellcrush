@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalForeignApi::class)
 
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.timer.MINUTES_PER_HOUR
-import dev.justinsmith.interval.timer.dateOfEpochDay
+import dev.justinsmith.bellcrush.timer.MINUTES_PER_HOUR
+import dev.justinsmith.bellcrush.timer.dateOfEpochDay
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSDateComponents
 import platform.UserNotifications.UNCalendarNotificationTrigger

@@ -6,7 +6,7 @@ apply:
 
 dependencies:
   - //apps/app
-  # `IntervalApplication` starts the container, whose type `initAppKoin` hands back.
+  # `BellcrushApplication` starts the container, whose type `initAppKoin` hands back.
   - $libs.koin.core
   - $libs.androidx.activity.compose
   - $libs.androidx.core.splashscreen
@@ -16,8 +16,8 @@ dependencies:
 settings:
   compose: enabled
   android:
-    namespace: dev.justinsmith.interval
-    applicationId: dev.justinsmith.interval
+    namespace: dev.justinsmith.bellcrush
+    applicationId: dev.justinsmith.bellcrush
     # Pinned rather than left to the toolchain's defaults, so a toolchain upgrade cannot silently
     # move the SDK level the app is compiled and tested against.
     # 37.1: Compose 1.13's Android artifacts ask for it (their AAR metadata).

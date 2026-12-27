@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
-import dev.justinsmith.interval.timer.weekdayOf
+import dev.justinsmith.bellcrush.timer.weekdayOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

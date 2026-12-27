@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.weeksetup
+package dev.justinsmith.bellcrush.weeksetup
 
-import dev.justinsmith.interval.data.IntervalRepository
+import dev.justinsmith.bellcrush.data.IntervalRepository
 import dev.justinsmith.lift.data.LiftRepository
 
 // Whether the app, opening, is a new install's first plain open: the one time Set up opens by itself.

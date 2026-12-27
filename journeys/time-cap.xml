@@ -1,7 +1,7 @@
 <journey name="Time cap">
   <description>
     Make the Timer a five-minute time cap, tap a few rounds, take one back, lock the screen and hear the cap's end,
-    then see the rounds on the summary and in the Log. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    then see the rounds on the summary and in the Log. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
-import dev.justinsmith.interval.nav.Shortcut
+import dev.justinsmith.bellcrush.nav.Shortcut
 import kotlin.test.Test
 
 /** `journeys/shortcuts.xml`: the launcher's shortcuts start a workout or a Lift session over their tabs. */

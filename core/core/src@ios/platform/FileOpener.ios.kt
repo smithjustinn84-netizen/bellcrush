@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

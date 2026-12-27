@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to Interval, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Notable changes to Bellcrush (Interval until 0.6.0), newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The version is `versionName` in `androidApp/module.yaml`; the iOS marketing version must match, and
 `tools/check_versions.py` fails CI when the two drift apart.
 
@@ -343,6 +343,10 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   is finished and empties at Monday's midnight without the app.
 
 ### Changed
+- The app is called Bellcrush. It was Interval until now: the name under its icon, the opening, the share cards, the
+  docs and the files it exports (`bellcrush-2026-12-27.json`) all say so, and it still imports a file Interval wrote.
+  Its ID changed with it (`dev.justinsmith.bellcrush` on both platforms), so a phone installs it beside an older
+  build rather than over it: export from Interval, import into Bellcrush, then remove Interval.
 - A new look, and a coach: a living kettlebell. It stands on the time that is left and crushes it flat as you work; as
   you rest the number rises under it, and each round you finish stays below as a bar. At the end the last bar throws
   it up, what you did grows under it, and it lands on that, puts the lights out and goes to sleep. The colour is the

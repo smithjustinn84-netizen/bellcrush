@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.timer.builtInPresets
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.timer.builtInPresets
 // Moving a plan to another day, from its day in the Log or from Today; beside the driver, which is at its size limit.
 
 /** Given: [name], a built-in, planned once on the epoch day [epochDay] (the app's clock starts on day 0). */

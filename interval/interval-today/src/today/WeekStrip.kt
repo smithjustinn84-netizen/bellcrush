@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,23 +11,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.ChipButton
-import dev.justinsmith.interval.history.DayCell
-import dev.justinsmith.interval.history.StreakText
-import dev.justinsmith.interval.history.WeekGoal
-import dev.justinsmith.interval.history.WeekOfBells
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.history_goal_set
-import dev.justinsmith.interval.today.resources.history_this_week
-import dev.justinsmith.interval.today.resources.history_week_count
-import dev.justinsmith.interval.today.resources.home_week_done
-import dev.justinsmith.interval.today.resources.home_week_goal_met
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.history.ChipButton
+import dev.justinsmith.bellcrush.history.DayCell
+import dev.justinsmith.bellcrush.history.StreakText
+import dev.justinsmith.bellcrush.history.WeekGoal
+import dev.justinsmith.bellcrush.history.WeekOfBells
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.history_goal_set
+import dev.justinsmith.bellcrush.today.resources.history_this_week
+import dev.justinsmith.bellcrush.today.resources.history_week_count
+import dev.justinsmith.bellcrush.today.resources.home_week_done
+import dev.justinsmith.bellcrush.today.resources.home_week_goal_met
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.tile
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -50,7 +50,7 @@ internal fun WeekTile(
             onDay,
             Modifier.padding(horizontal = Spacing.space8),
             height = IntervalSizes.weekOfBellsSmall,
-            ink = IntervalTheme.palette.text,
+            ink = BellcrushTheme.palette.text,
         )
     }
 }
@@ -61,7 +61,7 @@ internal fun WeekTile(
  */
 @Composable
 internal fun WeekHeader(week: WeekGoal, onSetGoal: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val goal = week.goal
     // The chip drops under the count when beside it a word would break ("work / outs").
     BesideOrUnder(
@@ -72,7 +72,7 @@ internal fun WeekHeader(week: WeekGoal, onSetGoal: () -> Unit, modifier: Modifie
             Column {
                 Text(
                     stringResource(Res.string.history_this_week),
-                    style = IntervalTheme.type.section,
+                    style = BellcrushTheme.type.section,
                     color = palette.text,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -82,7 +82,7 @@ internal fun WeekHeader(week: WeekGoal, onSetGoal: () -> Unit, modifier: Modifie
                         week.count >= goal -> stringResource(Res.string.home_week_goal_met)
                         else -> stringResource(Res.string.home_week_done, week.count, goal)
                     },
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }

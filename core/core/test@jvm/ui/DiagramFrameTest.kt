@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import com.sun.management.ThreadMXBean
 import java.lang.management.ManagementFactory

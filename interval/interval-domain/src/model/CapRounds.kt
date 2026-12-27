@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.sameShape
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.sameShape
 
 /**
- * One round of a time cap done ([dev.justinsmith.interval.timer.Block.capped]): the cap's [block] (0-based) and how
+ * One round of a time cap done ([dev.justinsmith.bellcrush.timer.Block.capped]): the cap's [block] (0-based) and how
  * far into it the round was done, [atMillis], pauses left out. Counted from the cap's start rather than kept as a
  * moment, so it reads the same after an export, which keeps no start.
  */

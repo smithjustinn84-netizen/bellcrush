@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
-import dev.justinsmith.interval.model.ClassRound
-import dev.justinsmith.interval.model.ClassSample
-import dev.justinsmith.interval.model.SportClass.Companion.SAMPLE_SECONDS
-import dev.justinsmith.interval.model.meanBpm
+import dev.justinsmith.bellcrush.model.ClassRound
+import dev.justinsmith.bellcrush.model.ClassSample
+import dev.justinsmith.bellcrush.model.SportClass.Companion.SAMPLE_SECONDS
+import dev.justinsmith.bellcrush.model.meanBpm
 import kotlin.math.sqrt
 
 // The detector's numbers are a first reading, to be tuned on classes recorded on the mat.

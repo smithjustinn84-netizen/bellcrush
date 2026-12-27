@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.domain
 
-import dev.justinsmith.interval.timer.POUNDS_PER_KG
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.POUNDS_PER_KG
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import kotlin.math.abs
 import kotlin.math.round
 

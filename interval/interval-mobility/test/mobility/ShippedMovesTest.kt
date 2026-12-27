@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.mobility
+package dev.justinsmith.bellcrush.mobility
 
-import dev.justinsmith.interval.timer.builtInFlows
+import dev.justinsmith.bellcrush.timer.builtInFlows
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.ui.demo.rep

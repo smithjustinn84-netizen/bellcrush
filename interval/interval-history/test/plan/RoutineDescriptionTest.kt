@@ -1,11 +1,11 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.builtInPresets
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.builtInPresets
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

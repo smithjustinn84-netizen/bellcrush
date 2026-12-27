@@ -1,16 +1,16 @@
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
 import androidx.compose.ui.graphics.toArgb
-import dev.justinsmith.interval.platform.ActiveWorkout
-import dev.justinsmith.interval.platform.StatusColors
-import dev.justinsmith.interval.ui.BellPaint
-import dev.justinsmith.interval.ui.PhaseColors
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.workout.WorkoutRecorder
-import dev.justinsmith.interval.workout.WorkoutSession
-import dev.justinsmith.interval.workout.WorkoutTicker
-import dev.justinsmith.interval.workout.WorkoutViewModel
+import dev.justinsmith.bellcrush.platform.ActiveWorkout
+import dev.justinsmith.bellcrush.platform.StatusColors
+import dev.justinsmith.bellcrush.ui.BellPaint
+import dev.justinsmith.bellcrush.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.workout.WorkoutRecorder
+import dev.justinsmith.bellcrush.workout.WorkoutSession
+import dev.justinsmith.bellcrush.workout.WorkoutTicker
+import dev.justinsmith.bellcrush.workout.WorkoutViewModel
 import dev.justinsmith.lift.data.LiftActivity
 import dev.justinsmith.lift.domain.openingBellKg
 import org.koin.core.module.Module

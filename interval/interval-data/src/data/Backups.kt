@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.platform.ShareableFile
-import dev.justinsmith.interval.platform.Sharer
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.platform.ShareableFile
+import dev.justinsmith.bellcrush.platform.Sharer
+import dev.justinsmith.bellcrush.platform.WallClock
 
 /**
  * Everything the app stores, as one file to keep or move, which an import reads back. The app builds it, since only

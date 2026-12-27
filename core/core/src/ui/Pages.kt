@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -69,7 +69,7 @@ fun ScrollPage(
     val top = insets.calculateTopPadding()
     val bottom = insets.calculateBottomPadding()
     val scroll = rememberScrollState()
-    Box(modifier.fillMaxSize().background(IntervalTheme.palette.background), contentAlignment = Alignment.TopCenter) {
+    Box(modifier.fillMaxSize().background(BellcrushTheme.palette.background), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier
                 .widthIn(max = Sizes.content)
@@ -111,9 +111,9 @@ fun ScrollPage(
 fun BackAction(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = IntervalTheme.palette.text,
+    tint: Color = BellcrushTheme.palette.text,
 ) {
-    IconAction(IntervalIcons.Back, stringResource(Res.string.common_back), onBack, modifier, tint = tint)
+    IconAction(BellcrushIcons.Back, stringResource(Res.string.common_back), onBack, modifier, tint = tint)
 }
 
 /**
@@ -125,12 +125,12 @@ fun BackAction(
 fun SettingsAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = IntervalTheme.palette.text,
+    tint: Color = BellcrushTheme.palette.text,
     ground: Color? = null,
 ) {
     LocalSensorPulse.current?.let { SensorPulseBadge(it) }
     val name = stringResource(Res.string.common_settings)
-    IconAction(IntervalIcons.Settings, name, onClick, modifier, tint = tint, ground = ground)
+    IconAction(BellcrushIcons.Settings, name, onClick, modifier, tint = tint, ground = ground)
 }
 
 /**
@@ -163,7 +163,7 @@ fun TabGrid(
     val insets = safe.untaken().asPaddingValues()
     val top = insets.calculateTopPadding()
     val foot = insets.calculateBottomPadding()
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val gridState = rememberLazyStaggeredGridState()
     val bar = with(LocalDensity.current) { top.roundToPx() }
     // Whether the poster has scrolled up from behind the status bar, which then has the page's floor under it.
@@ -241,11 +241,11 @@ private fun PinnedFoot(content: @Composable () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(IntervalTheme.palette.background)
+            .background(BellcrushTheme.palette.background)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        HorizontalDivider(color = IntervalTheme.palette.line, thickness = Sizes.hairline)
+        HorizontalDivider(color = BellcrushTheme.palette.line, thickness = Sizes.hairline)
         content()
     }
 }
@@ -285,7 +285,7 @@ fun PosterScroll(
 @Composable
 fun StatusBarProtection(
     modifier: Modifier = Modifier,
-    color: Color = IntervalTheme.palette.background,
+    color: Color = BellcrushTheme.palette.background,
 ) {
     val top = WindowInsets.statusBars.untaken().asPaddingValues().calculateTopPadding()
     if (top > 0.dp) Spacer(modifier.fillMaxWidth().height(top).background(color))

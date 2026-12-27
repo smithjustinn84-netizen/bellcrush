@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.acceptance
 
-import dev.justinsmith.interval.platform.days
+import dev.justinsmith.bellcrush.platform.days
 import dev.justinsmith.lift.data.BellEntity
 import dev.justinsmith.lift.data.CustomProgramEntity
 import dev.justinsmith.lift.data.FollowingEntity

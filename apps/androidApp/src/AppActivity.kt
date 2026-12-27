@@ -1,4 +1,4 @@
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import android.content.Intent
 import android.os.Build
@@ -10,7 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import dev.justinsmith.interval.nav.Shortcut
+import dev.justinsmith.bellcrush.nav.Shortcut
 
 /**
  * The app's one screen. The launcher reaches it through an `<activity-alias>` an app icon (the manifest's

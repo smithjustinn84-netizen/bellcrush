@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -30,7 +30,7 @@ import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
 import kotlinx.coroutines.delay
 
 /**
@@ -112,7 +112,7 @@ fun NoticeHost(notices: Notices, modifier: Modifier = Modifier) {
 
 @Composable
 private fun NoticePill(notice: Notice, onAction: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         modifier
             .widthIn(max = Sizes.content)
@@ -124,7 +124,7 @@ private fun NoticePill(notice: Notice, onAction: () -> Unit, modifier: Modifier 
         horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(notice.text, style = IntervalTheme.type.label, color = palette.text, modifier = Modifier.weight(1f))
+        Text(notice.text, style = BellcrushTheme.type.label, color = palette.text, modifier = Modifier.weight(1f))
         notice.action?.let { action ->
             val interaction = remember { MutableInteractionSource() }
             Box(
@@ -143,7 +143,7 @@ private fun NoticePill(notice: Notice, onAction: () -> Unit, modifier: Modifier 
                     .padding(horizontal = Spacing.space12),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(action.label, style = IntervalTheme.type.label, color = palette.accent)
+                Text(action.label, style = BellcrushTheme.type.label, color = palette.accent)
             }
         }
     }

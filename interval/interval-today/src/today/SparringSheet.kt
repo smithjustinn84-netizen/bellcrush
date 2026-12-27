@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,26 +15,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.sparring_fewer
-import dev.justinsmith.interval.today.resources.sparring_more
-import dev.justinsmith.interval.today.resources.sparring_note
-import dev.justinsmith.interval.today.resources.sparring_rest
-import dev.justinsmith.interval.today.resources.sparring_round
-import dev.justinsmith.interval.today.resources.sparring_rounds
-import dev.justinsmith.interval.today.resources.sparring_start
-import dev.justinsmith.interval.today.resources.sparring_title
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalRowInset
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StartButton
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.sparring_fewer
+import dev.justinsmith.bellcrush.today.resources.sparring_more
+import dev.justinsmith.bellcrush.today.resources.sparring_note
+import dev.justinsmith.bellcrush.today.resources.sparring_rest
+import dev.justinsmith.bellcrush.today.resources.sparring_round
+import dev.justinsmith.bellcrush.today.resources.sparring_rounds
+import dev.justinsmith.bellcrush.today.resources.sparring_start
+import dev.justinsmith.bellcrush.today.resources.sparring_title
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalRowInset
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StartButton
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.ui.Stepper
 import kotlinx.coroutines.flow.onStart
 import org.jetbrains.compose.resources.stringResource
@@ -49,7 +49,7 @@ internal fun SparringSheet(setup: SparringSetup, onStart: (SparringSetup) -> Uni
     var round by rememberSaveable { mutableIntStateOf(setup.roundSeconds) }
     var rest by rememberSaveable { mutableIntStateOf(setup.restSeconds) }
     var rounds by rememberSaveable { mutableIntStateOf(setup.rounds) }
-    IntervalSheet(title = stringResource(Res.string.sparring_title), onDismiss = onDismiss) { hide ->
+    BellcrushSheet(title = stringResource(Res.string.sparring_title), onDismiss = onDismiss) { hide ->
         SparringFields(
             SparringSetup(round, rest, rounds),
             onChange = {
@@ -73,11 +73,11 @@ internal fun SparringFields(
     onStart: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
         Text(
             stringResource(Res.string.sparring_title),
-            style = IntervalTheme.type.title,
+            style = BellcrushTheme.type.title,
             color = palette.text,
             modifier = Modifier.semantics { heading() },
         )
@@ -106,7 +106,7 @@ internal fun SparringFields(
                 step = 1,
             ) { onChange(setup.copy(rounds = it)) }
         }
-        Text(stringResource(Res.string.sparring_note), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(stringResource(Res.string.sparring_note), style = BellcrushTheme.type.meta, color = palette.textDim)
         StartButton(
             onStart,
             Modifier.fillMaxWidth(),
@@ -136,8 +136,8 @@ private fun SparringField(
     ) {
         Text(
             label,
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.label,
+            color = BellcrushTheme.palette.text,
             modifier = Modifier.weight(1f),
         )
         Stepper(
@@ -156,5 +156,5 @@ private fun SparringField(
 @PreviewFormFactors
 @Composable
 private fun SparringFieldsPreview() {
-    IntervalTheme { SparringFields(SparringSetup(), onChange = {}, onStart = {}, Modifier.padding(Spacing.space16)) }
+    BellcrushTheme { SparringFields(SparringSetup(), onChange = {}, onStart = {}, Modifier.padding(Spacing.space16)) }
 }

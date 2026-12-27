@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import co.touchlab.kermit.Logger
 import com.polar.sdk.api.PolarBleApi
@@ -10,9 +10,9 @@ import com.polar.sdk.api.model.PolarOfflineRecordingData
 import com.polar.sdk.api.model.PolarOfflineRecordingEntry
 import com.polar.sdk.api.model.PolarSensorSetting
 import com.polar.sdk.api.model.PolarSensorSetting.SettingType
-import dev.justinsmith.interval.model.ClassRecording
-import dev.justinsmith.interval.storage.catchingFailures
-import dev.justinsmith.interval.timer.classSamples
+import dev.justinsmith.bellcrush.model.ClassRecording
+import dev.justinsmith.bellcrush.storage.catchingFailures
+import dev.justinsmith.bellcrush.timer.classSamples
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext

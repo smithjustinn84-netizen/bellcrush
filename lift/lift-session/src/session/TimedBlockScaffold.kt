@@ -56,36 +56,36 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.platform.KeepScreenOn
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.ExerciseDemoColors
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.FieldSlab
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
-import dev.justinsmith.interval.ui.OnField
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatusBarOver
-import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellLine
-import dev.justinsmith.interval.ui.bell.CrushStage
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.Moment
-import dev.justinsmith.interval.ui.bell.Press
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StagePile
-import dev.justinsmith.interval.ui.bell.StageScene
-import dev.justinsmith.interval.ui.bell.WordsBeside
-import dev.justinsmith.interval.ui.bell.heldToSecond
-import dev.justinsmith.interval.ui.bell.rememberNight
-import dev.justinsmith.interval.ui.bell.stageLight
-import dev.justinsmith.interval.ui.isLandscape
-import dev.justinsmith.interval.ui.surfaceButton
-import dev.justinsmith.interval.ui.windowIsRoomy
+import dev.justinsmith.bellcrush.platform.KeepScreenOn
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.ExerciseDemoColors
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.FieldSlab
+import dev.justinsmith.bellcrush.ui.LARGE_FONT_SCALE
+import dev.justinsmith.bellcrush.ui.OnField
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StatusBarOver
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellLine
+import dev.justinsmith.bellcrush.ui.bell.CrushStage
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.Moment
+import dev.justinsmith.bellcrush.ui.bell.Press
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StagePile
+import dev.justinsmith.bellcrush.ui.bell.StageScene
+import dev.justinsmith.bellcrush.ui.bell.WordsBeside
+import dev.justinsmith.bellcrush.ui.bell.heldToSecond
+import dev.justinsmith.bellcrush.ui.bell.rememberNight
+import dev.justinsmith.bellcrush.ui.bell.stageLight
+import dev.justinsmith.bellcrush.ui.isLandscape
+import dev.justinsmith.bellcrush.ui.surfaceButton
+import dev.justinsmith.bellcrush.ui.windowIsRoomy
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.session.resources.Res
@@ -368,7 +368,7 @@ private fun BlockWords(
     heart: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val ink = IntervalTheme.workout.onGround
+    val ink = BellcrushTheme.workout.onGround
     // No larger than large text begins, so the stage keeps its room.
     TextScaleAtMost(LARGE_FONT_SCALE) {
         Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
@@ -381,10 +381,10 @@ private fun BlockWords(
                     Text(
                         block.phaseWord,
                         Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                        style = IntervalTheme.type.section,
+                        style = BellcrushTheme.type.section,
                         color = ink,
                     )
-                    Text(block.heading, style = IntervalTheme.type.section, color = IntervalTheme.workout.onGroundDim)
+                    Text(block.heading, style = BellcrushTheme.type.section, color = BellcrushTheme.workout.onGroundDim)
                     heart()
                 }
                 Column(
@@ -392,8 +392,8 @@ private fun BlockWords(
                         text = AnnotatedString(block.task.plain)
                     },
                 ) {
-                    Text(block.task.lift, style = IntervalTheme.type.section, color = ink)
-                    Text(block.task.amount, style = IntervalTheme.type.headline, color = ink)
+                    Text(block.task.lift, style = BellcrushTheme.type.section, color = ink)
+                    Text(block.task.amount, style = BellcrushTheme.type.headline, color = ink)
                 }
             }
             figure()
@@ -455,7 +455,7 @@ private fun ActionButton(block: TimedBlock, onAction: () -> Unit, modifier: Modi
         TextScaleAtMost(LARGE_FONT_SCALE) {
             Text(
                 block.action,
-                style = IntervalTheme.type.title,
+                style = BellcrushTheme.type.title,
                 color = if (block.working) field.onInk else field.dim,
                 maxLines = 1,
             )

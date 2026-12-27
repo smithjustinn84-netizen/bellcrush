@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.ownFlowKey
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.ownFlowKey
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 

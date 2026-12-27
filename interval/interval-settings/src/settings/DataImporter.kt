@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
-import dev.justinsmith.interval.platform.ShareableFile
+import dev.justinsmith.bellcrush.platform.ShareableFile
 
 /**
  * Reads an export file back in: [review] weighs it against what is stored and writes nothing, [import] adds

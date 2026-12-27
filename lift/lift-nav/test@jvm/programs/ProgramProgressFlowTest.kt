@@ -4,9 +4,9 @@ package dev.justinsmith.lift.programs
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.scrollToText
-import dev.justinsmith.interval.ui.waitForText
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.scrollToText
+import dev.justinsmith.bellcrush.ui.waitForText
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.data.SessionEntity
 import dev.justinsmith.lift.domain.Program

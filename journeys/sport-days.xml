@@ -3,7 +3,7 @@
     A class trained away from the app goes on the plan, shows on the week, and is logged with one tap from Today or
     from its day in Log, which counts it toward the week. On its day Today leads with a flow to do before it,
     until the flow is done or the class logged. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

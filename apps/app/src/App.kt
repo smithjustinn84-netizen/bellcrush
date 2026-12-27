@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3AdaptiveApi::class)
 
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.background
@@ -44,71 +44,71 @@ import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.ui.defaultPredictivePopTransitionSpec
 import androidx.savedstate.serialization.SavedStateConfiguration
-import dev.justinsmith.interval.data.IntervalRepository
-import dev.justinsmith.interval.di.processKoin
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.nav.About
-import dev.justinsmith.interval.nav.ClassDetail
-import dev.justinsmith.interval.nav.ConditioningTab
-import dev.justinsmith.interval.nav.FlowEditor
-import dev.justinsmith.interval.nav.HistoryTab
-import dev.justinsmith.interval.nav.Licenses
-import dev.justinsmith.interval.nav.MobilityTab
-import dev.justinsmith.interval.nav.Plan
-import dev.justinsmith.interval.nav.Presets
-import dev.justinsmith.interval.nav.Privacy
-import dev.justinsmith.interval.nav.Settings
-import dev.justinsmith.interval.nav.Shortcut
-import dev.justinsmith.interval.nav.Tab
-import dev.justinsmith.interval.nav.Timer
-import dev.justinsmith.interval.nav.TodayTab
-import dev.justinsmith.interval.nav.Trends
-import dev.justinsmith.interval.nav.WeekSetup
-import dev.justinsmith.interval.nav.Welcome
-import dev.justinsmith.interval.nav.Workout
-import dev.justinsmith.interval.nav.WorkoutDetail
-import dev.justinsmith.interval.nav.push
-import dev.justinsmith.interval.platform.ActiveWorkout
-import dev.justinsmith.interval.platform.CuePlayer
-import dev.justinsmith.interval.platform.SystemBarIcons
-import dev.justinsmith.interval.platform.TimestampFormatter
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.platform.materialBackPreview
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.save_failed
-import dev.justinsmith.interval.splash.WithIntro
-import dev.justinsmith.interval.ui.AppSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.LocalRestingHeartRate
-import dev.justinsmith.interval.ui.LocalStatusBarInk
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.NavigationArea
-import dev.justinsmith.interval.ui.NavigationAreaBar
-import dev.justinsmith.interval.ui.NavigationItems
-import dev.justinsmith.interval.ui.NoticeHost
-import dev.justinsmith.interval.ui.Notices
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatusBarInk
-import dev.justinsmith.interval.ui.WatchForIdle
-import dev.justinsmith.interval.ui.WithSensorPulse
-import dev.justinsmith.interval.ui.backPreviewCorners
-import dev.justinsmith.interval.ui.backPreviewTransition
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoachDay
-import dev.justinsmith.interval.ui.navigationSuiteType
-import dev.justinsmith.interval.ui.onlyBeside
-import dev.justinsmith.interval.ui.pagePopTransition
-import dev.justinsmith.interval.ui.pageTransition
-import dev.justinsmith.interval.ui.rememberNavigationArea
-import dev.justinsmith.interval.ui.rememberNotices
-import dev.justinsmith.interval.ui.rememberTrainPillar
-import dev.justinsmith.interval.ui.tabScenes
-import dev.justinsmith.interval.ui.windowDpSize
-import dev.justinsmith.interval.weeksetup.isSetupTurn
-import dev.justinsmith.interval.weeksetup.nothingYet
-import dev.justinsmith.interval.weeksetup.opensOnSetup
+import dev.justinsmith.bellcrush.data.IntervalRepository
+import dev.justinsmith.bellcrush.di.processKoin
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.nav.About
+import dev.justinsmith.bellcrush.nav.ClassDetail
+import dev.justinsmith.bellcrush.nav.ConditioningTab
+import dev.justinsmith.bellcrush.nav.FlowEditor
+import dev.justinsmith.bellcrush.nav.HistoryTab
+import dev.justinsmith.bellcrush.nav.Licenses
+import dev.justinsmith.bellcrush.nav.MobilityTab
+import dev.justinsmith.bellcrush.nav.Plan
+import dev.justinsmith.bellcrush.nav.Presets
+import dev.justinsmith.bellcrush.nav.Privacy
+import dev.justinsmith.bellcrush.nav.Settings
+import dev.justinsmith.bellcrush.nav.Shortcut
+import dev.justinsmith.bellcrush.nav.Tab
+import dev.justinsmith.bellcrush.nav.Timer
+import dev.justinsmith.bellcrush.nav.TodayTab
+import dev.justinsmith.bellcrush.nav.Trends
+import dev.justinsmith.bellcrush.nav.WeekSetup
+import dev.justinsmith.bellcrush.nav.Welcome
+import dev.justinsmith.bellcrush.nav.Workout
+import dev.justinsmith.bellcrush.nav.WorkoutDetail
+import dev.justinsmith.bellcrush.nav.push
+import dev.justinsmith.bellcrush.platform.ActiveWorkout
+import dev.justinsmith.bellcrush.platform.CuePlayer
+import dev.justinsmith.bellcrush.platform.SystemBarIcons
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.platform.materialBackPreview
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.save_failed
+import dev.justinsmith.bellcrush.splash.WithIntro
+import dev.justinsmith.bellcrush.ui.AppSizes
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.LocalRestingHeartRate
+import dev.justinsmith.bellcrush.ui.LocalStatusBarInk
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.NavigationArea
+import dev.justinsmith.bellcrush.ui.NavigationAreaBar
+import dev.justinsmith.bellcrush.ui.NavigationItems
+import dev.justinsmith.bellcrush.ui.NoticeHost
+import dev.justinsmith.bellcrush.ui.Notices
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StatusBarInk
+import dev.justinsmith.bellcrush.ui.WatchForIdle
+import dev.justinsmith.bellcrush.ui.WithSensorPulse
+import dev.justinsmith.bellcrush.ui.backPreviewCorners
+import dev.justinsmith.bellcrush.ui.backPreviewTransition
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoachDay
+import dev.justinsmith.bellcrush.ui.navigationSuiteType
+import dev.justinsmith.bellcrush.ui.onlyBeside
+import dev.justinsmith.bellcrush.ui.pagePopTransition
+import dev.justinsmith.bellcrush.ui.pageTransition
+import dev.justinsmith.bellcrush.ui.rememberNavigationArea
+import dev.justinsmith.bellcrush.ui.rememberNotices
+import dev.justinsmith.bellcrush.ui.rememberTrainPillar
+import dev.justinsmith.bellcrush.ui.tabScenes
+import dev.justinsmith.bellcrush.ui.windowDpSize
+import dev.justinsmith.bellcrush.weeksetup.isSetupTurn
+import dev.justinsmith.bellcrush.weeksetup.nothingYet
+import dev.justinsmith.bellcrush.weeksetup.opensOnSetup
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.domain.openingBellKg
 import dev.justinsmith.lift.nav.LiftTab
@@ -205,7 +205,7 @@ internal fun AppContent(
         }
         // The app wears the paint of the bell its user reaches for first.
         val bells by lift.gear.bells.collectAsStateWithLifecycle()
-        IntervalTheme(darkTheme = dark, coach = BellBody(openingBellKg(bells))) {
+        BellcrushTheme(darkTheme = dark, coach = BellBody(openingBellKg(bells))) {
             val backStack = rememberAppBackStack(
                 repository,
                 lift,
@@ -333,7 +333,7 @@ private fun AppShell(backStack: NavBackStack<NavKey>, notices: Notices) {
     val selectTab = remember(backStack) { { tab: Tab -> backStack.selectTab(tab) } }
     val pendingHistoryDay: MutableState<Long?> = rememberSaveable { mutableStateOf(null) }
     val pillar = rememberTrainPillar(backStack)
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Box(Modifier.fillMaxSize()) {
         // The bar or rail is decided by the window alone and lies over the pages: NavDisplay fills the window
         // whatever is on top, so a page lays out once, at its size. A tab's scene keeps the area's room clear

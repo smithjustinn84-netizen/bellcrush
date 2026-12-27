@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.widget
+package dev.justinsmith.bellcrush.widget
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -16,7 +16,7 @@ import java.time.ZoneId
  * widget is placed; cancelled as the last is removed.
  */
 internal object WidgetDayAlarm {
-    const val ACTION = "dev.justinsmith.interval.WIDGET_DAY_CHANGED"
+    const val ACTION = "dev.justinsmith.bellcrush.WIDGET_DAY_CHANGED"
     private const val REQUEST_CODE = 1
     private val log = Logger.withTag("WidgetDayAlarm")
 

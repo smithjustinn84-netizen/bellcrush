@@ -1,8 +1,8 @@
 package dev.justinsmith.lift.platform
 
-import dev.justinsmith.interval.platform.Tone
-import dev.justinsmith.interval.platform.TonePlayer
-import dev.justinsmith.interval.platform.ToneSynth
+import dev.justinsmith.bellcrush.platform.Tone
+import dev.justinsmith.bellcrush.platform.TonePlayer
+import dev.justinsmith.bellcrush.platform.ToneSynth
 import dev.justinsmith.lift.domain.EmomCue
 
 /**

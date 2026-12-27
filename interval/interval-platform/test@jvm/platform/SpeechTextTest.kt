@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.timer.FlowSide
-import dev.justinsmith.interval.timer.FlowStep
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.timer.FlowSide
+import dev.justinsmith.bellcrush.timer.FlowStep
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.Phase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first

@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.model.CueSettings
-import dev.justinsmith.interval.timer.Cue
-import dev.justinsmith.interval.timer.FlowStep
-import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.bellcrush.model.CueSettings
+import dev.justinsmith.bellcrush.timer.Cue
+import dev.justinsmith.bellcrush.timer.FlowStep
+import dev.justinsmith.bellcrush.timer.Phase
 
 /**
  * Turns an engine [Cue] into the sounds, speech and vibration the user has switched on. In a flow, [step] is the

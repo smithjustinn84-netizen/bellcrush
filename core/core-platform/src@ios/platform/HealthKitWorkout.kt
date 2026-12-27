@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 /**
  * A [HealthWorkout] as HealthKit takes it, worked out before anything is written. HealthKit holds a workout's
@@ -68,8 +68,8 @@ internal fun HealthWorkout.toHealthKit(): HealthKitWorkout {
 internal object HealthKitKeys {
     const val SYNC_IDENTIFIER = "HKMetadataKeySyncIdentifier"
     const val SYNC_VERSION = "HKMetadataKeySyncVersion"
-    const val TITLE = "IntervalTitle"
-    const val NOTES = "IntervalNotes"
-    const val MOVE = "IntervalMove"
-    const val REPETITIONS = "IntervalRepetitions"
+    const val TITLE = "BellcrushTitle"
+    const val NOTES = "BellcrushNotes"
+    const val MOVE = "BellcrushMove"
+    const val REPETITIONS = "BellcrushRepetitions"
 }

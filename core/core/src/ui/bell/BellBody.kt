@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
-import dev.justinsmith.interval.ui.BellPaint
+import dev.justinsmith.bellcrush.ui.BellPaint
 import kotlin.math.pow
 
 /**

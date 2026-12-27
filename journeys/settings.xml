@@ -9,11 +9,11 @@
     <action>Tap the "Train" tab, which opens on "Strength", then the "Settings" button in its title bar, and verify that Settings opens; tap "Back" and verify that Train's Strength pillar is shown</action>
     <action>Tap the "Log" tab, then the "Settings" button in its title bar, and verify that Settings opens; tap "Back" and verify that the Log tab is shown</action>
     <action>Tap the "Train" tab, tap "Conditioning", then tap "Timer" at the top of the presets, then the Timer's "Settings" button</action>
-    <action>Verify, scrolling down, that the Settings screen shows "Workout and cues", "Body and heart rate" (with "Health Connect" under its card), "Plan", "Appearance" and "Your data", and "About Interval" at its foot with no heading over it</action>
+    <action>Verify, scrolling down, that the Settings screen shows "Workout and cues", "Body and heart rate" (with "Health Connect" under its card), "Plan", "Appearance" and "Your data", and "About Bellcrush" at its foot with no heading over it</action>
     <action>Under "Plan", verify that "Weekly goal" and "Reminder" each read "Off" (a fresh install), then tap "Weekly goal" and verify that the Plan page opens</action>
     <action>Tap "Raise the goal", tap "Reminder", pick "6:00 PM" and tap "Done"; tap "Back" and verify that Settings reads "3" beside "Weekly goal" and "6:00 PM" beside "Reminder"</action>
     <action>Tap "Export" under "Your data"</action>
-    <action>Verify that the system share sheet opens with a file named like "interval-2026-10-27.json" (today's date)</action>
+    <action>Verify that the system share sheet opens with a file named like "bellcrush-2026-10-27.json" (today's date)</action>
     <action>Dismiss the share sheet with Back</action>
     <action>Before the next step, put an export from another phone in Downloads: adb push an `interval-*.json` (the schema-1 file in `apps/app/test/fixtures/ExportFixtures.kt` will do) to /sdcard/Download/</action>
     <action>Tap "Import" under "Your data" and verify that the system's file picker opens</action>
@@ -22,11 +22,11 @@
     <action>Tap "Import" under "Your data" again, pick the same file, and verify that the sheet says "Everything in it is already here."; tap "Cancel"</action>
     <action>Scroll up to "Workout and cues" and tap the "Voice" switch</action>
     <action>Verify that the "Voice" switch is off</action>
-    <action>Verify that "Battery use" under "Keep screen on" reads "Optimized. If a timer ever stops with the screen off, set this to Unrestricted" (a fresh install); tap it and verify that the system's App info page for Interval opens</action>
-    <action>On App info open the battery usage entry and pick "Unrestricted", go back to Interval and verify that "Battery use" reads "Unrestricted. Timers keep going with the screen off"; put the setting back to "Optimized" the same way</action>
+    <action>Verify that "Battery use" under "Keep screen on" reads "Optimized. If a timer ever stops with the screen off, set this to Unrestricted" (a fresh install); tap it and verify that the system's App info page for Bellcrush opens</action>
+    <action>On App info open the battery usage entry and pick "Unrestricted", go back to Bellcrush and verify that "Battery use" reads "Unrestricted. Timers keep going with the screen off"; put the setting back to "Optimized" the same way</action>
     <action>Go back to the Timer, tap "Start workout" and tap "Don’t allow" on the system's notification prompt (a fresh install, Android 13+); end the workout, tap "Start workout" again and verify that no prompt shows; end it and open Settings from the Timer</action>
-    <action>Verify that "Notifications" under "Battery use" reads "Off. Timers still run, but their alerts and the plan’s reminders don’t show" (a fresh install, Android 13+); tap it and verify that the system's notification page for Interval opens</action>
-    <action>Turn "All Interval notifications" on, go back to Interval and verify that "Notifications" is gone from under "Battery use"</action>
+    <action>Verify that "Notifications" under "Battery use" reads "Off. Timers still run, but their alerts and the plan’s reminders don’t show" (a fresh install, Android 13+); tap it and verify that the system's notification page for Bellcrush opens</action>
+    <action>Turn "All Bellcrush notifications" on, go back to Bellcrush and verify that "Notifications" is gone from under "Battery use"</action>
     <action>Scroll to "Appearance" and verify that "Dark" is selected under "Theme", the theme a fresh install starts on</action>
     <action>Tap "Light" under "Theme"</action>
     <action>Verify that "Light" is selected and the screen has a light background</action>
@@ -37,11 +37,11 @@
     <action>Tap "Voice", scroll to "Appearance" and tap "Dark" under "Theme"</action>
     <action>Go back with the system's Back</action>
     <action>Verify that the Timer is shown</action>
-    <action>Tap the Timer's "Settings" button, scroll to "Appearance" and verify that under "App icon" the two icons show as cards, "Kettlebell" ringed and ticked, the icon a fresh install wears, and that a pill under them says "Interval closes to change its icon"</action>
+    <action>Tap the Timer's "Settings" button, scroll to "Appearance" and verify that under "App icon" the two icons show as cards, "Kettlebell" ringed and ticked, the icon a fresh install wears, and that a pill under them says "Bellcrush closes to change its icon"</action>
     <action>Press and hold the "Flat" card, drag the finger round it and verify that the card leans under the finger with a sheen sliding across it, then lift off outside it and verify that it settles flat and "Kettlebell" is still selected</action>
     <action>Tap "Flat" and verify that a dialog asks "Change the app icon?" and says the app closes to change it; tap "Cancel" and verify that "Kettlebell" is still selected</action>
     <action>Tap "Flat" again, then "Change", and verify that the app closes to the launcher within a few seconds</action>
-    <action>Open the app drawer and verify that Interval's icon is the flat one, a flat yellow kettlebell with two eyes on black, not the lit bell on yellow; tap it and verify that the app opens on Today</action>
+    <action>Open the app drawer and verify that Bellcrush's icon is the flat one, a flat yellow kettlebell with two eyes on black, not the lit bell on yellow; tap it and verify that the app opens on Today</action>
     <action>Tap a "Workout" or "Strength" button on the app's home-screen widget, if one is placed, and verify that the app opens; go back to Today without starting anything</action>
     <action>Open Settings, scroll to "Appearance" and verify that "Flat" is selected; tap "Kettlebell", then "Change", and verify that the app closes and the drawer shows the lit bell again</action>
   </actions>

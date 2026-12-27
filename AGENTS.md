@@ -1,4 +1,4 @@
-# interval — Codex Guide
+# Bellcrush — Codex Guide
 
 Compose Multiplatform app for **Android and iOS**, with a desktop (JVM) host kept for development, built with the **Kotlin Toolchain**
 (`./kotlin`, Amper-based, version pinned in the `kotlin` wrapper). Docs: https://kotlin-toolchain.org/0.14/
@@ -60,7 +60,7 @@ uv run --with pillow tools/compose_store_frames.py   # The store mockups: Blende
 uv run --with pillow tools/render_hero_loop.py       # The docs landing page's loop (docs/assets/hero.mp4) over docs/hero.png, and
                                         # the banners, drawn by the app's own stage (`HeroLoopTest`); about 4 min
 uv run --with-requirements tools/docs-requirements.txt mkdocs serve   # The docs site (mkdocs.yml, docs/) at
-                                        # localhost:8000/interval/; `mkdocs build --strict` as Pages' CI does
+                                        # localhost:8000/bellcrush/; `mkdocs build --strict` as Pages' CI does
 ./kotlin show modules | settings | dependencies | tasks
 ```
 
@@ -100,6 +100,9 @@ something in it changes), so the app is split along its layers. Every library ap
 Compose, lifecycle, Koin, `settings.compose` and `core-ui-testing`; `room-lib`: + Room, the bundled driver,
 `-Xexpect-actual-classes`, JSON). Modules sit in a folder per side, one level deep; a module's name is its folder's,
 unique across the project, so `-m` takes it, and a dependency is its path from the root (`//lift/lift-data`).
+The app was called Interval until 0.6.0. Its own names are Bellcrush's (the `dev.justinsmith.bellcrush` packages and ID,
+`BellcrushTheme`, `BellcrushSheet`); an `interval` left in a name means interval training, the side opposite Lift's
+(`interval/`, `interval-*`, `IntervalConfig`, `IntervalRepository`, `interval.db`).
 Lift's code is in the `dev.justinsmith.lift` packages. It was called Bells, which still shows in three places, each
 kept on purpose: the database file (`bells.db`), the `@SerialName`s its route keys are saved under (`LiftRoutes.kt`)
 and the schema history in `LiftDatabase`.
@@ -150,7 +153,7 @@ lift/
 apps/
   app                `App.kt` (back stack, shell), `AppEntries.kt`, `BackStack.kt`, `di/AppKoin.kt`,
                      `nav/Routes.kt`, welcome/, weeksetup/ (Set up), export/; what the three hosts depend on
-  androidApp         Android host: `IntervalApplication`, `AppActivity` (behind two launcher aliases), manifest,
+  androidApp         Android host: `BellcrushApplication`, `AppActivity` (behind two launcher aliases), manifest,
                      res, ProGuard rules, `ShortcutActivity`, the Glance widget
   desktopApp         the development harness (Hot Reload, QA), not a shipped platform; owes no feature parity
   iosApp             iOS host: `ViewController.kt`, the Swift app, Xcode project, the WidgetKit widget, Live Activity
@@ -200,7 +203,7 @@ changing it.**
   parameter goes in its `injectedParameters`.
 - **Page layouts**: a pushed page that scrolls is a `ScrollPage`, a tab of tiles a `TabGrid`; a pushed page pads
   `safeDrawing`, a tab pads nothing (the navigation bar is an overlay). Presets are saved or edited only through
-  `PresetEditorHost`. Long list sheets pass `IntervalSheet` a `SheetList`; dot-joined wrapping text is `JoinedText`;
+  `PresetEditorHost`. Long list sheets pass `BellcrushSheet` a `SheetList`; dot-joined wrapping text is `JoinedText`;
   Share opens core's `ShareCardSheet`.
 - **ViewModels** expose `StateFlow<UiState>` from a private `MutableStateFlow`, entry-scoped by
   `rememberViewModelStoreNavEntryDecorator`.
@@ -225,7 +228,7 @@ changing it.**
   the set's own, else `LocalCoach`'s), never a kind, a phase or decoration. Light is work, dark is rest or done;
   upright is ahead, flat is done; one bell awake a page. A stage or drawn figure (`StagePoster`, `PressedFigures`) says
   nothing to a screen reader: give it words. What the bell says is in core's `coach.xml` (`bellLine`), rules at its top.
-- **Theme**: `IntervalTheme` (`core/core/src/ui/Theme.kt`); fixed tokens (`Spacing`, `Radius`, `Sizes`, `Opacity`,
+- **Theme**: `BellcrushTheme` (`core/core/src/ui/Theme.kt`); fixed tokens (`Spacing`, `Radius`, `Sizes`, `Opacity`,
   `Motion`) in `Tokens.kt`, a side's own in `IntervalSizes`/`LiftSizes`/`AppSizes`. **Never write a raw dp,
   duration or scale in a screen** (the one exception: the intro's sizes in `splash/Splash.kt`).
 - **Motion**: durations are `Motion.*` tokens; easings, springs and shared moves in `core/core/src/ui/Motion.kt`
@@ -292,7 +295,7 @@ Strategy, commands and limits: [docs/testing.md](docs/testing.md).
   `optIns`. Since toolchain 0.13 a module's flags reach the Kotlin/Native cache build of every dependency, and
   an unresolved marker there fails the iOS link. Only a full `./kotlin build` catches it; `-p jvm` passes.
 - **`compose-stability.conf`** (the root) tells the Compose compiler that the pure domains' types
-  (`dev.justinsmith.interval.timer`/`.model`, `dev.justinsmith.lift.domain`), read-only collections and a few named
+  (`dev.justinsmith.bellcrush.timer`/`.model`, `dev.justinsmith.lift.domain`), read-only collections and a few named
   classes are stable, so a composable handed one compares it by equals and skips. A class in those packages that
   gains a public `var`, a mutable collection or an array, or an open class or interface, must come out of the
   file. `templates/compose-stability.module-template.yaml` passes it, on the JVM and Android only: Kotlin/Native's
@@ -317,7 +320,7 @@ Strategy, commands and limits: [docs/testing.md](docs/testing.md).
   the two together. `detekt.yml` holds only overrides of detekt's defaults and is validated, so an unknown
   key fails the check. Rules run without type resolution (`--analysis-mode light`). Suppress with
   `@Suppress("detekt.RuleName")`. HTML/SARIF reports land in `build/tasks/_<module>_detekt@detekt-plugin/`.
-  Its package rule takes `dev.justinsmith.interval` as the root and excludes `lift-*` (Lift's root is `dev.justinsmith.lift`).
+  Its package rule takes `dev.justinsmith.bellcrush` as the root and excludes `lift-*` (Lift's root is `dev.justinsmith.lift`).
 - **The lint plugin needs `slf4j-nop`**: ktlint's rules bind kotlin-logging to slf4j at class-init time.
 - **An edit to `apps/androidApp/proguard-rules.pro` doesn't rerun R8**: the release task doesn't take the file as an
   input. Delete `build/tasks/_androidApp_buildAndroidRelease` and build again (docs/release.md, the R8 smoke test).

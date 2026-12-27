@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.trends
+package dev.justinsmith.bellcrush.trends
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,12 +14,12 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
-import dev.justinsmith.interval.history.WentCounts
-import dev.justinsmith.interval.model.Partner
-import dev.justinsmith.interval.model.Position
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.history.WentCounts
+import dev.justinsmith.bellcrush.model.Partner
+import dev.justinsmith.bellcrush.model.Position
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.PersonalRecord

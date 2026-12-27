@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -34,21 +34,21 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_today
-import dev.justinsmith.interval.plan.sportShort
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellDay
-import dev.justinsmith.interval.ui.bell.BellDays
-import dev.justinsmith.interval.ui.bell.DayStands
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.weekdayText
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_today
+import dev.justinsmith.bellcrush.plan.sportShort
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellDay
+import dev.justinsmith.bellcrush.ui.bell.BellDays
+import dev.justinsmith.bellcrush.ui.bell.DayStands
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.weekdayText
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
@@ -141,12 +141,12 @@ private fun DayButton(day: DayCell, onClick: () -> Unit, modifier: Modifier = Mo
 
 @Composable
 private fun DayLabel(day: DayCell, sports: Boolean, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val ink = if (day.today || day.state == DayState.Done) palette.text else palette.textDim
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             weekdayText(day.weekday, if (isLargeText()) WeekdayForm.Initial else WeekdayForm.Short),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = ink,
             maxLines = 1,
             softWrap = false,
@@ -161,7 +161,7 @@ private fun DayLabel(day: DayCell, sports: Boolean, modifier: Modifier = Modifie
         if (sports) {
             Text(
                 day.sport?.let { sportShort(it) }.orEmpty(),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = if (day.sportLogged) palette.text else palette.textDim,
                 maxLines = 1,
                 softWrap = false,

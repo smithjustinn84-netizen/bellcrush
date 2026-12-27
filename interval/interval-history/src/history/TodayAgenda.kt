@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 /**
  * What is up next, as Today and History lead with it: the one thing to do now ([lead]), what else today holds

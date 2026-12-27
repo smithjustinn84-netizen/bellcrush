@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
 /**
  * A sport trained away from the app, a class or a day on the wall, which the plan and the week show beside the

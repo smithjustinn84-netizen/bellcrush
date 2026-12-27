@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.dev.justinsmith.interval</string>
+		<string>group.dev.justinsmith.bellcrush</string>
 	</array>
 </dict>
 </plist>

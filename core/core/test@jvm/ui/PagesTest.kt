@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
@@ -23,7 +23,7 @@ class PagesTest {
         runComposeUiTest {
             var loaded by mutableStateOf(false)
             setContent {
-                IntervalTheme {
+                BellcrushTheme {
                     TabGrid("Today", eyebrow = if (loaded) ({ Text("Wednesday") }) else null) {
                         items(ROWS) { Text("Row $it", Modifier.height(Sizes.iconButton)) }
                     }

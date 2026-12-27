@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.platform.TimestampFormatter
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.WallClock
 import dev.justinsmith.lift.data.GearStore
 import dev.justinsmith.lift.data.IntervalActivity
 import dev.justinsmith.lift.data.IntervalWorkout

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -24,8 +24,8 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Spacing
 import kotlin.math.abs
 import kotlin.math.ln
 import kotlin.math.min
@@ -80,7 +80,7 @@ fun PressedName(name: String, height: Dp, color: Color, modifier: Modifier = Mod
 @Composable
 internal fun rememberPressedWords(name: String): PressedWords {
     val measurer = rememberTextMeasurer()
-    val type = IntervalTheme.type
+    val type = BellcrushTheme.type
     val density = LocalDensity.current
     // Measured at one size whatever the system's text is: it is cut to its room either way.
     return remember(name, type, density) {

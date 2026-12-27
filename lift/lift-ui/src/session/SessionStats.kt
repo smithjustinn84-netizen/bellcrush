@@ -8,23 +8,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.timer.formatElapsed
-import dev.justinsmith.interval.ui.HeartReading
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalRestingHeartRate
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.ScaledHeartRateChart
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.ZoneBreakdown
-import dev.justinsmith.interval.ui.countUp
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.timer.formatElapsed
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.HeartReading
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalRestingHeartRate
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.ScaledHeartRateChart
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.ZoneBreakdown
+import dev.justinsmith.bellcrush.ui.countUp
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.PersonalRecord
 import dev.justinsmith.lift.domain.tonnage
@@ -92,8 +92,8 @@ fun SessionStats(
                     }
                     Text(
                         stringResource(Res.string.session_heart_average_peak, peak),
-                        style = IntervalTheme.type.meta,
-                        color = IntervalTheme.palette.textDim,
+                        style = BellcrushTheme.type.meta,
+                        color = BellcrushTheme.palette.textDim,
                     )
                 }
             }

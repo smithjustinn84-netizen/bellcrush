@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -39,16 +39,16 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HR_SAMPLE_SECONDS
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.platform.zoneSeconds
+import dev.justinsmith.bellcrush.timer.formatClock
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.heart_rate_chart_cd
 import dev.justinsmith.core.resources.heart_rate_zone_short
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HR_SAMPLE_SECONDS
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.platform.zoneSeconds
-import dev.justinsmith.interval.timer.formatClock
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -57,7 +57,7 @@ import kotlin.math.roundToInt
  * zone-banded area fill shader beneath the curve keyed to [maxBpm] and the horizontal thresholds from
  * [HeartZoneScale]. Each of [marks] is a stretch worth telling apart (a work interval, a class's round),
  * its start and end as shares of the chart's width, shaded behind the curve. [height] is the chart's, shorter
- * where it is drawn live under a clock. [surfaceColor] is the host surface from [IntervalTheme] that the fill
+ * where it is drawn live under a clock. [surfaceColor] is the host surface from [BellcrushTheme] that the fill
  * attenuates into and the top stroke contrasts against; [liveReading] highlights the trailing live sample.
  */
 @Composable
@@ -68,15 +68,15 @@ fun HeartRateChart(
     onWorkoutGround: Boolean = false,
     marks: List<ClosedFloatingPointRange<Float>> = emptyList(),
     height: Dp = Sizes.heartChart,
-    surfaceColor: Color = if (onWorkoutGround) IntervalTheme.workout.control else IntervalTheme.palette.surface,
+    surfaceColor: Color = if (onWorkoutGround) BellcrushTheme.workout.control else BellcrushTheme.palette.surface,
     liveReading: Boolean = false,
 ) {
     // Its range, worked out as the samples change rather than at each composition: a live trace's parent
     // recomposes every second, the samples only every five.
     val range = remember(samples) { ChartRange.of(samples) } ?: return
-    val zones = if (onWorkoutGround) IntervalTheme.workout.heartZones else IntervalTheme.palette.heartZones
-    val lineColor = if (onWorkoutGround) IntervalTheme.workout.onGround else IntervalTheme.palette.text
-    val markColor = (if (onWorkoutGround) IntervalTheme.workout.onGround else IntervalTheme.palette.text)
+    val zones = if (onWorkoutGround) BellcrushTheme.workout.heartZones else BellcrushTheme.palette.heartZones
+    val lineColor = if (onWorkoutGround) BellcrushTheme.workout.onGround else BellcrushTheme.palette.text
+    val markColor = (if (onWorkoutGround) BellcrushTheme.workout.onGround else BellcrushTheme.palette.text)
         .copy(alpha = MARK_ALPHA)
     val description = stringResource(Res.string.heart_rate_chart_cd)
     val resting = LocalRestingHeartRate.current
@@ -122,8 +122,8 @@ fun ScaledHeartRateChart(
     modifier: Modifier = Modifier,
     marks: List<ClosedFloatingPointRange<Float>> = emptyList(),
 ) {
-    val palette = IntervalTheme.palette
-    val style = IntervalTheme.type.caption.copy(color = palette.textDim)
+    val palette = BellcrushTheme.palette
+    val style = BellcrushTheme.type.caption.copy(color = palette.textDim)
     val measurer = rememberTextMeasurer()
     val range = remember(samples) { ChartRange.of(samples) } ?: return
     val resting = LocalRestingHeartRate.current
@@ -438,10 +438,10 @@ private class ZoneInk(val zones: HeartZoneColors, val track: Color, val text: Co
 
 @Composable
 private fun zoneInk(onWorkoutGround: Boolean): ZoneInk = if (onWorkoutGround) {
-    val workout = IntervalTheme.workout
+    val workout = BellcrushTheme.workout
     ZoneInk(workout.heartZones, workout.upcoming, workout.onGround, workout.onGroundDim)
 } else {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ZoneInk(palette.heartZones, palette.surfaceVariant, palette.text, palette.textDim)
 }
 
@@ -458,7 +458,7 @@ private fun ZoneRow(zone: HeartRateZone, seconds: Int, share: Float, ink: ZoneIn
         Box(Modifier.size(Sizes.legendSwatch).clip(Corners.full).background(color))
         Text(
             "${stringResource(Res.string.heart_rate_zone_short, zone.number)} ${heartRateZoneName(zone)}",
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = textColor,
             modifier = Modifier.width(Sizes.zoneLabelWidth),
             maxLines = 1,
@@ -484,7 +484,7 @@ private fun ZoneRow(zone: HeartRateZone, seconds: Int, share: Float, ink: ZoneIn
         Text(
             formatClock(seconds),
             Modifier.widthIn(min = Sizes.zoneTimeWidth),
-            style = IntervalTheme.type.caption,
+            style = BellcrushTheme.type.caption,
             color = textColor,
             textAlign = TextAlign.End,
         )
@@ -512,9 +512,9 @@ private const val MIN_VISIBLE_SHARE = 0.04f
 private fun HeartRateChartPreview() {
     val samples = listOf(108, 118, 132, 146, 158, 168, 174, 162, 142, 155, 171, 178, 150, 128)
     val marks = listOf(0.2f..0.5f, 0.65f..0.9f)
-    IntervalTheme {
+    BellcrushTheme {
         Column(
-            Modifier.background(IntervalTheme.palette.surface).padding(Spacing.space16),
+            Modifier.background(BellcrushTheme.palette.surface).padding(Spacing.space16),
             verticalArrangement = Arrangement.spacedBy(Spacing.space12),
         ) {
             HeartRateChart(samples, marks = marks)

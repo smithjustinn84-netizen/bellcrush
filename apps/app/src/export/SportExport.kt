@@ -1,16 +1,16 @@
-package dev.justinsmith.interval.export
+package dev.justinsmith.bellcrush.export
 
-import dev.justinsmith.interval.model.ClassRound
-import dev.justinsmith.interval.model.ClassSample
-import dev.justinsmith.interval.model.LoggedSport
-import dev.justinsmith.interval.model.Partner
-import dev.justinsmith.interval.model.Position
-import dev.justinsmith.interval.model.RoundTags
-import dev.justinsmith.interval.model.RoundWent
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.SportClass
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.timer.detectRounds
+import dev.justinsmith.bellcrush.model.ClassRound
+import dev.justinsmith.bellcrush.model.ClassSample
+import dev.justinsmith.bellcrush.model.LoggedSport
+import dev.justinsmith.bellcrush.model.Partner
+import dev.justinsmith.bellcrush.model.Position
+import dev.justinsmith.bellcrush.model.RoundTags
+import dev.justinsmith.bellcrush.model.RoundWent
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.SportClass
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.timer.detectRounds
 
 // A sport in the file: by name rather than by what the database calls it, as the kinds of Lift session are.
 

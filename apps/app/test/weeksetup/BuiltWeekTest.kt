@@ -1,14 +1,14 @@
-package dev.justinsmith.interval.weeksetup
+package dev.justinsmith.bellcrush.weeksetup
 
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.hiitIntervals
-import dev.justinsmith.interval.timer.snatchIntervals
-import dev.justinsmith.interval.timer.tabataIntervals
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.hiitIntervals
+import dev.justinsmith.bellcrush.timer.snatchIntervals
+import dev.justinsmith.bellcrush.timer.tabataIntervals
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.RestClock

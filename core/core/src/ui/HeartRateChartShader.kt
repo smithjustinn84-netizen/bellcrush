@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.Size
@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
-import dev.justinsmith.interval.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.HeartRate
 import kotlin.math.pow
 
 /**

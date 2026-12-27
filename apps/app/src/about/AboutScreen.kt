@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.about
+package dev.justinsmith.bellcrush.about
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -25,34 +25,34 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.platform.AppInfo
-import dev.justinsmith.interval.platform.healthStoreName
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.about_licenses
-import dev.justinsmith.interval.resources.about_licenses_hint
-import dev.justinsmith.interval.resources.about_made_by
-import dev.justinsmith.interval.resources.about_privacy
-import dev.justinsmith.interval.resources.about_privacy_hint
-import dev.justinsmith.interval.resources.about_tagline
-import dev.justinsmith.interval.resources.about_title
-import dev.justinsmith.interval.resources.about_version
-import dev.justinsmith.interval.resources.about_version_unknown
-import dev.justinsmith.interval.resources.app_name
-import dev.justinsmith.interval.ui.AppSizes
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.ScrollPage
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.MarkBell
-import dev.justinsmith.interval.ui.bell.OpeningStage
-import dev.justinsmith.interval.ui.bell.stageLight
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.platform.AppInfo
+import dev.justinsmith.bellcrush.platform.healthStoreName
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.about_licenses
+import dev.justinsmith.bellcrush.resources.about_licenses_hint
+import dev.justinsmith.bellcrush.resources.about_made_by
+import dev.justinsmith.bellcrush.resources.about_privacy
+import dev.justinsmith.bellcrush.resources.about_privacy_hint
+import dev.justinsmith.bellcrush.resources.about_tagline
+import dev.justinsmith.bellcrush.resources.about_title
+import dev.justinsmith.bellcrush.resources.about_version
+import dev.justinsmith.bellcrush.resources.about_version_unknown
+import dev.justinsmith.bellcrush.resources.app_name
+import dev.justinsmith.bellcrush.ui.AppSizes
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.ScrollPage
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.MarkBell
+import dev.justinsmith.bellcrush.ui.bell.OpeningStage
+import dev.justinsmith.bellcrush.ui.bell.stageLight
+import dev.justinsmith.bellcrush.ui.tile
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -87,7 +87,7 @@ fun AboutScreen(
     modifier: Modifier = Modifier,
     onShowPrivacy: () -> Unit = {},
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ScrollPage(
         stringResource(Res.string.about_title),
         modifier = modifier,
@@ -110,7 +110,7 @@ fun AboutScreen(
         }
         Text(
             stringResource(Res.string.about_made_by),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = Spacing.space24),
@@ -124,7 +124,7 @@ fun AboutScreen(
  */
 @Composable
 private fun Hero(version: String?, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = stringResource(Res.string.app_name)
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
@@ -158,7 +158,7 @@ private fun Hero(version: String?, modifier: Modifier = Modifier) {
         }
         Text(
             stringResource(Res.string.about_tagline),
-            style = IntervalTheme.type.body,
+            style = BellcrushTheme.type.body,
             color = palette.text,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = Spacing.space16),
@@ -166,7 +166,7 @@ private fun Hero(version: String?, modifier: Modifier = Modifier) {
         Text(
             version?.let { stringResource(Res.string.about_version, it) }
                 ?: stringResource(Res.string.about_version_unknown),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
             modifier = Modifier.padding(top = Spacing.space4),
         )
@@ -181,7 +181,7 @@ private const val MILLIS = 1000
 @PreviewFormFactors
 @Composable
 private fun AboutScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         AboutScreen(version = "0.1.0", onBack = {}, onShowLicenses = {})
     }
 }

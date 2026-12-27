@@ -22,4 +22,4 @@ test-dependencies:
 settings:
   compose:
     resources:
-      packageName: dev.justinsmith.interval.workout.resources
+      packageName: dev.justinsmith.bellcrush.workout.resources

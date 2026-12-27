@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -9,14 +9,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
-import dev.justinsmith.interval.fakes.RecordingBackgroundWorkout
-import dev.justinsmith.interval.fakes.fakePlatformModule
-import dev.justinsmith.interval.fakes.testKoin
-import dev.justinsmith.interval.ui.StateRestoration
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.workout.WorkoutSession
+import dev.justinsmith.bellcrush.fakes.RecordingBackgroundWorkout
+import dev.justinsmith.bellcrush.fakes.fakePlatformModule
+import dev.justinsmith.bellcrush.fakes.testKoin
+import dev.justinsmith.bellcrush.ui.StateRestoration
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.workout.WorkoutSession
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
-import dev.justinsmith.interval.ui.IntervalTheme
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
 
 /**
  * A line through [heights], oldest first, spread evenly across the width, each from 0 at the bottom to 1 at the top:
@@ -37,9 +37,9 @@ fun Sparkline(
     labels: List<SparklineLabel> = emptyList(),
     rings: List<Int> = emptyList(),
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val measurer = rememberTextMeasurer()
-    val labelStyle = IntervalTheme.type.caption.copy(color = palette.textDim)
+    val labelStyle = BellcrushTheme.type.caption.copy(color = palette.textDim)
     Spacer(
         modifier
             .fillMaxWidth()

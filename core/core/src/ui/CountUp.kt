@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,7 +15,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.ui.clockSizeIn
+import dev.justinsmith.bellcrush.ui.clockSizeIn
 
 /**
  * A count going up as each is done, its number as tall as the row and its word small after it: "9" and "rounds" of
@@ -23,7 +23,7 @@ import dev.justinsmith.interval.ui.clockSizeIn
  */
 @Composable
 fun CountUp(count: Int, whole: String, modifier: Modifier = Modifier, height: Dp = Sizes.roundCount) {
-    val ink = IntervalTheme.workout.onGround
+    val ink = BellcrushTheme.workout.onGround
     val number = count.toString()
     Row(
         modifier.clearAndSetSemantics {
@@ -42,7 +42,7 @@ fun CountUp(count: Int, whole: String, modifier: Modifier = Modifier, height: Dp
         Text(
             whole.replaceFirst(number, "").trim(),
             Modifier.alignByBaseline(),
-            style = IntervalTheme.type.section,
+            style = BellcrushTheme.type.section,
             color = ink,
         )
     }
@@ -51,7 +51,7 @@ fun CountUp(count: Int, whole: String, modifier: Modifier = Modifier, height: Dp
 /** The tall face with its figures as high as [height]. */
 @Composable
 private fun countStyle(height: Dp) = clockSizeIn(Dp.Infinity, height, "0").let { size ->
-    IntervalTheme.type.clock.copy(fontSize = size, lineHeight = size * COUNT_LINE)
+    BellcrushTheme.type.clock.copy(fontSize = size, lineHeight = size * COUNT_LINE)
 }
 
 /** What a count is out of, of its own size; and its line, just over its figures. */
@@ -61,7 +61,7 @@ private const val COUNT_LINE = 0.8f
 @PreviewFormFactors
 @Composable
 private fun CountUpPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         OnField(Fields.work) {
             Box(Modifier.fillMaxWidth().field(Fields.work).padding(Spacing.space16)) { CountUp(9, "9 rounds") }
         }

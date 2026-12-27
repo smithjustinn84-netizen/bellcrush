@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * The sparring timer: [rounds] rounds of [roundSeconds] with [restSeconds] between, as a BJJ day's sheet sets it.

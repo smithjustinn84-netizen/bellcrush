@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,21 +22,21 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.PressedFigures
-import dev.justinsmith.interval.ui.bell.StageStill
-import dev.justinsmith.interval.ui.bell.pressedWidth
-import dev.justinsmith.interval.ui.bell.stageFigures
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.common_joined
-import dev.justinsmith.interval.ui.resources.config_rounds_short
-import dev.justinsmith.interval.ui.resources.field_rest_label
-import dev.justinsmith.interval.ui.resources.field_rounds_label
-import dev.justinsmith.interval.ui.resources.field_work_label
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.PressedFigures
+import dev.justinsmith.bellcrush.ui.bell.StageStill
+import dev.justinsmith.bellcrush.ui.bell.pressedWidth
+import dev.justinsmith.bellcrush.ui.bell.stageFigures
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.common_joined
+import dev.justinsmith.bellcrush.ui.resources.config_rounds_short
+import dev.justinsmith.bellcrush.ui.resources.field_rest_label
+import dev.justinsmith.bellcrush.ui.resources.field_rounds_label
+import dev.justinsmith.bellcrush.ui.resources.field_work_label
 import org.jetbrains.compose.resources.stringResource
 
 // An interval workout drawn as what it is made of: so long in the light, so long in the dark, so many times.
@@ -97,7 +97,7 @@ private fun BoardBlock(
     ) {
         // On one line, and no larger than the narrowest block has room for: the words under the board say it all again.
         TextScaleAtMost(BOARD_TEXT) {
-            Text(label, style = IntervalTheme.type.label, color = ink, softWrap = false, maxLines = 1)
+            Text(label, style = BellcrushTheme.type.label, color = ink, softWrap = false, maxLines = 1)
         }
         PressedFigures(figure, ink, Modifier.weight(1f).fillMaxWidth())
     }
@@ -160,13 +160,13 @@ private fun SwatchBlock(figure: String, field: Field, modifier: Modifier = Modif
  */
 @Composable
 fun WorkoutShape(config: IntervalConfig, description: String, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val pair = config.pair
     if (pair == null || isLargeText()) {
         Column(modifier) {
             Text(
                 description,
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
                 maxLines = if (isLargeText()) Int.MAX_VALUE else 1,
                 overflow = TextOverflow.Ellipsis,
@@ -190,14 +190,14 @@ fun WorkoutShape(config: IntervalConfig, description: String, modifier: Modifier
         Column(Modifier.weight(BAR_AFTER)) {
             Text(
                 stringResource(Res.string.config_rounds_short, pair.rounds),
-                style = IntervalTheme.type.control,
+                style = BellcrushTheme.type.control,
                 color = palette.text,
                 maxLines = 1,
             )
             if (config.activity != Activity.General) {
                 Text(
                     stringResource(config.activity.labelRes),
-                    style = IntervalTheme.type.caption,
+                    style = BellcrushTheme.type.caption,
                     color = palette.textDim,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -237,7 +237,7 @@ private fun PairArtPreview() {
         IntervalConfig(workSeconds = 300, restSeconds = 60, rounds = 5),
         IntervalConfig(workSeconds = 20, restSeconds = 10, rounds = 6, workStepSeconds = 10),
     )
-    IntervalTheme {
+    BellcrushTheme {
         Column(verticalArrangement = Arrangement.spacedBy(Sizes.seam)) {
             shapes.take(2).forEach { config ->
                 Box(Modifier.fillMaxWidth().height(IntervalSizes.trainArtHeight).field(Fields.work)) {
@@ -249,7 +249,7 @@ private fun PairArtPreview() {
                     WorkoutSwatch(config)
                 })
                 Column(Modifier.fillMaxWidth().tile().padding(Spacing.space16)) {
-                    Text("Shape", style = IntervalTheme.type.section, color = IntervalTheme.palette.text)
+                    Text("Shape", style = BellcrushTheme.type.section, color = BellcrushTheme.palette.text)
                     WorkoutShape(config, workoutDescription(config))
                 }
             }

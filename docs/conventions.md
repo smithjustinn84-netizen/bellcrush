@@ -48,7 +48,7 @@ parameter is bound, else `viewModel { (id: Long) -> X(id, get(), …) }` (leave 
 `TabGrid`'s `bottomBar` (a program's Start day). Any screen that saves or edits a preset opens it through `PresetEditorHost`
 (`PresetDraft.saveCurrent(config)` for the settings on the Timer; `PresetDraft.timer(config)` shapes the Timer's
 own workout, a sequence's blocks and all, and Done puts it back on the Timer without saving a preset).
-A sheet that shows nothing but a long list while it does passes `IntervalSheet` a `SheetList` (core's
+A sheet that shows nothing but a long list while it does passes `BellcrushSheet` a `SheetList` (core's
 `Sheet.kt`), a lazy list in place of its content, each row its part of a card by `cardRow`; the exercise
 picker is one (`rememberPickerList`, lift-library), so a test reaches a row far down it with `scrollToText`.
 A sheet whose choices can run longer than the screen passes its action as `foot`, which stays in view under them,
@@ -82,7 +82,7 @@ tab screen pads nothing itself and a pushed page pads `safeDrawing`.
 `historyModule` in `interval/interval-history/src/di/` (and each feature's own, as `todayModule`), `liftModules` in `lift/lift-data/src/di/`, and the three
 platform modules: core's `corePlatformModule` (what both sides take: the clock, ids, formatter, `AppInfo`, `Sharer`),
 `interval-platform`'s `platformModule` (on Android with `interval-polar-platform`'s `polarSensorModule` folded
-in) and `lift-platform`'s `liftPlatformModule`, plain functions (Android's of a `Context`). `initAppKoin` starts it (`startKoin`, once): Android's `IntervalApplication.onCreate`, desktop's
+in) and `lift-platform`'s `liftPlatformModule`, plain functions (Android's of a `Context`). `initAppKoin` starts it (`startKoin`, once): Android's `BellcrushApplication.onCreate`, desktop's
 `main` (which drains both repositories and stops it as the window closes), iOS's `AppDelegate` at launch
 (through `startWidgetFeed`, the widget's feed; the first `App()` otherwise, as Hot Reload's entry point has it). It is never
 closed on Android or iOS, so services and receivers can reach it. Only `apps/` may import `startKoin`,
@@ -191,7 +191,7 @@ way the field has a default, which is what a file without it reads as.
 
 **Text**: every user-facing string lives in the `composeResources/values/strings.xml` of the module whose
 screens say it, under its own `Res` (`settings.compose.resources.packageName` is
-`<the module's code package>.resources`, such as `dev.justinsmith.interval.history.resources` and, for
+`<the module's code package>.resources`, such as `dev.justinsmith.bellcrush.history.resources` and, for
 `lift-session`, `dev.justinsmith.lift.session.resources`; `exposedAccessors` only where another module reads it).
 A key two modules say is in both files. ViewModels and
 domain code expose typed data (enums, sealed types like `NextUp`/`HistoryDay`, numbers, clock strings
@@ -219,7 +219,7 @@ from a common `test/`: common tests also run as Android local tests.
 
 ## Theme
 
-**Theme**: `IntervalTheme` in `core/core/src/ui/Theme.kt`. Fixed tokens (`Spacing`, `Radius`, `Sizes`, `Opacity`,
+**Theme**: `BellcrushTheme` in `core/core/src/ui/Theme.kt`. Fixed tokens (`Spacing`, `Radius`, `Sizes`, `Opacity`,
 `Motion`) in `Tokens.kt`, where `Sizes` holds what both sides draw; a size only one side uses is in its
 `IntervalSizes` (interval-ui) or `LiftSizes` (lift-ui), the app shell's in `AppSizes`. Never write a raw dp,
 duration or scale in a screen. What is inside a drawing (the bell, its figures, a stage) is measured in shares of it
@@ -273,7 +273,7 @@ built of full-width tiles set `Sizes.seam` apart (`Modifier.seam()`), square, wi
 `ControlTile`, `SwatchTile` (a `Swatch` of colour or art at its start). `TabGrid` puts a page's poster behind the status
 bar, its icons turned to read on it (`StatusBarOver`).
 
-**Type** is three faces: Interval Wide for names, headings and what the bell says, Interval Tall for numbers in a line,
+**Type** is three faces: Bellcrush Wide for names, headings and what the bell says, Bellcrush Tall for numbers in a line,
 and Archivo for sentences. The first two are cut from Roboto Flex by `uv run --with fonttools tools/cut_fonts.py`, and
 Tall holds digits and what goes with them, so words never take a number's style (`clock`, `numeral`, `display`,
 `restClock`, `stat`, `value`, `control`). A heading of two lines is broken so they come out alike (`evenLines`,

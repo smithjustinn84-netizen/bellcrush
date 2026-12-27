@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.mobility
+package dev.justinsmith.bellcrush.mobility
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,44 +17,44 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.mobility.resources.Res
-import dev.justinsmith.interval.mobility.resources.flow_add_move
-import dev.justinsmith.interval.mobility.resources.move_cue_label
-import dev.justinsmith.interval.mobility.resources.move_cue_placeholder
-import dev.justinsmith.interval.mobility.resources.move_done
-import dev.justinsmith.interval.mobility.resources.move_held_hint
-import dev.justinsmith.interval.mobility.resources.move_held_still
-import dev.justinsmith.interval.mobility.resources.move_less_cd
-import dev.justinsmith.interval.mobility.resources.move_library
-import dev.justinsmith.interval.mobility.resources.move_more_cd
-import dev.justinsmith.interval.mobility.resources.move_name_label
-import dev.justinsmith.interval.mobility.resources.move_name_placeholder
-import dev.justinsmith.interval.mobility.resources.move_own
-import dev.justinsmith.interval.mobility.resources.move_remove
-import dev.justinsmith.interval.mobility.resources.move_sided
-import dev.justinsmith.interval.mobility.resources.move_sided_hint
-import dev.justinsmith.interval.mobility.resources.move_time
-import dev.justinsmith.interval.mobility.resources.move_time_side
-import dev.justinsmith.interval.mobility.resources.move_title
-import dev.justinsmith.interval.mobility.resources.move_type
-import dev.justinsmith.interval.mobility.resources.move_type_hint
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.steppedSeconds
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalRowInset
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RepeatButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.ToggleRow
+import dev.justinsmith.bellcrush.mobility.resources.Res
+import dev.justinsmith.bellcrush.mobility.resources.flow_add_move
+import dev.justinsmith.bellcrush.mobility.resources.move_cue_label
+import dev.justinsmith.bellcrush.mobility.resources.move_cue_placeholder
+import dev.justinsmith.bellcrush.mobility.resources.move_done
+import dev.justinsmith.bellcrush.mobility.resources.move_held_hint
+import dev.justinsmith.bellcrush.mobility.resources.move_held_still
+import dev.justinsmith.bellcrush.mobility.resources.move_less_cd
+import dev.justinsmith.bellcrush.mobility.resources.move_library
+import dev.justinsmith.bellcrush.mobility.resources.move_more_cd
+import dev.justinsmith.bellcrush.mobility.resources.move_name_label
+import dev.justinsmith.bellcrush.mobility.resources.move_name_placeholder
+import dev.justinsmith.bellcrush.mobility.resources.move_own
+import dev.justinsmith.bellcrush.mobility.resources.move_remove
+import dev.justinsmith.bellcrush.mobility.resources.move_sided
+import dev.justinsmith.bellcrush.mobility.resources.move_sided_hint
+import dev.justinsmith.bellcrush.mobility.resources.move_time
+import dev.justinsmith.bellcrush.mobility.resources.move_time_side
+import dev.justinsmith.bellcrush.mobility.resources.move_title
+import dev.justinsmith.bellcrush.mobility.resources.move_type
+import dev.justinsmith.bellcrush.mobility.resources.move_type_hint
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.steppedSeconds
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalRowInset
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RepeatButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.ToggleRow
 import dev.justinsmith.lift.ui.exerciseName
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
@@ -65,7 +65,7 @@ import kotlin.time.Duration.Companion.seconds
  */
 @Composable
 internal fun AddMoveSheet(onPick: (Move) -> Unit, onDismiss: () -> Unit) {
-    IntervalSheet(stringResource(Res.string.flow_add_move), onDismiss) {
+    BellcrushSheet(stringResource(Res.string.flow_add_move), onDismiss) {
         val typed = Move(name = "", seconds = Move.SECONDS_RANGE.first + 4 * Move.SECONDS_STEP, cue = "")
         GroupLabel(stringResource(Res.string.move_own))
         ListCard {
@@ -89,7 +89,7 @@ internal fun AddMoveSheet(onPick: (Move) -> Unit, onDismiss: () -> Unit) {
  */
 @Composable
 internal fun MoveSheet(move: Move, onChange: (Move) -> Unit, onRemove: () -> Unit, onDismiss: () -> Unit) {
-    IntervalSheet(move.name.ifBlank { stringResource(Res.string.move_title) }, onDismiss) { hide ->
+    BellcrushSheet(move.name.ifBlank { stringResource(Res.string.move_title) }, onDismiss) { hide ->
         MoveWords(move, onChange)
         MoveTime(move, onChange)
         ListCard {
@@ -152,7 +152,7 @@ private fun MoveWords(move: Move, onChange: (Move) -> Unit) {
 
 @Composable
 private fun MoveTime(move: Move, onChange: (Move) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ListCard {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = LocalRowInset.current, vertical = Spacing.space12),
@@ -161,7 +161,7 @@ private fun MoveTime(move: Move, onChange: (Move) -> Unit) {
         ) {
             Text(
                 stringResource(if (move.sided) Res.string.move_time_side else Res.string.move_time),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = palette.text,
                 modifier = Modifier.weight(1f),
             )
@@ -174,7 +174,7 @@ private fun MoveTime(move: Move, onChange: (Move) -> Unit) {
             )
             Text(
                 formatClock(move.seconds),
-                style = IntervalTheme.type.value,
+                style = BellcrushTheme.type.value,
                 color = palette.text,
                 textAlign = TextAlign.Center,
             )

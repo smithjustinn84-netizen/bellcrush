@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter

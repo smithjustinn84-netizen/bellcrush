@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.welcome
+package dev.justinsmith.bellcrush.welcome
 
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.runtime.Composable
@@ -7,17 +7,17 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.CrushStage
-import dev.justinsmith.interval.ui.bell.DropStage
-import dev.justinsmith.interval.ui.bell.GripStage
-import dev.justinsmith.interval.ui.bell.Press
-import dev.justinsmith.interval.ui.bell.SetOnStage
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StageScene
-import dev.justinsmith.interval.ui.field
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.CrushStage
+import dev.justinsmith.bellcrush.ui.bell.DropStage
+import dev.justinsmith.bellcrush.ui.bell.GripStage
+import dev.justinsmith.bellcrush.ui.bell.Press
+import dev.justinsmith.bellcrush.ui.bell.SetOnStage
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StageScene
+import dev.justinsmith.bellcrush.ui.field
 
 // What the welcome's pages stand on: the app itself, at work. Pictures of what the words say, so unspoken.
 

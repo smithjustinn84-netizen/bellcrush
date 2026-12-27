@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.rep_cue_backswing

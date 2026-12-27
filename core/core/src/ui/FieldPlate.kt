@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,7 +32,7 @@ fun FieldPlate(
     modifier: Modifier = Modifier,
     eyebrow: String? = null,
     detail: String? = null,
-    style: TextStyle = IntervalTheme.type.headline,
+    style: TextStyle = BellcrushTheme.type.headline,
     padding: PaddingValues = PaddingValues(Spacing.space16),
     wordsShare: Float = PLATE_WORDS_SHARE,
     action: (@Composable () -> Unit)? = null,
@@ -46,9 +46,9 @@ fun FieldPlate(
                 Modifier.align(Alignment.BottomStart).padding(padding).fillMaxWidth(if (large) 1f else wordsShare),
                 verticalArrangement = Arrangement.spacedBy(Spacing.space4),
             ) {
-                eyebrow?.let { Text(it, style = IntervalTheme.type.caption, color = field.dim) }
+                eyebrow?.let { Text(it, style = BellcrushTheme.type.caption, color = field.dim) }
                 Text(title, Modifier.evenLines().semantics { heading() }, field.ink, style = style)
-                detail?.let { JoinedText(it, style = IntervalTheme.type.meta, color = field.dim) }
+                detail?.let { JoinedText(it, style = BellcrushTheme.type.meta, color = field.dim) }
             }
         }
         action?.let {

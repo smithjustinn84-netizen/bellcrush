@@ -5,8 +5,8 @@ package dev.justinsmith.lift.session
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.waitForText
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.waitForText
 import dev.justinsmith.lift.data.BarEntity
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.domain.ProgramId

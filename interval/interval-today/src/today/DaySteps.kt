@@ -1,22 +1,22 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.sportTitle
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.home_resume_session
-import dev.justinsmith.interval.today.resources.home_start_day
-import dev.justinsmith.interval.today.resources.home_start_day_easier
-import dev.justinsmith.interval.today.resources.home_start_session
-import dev.justinsmith.interval.today.resources.notice_sport_logged
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Slab
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.sportTitle
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.today.resources.Res
+import dev.justinsmith.bellcrush.today.resources.home_resume_session
+import dev.justinsmith.bellcrush.today.resources.home_start_day
+import dev.justinsmith.bellcrush.today.resources.home_start_day_easier
+import dev.justinsmith.bellcrush.today.resources.home_start_session
+import dev.justinsmith.bellcrush.today.resources.notice_sport_logged
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Slab
 import dev.justinsmith.lift.domain.ProgramDay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -24,7 +24,7 @@ import org.jetbrains.compose.resources.stringResource
 /** A tile's own button: quiet, and one width down the page, so "Log it" and "Do it now" start and end level. */
 @Composable
 internal fun QuietSlab(label: StringResource, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Slab(
         stringResource(label),
         onClick,

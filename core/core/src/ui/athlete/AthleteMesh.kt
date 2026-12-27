@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.athlete
+package dev.justinsmith.bellcrush.ui.athlete
 
 // Made by tools/athlete3d/build.py: change the cage and run that, not this.
 

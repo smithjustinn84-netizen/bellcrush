@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -24,7 +24,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
 
 /**
  * Monday to Sunday as toggles over [weekdays], a bit per day (Monday is bit 0; see [weekdayMask]). Unless
@@ -68,7 +68,7 @@ fun DayToggle(
     role: Role,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val haptics = LocalHapticFeedback.current
     val fill by animateColorAsState(if (on) palette.accent else palette.surfaceVariant, tween(Motion.STATE_MILLIS))
     val ink by animateColorAsState(
@@ -90,6 +90,6 @@ fun DayToggle(
             .padding(vertical = Spacing.space8),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = IntervalTheme.type.label, color = ink, textAlign = TextAlign.Center)
+        Text(label, style = BellcrushTheme.type.label, color = ink, textAlign = TextAlign.Center)
     }
 }

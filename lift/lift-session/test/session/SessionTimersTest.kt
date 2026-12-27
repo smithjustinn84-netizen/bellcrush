@@ -2,7 +2,7 @@
 
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.platform.WallClock
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.EmomClock
 import dev.justinsmith.lift.domain.EmomCue

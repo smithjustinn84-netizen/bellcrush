@@ -1,16 +1,16 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.workout_end_confirm
-import dev.justinsmith.interval.workout.resources.workout_end_nothing
-import dev.justinsmith.interval.workout.resources.workout_end_progress
-import dev.justinsmith.interval.workout.resources.workout_end_progress_cap
-import dev.justinsmith.interval.workout.resources.workout_end_progress_moves
-import dev.justinsmith.interval.workout.resources.workout_end_title
-import dev.justinsmith.interval.workout.resources.workout_keep_paused
-import dev.justinsmith.interval.workout.resources.workout_resume
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.workout_end_confirm
+import dev.justinsmith.bellcrush.workout.resources.workout_end_nothing
+import dev.justinsmith.bellcrush.workout.resources.workout_end_progress
+import dev.justinsmith.bellcrush.workout.resources.workout_end_progress_cap
+import dev.justinsmith.bellcrush.workout.resources.workout_end_progress_moves
+import dev.justinsmith.bellcrush.workout.resources.workout_end_title
+import dev.justinsmith.bellcrush.workout.resources.workout_keep_paused
+import dev.justinsmith.bellcrush.workout.resources.workout_resume
 import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource

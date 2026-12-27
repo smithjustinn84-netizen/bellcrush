@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -39,16 +39,16 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.unit.dp
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.HeartRateZone
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.heartRateZone
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.sensor_pulse_idle_cd
 import dev.justinsmith.core.resources.sensor_pulse_low_battery_cd
 import dev.justinsmith.core.resources.sensor_pulse_reading_cd
 import dev.justinsmith.core.resources.sensor_pulse_rec
 import dev.justinsmith.core.resources.sensor_pulse_recording_cd
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.HeartRateZone
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.heartRateZone
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -87,7 +87,7 @@ val LocalSensorPulse = compositionLocalOf<SensorPulse?> { null }
  */
 @Composable
 fun SensorPulseBadge(pulse: SensorPulse, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val bpm = pulse.bpm
     val zone = bpm?.let { heartRateZone(it, pulse.maxBpm, LocalRestingHeartRate.current) }
@@ -135,7 +135,7 @@ private fun SensorPulsePill(
     interaction: MutableInteractionSource,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val activeReading = bpm != null && !recording
     val profile = pulseZoneProfile(bpm, zone, recording)
     val heart by animateColorAsState(
@@ -192,7 +192,7 @@ private fun SensorPulsePill(
             BadgeBpm(bpm, palette.text, palette.textDim)
         } else {
             // The heart painted with its colour read in the draw: a change of zone fades it and composes nothing.
-            val heartPainter = rememberVectorPainter(IntervalIcons.Heart)
+            val heartPainter = rememberVectorPainter(BellcrushIcons.Heart)
             Spacer(
                 Modifier.size(Sizes.sensorPulseHeart).drawBehind {
                     with(heartPainter) { draw(size, colorFilter = ColorFilter.tint(heart)) }
@@ -201,7 +201,7 @@ private fun SensorPulsePill(
             if (recording) {
                 Text(
                     stringResource(Res.string.sensor_pulse_rec),
-                    style = IntervalTheme.type.caption,
+                    style = BellcrushTheme.type.caption,
                     color = palette.textDim,
                 )
             }
@@ -227,8 +227,8 @@ private val RECORDING_VERTICAL_PADDING = 6.dp
 @PreviewFormFactors
 @Composable
 private fun SensorPulseBadgePreview() {
-    IntervalTheme {
-        Row(Modifier.background(IntervalTheme.palette.background)) {
+    BellcrushTheme {
+        Row(Modifier.background(BellcrushTheme.palette.background)) {
             SensorPulseBadge(SensorPulse(LiveHeartRateState.Reading(bpm = 72), "Polar Sense 1A2B3C4D"))
             SensorPulseBadge(
                 SensorPulse(LiveHeartRateState.Reading(bpm = 168), "Polar Sense 1A2B3C4D", lowBattery = true),
@@ -243,9 +243,9 @@ private fun SensorPulseBadgePreview() {
 @PreviewFormFactors
 @Composable
 private fun SensorPulseZonesPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(
-            Modifier.background(IntervalTheme.palette.background).padding(Spacing.space12),
+            Modifier.background(BellcrushTheme.palette.background).padding(Spacing.space12),
             verticalArrangement = Arrangement.spacedBy(Spacing.space8),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {

@@ -1,14 +1,14 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.model.PlanSchedule
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.sameAs
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.storage.SerialWriter
-import dev.justinsmith.interval.storage.orEmptyOnError
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.model.PlanSchedule
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.sameAs
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.storage.SerialWriter
+import dev.justinsmith.bellcrush.storage.orEmptyOnError
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -21,13 +21,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.pressScale
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.pressScale
 import dev.justinsmith.lift.domain.AbcProtocol
 import dev.justinsmith.lift.domain.Challenge
 import dev.justinsmith.lift.domain.SNATCH_TEST_REPS
@@ -108,7 +108,7 @@ internal fun ChallengesCard(
 /** A challenge's row: its name and best, over how far that is toward the benchmark where it has one. */
 @Composable
 private fun ChallengeRow(title: StringResource, detail: String, share: Float?, onClick: (() -> Unit)?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val tap = if (onClick == null) {
         Modifier
@@ -130,12 +130,12 @@ private fun ChallengeRow(title: StringResource, detail: String, share: Float?, o
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
-            Text(stringResource(title), style = IntervalTheme.type.section, color = palette.text)
-            Text(detail, style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(stringResource(title), style = BellcrushTheme.type.section, color = palette.text)
+            Text(detail, style = BellcrushTheme.type.meta, color = palette.textDim)
             share?.let { ChallengeBar(it, Modifier.padding(top = Spacing.space8)) }
         }
         if (onClick != null) {
-            Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
+            Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
         }
     }
 }
@@ -143,7 +143,7 @@ private fun ChallengeRow(title: StringResource, detail: String, share: Float?, o
 /** How far toward a benchmark's number the best is, said in words by the row over it. */
 @Composable
 private fun ChallengeBar(share: Float, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Box(modifier.fillMaxWidth().height(LiftSizes.challengeBar).background(palette.surfaceVariant)) {
         Spacer(Modifier.fillMaxHeight().fillMaxWidth(share.coerceIn(0f, 1f)).background(palette.accent))
     }

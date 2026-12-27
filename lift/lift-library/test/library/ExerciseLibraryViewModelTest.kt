@@ -2,8 +2,8 @@ package dev.justinsmith.lift.library
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
 import dev.justinsmith.lift.data.ExerciseFilterStore
 import dev.justinsmith.lift.data.IntervalWorkout
 import dev.justinsmith.lift.domain.BuiltInExercise

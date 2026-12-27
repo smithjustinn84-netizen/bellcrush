@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,16 +9,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.snatch_fewer_cd
-import dev.justinsmith.interval.ui.resources.snatch_more_cd
-import dev.justinsmith.interval.ui.resources.snatch_not_counted
-import dev.justinsmith.interval.ui.resources.snatch_per_set
-import dev.justinsmith.interval.ui.resources.snatch_question
-import dev.justinsmith.interval.ui.resources.snatch_step_hint
-import dev.justinsmith.interval.ui.resources.snatch_uncounted_hint
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.snatch_fewer_cd
+import dev.justinsmith.bellcrush.ui.resources.snatch_more_cd
+import dev.justinsmith.bellcrush.ui.resources.snatch_not_counted
+import dev.justinsmith.bellcrush.ui.resources.snatch_per_set
+import dev.justinsmith.bellcrush.ui.resources.snatch_question
+import dev.justinsmith.bellcrush.ui.resources.snatch_step_hint
+import dev.justinsmith.bellcrush.ui.resources.snatch_uncounted_hint
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.standardBells
 import dev.justinsmith.lift.ui.weightValue
@@ -63,7 +63,7 @@ data class SnatchAsk(val count: SnatchCount?, val opensOn: SnatchCount, val bell
  */
 @Composable
 fun SnatchQuestion(ask: SnatchAsk, onCount: (SnatchCount?) -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val shown = ask.shown
     Column(
         modifier.fillMaxWidth(),
@@ -72,7 +72,7 @@ fun SnatchQuestion(ask: SnatchAsk, onCount: (SnatchCount?) -> Unit, modifier: Mo
     ) {
         Text(
             stringResource(Res.string.snatch_question),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = palette.textDim,
             modifier = Modifier.fillMaxWidth().semantics { heading() },
         )
@@ -85,7 +85,7 @@ fun SnatchQuestion(ask: SnatchAsk, onCount: (SnatchCount?) -> Unit, modifier: Mo
             canRaise = shown.perSet < SnatchCount.MAX_PER_SET,
             onStep = { onCount(shown.copy(perSet = shown.perSet + it)) },
             hint = stringResource(Res.string.snatch_step_hint),
-            style = IntervalTheme.type.value,
+            style = BellcrushTheme.type.value,
         )
         SegmentedPicker(
             ask.bells,
@@ -96,7 +96,7 @@ fun SnatchQuestion(ask: SnatchAsk, onCount: (SnatchCount?) -> Unit, modifier: Mo
         if (ask.count == null) {
             Text(
                 stringResource(Res.string.snatch_uncounted_hint),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         } else {

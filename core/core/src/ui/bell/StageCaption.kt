@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
@@ -9,10 +9,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.isLargeText
 
 /**
  * The line right under a stage's floor: what the page is about by its [name], and at its end, under the last of the
@@ -22,7 +22,7 @@ import dev.justinsmith.interval.ui.isLargeText
  */
 @Composable
 fun StageCaption(name: String, ink: Color, modifier: Modifier = Modifier, unit: String? = null) {
-    val style = IntervalTheme.type.section
+    val style = BellcrushTheme.type.section
     if (isLargeText()) {
         Column(modifier) {
             unit?.let { Text(it, Modifier.clearAndSetSemantics {}, ink, style = style) }

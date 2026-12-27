@@ -8,7 +8,7 @@ import SwiftUI
 /// A timer running off screen: the interval workout (`workout`) or a Lift run (`lift`), as `LiveActivityContent`
 /// (core-platform) words it. Nonisolated: the app's code is the main actor's by default, and ActivityKit encodes
 /// this anywhere.
-nonisolated struct IntervalActivityAttributes: ActivityAttributes {
+nonisolated struct BellcrushActivityAttributes: ActivityAttributes {
     /// `LiveActivityState` in apps/app/src/data/LiveActivityState.kt, as `WidgetFeed.kt` hands it over: the names
     /// are the JSON's. Times are epoch milliseconds, colours signed ARGB.
     struct ContentState: Codable, Hashable {
@@ -40,7 +40,7 @@ nonisolated struct IntervalActivityAttributes: ActivityAttributes {
     var key: String
 }
 
-extension IntervalActivityAttributes.ContentState {
+extension BellcrushActivityAttributes.ContentState {
     /// The interval now, which the system counts down; nil while paused or done.
     var interval: ClosedRange<Date>? { range(intervalStart, intervalEnd) }
 

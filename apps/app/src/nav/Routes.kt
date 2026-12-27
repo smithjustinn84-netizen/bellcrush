@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.nav
+package dev.justinsmith.bellcrush.nav
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.SerialName
@@ -20,7 +20,7 @@ data object TodayTab : Tab
  * Conditioning pillar. It was a tab, `TimerTab`, the name a saved back stack still knows it by.
  */
 @Serializable
-@SerialName("dev.justinsmith.interval.nav.TimerTab")
+@SerialName("dev.justinsmith.bellcrush.nav.TimerTab")
 data object Timer : NavKey
 
 /**

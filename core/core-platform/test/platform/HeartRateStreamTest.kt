@@ -1,12 +1,12 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.platform.LiveHeartRateState.Connecting
-import dev.justinsmith.interval.platform.LiveHeartRateState.Disconnected
-import dev.justinsmith.interval.platform.LiveHeartRateState.Idle
-import dev.justinsmith.interval.platform.LiveHeartRateState.Reading
-import dev.justinsmith.interval.platform.LiveHeartRateState.Unavailable
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState.Connecting
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState.Disconnected
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState.Idle
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState.Reading
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState.Unavailable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.consumeAsFlow

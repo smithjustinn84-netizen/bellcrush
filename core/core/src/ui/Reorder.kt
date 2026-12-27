@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
@@ -142,6 +142,11 @@ fun DragHandle(
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(IntervalIcons.DragHandle, null, tint = IntervalTheme.palette.textDim, modifier = Modifier.size(Sizes.icon))
+        Icon(
+            BellcrushIcons.DragHandle,
+            null,
+            tint = BellcrushTheme.palette.textDim,
+            modifier = Modifier.size(Sizes.icon),
+        )
     }
 }

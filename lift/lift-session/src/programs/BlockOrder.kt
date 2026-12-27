@@ -18,16 +18,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import dev.justinsmith.interval.ui.DragHandle
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.rememberReorderState
-import dev.justinsmith.interval.ui.reorderItem
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.DragHandle
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.rememberReorderState
+import dev.justinsmith.bellcrush.ui.reorderItem
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.SupersetPlace
@@ -50,7 +50,7 @@ internal fun DayBlockRows(
     onOpen: (Int) -> Unit,
     onMove: (index: Int, by: Int) -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val order = rememberReorderState()
     blocks.forEachIndexed { i, block ->
         Column(
@@ -91,7 +91,7 @@ private fun BlockRow(
     onOpen: () -> Unit,
     handle: (@Composable () -> Unit)?,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     Row(
         Modifier.fillMaxWidth().heightIn(min = Sizes.listRow),
@@ -109,17 +109,17 @@ private fun BlockRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text(liftName(block.exercise, block.double), style = IntervalTheme.type.label, color = palette.text)
+                Text(liftName(block.exercise, block.double), style = BellcrushTheme.type.label, color = palette.text)
                 superset?.let {
                     JoinedText(
                         supersetLine(it, toNext = false),
-                        style = IntervalTheme.type.meta,
+                        style = BellcrushTheme.type.meta,
                         color = palette.accent,
                     )
                 }
-                Text(blockLine(block, bands), style = IntervalTheme.type.meta, color = palette.textDim)
+                Text(blockLine(block, bands), style = BellcrushTheme.type.meta, color = palette.textDim)
             }
-            Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
+            Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
         }
     }
 }

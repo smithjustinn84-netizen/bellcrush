@@ -1,26 +1,26 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.lifecycle.SavedStateHandle
-import dev.justinsmith.interval.data.Backups
-import dev.justinsmith.interval.fakes.DAY_MILLIS
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.MainDispatcherTest
-import dev.justinsmith.interval.fakes.RecordingSharer
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.fakes.hiitPreset
-import dev.justinsmith.interval.fakes.noonOf
-import dev.justinsmith.interval.fakes.tabataPreset
-import dev.justinsmith.interval.history.DayState
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.platform.ShareableFile
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.timer.weekdayOf
+import dev.justinsmith.bellcrush.data.Backups
+import dev.justinsmith.bellcrush.fakes.DAY_MILLIS
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.MainDispatcherTest
+import dev.justinsmith.bellcrush.fakes.RecordingSharer
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.fakes.hiitPreset
+import dev.justinsmith.bellcrush.fakes.noonOf
+import dev.justinsmith.bellcrush.fakes.tabataPreset
+import dev.justinsmith.bellcrush.history.DayState
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.platform.ShareableFile
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.timer.weekdayOf
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.ReadinessReason
@@ -41,7 +41,7 @@ class HomeViewModelTest : MainDispatcherTest() {
     private var clock = noonOf(TODAY)
     private val repository = FakeStorage().repository(now = { clock })
     private val sharer = RecordingSharer()
-    private val backupFile = ShareableFile("interval-2026-10-15.json", "application/json", "{}")
+    private val backupFile = ShareableFile("bellcrush-2026-10-15.json", "application/json", "{}")
     private val lift = FakeLiftStorage()
     private val bells = lift.repository(now = { clock })
     private val readiness = FakeLiftReadiness()

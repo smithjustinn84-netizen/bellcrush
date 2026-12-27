@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import java.util.concurrent.ExecutionException

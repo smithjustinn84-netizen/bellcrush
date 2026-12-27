@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 /**
  * How the system holds the app once it leaves the screen, as Android's battery setting for an app has it:

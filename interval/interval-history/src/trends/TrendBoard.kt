@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.trends
+package dev.justinsmith.bellcrush.trends
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -41,48 +41,48 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
-import dev.justinsmith.interval.history.kindWord
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.trends_bars_cd
-import dev.justinsmith.interval.history.resources.trends_heart_hint
-import dev.justinsmith.interval.history.resources.trends_heart_title
-import dev.justinsmith.interval.history.resources.trends_lifted_title
-import dev.justinsmith.interval.history.resources.trends_metric_heart
-import dev.justinsmith.interval.history.resources.trends_metric_lifted
-import dev.justinsmith.interval.history.resources.trends_metric_rounds
-import dev.justinsmith.interval.history.resources.trends_metric_time
-import dev.justinsmith.interval.history.resources.trends_other_load
-import dev.justinsmith.interval.history.resources.trends_rounds_title
-import dev.justinsmith.interval.history.resources.trends_so_far
-import dev.justinsmith.interval.history.resources.trends_this_week
-import dev.justinsmith.interval.history.resources.trends_time_title
-import dev.justinsmith.interval.history.resources.trends_usual
-import dev.justinsmith.interval.history.resources.trends_week_of
-import dev.justinsmith.interval.history.timeSpent
-import dev.justinsmith.interval.platform.heartLoad
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.PhaseColors
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellPortrait
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.handIn
-import dev.justinsmith.interval.ui.bell.tallBy
-import dev.justinsmith.interval.ui.bell.wideBy
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.history.kindWord
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.trends_bars_cd
+import dev.justinsmith.bellcrush.history.resources.trends_heart_hint
+import dev.justinsmith.bellcrush.history.resources.trends_heart_title
+import dev.justinsmith.bellcrush.history.resources.trends_lifted_title
+import dev.justinsmith.bellcrush.history.resources.trends_metric_heart
+import dev.justinsmith.bellcrush.history.resources.trends_metric_lifted
+import dev.justinsmith.bellcrush.history.resources.trends_metric_rounds
+import dev.justinsmith.bellcrush.history.resources.trends_metric_time
+import dev.justinsmith.bellcrush.history.resources.trends_other_load
+import dev.justinsmith.bellcrush.history.resources.trends_rounds_title
+import dev.justinsmith.bellcrush.history.resources.trends_so_far
+import dev.justinsmith.bellcrush.history.resources.trends_this_week
+import dev.justinsmith.bellcrush.history.resources.trends_time_title
+import dev.justinsmith.bellcrush.history.resources.trends_usual
+import dev.justinsmith.bellcrush.history.resources.trends_week_of
+import dev.justinsmith.bellcrush.history.timeSpent
+import dev.justinsmith.bellcrush.platform.heartLoad
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellPortrait
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.handIn
+import dev.justinsmith.bellcrush.ui.bell.tallBy
+import dev.justinsmith.bellcrush.ui.bell.wideBy
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.ui.tonnageValue
 import dev.justinsmith.lift.ui.weightValue
@@ -166,14 +166,14 @@ internal fun TrendBoard(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             listOfNotNull(dates.firstOrNull(), stringResource(Res.string.trends_this_week)).forEach {
-                Text(it, style = IntervalTheme.type.caption, color = field.dim)
+                Text(it, style = BellcrushTheme.type.caption, color = field.dim)
             }
         }
         Split(week, metric, unit, field)
         if (metric == TrendMetric.Heart) {
             Text(
                 stringResource(Res.string.trends_heart_hint),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = field.dim,
                 modifier = Modifier.padding(top = Spacing.space16),
             )
@@ -204,7 +204,7 @@ private fun WeekFigure(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space16),
     ) {
-        val style = IntervalTheme.type.restClock
+        val style = BellcrushTheme.type.restClock
         // A figure on a board, as large as it fits whatever the system's text size.
         TextScaleAtMost(1f) {
             BasicText(
@@ -213,7 +213,7 @@ private fun WeekFigure(
                 style = style.copy(color = field.ink),
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(
-                    minFontSize = IntervalTheme.type.stat.fontSize,
+                    minFontSize = BellcrushTheme.type.stat.fontSize,
                     maxFontSize = style.fontSize,
                 ),
             )
@@ -225,13 +225,13 @@ private fun WeekFigure(
                 } else {
                     stringResource(Res.string.trends_week_of, date)
                 },
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = field.ink,
             )
             usual?.let {
                 Text(
                     stringResource(Res.string.trends_usual, amount(metric, it, unit)),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = field.dim,
                 )
             }
@@ -365,8 +365,8 @@ private fun Split(week: TrendWeek, metric: TrendMetric, unit: WeightUnit, field:
     ) {
         named.forEach { (name, spent) ->
             Column(Modifier.semantics(mergeDescendants = true) {}) {
-                Text(name, style = IntervalTheme.type.meta, color = field.dim)
-                Text(amount(metric, spent, unit), style = IntervalTheme.type.value, color = field.ink)
+                Text(name, style = BellcrushTheme.type.meta, color = field.dim)
+                Text(amount(metric, spent, unit), style = BellcrushTheme.type.value, color = field.ink)
             }
         }
     }
@@ -394,7 +394,7 @@ private const val SECONDS_PER_MINUTE = 60
 @PreviewFormFactors
 @Composable
 private fun TrendBoardPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(verticalArrangement = Arrangement.spacedBy(Sizes.seam)) {
             TrendMetric.entries.take(2).forEach {
                 TrendBoard(previewTrends(), WeightUnit.Kg, previewDates, it, {})

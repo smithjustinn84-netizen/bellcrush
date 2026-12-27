@@ -348,6 +348,6 @@ jobs:
       - name: Attach the bundle
         uses: actions/upload-artifact@v7
         with:
-          name: interval-${{ github.ref_name }}.aab
+          name: bellcrush-${{ github.ref_name }}.aab
           path: build/tasks/_androidApp_bundleAndroid/*.aab
           if-no-files-found: error

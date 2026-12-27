@@ -4,7 +4,7 @@
     Start runs it on the workout screen: each move named with how it is done, counted down, a side at a time,
     with a few seconds to change sides and to get into the next. A move that is one of Lift's exercises (the mat
     flow's) is shown by Lift's figure: on its page from the sheet, and over the clock as it runs. A finished flow is kept as mobility: it counts
-    toward the week, and Log names it. Run on a fresh install (adb shell pm clear dev.justinsmith.interval),
+    toward the week, and Log names it. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush),
     with the voice on and the sound up.
   </description>
   <actions>

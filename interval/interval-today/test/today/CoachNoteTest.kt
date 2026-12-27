@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.timer.IntervalConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

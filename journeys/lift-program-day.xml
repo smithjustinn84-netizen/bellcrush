@@ -5,7 +5,7 @@
     program not followed counts for none; the followed program's next day, taken this way, moves it on as
     Start day N does. A day that opens with an EMOM, run through on its clock without Set done tapped, still has the
     EMOM up next, and "Done it?" under it logs every minute's set as done in one go. On the way: a set logged with fewer
-    reps from the board, the session left by its × and resumed, and the day finished early. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    reps from the board, the session left by its × and resumed, and the day finished early. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

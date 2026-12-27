@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -30,61 +30,61 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.Recovery
-import dev.justinsmith.interval.platform.heartLoad
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.presets.PresetDraft
-import dev.justinsmith.interval.presets.PresetEditorHost
-import dev.justinsmith.interval.presets.rememberPresetDraft
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.formatCount
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Arrival
-import dev.justinsmith.interval.ui.HeartReading
-import dev.justinsmith.interval.ui.HowWasIt
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.LocalRestingHeartRate
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.PosterScroll
-import dev.justinsmith.interval.ui.ScaledHeartRateChart
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatusBarOver
-import dev.justinsmith.interval.ui.ZoneBreakdown
-import dev.justinsmith.interval.ui.bell.StageShare
-import dev.justinsmith.interval.ui.bell.WordsBeside
-import dev.justinsmith.interval.ui.bell.afterLights
-import dev.justinsmith.interval.ui.bell.litUntilDark
-import dev.justinsmith.interval.ui.bell.rememberFinishLights
-import dev.justinsmith.interval.ui.countUp
-import dev.justinsmith.interval.ui.effortWord
-import dev.justinsmith.interval.ui.fadeWhenMoreBelow
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.presetNameOrCustom
-import dev.justinsmith.interval.ui.rememberEntrance
-import dev.justinsmith.interval.ui.risingEnter
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.tile
-import dev.justinsmith.interval.ui.windowDpSize
-import dev.justinsmith.interval.ui.workoutDescription
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.common_joined
-import dev.justinsmith.interval.workout.resources.summary_how_was_it
-import dev.justinsmith.interval.workout.resources.summary_note_placeholder
-import dev.justinsmith.interval.workout.resources.workout_close
-import dev.justinsmith.interval.workout.resources.workout_heart_average_peak
-import dev.justinsmith.interval.workout.resources.workout_heart_load
-import dev.justinsmith.interval.workout.resources.workout_heart_recovery
-import dev.justinsmith.interval.workout.resources.workout_repeat
-import dev.justinsmith.interval.workout.resources.workout_save_preset
-import dev.justinsmith.interval.workout.resources.workout_share
-import dev.justinsmith.interval.workout.resources.workout_stat_calories
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.Recovery
+import dev.justinsmith.bellcrush.platform.heartLoad
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.presets.PresetDraft
+import dev.justinsmith.bellcrush.presets.PresetEditorHost
+import dev.justinsmith.bellcrush.presets.rememberPresetDraft
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.formatCount
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.Arrival
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.HeartReading
+import dev.justinsmith.bellcrush.ui.HowWasIt
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.LocalRestingHeartRate
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.PosterScroll
+import dev.justinsmith.bellcrush.ui.ScaledHeartRateChart
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StatusBarOver
+import dev.justinsmith.bellcrush.ui.ZoneBreakdown
+import dev.justinsmith.bellcrush.ui.bell.StageShare
+import dev.justinsmith.bellcrush.ui.bell.WordsBeside
+import dev.justinsmith.bellcrush.ui.bell.afterLights
+import dev.justinsmith.bellcrush.ui.bell.litUntilDark
+import dev.justinsmith.bellcrush.ui.bell.rememberFinishLights
+import dev.justinsmith.bellcrush.ui.countUp
+import dev.justinsmith.bellcrush.ui.effortWord
+import dev.justinsmith.bellcrush.ui.fadeWhenMoreBelow
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.presetNameOrCustom
+import dev.justinsmith.bellcrush.ui.rememberEntrance
+import dev.justinsmith.bellcrush.ui.risingEnter
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.tile
+import dev.justinsmith.bellcrush.ui.windowDpSize
+import dev.justinsmith.bellcrush.ui.workoutDescription
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.common_joined
+import dev.justinsmith.bellcrush.workout.resources.summary_how_was_it
+import dev.justinsmith.bellcrush.workout.resources.summary_note_placeholder
+import dev.justinsmith.bellcrush.workout.resources.workout_close
+import dev.justinsmith.bellcrush.workout.resources.workout_heart_average_peak
+import dev.justinsmith.bellcrush.workout.resources.workout_heart_load
+import dev.justinsmith.bellcrush.workout.resources.workout_heart_recovery
+import dev.justinsmith.bellcrush.workout.resources.workout_repeat
+import dev.justinsmith.bellcrush.workout.resources.workout_save_preset
+import dev.justinsmith.bellcrush.workout.resources.workout_share
+import dev.justinsmith.bellcrush.workout.resources.workout_stat_calories
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
 
@@ -118,7 +118,7 @@ internal fun SummaryLayout(
         onExit = onExit,
         onSave = { draft = PresetDraft.saveCurrent(state.config) },
     )
-    Box(Modifier.fillMaxSize().background(IntervalTheme.palette.background)) {
+    Box(Modifier.fillMaxSize().background(BellcrushTheme.palette.background)) {
         if (landscape) {
             SidewaysFinish(state, entrance, reflection, actions, floor)
         } else {
@@ -322,8 +322,8 @@ private fun HeartRateLine(
             )
             JoinedText(
                 read.joinToString(JOINED),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
     }
@@ -370,11 +370,11 @@ private fun Stat(value: String, label: String) {
     ) {
         Text(
             label,
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.label,
+            color = BellcrushTheme.palette.text,
             modifier = Modifier.weight(1f),
         )
-        Text(value, style = IntervalTheme.type.stat, color = IntervalTheme.palette.text)
+        Text(value, style = BellcrushTheme.type.stat, color = BellcrushTheme.palette.text)
     }
 }
 

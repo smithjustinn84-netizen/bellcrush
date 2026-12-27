@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -13,30 +13,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
-import dev.justinsmith.interval.timer.SECONDS_PER_MINUTE
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.CountUp
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Opacity
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.surfaceButton
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.workout_cap_best
-import dev.justinsmith.interval.workout.resources.workout_cap_pace
-import dev.justinsmith.interval.workout.resources.workout_cap_round_time
-import dev.justinsmith.interval.workout.resources.workout_cap_rounds
-import dev.justinsmith.interval.workout.resources.workout_round_done
-import dev.justinsmith.interval.workout.resources.workout_summary_cap
-import dev.justinsmith.interval.workout.resources.workout_summary_cap_best
-import dev.justinsmith.interval.workout.resources.workout_summary_cap_pace
-import dev.justinsmith.interval.workout.resources.workout_undo_round
-import dev.justinsmith.interval.workout.resources.workout_undo_round_cd
+import dev.justinsmith.bellcrush.timer.MILLIS_PER_SECOND
+import dev.justinsmith.bellcrush.timer.SECONDS_PER_MINUTE
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.CountUp
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.Opacity
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.surfaceButton
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.workout_cap_best
+import dev.justinsmith.bellcrush.workout.resources.workout_cap_pace
+import dev.justinsmith.bellcrush.workout.resources.workout_cap_round_time
+import dev.justinsmith.bellcrush.workout.resources.workout_cap_rounds
+import dev.justinsmith.bellcrush.workout.resources.workout_round_done
+import dev.justinsmith.bellcrush.workout.resources.workout_summary_cap
+import dev.justinsmith.bellcrush.workout.resources.workout_summary_cap_best
+import dev.justinsmith.bellcrush.workout.resources.workout_summary_cap_pace
+import dev.justinsmith.bellcrush.workout.resources.workout_undo_round
+import dev.justinsmith.bellcrush.workout.resources.workout_undo_round_cd
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -61,15 +61,15 @@ internal fun CapTally(cap: CapNow, modifier: Modifier = Modifier, stacked: Boole
                 cap.best?.let { best ->
                     Text(
                         stringResource(Res.string.workout_cap_best, best),
-                        style = IntervalTheme.type.section,
-                        color = IntervalTheme.workout.onGround,
+                        style = BellcrushTheme.type.section,
+                        color = BellcrushTheme.workout.onGround,
                     )
                 }
                 capPaceText(cap)?.let { pace ->
                     Text(
                         pace,
-                        style = IntervalTheme.type.meta,
-                        color = IntervalTheme.workout.onGroundDim,
+                        style = BellcrushTheme.type.meta,
+                        color = BellcrushTheme.workout.onGroundDim,
                         textAlign = if (stacked) TextAlign.Start else TextAlign.End,
                     )
                 }
@@ -122,7 +122,7 @@ internal fun RoundDoneButton(
     ) {
         Text(
             stringResource(Res.string.workout_round_done),
-            style = IntervalTheme.type.headline,
+            style = BellcrushTheme.type.headline,
             color = field.onInk,
         )
     }
@@ -160,8 +160,8 @@ internal fun CapSummaryLines(state: WorkoutUiState, modifier: Modifier = Modifie
 
                     else -> pluralStringResource(Res.plurals.workout_summary_cap, score.rounds, score.rounds, minutes)
                 },
-                style = IntervalTheme.type.section,
-                color = IntervalTheme.workout.onGround,
+                style = BellcrushTheme.type.section,
+                color = BellcrushTheme.workout.onGround,
             )
             val pace = score.paceMillis
             val fastest = score.fastestMillis
@@ -174,8 +174,8 @@ internal fun CapSummaryLines(state: WorkoutUiState, modifier: Modifier = Modifie
                         formatClock((fastest / MILLIS_PER_SECOND).toInt()),
                         formatClock((slowest / MILLIS_PER_SECOND).toInt()),
                     ),
-                    style = IntervalTheme.type.meta,
-                    color = IntervalTheme.workout.onGround,
+                    style = BellcrushTheme.type.meta,
+                    color = BellcrushTheme.workout.onGround,
                 )
             }
         }

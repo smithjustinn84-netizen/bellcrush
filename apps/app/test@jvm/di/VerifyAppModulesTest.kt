@@ -1,16 +1,16 @@
 @file:OptIn(KoinExperimentalAPI::class)
 
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
 import androidx.lifecycle.SavedStateHandle
-import dev.justinsmith.interval.fakes.fakeCorePlatformModule
-import dev.justinsmith.interval.fakes.fakePlatformModule
-import dev.justinsmith.interval.fakes.fakeStorageModule
-import dev.justinsmith.interval.history.ClassDetailViewModel
-import dev.justinsmith.interval.history.WorkoutDetailViewModel
-import dev.justinsmith.interval.mobility.FlowCopy
-import dev.justinsmith.interval.mobility.FlowEditorViewModel
-import dev.justinsmith.interval.workout.WorkoutViewModel
+import dev.justinsmith.bellcrush.fakes.fakeCorePlatformModule
+import dev.justinsmith.bellcrush.fakes.fakePlatformModule
+import dev.justinsmith.bellcrush.fakes.fakeStorageModule
+import dev.justinsmith.bellcrush.history.ClassDetailViewModel
+import dev.justinsmith.bellcrush.history.WorkoutDetailViewModel
+import dev.justinsmith.bellcrush.mobility.FlowCopy
+import dev.justinsmith.bellcrush.mobility.FlowEditorViewModel
+import dev.justinsmith.bellcrush.workout.WorkoutViewModel
 import dev.justinsmith.lift.fakes.fakeLiftPlatformModule
 import dev.justinsmith.lift.fakes.fakeLiftStorageModule
 import dev.justinsmith.lift.history.LiftDetailViewModel

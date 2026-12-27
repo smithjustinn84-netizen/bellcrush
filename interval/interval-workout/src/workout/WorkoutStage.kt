@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,32 +31,32 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.timer.Course
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.timer.WorkoutState
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellLine
-import dev.justinsmith.interval.ui.bell.CrushStage
-import dev.justinsmith.interval.ui.bell.Moment
-import dev.justinsmith.interval.ui.bell.Press
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StagePile
-import dev.justinsmith.interval.ui.bell.StageScene
-import dev.justinsmith.interval.ui.bell.heldToSecond
-import dev.justinsmith.interval.ui.bell.restMoment
-import dev.justinsmith.interval.ui.bell.saidStyle
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.workout_add_time_cd
-import dev.justinsmith.interval.workout.resources.workout_end_cd
+import dev.justinsmith.bellcrush.timer.Course
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.timer.WorkoutState
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.LARGE_FONT_SCALE
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellLine
+import dev.justinsmith.bellcrush.ui.bell.CrushStage
+import dev.justinsmith.bellcrush.ui.bell.Moment
+import dev.justinsmith.bellcrush.ui.bell.Press
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StagePile
+import dev.justinsmith.bellcrush.ui.bell.StageScene
+import dev.justinsmith.bellcrush.ui.bell.heldToSecond
+import dev.justinsmith.bellcrush.ui.bell.restMoment
+import dev.justinsmith.bellcrush.ui.bell.saidStyle
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.workout_add_time_cd
+import dev.justinsmith.bellcrush.workout.resources.workout_end_cd
 import org.jetbrains.compose.resources.stringResource
 
 // The running workout as a stage: the user's bell standing on the time that is left, and what it has to say about it
@@ -175,7 +175,7 @@ internal fun StageWords(state: WorkoutUiState, asides: @Composable RowScope.() -
                 PhaseName(stringResource(phaseWord(state)), alone = true)
             } else {
                 val (moment, turn) = state.moment
-                BellLine(state.bell.temper, moment, turn, IntervalTheme.workout.onGround, lines = 2)
+                BellLine(state.bell.temper, moment, turn, BellcrushTheme.workout.onGround, lines = 2)
             }
         }
         WhereItStands(state, stringResource(phaseWord(state)).takeUnless { sparring }, asides)
@@ -195,7 +195,7 @@ internal fun WhereItStands(state: WorkoutUiState, phase: String?, asides: @Compo
             // Its line is kept with nothing next, so the floor doesn't move; there is only nothing to read out.
             val next = nextText(state)
             val said = if (next.isEmpty()) Modifier.clearAndSetSemantics {} else Modifier
-            Text(next, said, style = IntervalTheme.type.meta, color = IntervalTheme.workout.onGroundDim)
+            Text(next, said, style = BellcrushTheme.type.meta, color = BellcrushTheme.workout.onGroundDim)
         }
     }
     asides()
@@ -215,8 +215,8 @@ internal fun StatusLine(state: WorkoutUiState, phase: String?) = FlowRow(
 private fun PhaseName(name: String, modifier: Modifier = Modifier, alone: Boolean = false) = Text(
     name,
     modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
-    style = if (alone) saidStyle() else IntervalTheme.type.section,
-    color = IntervalTheme.workout.onGround,
+    style = if (alone) saidStyle() else BellcrushTheme.type.section,
+    color = BellcrushTheme.workout.onGround,
 )
 
 /** [previewWork]'s workout [into] its phase by so many milliseconds, [phases] on from the first work. */

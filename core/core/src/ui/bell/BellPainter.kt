@@ -1,6 +1,6 @@
 @file:Suppress("detekt.MagicNumber") // The bell's own proportions, in hands and in balls: LivingBellShader.kt's.
 
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -23,11 +23,11 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
-import dev.justinsmith.interval.ui.BellPaint
-import dev.justinsmith.interval.ui.PhaseColors
-import dev.justinsmith.interval.ui.ShaderProgram
-import dev.justinsmith.interval.ui.set
-import dev.justinsmith.interval.ui.shaderProgram
+import dev.justinsmith.bellcrush.ui.BellPaint
+import dev.justinsmith.bellcrush.ui.PhaseColors
+import dev.justinsmith.bellcrush.ui.ShaderProgram
+import dev.justinsmith.bellcrush.ui.set
+import dev.justinsmith.bellcrush.ui.shaderProgram
 import kotlinx.coroutines.flow.transform
 import kotlin.math.PI
 import kotlin.math.cos

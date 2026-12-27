@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
-import dev.justinsmith.interval.history.TrainingLog
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.PlannedWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.weekdayOf
+import dev.justinsmith.bellcrush.history.TrainingLog
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.PlannedWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.weekdayOf
 
 /** A day a plan can be moved to: its [workouts] planned and its [sport], planned or logged, so the sheet can say. */
 data class MoveDay(val epochDay: Long, val weekday: Int, val workouts: List<PlanWorkout>, val sport: Sport?) {

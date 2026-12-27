@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.ExerciseRep
 
 internal val rackedLungeKeyframes: List<Keyframe> = run {
     val standing = rackPose.stillHand()

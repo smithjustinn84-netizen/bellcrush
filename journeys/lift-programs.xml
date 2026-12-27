@@ -3,7 +3,7 @@
     A built-in program's sheet before following it: a week of it as a balance of sets per muscle group, the
     groups it leaves out named under the bars, and about how long each of its days takes. Then a built-in followed, its first day done, made yours: a copy
     opened in the editor, a week longer, saved and followed on from day 2. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval).
+    (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /** One interval of a workout laid end to end with the others: what it is and how long, in whole seconds. */
 data class OutlinedInterval(val phase: Phase, val round: Int, val seconds: Int, val set: Int = 1, val block: Int = 0)

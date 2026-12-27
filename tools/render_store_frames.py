@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless Blender script to render storefront device mockups from Interval screenshots.
+"""Headless Blender script to render storefront device mockups from Bellcrush screenshots.
 
 Builds clean, flat-edge modern smartphone and landscape tablet frames with concentric
 chamfered titanium/graphite bezels, exact screenshot-matched aspect ratios, color-accurate
@@ -601,7 +601,7 @@ def create_oled_bezel_material(name: str = "OLED_Bezel_Black") -> bpy.types.Mate
 
     out = nodes.new("ShaderNodeOutputMaterial")
     bsdf = nodes.new("ShaderNodeBsdfPrincipled")
-    # Matches the deep charcoal/pine edge tone of the Interval UI seamlessly
+    # Matches the deep charcoal/pine edge tone of the Bellcrush UI seamlessly
     bsdf.inputs["Base Color"].default_value = (0.003, 0.004, 0.005, 1.0)
     bsdf.inputs["Metallic"].default_value = 0.0
     bsdf.inputs["Roughness"].default_value = 0.14
@@ -1260,7 +1260,7 @@ def parse_args() -> argparse.Namespace:
         argv = []
 
     parser = argparse.ArgumentParser(
-        description="Render Interval storefront device mockups in headless Blender."
+        description="Render Bellcrush storefront device mockups in headless Blender."
     )
     parser.add_argument(
         "--only",

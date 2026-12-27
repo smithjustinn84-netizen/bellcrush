@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -21,11 +21,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.justinsmith.interval.timer.Move
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.flow_move_time_sides
-import dev.justinsmith.interval.ui.resources.move_show_how
+import dev.justinsmith.bellcrush.timer.Move
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.flow_move_time_sides
+import dev.justinsmith.bellcrush.ui.resources.move_show_how
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.seconds
 
@@ -36,7 +36,7 @@ import kotlin.time.Duration.Companion.seconds
  */
 @Composable
 fun FlowMoves(moves: List<Move>, modifier: Modifier = Modifier, onOpen: ((Int) -> Unit)? = null) {
-    ListCard(modifier, fill = IntervalTheme.palette.surfaceVariant) {
+    ListCard(modifier, fill = BellcrushTheme.palette.surfaceVariant) {
         moves.forEachIndexed { index, move ->
             if (index > 0) RowDivider()
             MoveRow(index + 1, move, onOpen = onOpen?.let { open -> { open(index) } })
@@ -47,7 +47,7 @@ fun FlowMoves(moves: List<Move>, modifier: Modifier = Modifier, onOpen: ((Int) -
 /** A move's 1-based step number in a subtle infield-green circle; decorative, as the list order already conveys it. */
 @Composable
 fun MoveNumberBadge(number: Int, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Box(
         modifier
             .size(IntervalSizes.stepNumber)
@@ -57,14 +57,14 @@ fun MoveNumberBadge(number: Int, modifier: Modifier = Modifier) {
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {
-        Text("$number", style = IntervalTheme.type.caption, color = palette.text)
+        Text("$number", style = BellcrushTheme.type.caption, color = palette.text)
     }
 }
 
 /** A move: its number, name and time on one line, how it is done under them, its figure's still at the end. */
 @Composable
 private fun MoveRow(number: Int, move: Move, onOpen: (() -> Unit)?, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val tappable = if (onOpen == null) {
         Modifier
@@ -87,15 +87,15 @@ private fun MoveRow(number: Int, move: Move, onOpen: (() -> Unit)?, modifier: Mo
         MoveNumberBadge(number)
         Column(Modifier.weight(1f)) {
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
-                Text(move.name, style = IntervalTheme.type.label, color = palette.text, modifier = Modifier.weight(1f))
+                Text(move.name, style = BellcrushTheme.type.label, color = palette.text, modifier = Modifier.weight(1f))
                 val time = formatClock(move.seconds)
                 Text(
                     if (move.sided) stringResource(Res.string.flow_move_time_sides, time) else time,
-                    style = IntervalTheme.type.label,
+                    style = BellcrushTheme.type.label,
                     color = palette.textDim,
                 )
             }
-            Text(move.cue, style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(move.cue, style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         move.rep?.let { MoveThumb(it) }
     }

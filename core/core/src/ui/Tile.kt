@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,7 +20,7 @@ import androidx.compose.ui.text.TextStyle
 
 /** A tile's surface: [fill], cut to [shape]. */
 @Composable
-fun Modifier.tile(shape: Shape = Corners.tile, fill: Color = IntervalTheme.palette.surface): Modifier =
+fun Modifier.tile(shape: Shape = Corners.tile, fill: Color = BellcrushTheme.palette.surface): Modifier =
     clip(shape).background(fill)
 
 /** The seam under a tile, before whatever is laid next to it. */
@@ -35,7 +35,7 @@ fun TitledTile(
     title: String,
     modifier: Modifier = Modifier,
     note: String? = null,
-    style: TextStyle = IntervalTheme.type.headline,
+    style: TextStyle = BellcrushTheme.type.headline,
     trailing: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -46,10 +46,10 @@ fun TitledTile(
                     Text(
                         title,
                         style = style,
-                        color = IntervalTheme.palette.text,
+                        color = BellcrushTheme.palette.text,
                         modifier = Modifier.semantics { heading() },
                     )
-                    note?.let { Text(it, style = IntervalTheme.type.meta, color = IntervalTheme.palette.textDim) }
+                    note?.let { Text(it, style = BellcrushTheme.type.meta, color = BellcrushTheme.palette.textDim) }
                 }
             },
             trailing = trailing,

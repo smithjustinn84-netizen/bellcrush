@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.settings
+package dev.justinsmith.bellcrush.settings
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
@@ -6,29 +6,29 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.platform.healthStoreName
-import dev.justinsmith.interval.settings.resources.Res
-import dev.justinsmith.interval.settings.resources.common_done
-import dev.justinsmith.interval.settings.resources.settings_weight
-import dev.justinsmith.interval.settings.resources.unit_kg
-import dev.justinsmith.interval.settings.resources.unit_kg_full
-import dev.justinsmith.interval.settings.resources.unit_lb
-import dev.justinsmith.interval.settings.resources.unit_lb_full
-import dev.justinsmith.interval.settings.resources.value_sheet_hint_hold
-import dev.justinsmith.interval.settings.resources.weight_less_cd
-import dev.justinsmith.interval.settings.resources.weight_more_cd
-import dev.justinsmith.interval.settings.resources.weight_sheet_clear
-import dev.justinsmith.interval.settings.resources.weight_sheet_from_health
-import dev.justinsmith.interval.settings.resources.weight_sheet_privacy
-import dev.justinsmith.interval.settings.resources.weight_sheet_use_health
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.SheetStepper
+import dev.justinsmith.bellcrush.platform.healthStoreName
+import dev.justinsmith.bellcrush.settings.resources.Res
+import dev.justinsmith.bellcrush.settings.resources.common_done
+import dev.justinsmith.bellcrush.settings.resources.settings_weight
+import dev.justinsmith.bellcrush.settings.resources.unit_kg
+import dev.justinsmith.bellcrush.settings.resources.unit_kg_full
+import dev.justinsmith.bellcrush.settings.resources.unit_lb
+import dev.justinsmith.bellcrush.settings.resources.unit_lb_full
+import dev.justinsmith.bellcrush.settings.resources.value_sheet_hint_hold
+import dev.justinsmith.bellcrush.settings.resources.weight_less_cd
+import dev.justinsmith.bellcrush.settings.resources.weight_more_cd
+import dev.justinsmith.bellcrush.settings.resources.weight_sheet_clear
+import dev.justinsmith.bellcrush.settings.resources.weight_sheet_from_health
+import dev.justinsmith.bellcrush.settings.resources.weight_sheet_privacy
+import dev.justinsmith.bellcrush.settings.resources.weight_sheet_use_health
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.SheetStepper
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -51,11 +51,11 @@ internal fun WeightSheet(
     healthWeight: Int? = null,
     onUseHealthWeight: () -> Unit = {},
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val shown = weight ?: unit.default
     val canClear = rememberSaveable { weight != null }
-    IntervalSheet(title = stringResource(Res.string.settings_weight), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.settings_weight), style = IntervalTheme.type.title, color = palette.text)
+    BellcrushSheet(title = stringResource(Res.string.settings_weight), onDismiss = onDismiss) { hide ->
+        Text(stringResource(Res.string.settings_weight), style = BellcrushTheme.type.title, color = palette.text)
         SegmentedPicker(WeightUnit.entries, unit, label = { stringResource(it.labelRes) }, onSelect = onSetUnit)
         SheetStepper(
             shown,
@@ -71,7 +71,7 @@ internal fun WeightSheet(
         if (healthWeight != null) HealthWeight(healthWeight, unit, isSet = healthWeight == weight, onUseHealthWeight)
         Text(
             stringResource(Res.string.weight_sheet_privacy),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),

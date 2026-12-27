@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
-import dev.justinsmith.interval.model.BodySettings
-import dev.justinsmith.interval.model.CourseSpan
-import dev.justinsmith.interval.timer.Block
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.timer.builtInFlows
+import dev.justinsmith.bellcrush.model.BodySettings
+import dev.justinsmith.bellcrush.model.CourseSpan
+import dev.justinsmith.bellcrush.timer.Block
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.timer.builtInFlows
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

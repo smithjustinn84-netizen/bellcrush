@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -17,12 +17,12 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.common_ellipsis
-import dev.justinsmith.interval.ui.resources.ladder_rounds_work
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.common_ellipsis
+import dev.justinsmith.bellcrush.ui.resources.ladder_rounds_work
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -32,7 +32,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun SheetField(field: ConfigField, value: Int, onStep: (Int) -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val rising = rememberRising(value)
     val color by animateColorAsState(
         if (field.isOff(value)) palette.textDim else field.valueColor(),
@@ -41,8 +41,8 @@ fun SheetField(field: ConfigField, value: Int, onStep: (Int) -> Unit, modifier: 
     )
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         Column {
-            Text(stringResource(field.labelRes), style = IntervalTheme.type.label, color = palette.text)
-            Text(stringResource(field.hintRes), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(stringResource(field.labelRes), style = BellcrushTheme.type.label, color = palette.text)
+            Text(stringResource(field.hintRes), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             FieldStepButton(field, value, more = false, onStep = onStep)
@@ -53,7 +53,7 @@ fun SheetField(field: ConfigField, value: Int, onStep: (Int) -> Unit, modifier: 
                 RollingText(
                     field.valueText(value),
                     rising,
-                    style = IntervalTheme.type.stat.copy(textAlign = TextAlign.Center),
+                    style = BellcrushTheme.type.stat.copy(textAlign = TextAlign.Center),
                     color = color,
                 )
             }
@@ -75,8 +75,8 @@ fun LadderField(config: IntervalConfig, onStep: (Int) -> Unit, modifier: Modifie
             Timeline(config)
             Text(
                 stringResource(Res.string.ladder_rounds_work, joined(roundsWork(config))),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
     }

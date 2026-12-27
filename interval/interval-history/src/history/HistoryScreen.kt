@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
@@ -36,37 +36,37 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.data.FlowStore
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_earlier
-import dev.justinsmith.interval.history.resources.history_empty
-import dev.justinsmith.interval.history.resources.history_empty_plan
-import dev.justinsmith.interval.history.resources.history_empty_start
-import dev.justinsmith.interval.history.resources.history_empty_title
-import dev.justinsmith.interval.history.resources.history_setup
-import dev.justinsmith.interval.history.resources.history_title
-import dev.justinsmith.interval.history.resources.notice_undo
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.plan.MovePlanSheet
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SettingsAction
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitleBar
-import dev.justinsmith.interval.ui.fadeThroughContent
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.data.FlowStore
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_earlier
+import dev.justinsmith.bellcrush.history.resources.history_empty
+import dev.justinsmith.bellcrush.history.resources.history_empty_plan
+import dev.justinsmith.bellcrush.history.resources.history_empty_start
+import dev.justinsmith.bellcrush.history.resources.history_empty_title
+import dev.justinsmith.bellcrush.history.resources.history_setup
+import dev.justinsmith.bellcrush.history.resources.history_title
+import dev.justinsmith.bellcrush.history.resources.notice_undo
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.plan.MovePlanSheet
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SettingsAction
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitleBar
+import dev.justinsmith.bellcrush.ui.fadeThroughContent
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.program
@@ -151,7 +151,7 @@ fun HistoryRoute(
 private fun historyActions(
     viewModel: HistoryViewModel,
     flows: FlowStore,
-    notices: dev.justinsmith.interval.ui.Notices,
+    notices: dev.justinsmith.bellcrush.ui.Notices,
     undo: String,
     startWorkout: (String?) -> Unit,
     openWorkout: (Long) -> Unit,
@@ -389,7 +389,7 @@ private fun SummaryBesideLog(
     selected: (HistoryItem) -> Boolean,
     onLook: (Int) -> Unit,
 ) {
-    Box(Modifier.fillMaxSize().background(IntervalTheme.palette.background), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().background(BellcrushTheme.palette.background), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = Sizes.listMax).fillMaxSize()) {
             TitleBar(title, actions = titleActions)
             Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.Center) {
@@ -653,10 +653,10 @@ private val HistoryUiState.showsFilterBar: Boolean
  */
 @Composable
 private fun FirstRun(actions: HistoryActions, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     SummaryCard(modifier) {
-        Text(stringResource(Res.string.history_empty_title), style = IntervalTheme.type.title, color = palette.text)
-        Text(stringResource(Res.string.history_empty), style = IntervalTheme.type.body, color = palette.textDim)
+        Text(stringResource(Res.string.history_empty_title), style = BellcrushTheme.type.title, color = palette.text)
+        Text(stringResource(Res.string.history_empty), style = BellcrushTheme.type.body, color = palette.textDim)
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             AccentButton(stringResource(Res.string.history_setup), actions.onSetup, Modifier.fillMaxWidth())
             SecondaryButton(stringResource(Res.string.history_empty_plan), actions.onPlan, Modifier.fillMaxWidth())
@@ -760,13 +760,13 @@ private val previewState: HistoryUiState
 @PreviewFormFactors
 @Composable
 private fun HistoryScreenPreview() {
-    IntervalTheme { HistoryScreen(previewState, HistoryActions()) }
+    BellcrushTheme { HistoryScreen(previewState, HistoryActions()) }
 }
 
 @PreviewFormFactors
 @Composable
 private fun HistoryScreenMonthPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         HistoryScreen(
             previewState.copy(
                 range = TrainingRange.Month,
@@ -787,7 +787,7 @@ private fun HistoryScreenMonthPreview() {
 @PreviewFormFactors
 @Composable
 private fun HistoryScreenAllTimePreview() {
-    IntervalTheme {
+    BellcrushTheme {
         HistoryScreen(
             previewState.copy(
                 range = TrainingRange.AllTime,

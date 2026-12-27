@@ -3,7 +3,7 @@
     On the presets (Train's Conditioning pillar, which the Timer sits over and its "Back" returns to): save
     the Timer's settings as a preset, put a built-in one on the Timer from its sheet, start one from its sheet,
     then edit and delete the saved one, and open a new preset from the title bar. Run on a fresh install
-    (adb shell pm clear dev.justinsmith.interval), whose default workout matches no preset.
+    (adb shell pm clear dev.justinsmith.bellcrush), whose default workout matches no preset.
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

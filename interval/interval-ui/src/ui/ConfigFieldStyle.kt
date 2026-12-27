@@ -1,69 +1,69 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.format
-import dev.justinsmith.interval.ui.resources.Res
-import dev.justinsmith.interval.ui.resources.config_rounds_short
-import dev.justinsmith.interval.ui.resources.field_block_rest_edit
-import dev.justinsmith.interval.ui.resources.field_block_rest_hint
-import dev.justinsmith.interval.ui.resources.field_block_rest_label
-import dev.justinsmith.interval.ui.resources.field_block_rest_less
-import dev.justinsmith.interval.ui.resources.field_block_rest_more
-import dev.justinsmith.interval.ui.resources.field_cap_edit
-import dev.justinsmith.interval.ui.resources.field_cap_hint
-import dev.justinsmith.interval.ui.resources.field_cap_label
-import dev.justinsmith.interval.ui.resources.field_cap_less
-import dev.justinsmith.interval.ui.resources.field_cap_more
-import dev.justinsmith.interval.ui.resources.field_cool_down_edit
-import dev.justinsmith.interval.ui.resources.field_cool_down_hint
-import dev.justinsmith.interval.ui.resources.field_cool_down_label
-import dev.justinsmith.interval.ui.resources.field_cool_down_less
-import dev.justinsmith.interval.ui.resources.field_cool_down_more
-import dev.justinsmith.interval.ui.resources.field_off
-import dev.justinsmith.interval.ui.resources.field_prep_edit
-import dev.justinsmith.interval.ui.resources.field_prep_hint
-import dev.justinsmith.interval.ui.resources.field_prep_label
-import dev.justinsmith.interval.ui.resources.field_prep_less
-import dev.justinsmith.interval.ui.resources.field_prep_more
-import dev.justinsmith.interval.ui.resources.field_rest_edit
-import dev.justinsmith.interval.ui.resources.field_rest_hint
-import dev.justinsmith.interval.ui.resources.field_rest_label
-import dev.justinsmith.interval.ui.resources.field_rest_less
-import dev.justinsmith.interval.ui.resources.field_rest_more
-import dev.justinsmith.interval.ui.resources.field_rounds_edit
-import dev.justinsmith.interval.ui.resources.field_rounds_hint
-import dev.justinsmith.interval.ui.resources.field_rounds_label
-import dev.justinsmith.interval.ui.resources.field_rounds_less
-import dev.justinsmith.interval.ui.resources.field_rounds_more
-import dev.justinsmith.interval.ui.resources.field_set_rest_edit
-import dev.justinsmith.interval.ui.resources.field_set_rest_hint
-import dev.justinsmith.interval.ui.resources.field_set_rest_label
-import dev.justinsmith.interval.ui.resources.field_set_rest_less
-import dev.justinsmith.interval.ui.resources.field_set_rest_more
-import dev.justinsmith.interval.ui.resources.field_sets_edit
-import dev.justinsmith.interval.ui.resources.field_sets_hint
-import dev.justinsmith.interval.ui.resources.field_sets_label
-import dev.justinsmith.interval.ui.resources.field_sets_less
-import dev.justinsmith.interval.ui.resources.field_sets_more
-import dev.justinsmith.interval.ui.resources.field_warm_up_edit
-import dev.justinsmith.interval.ui.resources.field_warm_up_hint
-import dev.justinsmith.interval.ui.resources.field_warm_up_label
-import dev.justinsmith.interval.ui.resources.field_warm_up_less
-import dev.justinsmith.interval.ui.resources.field_warm_up_more
-import dev.justinsmith.interval.ui.resources.field_work_edit
-import dev.justinsmith.interval.ui.resources.field_work_hint
-import dev.justinsmith.interval.ui.resources.field_work_label
-import dev.justinsmith.interval.ui.resources.field_work_less
-import dev.justinsmith.interval.ui.resources.field_work_more
-import dev.justinsmith.interval.ui.resources.field_work_step_edit
-import dev.justinsmith.interval.ui.resources.field_work_step_hint
-import dev.justinsmith.interval.ui.resources.field_work_step_label
-import dev.justinsmith.interval.ui.resources.field_work_step_less
-import dev.justinsmith.interval.ui.resources.field_work_step_more
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.format
+import dev.justinsmith.bellcrush.ui.resources.Res
+import dev.justinsmith.bellcrush.ui.resources.config_rounds_short
+import dev.justinsmith.bellcrush.ui.resources.field_block_rest_edit
+import dev.justinsmith.bellcrush.ui.resources.field_block_rest_hint
+import dev.justinsmith.bellcrush.ui.resources.field_block_rest_label
+import dev.justinsmith.bellcrush.ui.resources.field_block_rest_less
+import dev.justinsmith.bellcrush.ui.resources.field_block_rest_more
+import dev.justinsmith.bellcrush.ui.resources.field_cap_edit
+import dev.justinsmith.bellcrush.ui.resources.field_cap_hint
+import dev.justinsmith.bellcrush.ui.resources.field_cap_label
+import dev.justinsmith.bellcrush.ui.resources.field_cap_less
+import dev.justinsmith.bellcrush.ui.resources.field_cap_more
+import dev.justinsmith.bellcrush.ui.resources.field_cool_down_edit
+import dev.justinsmith.bellcrush.ui.resources.field_cool_down_hint
+import dev.justinsmith.bellcrush.ui.resources.field_cool_down_label
+import dev.justinsmith.bellcrush.ui.resources.field_cool_down_less
+import dev.justinsmith.bellcrush.ui.resources.field_cool_down_more
+import dev.justinsmith.bellcrush.ui.resources.field_off
+import dev.justinsmith.bellcrush.ui.resources.field_prep_edit
+import dev.justinsmith.bellcrush.ui.resources.field_prep_hint
+import dev.justinsmith.bellcrush.ui.resources.field_prep_label
+import dev.justinsmith.bellcrush.ui.resources.field_prep_less
+import dev.justinsmith.bellcrush.ui.resources.field_prep_more
+import dev.justinsmith.bellcrush.ui.resources.field_rest_edit
+import dev.justinsmith.bellcrush.ui.resources.field_rest_hint
+import dev.justinsmith.bellcrush.ui.resources.field_rest_label
+import dev.justinsmith.bellcrush.ui.resources.field_rest_less
+import dev.justinsmith.bellcrush.ui.resources.field_rest_more
+import dev.justinsmith.bellcrush.ui.resources.field_rounds_edit
+import dev.justinsmith.bellcrush.ui.resources.field_rounds_hint
+import dev.justinsmith.bellcrush.ui.resources.field_rounds_label
+import dev.justinsmith.bellcrush.ui.resources.field_rounds_less
+import dev.justinsmith.bellcrush.ui.resources.field_rounds_more
+import dev.justinsmith.bellcrush.ui.resources.field_set_rest_edit
+import dev.justinsmith.bellcrush.ui.resources.field_set_rest_hint
+import dev.justinsmith.bellcrush.ui.resources.field_set_rest_label
+import dev.justinsmith.bellcrush.ui.resources.field_set_rest_less
+import dev.justinsmith.bellcrush.ui.resources.field_set_rest_more
+import dev.justinsmith.bellcrush.ui.resources.field_sets_edit
+import dev.justinsmith.bellcrush.ui.resources.field_sets_hint
+import dev.justinsmith.bellcrush.ui.resources.field_sets_label
+import dev.justinsmith.bellcrush.ui.resources.field_sets_less
+import dev.justinsmith.bellcrush.ui.resources.field_sets_more
+import dev.justinsmith.bellcrush.ui.resources.field_warm_up_edit
+import dev.justinsmith.bellcrush.ui.resources.field_warm_up_hint
+import dev.justinsmith.bellcrush.ui.resources.field_warm_up_label
+import dev.justinsmith.bellcrush.ui.resources.field_warm_up_less
+import dev.justinsmith.bellcrush.ui.resources.field_warm_up_more
+import dev.justinsmith.bellcrush.ui.resources.field_work_edit
+import dev.justinsmith.bellcrush.ui.resources.field_work_hint
+import dev.justinsmith.bellcrush.ui.resources.field_work_label
+import dev.justinsmith.bellcrush.ui.resources.field_work_less
+import dev.justinsmith.bellcrush.ui.resources.field_work_more
+import dev.justinsmith.bellcrush.ui.resources.field_work_step_edit
+import dev.justinsmith.bellcrush.ui.resources.field_work_step_hint
+import dev.justinsmith.bellcrush.ui.resources.field_work_step_label
+import dev.justinsmith.bellcrush.ui.resources.field_work_step_less
+import dev.justinsmith.bellcrush.ui.resources.field_work_step_more
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -151,31 +151,31 @@ val ConfigField.moreRes: StringResource
 @Composable
 @ReadOnlyComposable
 fun ConfigField.stripe(): Color = when (this) {
-    ConfigField.Prep -> IntervalTheme.palette.restMark
+    ConfigField.Prep -> BellcrushTheme.palette.restMark
 
-    ConfigField.Work -> IntervalTheme.palette.workMark
+    ConfigField.Work -> BellcrushTheme.palette.workMark
 
-    ConfigField.Rest -> IntervalTheme.palette.restMark
+    ConfigField.Rest -> BellcrushTheme.palette.restMark
 
-    ConfigField.Rounds -> IntervalTheme.palette.accent
+    ConfigField.Rounds -> BellcrushTheme.palette.accent
 
     // Easier stretches either side of the rounds: the warm-up in get ready's colour, the cool-down in rest's.
-    ConfigField.WarmUp -> IntervalTheme.palette.restMark
+    ConfigField.WarmUp -> BellcrushTheme.palette.restMark
 
-    ConfigField.CoolDown -> IntervalTheme.palette.restMark
+    ConfigField.CoolDown -> BellcrushTheme.palette.restMark
 
     // How many sets counts like the rounds; the rest between them is a rest.
-    ConfigField.Sets -> IntervalTheme.palette.accent
+    ConfigField.Sets -> BellcrushTheme.palette.accent
 
-    ConfigField.SetRest -> IntervalTheme.palette.restMark
+    ConfigField.SetRest -> BellcrushTheme.palette.restMark
 
     // A ladder changes the work.
-    ConfigField.WorkStep -> IntervalTheme.palette.workMark
+    ConfigField.WorkStep -> BellcrushTheme.palette.workMark
 
-    ConfigField.BlockRest -> IntervalTheme.palette.restMark
+    ConfigField.BlockRest -> BellcrushTheme.palette.restMark
 
     // A cap is all work.
-    ConfigField.Cap -> IntervalTheme.palette.workMark
+    ConfigField.Cap -> BellcrushTheme.palette.workMark
 }
 
 /**
@@ -197,13 +197,13 @@ val ConfigField.field: Field
 /** The pale wash of the field's colour behind its value. */
 @Composable
 @ReadOnlyComposable
-fun ConfigField.tint(): Color = IntervalTheme.palette.tint(stripe())
+fun ConfigField.tint(): Color = BellcrushTheme.palette.tint(stripe())
 
 /** The field's value on its [tint]: its own colour, except get ready's amber, darkened to read. */
 @Composable
 @ReadOnlyComposable
 fun ConfigField.valueColor(): Color =
-    if (this == ConfigField.Prep || this == ConfigField.WarmUp) IntervalTheme.palette.restMark else stripe()
+    if (this == ConfigField.Prep || this == ConfigField.WarmUp) BellcrushTheme.palette.restMark else stripe()
 
 /** A warm-up, cool-down, rest between sets or ladder step of none is off: "Off". */
 fun ConfigField.isOff(value: Int): Boolean =

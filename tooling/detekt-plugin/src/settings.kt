@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.detekt
+package dev.justinsmith.bellcrush.detekt
 
 import org.jetbrains.amper.plugins.Configurable
 

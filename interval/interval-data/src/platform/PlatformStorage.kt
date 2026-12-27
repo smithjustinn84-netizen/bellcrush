@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import androidx.room.RoomDatabase
-import dev.justinsmith.interval.data.AppDatabase
+import dev.justinsmith.bellcrush.data.AppDatabase
 
 /** Where the app keeps its files. Each platform puts them in its usual private app-data location. */
 interface PlatformStorage {

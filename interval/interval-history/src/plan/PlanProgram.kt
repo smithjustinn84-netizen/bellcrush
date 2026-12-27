@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,18 +7,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.plan_program_cover
-import dev.justinsmith.interval.history.resources.plan_program_cover_none
-import dev.justinsmith.interval.history.resources.plan_program_pace
-import dev.justinsmith.interval.history.resources.plan_program_place
-import dev.justinsmith.interval.history.resources.plan_program_unplaced
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.SwatchTile
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.plan_program_cover
+import dev.justinsmith.bellcrush.history.resources.plan_program_cover_none
+import dev.justinsmith.bellcrush.history.resources.plan_program_pace
+import dev.justinsmith.bellcrush.history.resources.plan_program_place
+import dev.justinsmith.bellcrush.history.resources.plan_program_unplaced
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.SwatchTile
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.ui.LoadArt

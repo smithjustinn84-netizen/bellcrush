@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.timer.WorkoutOutline
-import dev.justinsmith.interval.timer.WorkoutState
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.timer.WorkoutOutline
+import dev.justinsmith.bellcrush.timer.WorkoutState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

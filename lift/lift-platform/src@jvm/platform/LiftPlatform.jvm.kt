@@ -23,7 +23,7 @@ private object NoSessionKeepAlive : SessionKeepAlive {
     override fun stop() = Unit
 }
 
-/** The OS's per-user app-data directory for the app, Interval's, created on first use. */
+/** The OS's per-user app-data directory for the app, created on first use. */
 private fun appDataDirectory(): File {
     val home = File(System.getProperty("user.home"))
     val os = System.getProperty("os.name").lowercase()
@@ -32,5 +32,5 @@ private fun appDataDirectory(): File {
         "win" in os -> System.getenv("APPDATA")?.let(::File) ?: home.resolve("AppData/Roaming")
         else -> System.getenv("XDG_DATA_HOME")?.let(::File) ?: home.resolve(".local/share")
     }
-    return base.resolve("interval").apply { mkdirs() }
+    return base.resolve("bellcrush").apply { mkdirs() }
 }

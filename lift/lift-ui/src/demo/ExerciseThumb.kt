@@ -3,10 +3,10 @@ package dev.justinsmith.lift.ui.demo
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.DemoDisplayMode
-import dev.justinsmith.interval.ui.ExerciseDemoCanvas
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.Sizes
+import dev.justinsmith.bellcrush.ui.DemoDisplayMode
+import dev.justinsmith.bellcrush.ui.ExerciseDemoCanvas
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.Sizes
 
 /**
  * A static close-up still of [rep] in a list row ([DemoDisplayMode.Thumb]): decoration beside the row's

@@ -1,6 +1,6 @@
 @file:Suppress("detekt.MagicNumber") // The proportions of ten figures, each used once: a name would say no more.
 
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType

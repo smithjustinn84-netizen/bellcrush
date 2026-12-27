@@ -1,15 +1,15 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
-import dev.justinsmith.interval.model.AppSettings
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.defaultPresetName
-import dev.justinsmith.interval.timer.describeWorkout
-import dev.justinsmith.interval.timer.sameShape
-import dev.justinsmith.interval.timer.weekdayOf
+import dev.justinsmith.bellcrush.model.AppSettings
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.defaultPresetName
+import dev.justinsmith.bellcrush.timer.describeWorkout
+import dev.justinsmith.bellcrush.timer.sameShape
+import dev.justinsmith.bellcrush.timer.weekdayOf
 
 /** A routine read from words: the workouts to plan, and the weekly goal if the words gave one. */
 data class DescribedRoutine(val plans: List<DescribedPlan>, val goal: Int?)

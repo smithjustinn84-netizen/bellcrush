@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.lint
+package dev.justinsmith.bellcrush.lint
 
 import org.jetbrains.amper.plugins.Configurable
 

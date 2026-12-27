@@ -16,27 +16,27 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.timer.formatCount
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellLine
-import dev.justinsmith.interval.ui.bell.BellRack
-import dev.justinsmith.interval.ui.bell.DropStage
-import dev.justinsmith.interval.ui.bell.FinishLights
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.Moment
-import dev.justinsmith.interval.ui.bell.RackBell
-import dev.justinsmith.interval.ui.bell.RackPlace
-import dev.justinsmith.interval.ui.bell.StageCaption
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StagePoster
-import dev.justinsmith.interval.ui.bell.StageShare
-import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.formatCount
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellLine
+import dev.justinsmith.bellcrush.ui.bell.BellRack
+import dev.justinsmith.bellcrush.ui.bell.DropStage
+import dev.justinsmith.bellcrush.ui.bell.FinishLights
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.Moment
+import dev.justinsmith.bellcrush.ui.bell.RackBell
+import dev.justinsmith.bellcrush.ui.bell.RackPlace
+import dev.justinsmith.bellcrush.ui.bell.StageCaption
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StagePoster
+import dev.justinsmith.bellcrush.ui.bell.StageShare
+import dev.justinsmith.bellcrush.ui.tile
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.formatTabularWeight
@@ -154,7 +154,7 @@ internal fun SummaryPoster(
             finished.lastDayOf?.let { program ->
                 Text(
                     stringResource(Res.string.summary_program_finished, programName(program)),
-                    style = IntervalTheme.type.label,
+                    style = BellcrushTheme.type.label,
                     color = field.ink,
                 )
             }
@@ -186,16 +186,16 @@ internal fun SummaryWeek(finished: Finished, modifier: Modifier = Modifier) {
             List(maxOf(week.count, week.goal ?: 0)) { day ->
                 RackBell(body, if (day < week.count) RackPlace.Lifted else RackPlace.Ahead)
             },
-            ink = IntervalTheme.palette.text,
+            ink = BellcrushTheme.palette.text,
             lands = true,
         )
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(weekText(week), style = IntervalTheme.type.label, color = IntervalTheme.palette.text)
+            Text(weekText(week), style = BellcrushTheme.type.label, color = BellcrushTheme.palette.text)
             if (week.streak > 1) {
                 Text(
                     pluralStringResource(Res.plurals.summary_streak, week.streak, week.streak),
-                    style = IntervalTheme.type.label,
-                    color = IntervalTheme.palette.textDim,
+                    style = BellcrushTheme.type.label,
+                    color = BellcrushTheme.palette.textDim,
                 )
             }
         }

@@ -62,7 +62,7 @@ def main() -> None:
     clang = take(takes / "clang.wav", 1_000, 400)
     bell[: len(clang)] += 0.35 * clang
     floor = take(takes / "floor.wav", 320, 140)
-    OUT.write_text(f'''package dev.justinsmith.interval.platform
+    OUT.write_text(f'''package dev.justinsmith.bellcrush.platform
 
 // Made by tools/forge_bell.py: change the takes or that and run it, not this.
 

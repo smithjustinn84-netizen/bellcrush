@@ -1,13 +1,13 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Density
-import dev.justinsmith.interval.ui.athlete.Vec
+import dev.justinsmith.bellcrush.ui.athlete.Vec
 import kotlin.test.Test
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue

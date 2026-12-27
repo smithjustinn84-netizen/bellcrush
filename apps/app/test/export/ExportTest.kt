@@ -1,17 +1,17 @@
-package dev.justinsmith.interval.export
+package dev.justinsmith.bellcrush.export
 
-import dev.justinsmith.interval.fakes.FakeAppInfo
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.fakes.noonOf
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.ThemeMode
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.SparringSetup
+import dev.justinsmith.bellcrush.fakes.FakeAppInfo
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.fakes.noonOf
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.ThemeMode
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.SparringSetup
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BandLevel
 import dev.justinsmith.lift.domain.Block
@@ -57,7 +57,7 @@ class ExportTest {
 
         val file = exporter.export()
 
-        assertEquals("interval-2026-10-15.json", file.name)
+        assertEquals("bellcrush-2026-10-15.json", file.name)
         assertEquals("application/json", file.mimeType)
         val bundle = Json.decodeFromString<ExportBundle>(file.content)
         assertEquals(ExportBundle.SCHEMA, bundle.schema)

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -70,7 +70,7 @@ fun PhaseTrack(
     modifier: Modifier = Modifier,
     colors: ExerciseDemoColors = ExerciseDemoColors.theme(),
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val scrub by rememberUpdatedState(onScrub)
     val at by rememberUpdatedState(progress)
     val detent = remember(rep) { DetentGlow() }
@@ -190,7 +190,7 @@ private fun DrawScope.drawCheckpoints(
     now: Float,
     detent: DetentGlow,
     colors: ExerciseDemoColors,
-    palette: IntervalPalette,
+    palette: BellcrushPalette,
 ) {
     val bead = Sizes.demoNode.toPx() / 2
     val checkpoints = rep.checkpoints

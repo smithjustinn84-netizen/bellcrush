@@ -1,13 +1,13 @@
-package dev.justinsmith.interval.about
+package dev.justinsmith.bellcrush.about
 
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.license_apache
-import dev.justinsmith.interval.resources.license_bsd3
-import dev.justinsmith.interval.resources.license_cc0
-import dev.justinsmith.interval.resources.license_mit
-import dev.justinsmith.interval.resources.license_ofl
-import dev.justinsmith.interval.resources.license_polar
-import dev.justinsmith.interval.resources.license_public_domain
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.license_apache
+import dev.justinsmith.bellcrush.resources.license_bsd3
+import dev.justinsmith.bellcrush.resources.license_cc0
+import dev.justinsmith.bellcrush.resources.license_mit
+import dev.justinsmith.bellcrush.resources.license_ofl
+import dev.justinsmith.bellcrush.resources.license_polar
+import dev.justinsmith.bellcrush.resources.license_public_domain
 import org.jetbrains.compose.resources.StringResource
 
 /**

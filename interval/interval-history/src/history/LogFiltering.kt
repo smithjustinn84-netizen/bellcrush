@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,24 +20,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_filter_clear
-import dev.justinsmith.interval.history.resources.history_filter_empty
-import dev.justinsmith.interval.history.resources.history_filter_prs
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_mobility
-import dev.justinsmith.interval.history.resources.history_kind_sport
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.history_search
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.defaultPresetName
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.trends.recordMoments
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_filter_clear
+import dev.justinsmith.bellcrush.history.resources.history_filter_empty
+import dev.justinsmith.bellcrush.history.resources.history_filter_prs
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.history.resources.history_kind_sport
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.history_search
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.defaultPresetName
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.trends.recordMoments
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.ui.Choice
@@ -198,8 +198,8 @@ internal fun FilteredEmptyCard(onClear: () -> Unit, modifier: Modifier = Modifie
         ) {
             Text(
                 stringResource(Res.string.history_filter_empty),
-                style = IntervalTheme.type.body,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.body,
+                color = BellcrushTheme.palette.textDim,
                 modifier = Modifier.weight(1f),
             )
             QuietTextButton(stringResource(Res.string.history_filter_clear), onClear)

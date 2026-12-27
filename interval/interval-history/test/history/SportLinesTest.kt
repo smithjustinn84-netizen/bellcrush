@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
-import dev.justinsmith.interval.model.Sport
+import dev.justinsmith.bellcrush.model.Sport
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

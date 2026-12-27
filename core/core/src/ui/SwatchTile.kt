@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -39,7 +39,7 @@ fun SwatchTile(
     art: @Composable BoxScope.() -> Unit = {},
     trailing: @Composable () -> Unit = {},
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val tap = if (onClick == null) {
         Modifier
@@ -63,15 +63,15 @@ fun SwatchTile(
                 BesideOrUnder(
                     main = {
                         Column(Modifier.fillMaxWidth()) {
-                            caption?.let { Text(it, style = IntervalTheme.type.caption, color = palette.textDim) }
-                            Text(title, style = IntervalTheme.type.section, color = palette.text)
-                            detail?.let { JoinedText(it, style = IntervalTheme.type.meta, color = palette.textDim) }
+                            caption?.let { Text(it, style = BellcrushTheme.type.caption, color = palette.textDim) }
+                            Text(title, style = BellcrushTheme.type.section, color = palette.text)
+                            detail?.let { JoinedText(it, style = BellcrushTheme.type.meta, color = palette.textDim) }
                         }
                     },
                     trailing = trailing,
                     gap = Spacing.space12,
                     modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12),
-                    mainMinWidth = longestWordWidth(title, IntervalTheme.type.section),
+                    mainMinWidth = longestWordWidth(title, BellcrushTheme.type.section),
                     under = isLargeText(),
                 )
             },

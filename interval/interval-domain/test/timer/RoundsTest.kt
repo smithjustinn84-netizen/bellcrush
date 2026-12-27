@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
-import dev.justinsmith.interval.model.ClassSample
-import dev.justinsmith.interval.model.SportClass.Companion.SAMPLE_SECONDS
+import dev.justinsmith.bellcrush.model.ClassSample
+import dev.justinsmith.bellcrush.model.SportClass.Companion.SAMPLE_SECONDS
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals

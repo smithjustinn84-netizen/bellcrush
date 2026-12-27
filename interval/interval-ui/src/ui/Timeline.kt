@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,12 +27,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Block
-import dev.justinsmith.interval.timer.Course
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Block
+import dev.justinsmith.bellcrush.timer.Course
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
 import kotlin.time.Duration.Companion.seconds
 
 /** Individual round peaks drawn on a waveform before falling back to block-level summary bars. */
@@ -41,7 +41,7 @@ private const val MAX_WAVEFORM_ROUNDS = 40
 /**
  * The workout's intensity profile as a stepped waveform: work intervals rise to full height in the timer's red, warm-up
  * and cool-down sit at mid-height in a medium wash, rests sit low in its blue, and get-ready leads in subtly in
- * [IntervalPalette.surfaceVariant]. A flow, or another [work] colour, rests in [IntervalPalette.timelineRest].
+ * [BellcrushPalette.surfaceVariant]. A flow, or another [work] colour, rests in [BellcrushPalette.timelineRest].
  * Each bar is a strip of its phase as wide as it is long. Decorative: the text beside it says the same thing.
  */
 @Composable
@@ -53,7 +53,7 @@ fun Timeline(
     showPrep: Boolean = true,
     work: Color = workInk(config),
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val segments = remember(config, showPrep) { timelineSegments(config, showPrep) }
     val inks = WaveInks(
         work = work,
@@ -73,7 +73,7 @@ fun Timeline(
 /** What [config]'s work is drawn in: a flow's in mobility's sage, any other in the coach's paint. */
 @Composable
 @ReadOnlyComposable
-private fun workInk(config: IntervalConfig): Color = with(IntervalTheme.palette) {
+private fun workInk(config: IntervalConfig): Color = with(BellcrushTheme.palette) {
     if (config.activity == Activity.Mobility) mobilityMark else CoachLight.paint
 }
 
@@ -147,7 +147,7 @@ fun ValuePill(
     tint: Color,
     modifier: Modifier = Modifier,
     height: Dp = IntervalSizes.valuePill,
-    style: TextStyle = IntervalTheme.type.stat,
+    style: TextStyle = BellcrushTheme.type.stat,
 ) {
     Box(
         modifier
@@ -199,7 +199,7 @@ private fun TimelineWaveformPreview() {
         warmUpSeconds = 120,
         coolDownSeconds = 120,
     )
-    IntervalTheme {
+    BellcrushTheme {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
             Timeline(tabata)
             MiniTimeline(tabata)

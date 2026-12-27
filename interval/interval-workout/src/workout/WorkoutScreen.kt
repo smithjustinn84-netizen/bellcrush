@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.workout
+package dev.justinsmith.bellcrush.workout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -44,33 +44,33 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import dev.justinsmith.interval.platform.AskToShowNotifications
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.KeepScreenOn
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.Recovery
-import dev.justinsmith.interval.platform.Sharer
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Phase
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.MoveDetail
-import dev.justinsmith.interval.ui.OnField
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatusBarOver
-import dev.justinsmith.interval.ui.bell.WordsBeside
-import dev.justinsmith.interval.ui.bell.rememberNight
-import dev.justinsmith.interval.ui.bell.stageLight
-import dev.justinsmith.interval.ui.of
-import dev.justinsmith.interval.ui.windowIsLandscape
-import dev.justinsmith.interval.workout.resources.Res
-import dev.justinsmith.interval.workout.resources.workout_pause
-import dev.justinsmith.interval.workout.resources.workout_resume
+import dev.justinsmith.bellcrush.platform.AskToShowNotifications
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.KeepScreenOn
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.Recovery
+import dev.justinsmith.bellcrush.platform.Sharer
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Phase
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.WeekStanding
+import dev.justinsmith.bellcrush.timer.WorkoutEngine
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.MoveDetail
+import dev.justinsmith.bellcrush.ui.OnField
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StatusBarOver
+import dev.justinsmith.bellcrush.ui.bell.WordsBeside
+import dev.justinsmith.bellcrush.ui.bell.rememberNight
+import dev.justinsmith.bellcrush.ui.bell.stageLight
+import dev.justinsmith.bellcrush.ui.of
+import dev.justinsmith.bellcrush.ui.windowIsLandscape
+import dev.justinsmith.bellcrush.workout.resources.Res
+import dev.justinsmith.bellcrush.workout.resources.workout_pause
+import dev.justinsmith.bellcrush.workout.resources.workout_resume
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -198,7 +198,7 @@ fun WorkoutScreen(
     Box(
         modifier
             .fillMaxSize()
-            .background(IntervalTheme.workout.ground)
+            .background(BellcrushTheme.workout.ground)
             .focusRequester(focus)
             .onFocusChanged { rootFocused = it.isFocused }
             .focusable()
@@ -257,7 +257,7 @@ private fun RunningWorkout(
 private fun MoveReading(state: WorkoutUiState, onClose: () -> Unit) {
     val flow = state.flow ?: return
     val step = flow.step ?: return
-    IntervalSheet(title = step.move.name, onDismiss = onClose) { hide ->
+    BellcrushSheet(title = step.move.name, onDismiss = onClose) { hide ->
         MoveDetail(step.move, number = step.number, of = flow.of, onBack = hide)
     }
 }
@@ -419,7 +419,7 @@ private fun Modifier.tapToPause(state: WorkoutUiState, onTogglePause: () -> Unit
 
 @Composable
 internal fun WorkoutPreview(state: WorkoutUiState, progress: Float = 0f) {
-    IntervalTheme {
+    BellcrushTheme {
         WorkoutScreen(
             state = state,
             progress = { progress },

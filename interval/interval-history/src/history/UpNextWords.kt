@@ -1,34 +1,34 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_mobility
-import dev.justinsmith.interval.history.resources.history_kind_sparring
-import dev.justinsmith.interval.history.resources.history_kind_sport_day
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.history_lift_any
-import dev.justinsmith.interval.history.resources.history_lift_session
-import dev.justinsmith.interval.history.resources.home_minutes
-import dev.justinsmith.interval.history.resources.sport_counts
-import dev.justinsmith.interval.plan.sportTitle
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.isFlowShaped
-import dev.justinsmith.interval.timer.isSparring
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.configDescription
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.weekdayText
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_mobility
+import dev.justinsmith.bellcrush.history.resources.history_kind_sparring
+import dev.justinsmith.bellcrush.history.resources.history_kind_sport_day
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.history_lift_any
+import dev.justinsmith.bellcrush.history.resources.history_lift_session
+import dev.justinsmith.bellcrush.history.resources.home_minutes
+import dev.justinsmith.bellcrush.history.resources.sport_counts
+import dev.justinsmith.bellcrush.plan.sportTitle
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.isFlowShaped
+import dev.justinsmith.bellcrush.timer.isSparring
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.configDescription
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.weekdayText
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.ui.programDayLine
 import dev.justinsmith.lift.ui.programName
@@ -46,8 +46,8 @@ import org.jetbrains.compose.resources.stringResource
 internal fun DayLabel(text: String, today: Boolean, modifier: Modifier = Modifier) {
     Text(
         text,
-        style = IntervalTheme.type.caption,
-        color = if (today) IntervalTheme.palette.accent else IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.caption,
+        color = if (today) BellcrushTheme.palette.accent else BellcrushTheme.palette.textDim,
         maxLines = 1,
         softWrap = false,
         overflow = TextOverflow.Visible,

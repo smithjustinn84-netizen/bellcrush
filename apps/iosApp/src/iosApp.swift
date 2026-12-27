@@ -81,9 +81,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
-    /// `interval://shortcut/<id>`, Android's form: the quick action whose type is the id.
+    /// `bellcrush://shortcut/<id>`, Android's form: the quick action whose type is the id.
     private func open(_ url: URL) {
-        guard url.scheme == "interval", url.host == "shortcut" else { return }
+        guard url.scheme == "bellcrush", url.host == "shortcut" else { return }
         _ = ViewControllerKt.openShortcut(type: url.lastPathComponent)
     }
 

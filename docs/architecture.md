@@ -1,6 +1,6 @@
 # Architecture
 
-Interval is a Compose Multiplatform application for Android and iOS, with a desktop (JVM) host kept as the
+Bellcrush is a Compose Multiplatform application for Android and iOS, with a desktop (JVM) host kept as the
 development harness, built with the
 [Kotlin Toolchain](https://kotlin-toolchain.org/0.14/) (Amper-based). The architecture emphasizes strict layer
 separation, compile-time modularity, unidirectional data flow, and offline-first local persistence.
@@ -209,7 +209,7 @@ Each module applies a reusable template from `templates/`:
 |---|---|---|
 | **App Targets** | `androidApp`, `iosApp`, `desktopApp` | Platform entry points, manifests, splash/launch assets, packaging; Android's home-screen widget (Glance, `androidApp/src/widget/`) and launcher shortcuts; iOS Home Screen quick actions and the Home and Lock Screen widget (`iosApp/widget/`). |
 | **Container** | `app` | Application entry (`App.kt`), Navigation 3 routing table and `Train` pillar host, Koin graph assembly, root theme host, `Set up` (`weeksetup/`), `WeekStandingSource`, `About`, and JSON export/import (`export/`). |
-| **Core** | `core`, `core-platform`, `core-time`, `core-testing`, `core-ui-testing` | Design tokens (`Spacing`, `Radius`, `Sizes`, `Motion`), `IntervalTheme`, navigation primitives; the clocks, timestamp formatter, `HealthStore`, and storage utilities in `core-platform`, which has no Compose so the data modules (and their Room KSP) don't rebuild on a UI change; calendar and clock maths in `core-time`, which has no dependencies so the domains compile without Compose; the shared fakes in `core-testing`, which has none either, so the pure layers' tests link none, and the Compose UI test harness in `core-ui-testing`. |
+| **Core** | `core`, `core-platform`, `core-time`, `core-testing`, `core-ui-testing` | Design tokens (`Spacing`, `Radius`, `Sizes`, `Motion`), `BellcrushTheme`, navigation primitives; the clocks, timestamp formatter, `HealthStore`, and storage utilities in `core-platform`, which has no Compose so the data modules (and their Room KSP) don't rebuild on a UI change; calendar and clock maths in `core-time`, which has no dependencies so the domains compile without Compose; the shared fakes in `core-testing`, which has none either, so the pure layers' tests link none, and the Compose UI test harness in `core-ui-testing`. |
 | **Interval Domain & Data** | `interval-domain`, `interval-data`, `interval-platform-api`, `interval-platform` | Timer calculation engine, multi-block `Course`, mobility `Flow`s, `Sport` days, Room database (`AppDatabase`), DataStore preferences, audio/speech cues, Android Foreground Service, iOS notifications. |
 | **Interval Features** | `interval-timer`, `interval-workout`, `interval-presets`, `interval-mobility`, `interval-history`, `interval-today`, `interval-settings`, `interval-ui` | The Timer, active workout & flow screen, preset & block sequence editor, mobility flows, `Today` home tab, the Log (calendar & training log) & routine/sport-day planner, settings, shared workout components. |
 | **Lift Domain & Data** | `lift-domain`, `lift-api`, `lift-data`, `lift-platform-api`, `lift-platform` | Kettlebell exercises, training programs, duration estimates, starter program selection, EMOM/hold/rest/density timers, each lift's `Movement` and the coaching read from it (grip, readiness, autoregulation, density, benchmarks), the ports to the interval side (`lift-api`), Room database (`LiftDatabase`); the timers' contracts (`Beeper`, `LiftVoice`, `SessionKeepAlive`) in `lift-platform-api`, which `lift-session` takes, and what implements them (`ToneBeeper`, the `TimerService` keep-alive) in `lift-platform`. |
@@ -254,7 +254,7 @@ The application uses Jetpack Navigation 3 with a single, unified back stack host
 
 ## Presentation & State Architecture
 
-Interval strictly follows unidirectional data flow (UDF) with a clean separation between stateful routing and
+Bellcrush strictly follows unidirectional data flow (UDF) with a clean separation between stateful routing and
 stateless presentation:
 
 ```
@@ -320,7 +320,7 @@ All disk I/O is encapsulated behind repositories.
 
 ## Platform Integration & Background Execution
 
-Interval keeps timing accurate even when the app is placed in the background, suspended, or the device is locked.
+Bellcrush keeps timing accurate even when the app is placed in the background, suspended, or the device is locked.
 
 ```mermaid
 flowchart TD
@@ -373,7 +373,7 @@ flowchart TD
     `workoutActivity` in interval-platform, `liftActivity` in lift-platform), and hands it to Swift as JSON
     (`LiveActivityState`, `apps/app/src/data/`) through `startWidgetFeed`'s closures, since ActivityKit is Swift
     alone; `LiveActivities.swift` starts, changes and ends it, and the widget extension draws it
-    (`WorkoutLiveActivity.swift`, over `shared/IntervalActivity.swift`, compiled by both targets). iOS starts one only
+    (`WorkoutLiveActivity.swift`, over `shared/BellcrushActivity.swift`, compiled by both targets). iOS starts one only
     with the app on screen, and a suspended app can't change one, so everything that moves is the system's own
     timer text and progress: the interval counting down beside the workout's bell (awake at work, asleep at rest), the whole workout's time left
     over its bar.
@@ -386,8 +386,8 @@ flowchart TD
   - **Home Screen widget (`WeekWidget.swift`)**: a Swift-only WidgetKit extension, the Xcode project's second target
     (`apps/iosApp/widget/`; the toolchain allows one target with its Kotlin build phase, so the extension links no
     Kotlin). The app writes each `WeekStandingSource` standing as a `WeekSnapshot` JSON (`apps/app/src/data/`) to the
-    App Group `group.dev.justinsmith.interval` (`WidgetFeed.kt`, iosApp) and has `WidgetCenter` redraw; the widget's
-    timeline turns the week at Monday's midnight itself. Its Workout and Lift links (`interval://shortcut/<id>`) go
+    App Group `group.dev.justinsmith.bellcrush` (`WidgetFeed.kt`, iosApp) and has `WidgetCenter` redraw; the widget's
+    timeline turns the week at Monday's midnight itself. Its Workout and Lift links (`bellcrush://shortcut/<id>`) go
     through `SceneDelegate` to `openShortcut`, as the quick actions do. On the Lock Screen it comes in the three
     accessory sizes (the goal as a gauge, the gauge beside its words, one line), drawn in the system's tint, with no
     links: a tap opens the app as it was. Both targets carry the same version (`tools/check_versions.py`).
@@ -536,7 +536,7 @@ The visual identity is defined in `core/core/src/ui/`:
   page of the log) all draw through one function of the scene and the time.
 - **The coach's voice** (`BellSays.kt`, `coach.xml`): lines by the moment and the bell's `Temper`, as heavy as it is.
 - **Dynamic Theming** (`Theme.kt`, `PhaseColorsOf.kt`):
-  - `IntervalTheme`: Supports Light, Dark, and System default modes.
+  - `BellcrushTheme`: Supports Light, Dark, and System default modes.
   - `BellPaint.of(kg)`: the colour a competition bell of that weight is painted, and the only thing a colour means: the
     bell of the set, or the coach's (`LocalCoach`). A day's stage is the paint with black figures, a night's black with
     the figures in the paint. Each `Field` works out its own inks, 4.5:1 on its fill.

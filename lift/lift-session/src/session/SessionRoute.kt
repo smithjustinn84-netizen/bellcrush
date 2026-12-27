@@ -17,10 +17,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import dev.justinsmith.interval.platform.Sharer
-import dev.justinsmith.interval.ui.HeartBeatBadge
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.fadeThrough
+import dev.justinsmith.bellcrush.platform.Sharer
+import dev.justinsmith.bellcrush.ui.HeartBeatBadge
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.fadeThrough
 import dev.justinsmith.lift.data.ExerciseFilterStore
 import dev.justinsmith.lift.data.SetStore
 import dev.justinsmith.lift.domain.program

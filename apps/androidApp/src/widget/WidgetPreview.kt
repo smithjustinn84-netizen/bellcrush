@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.widget
+package dev.justinsmith.bellcrush.widget
 
 import android.content.Context
 import android.os.Build
@@ -9,7 +9,7 @@ import co.touchlab.kermit.Logger
  * Publishes the widget's preview for the launcher's picker: [WeekWidget.providePreview] drawn by Glance and
  * handed to the system, which keeps it until the next publish. Android 15 and up; earlier launchers show the
  * app's icon. The system allows a few publishes an hour, so it is done once per version of the app, from
- * `IntervalApplication` as the process starts, and tried again at the next start when the system refuses.
+ * `BellcrushApplication` as the process starts, and tried again at the next start when the system refuses.
  */
 internal object WidgetPreview {
     private const val PREFERENCES = "widget"

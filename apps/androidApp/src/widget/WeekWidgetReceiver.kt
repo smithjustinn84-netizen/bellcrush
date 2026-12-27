@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.widget
+package dev.justinsmith.bellcrush.widget
 
 import android.appwidget.AppWidgetManager
 import android.content.Context

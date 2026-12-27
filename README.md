@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/banner.png" alt="Interval. Kettlebells and a clock: a yellow kettlebell with eyes stands on a big black number" width="100%" />
+<img src="docs/assets/banner.png" alt="Bellcrush. Kettlebells and a clock: a yellow kettlebell with eyes stands on a big black number" width="100%" />
 
-# ⏱️ Interval
+# Bellcrush
 
 **An offline-first, privacy-focused training companion for interval conditioning, kettlebell & strength training, guided mobility flows, and weekly planning.**  
 Built with **Compose Multiplatform** for **Android** and **iOS**, powered by the **Kotlin Toolchain** (Amper-based). A desktop (JVM) host is kept for development only: Compose Hot Reload and UI checks.
@@ -17,8 +17,8 @@ Built with **Compose Multiplatform** for **Android** and **iOS**, powered by the
 <br/>
 
 <p align="center">
-  <a href="https://smithjustinn84-netizen.github.io/interval/">Documentation site</a> •
-  <a href="https://smithjustinn84-netizen.github.io/interval/guide/install/">Install</a> •
+  <a href="https://smithjustinn84-netizen.github.io/bellcrush/">Documentation site</a> •
+  <a href="https://smithjustinn84-netizen.github.io/bellcrush/guide/install/">Install</a> •
   <a href="#-app-showcase">App Showcase</a> •
   <a href="#-features">Features</a> •
   <a href="#-architecture--tech-stack">Architecture</a> •
@@ -125,10 +125,10 @@ Built with **Compose Multiplatform** for **Android** and **iOS**, powered by the
 
 ## 🏗️ Architecture & Tech Stack
 
-Interval is designed around modern multiplatform architecture principles, cleanly separated into 35 modules in five folders:
+Bellcrush is designed around modern multiplatform architecture principles, cleanly separated into 35 modules in five folders:
 
 ```
-interval/
+bellcrush/
 ├── apps/                # The app and its hosts
 │   ├── app/             # Composition root: Navigation 3 back stack, AppKoin, About, export/import, Set up
 │   ├── androidApp/      # Android host, manifest, launcher shortcuts & Glance home-screen widget
@@ -136,7 +136,7 @@ interval/
 │   └── iosApp/          # iOS Swift host, Home Screen quick actions & Xcode wrapper
 │
 ├── core/                # What both sides build on
-│   ├── core/            # Design tokens, IntervalTheme, NavigationArea, components
+│   ├── core/            # Design tokens, BellcrushTheme, NavigationArea, components
 │   ├── core-platform/   # Clocks, timestamp formatter, HealthStore, storage plumbing (zero Compose dependencies)
 │   ├── core-time/       # Pure calendar & clock maths (zero dependencies)
 │   ├── core-testing/    # MainDispatcherTest, fake platform services (no Compose)
@@ -259,7 +259,7 @@ sensor, notifications, widget or icon choice, and owes the phone apps no feature
 
 ## 🧪 Testing
 
-Interval follows a strict testing pyramid designed for fast local iteration and multiplatform correctness:
+Bellcrush follows a strict testing pyramid designed for fast local iteration and multiplatform correctness:
 
 ```sh
 # Fast test loop: domain logic and Compose UI tests on desktop JVM (~10s)
@@ -289,7 +289,7 @@ For testing architecture, harnesses, and test fakes, see [docs/testing.md](./doc
 ## 📚 Documentation
 
 The user guide, privacy policy and developer docs are published at
-**[smithjustinn84-netizen.github.io/interval](https://smithjustinn84-netizen.github.io/interval/)** (MkDocs Material, from `mkdocs.yml` and `docs/`).
+**[smithjustinn84-netizen.github.io/bellcrush](https://smithjustinn84-netizen.github.io/bellcrush/)** (MkDocs Material, from `mkdocs.yml` and `docs/`).
 
 - [Architecture Guide](./docs/architecture.md): System architecture, Navigation 3 backstack, Room multiplatform, and background execution.
 - [Testing Strategy](./docs/testing.md): Compose UI desktop harness, fakes, and on-device journeys.

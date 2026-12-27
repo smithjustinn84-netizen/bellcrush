@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -28,7 +28,7 @@ class StartButtonTest {
     /** Start at the foot of a page of the background colour, with room above it for its ring. */
     private fun DesktopComposeUiTest.setStart() {
         setThemedContent {
-            background = IntervalTheme.palette.background
+            background = BellcrushTheme.palette.background
             WithHaptics(haptics) {
                 Box(Modifier.fillMaxSize().background(background)) {
                     StartButton(

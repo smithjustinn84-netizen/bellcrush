@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -21,26 +21,26 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import dev.justinsmith.interval.fakes.hiitPreset
-import dev.justinsmith.interval.fakes.tabataPreset
-import dev.justinsmith.interval.history.DayCell
-import dev.justinsmith.interval.history.DayState
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.Streak
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.history.WeekGoal
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.flowBefore
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.scrollToText
-import dev.justinsmith.interval.ui.setThemedContent
-import dev.justinsmith.interval.ui.waitForText
+import dev.justinsmith.bellcrush.fakes.hiitPreset
+import dev.justinsmith.bellcrush.fakes.tabataPreset
+import dev.justinsmith.bellcrush.history.DayCell
+import dev.justinsmith.bellcrush.history.DayState
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.Streak
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.history.WeekGoal
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.flowBefore
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.scrollToText
+import dev.justinsmith.bellcrush.ui.setThemedContent
+import dev.justinsmith.bellcrush.ui.waitForText
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.ReadinessReason

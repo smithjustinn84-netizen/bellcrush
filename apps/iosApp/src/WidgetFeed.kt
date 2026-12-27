@@ -1,15 +1,15 @@
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
-import dev.justinsmith.interval.data.WeekStandingSource
-import dev.justinsmith.interval.data.snapshot
-import dev.justinsmith.interval.data.state
-import dev.justinsmith.interval.di.initAppKoin
-import dev.justinsmith.interval.platform.ActiveWorkout
-import dev.justinsmith.interval.platform.LiveActivities
-import dev.justinsmith.interval.platform.LiveActivityContent
-import dev.justinsmith.interval.platform.LiveActivityRelay
-import dev.justinsmith.interval.platform.TimestampFormatter
-import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.bellcrush.data.WeekStandingSource
+import dev.justinsmith.bellcrush.data.snapshot
+import dev.justinsmith.bellcrush.data.state
+import dev.justinsmith.bellcrush.di.initAppKoin
+import dev.justinsmith.bellcrush.platform.ActiveWorkout
+import dev.justinsmith.bellcrush.platform.LiveActivities
+import dev.justinsmith.bellcrush.platform.LiveActivityContent
+import dev.justinsmith.bellcrush.platform.LiveActivityRelay
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.WallClock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 import platform.Foundation.NSUserDefaults
 
 /** The App Group the app and its widget share (both targets' entitlements). */
-private const val APP_GROUP = "group.dev.justinsmith.interval"
+private const val APP_GROUP = "group.dev.justinsmith.bellcrush"
 
 /** Where in the group's defaults the week's snapshot lies: `WeekWidget.swift` reads the same key. */
 private const val WEEK_KEY = "week"
@@ -26,14 +26,14 @@ private const val WEEK_KEY = "week"
 private var feeding = false
 
 /**
- * Keeps the Home Screen widget's week current, as Android's `IntervalApplication` keeps its widget drawn: each
+ * Keeps the Home Screen widget's week current, as Android's `BellcrushApplication` keeps its widget drawn: each
  * standing [WeekStandingSource] works out is written to the App Group's defaults as a `WeekSnapshot`, then
  * [reload] (the scene delegate's, which asks `WidgetCenter` to redraw: WidgetKit has no Objective-C face for
  * Kotlin to call) runs on the main thread. Starts the container if nothing has yet. Once per process.
  *
  * The Live Activities go the same way: the workout's and Lift's timers' ([LiveActivities]) reach Swift's
  * `LiveActivities.swift` through [showActivity], with the key and the activity's state as JSON (`LiveActivityState`,
- * which `IntervalActivity.swift` decodes), and [endActivity], with the key. ActivityKit is Swift alone too.
+ * which `BellcrushActivity.swift` decodes), and [endActivity], with the key. ActivityKit is Swift alone too.
  */
 fun startWidgetFeed(
     reload: () -> Unit,

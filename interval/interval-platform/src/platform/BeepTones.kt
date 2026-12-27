@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 /** Which of core's [ToneSynth] tones each of the workout's beeps is. */
 val Beep.tone: Tone

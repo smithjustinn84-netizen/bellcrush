@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
@@ -15,9 +15,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
-import dev.justinsmith.interval.platform.prefersReducedMotion
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Opacity
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Opacity
 
 /**
  * A place on a shelf for one [body]: its mark on the wall while it is [here] not at all, and as it comes, the bell
@@ -32,7 +32,7 @@ fun BellSpot(
     hand: Dp,
     modifier: Modifier = Modifier,
     pair: Boolean = false,
-    ink: Color = IntervalTheme.palette.text,
+    ink: Color = BellcrushTheme.palette.text,
 ) {
     val painter = rememberBellPainter()
     val still = prefersReducedMotion()

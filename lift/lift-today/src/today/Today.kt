@@ -27,33 +27,33 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.timer.formatElapsed
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.EmptyState
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.FieldSlab
-import dev.justinsmith.interval.ui.FieldToggle
-import dev.justinsmith.interval.ui.Fields
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SettingsAction
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.bell.CoachLight
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.SetOnStage
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.timer.formatElapsed
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.BesideOrUnder
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.EmptyState
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.FieldSlab
+import dev.justinsmith.bellcrush.ui.FieldToggle
+import dev.justinsmith.bellcrush.ui.Fields
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SettingsAction
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.bell.CoachLight
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.SetOnStage
+import dev.justinsmith.bellcrush.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.AbcProtocol
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.Challenge
@@ -188,7 +188,7 @@ fun TodayScreen(
         modifier,
         actions = {
             IconAction(
-                IntervalIcons.Add,
+                BellcrushIcons.Add,
                 stringResource(Res.string.today_new_program_cd),
                 onNewProgram,
             )
@@ -279,12 +279,12 @@ private fun programLine(program: Program, restSeconds: Int): String = listOf(
 /** The last session, opened by a tap; or, before the first, what a session is. */
 @Composable
 private fun LastCard(state: TodayUiState, onOpenSession: (uid: String) -> Unit, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     ListCard(modifier) {
         val last = state.last
         if (last == null) {
             EmptyState(
-                IntervalIcons.Bell,
+                BellcrushIcons.Bell,
                 stringResource(Res.string.today_none_title),
                 stringResource(Res.string.today_none_text),
             )
@@ -316,10 +316,10 @@ private fun LastCard(state: TodayUiState, onOpenSession: (uid: String) -> Unit, 
                 ) {
                     Text(
                         stringResource(Res.string.today_last),
-                        style = IntervalTheme.type.caption,
+                        style = BellcrushTheme.type.caption,
                         color = palette.textDim,
                     )
-                    Text(last.title, style = IntervalTheme.type.headline, color = palette.text)
+                    Text(last.title, style = BellcrushTheme.type.headline, color = palette.text)
                     val unit = LocalWeightUnit.current
                     val detail = listOf(
                         pluralStringResource(Res.plurals.sets_count, last.sets.size, last.sets.size),
@@ -327,10 +327,10 @@ private fun LastCard(state: TodayUiState, onOpenSession: (uid: String) -> Unit, 
                         formatElapsed(last.elapsedSeconds(0)),
                         state.lastWhen,
                     ).reduce { joined, part -> stringResource(Res.string.common_joined, joined, part) }
-                    Text(detail, style = IntervalTheme.type.meta, color = palette.textDim)
+                    Text(detail, style = BellcrushTheme.type.meta, color = palette.textDim)
                 }
                 Icon(
-                    IntervalIcons.Chevron,
+                    BellcrushIcons.Chevron,
                     contentDescription = null,
                     tint = palette.textDim,
                     modifier = Modifier.size(Sizes.icon),
@@ -369,7 +369,7 @@ private fun ProgramCard(
     ListCard(modifier) {
         DayStage(state, following, onOpenProgram, easier, onStartSession, onStartEasier) { field ->
             taxed?.let { reason ->
-                Text(taxedText(reason), style = IntervalTheme.type.meta, color = field.ink)
+                Text(taxedText(reason), style = BellcrushTheme.type.meta, color = field.ink)
                 if (state.easier) {
                     FieldToggle(
                         stringResource(Res.string.today_easier_title),
@@ -418,7 +418,7 @@ private fun NoProgram(
 /** A block of the day: its lift and shape, and beside them the bell or bar suggested for it. */
 @Composable
 private fun BlockRow(block: Block, state: TodayUiState, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(
         modifier
             .fillMaxWidth()
@@ -431,11 +431,15 @@ private fun BlockRow(block: Block, state: TodayUiState, modifier: Modifier = Mod
         BesideOrUnder(
             main = {
                 Column {
-                    Text(liftName(block.exercise, block.double), style = IntervalTheme.type.label, color = palette.text)
+                    Text(
+                        liftName(block.exercise, block.double),
+                        style = BellcrushTheme.type.label,
+                        color = palette.text,
+                    )
                     // A bell's, a bar's or a dumbbell's load shows beside it, as planned or as last used.
                     Text(
                         blockLine(block, withLoad = state.load(block) == null),
-                        style = IntervalTheme.type.meta,
+                        style = BellcrushTheme.type.meta,
                         color = palette.textDim,
                     )
                 }
@@ -465,8 +469,8 @@ private fun SuggestedLoad(block: Block, state: TodayUiState) {
             } else {
                 weightValue(suggested, block.exercise.equipment)
             },
-            style = IntervalTheme.type.value,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.value,
+            color = BellcrushTheme.palette.text,
         )
         LoadMark(load)
     }
@@ -550,7 +554,7 @@ private fun StartRow(
 @Composable
 private fun TodayScreenPreview() {
     val active = builtInPrograms.first()
-    IntervalTheme {
+    BellcrushTheme {
         TodayScreen(
             TodayUiState(
                 last = LiftSession(
@@ -578,7 +582,7 @@ private fun TodayScreenPreview() {
 @Composable
 private fun TodayScreenResumePreview() {
     val active = builtInPrograms.first()
-    IntervalTheme {
+    BellcrushTheme {
         TodayScreen(
             TodayUiState(following = active, programDay = active.dayAfter(0), inProgress = true),
             onStartSession = {},
@@ -591,7 +595,7 @@ private fun TodayScreenResumePreview() {
 @PreviewFormFactors
 @Composable
 private fun TodayScreenNoProgramPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         TodayScreen(TodayUiState(), onStartSession = {}, onChooseProgram = {})
     }
 }
@@ -601,7 +605,7 @@ private fun TodayScreenNoProgramPreview() {
 @Composable
 private fun TodayScreenTaxedPreview() {
     val active = builtInPrograms.first()
-    IntervalTheme {
+    BellcrushTheme {
         TodayScreen(
             TodayUiState(
                 following = active,

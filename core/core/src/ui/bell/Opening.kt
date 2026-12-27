@@ -1,6 +1,6 @@
 @file:Suppress("detekt.MagicNumber") // The opening's own beats, in seconds and in dp of the launch canvas.
 
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
@@ -10,7 +10,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
-import dev.justinsmith.interval.ui.field
+import dev.justinsmith.bellcrush.ui.field
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.exp

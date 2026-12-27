@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalForeignApi::class)
 
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.timer.MINUTES_PER_HOUR
-import dev.justinsmith.interval.timer.dateOfEpochDay
-import dev.justinsmith.interval.timer.epochDayOf
+import dev.justinsmith.bellcrush.timer.MINUTES_PER_HOUR
+import dev.justinsmith.bellcrush.timer.dateOfEpochDay
+import dev.justinsmith.bellcrush.timer.epochDayOf
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSCalendar
 import platform.Foundation.NSCalendarIdentifierGregorian

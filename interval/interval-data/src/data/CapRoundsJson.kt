@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.model.CapRound
+import dev.justinsmith.bellcrush.model.CapRound
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 

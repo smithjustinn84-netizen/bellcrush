@@ -13,20 +13,20 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.Bar
-import dev.justinsmith.interval.ui.Bars
-import dev.justinsmith.interval.ui.ChartEnds
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.ScrollPage
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.Bar
+import dev.justinsmith.bellcrush.ui.Bars
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ChartEnds
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.ScrollPage
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.domain.Attempt
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.Load
@@ -107,13 +107,13 @@ fun TestsScreen(
     modifier: Modifier = Modifier,
     open: TestId? = null,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     // The test whose sheet is up, by its id's name.
     var opened by rememberSaveable { mutableStateOf(open?.name) }
     ScrollPage(stringResource(Res.string.tests_title), modifier, navigation = { BackAction(onBack) }) {
         Text(
             stringResource(Res.string.tests_intro),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
             modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space12),
         )
@@ -185,17 +185,17 @@ private fun TestSheet(
     onStart: (kg: Double?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val test = row.test
-    IntervalSheet(testName(test.id), onDismiss = onDismiss) {
+    BellcrushSheet(testName(test.id), onDismiss = onDismiss) {
         var kg by rememberSaveable(test.id) { mutableStateOf(row.bellKg) }
         Column(
             Modifier.fillMaxWidth().padding(vertical = Spacing.space8),
             verticalArrangement = Arrangement.spacedBy(Spacing.space8),
         ) {
             // The sheet's own title is only read aloud on a phone: the test is named over how it is done.
-            Text(testName(test.id), style = IntervalTheme.type.section, color = palette.text)
-            Text(testProtocol(test.id), style = IntervalTheme.type.body, color = palette.text)
+            Text(testName(test.id), style = BellcrushTheme.type.section, color = palette.text)
+            Text(testProtocol(test.id), style = BellcrushTheme.type.body, color = palette.text)
             if (row.bells.isNotEmpty()) {
                 GroupLabel(stringResource(Res.string.tests_bell))
                 ChoiceRow(row.bells, kg, { bellLabel(it, test.block.double) }, { kg = it })
@@ -205,7 +205,7 @@ private fun TestSheet(
             if (inProgress) {
                 Text(
                     stringResource(Res.string.tests_in_progress),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             }
@@ -227,7 +227,7 @@ private fun bellLabel(kg: Double, double: Boolean): String =
 /** The attempts at the bell picked: bars of the latest against the target, then the best and the last in words. */
 @Composable
 private fun ColumnScope.Attempts(row: TestRow, kg: Double?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val test = row.test
     val at: List<Attempt> = row.attemptsAt(kg).takeLast(CHARTED_ATTEMPTS)
     GroupLabel(
@@ -240,7 +240,7 @@ private fun ColumnScope.Attempts(row: TestRow, kg: Double?) {
     if (at.isEmpty()) {
         Text(
             stringResource(if (kg == null) Res.string.tests_none else Res.string.tests_none_at),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
     } else {
@@ -255,14 +255,14 @@ private fun ColumnScope.Attempts(row: TestRow, kg: Double?) {
         ChartEnds(row.dateOf(at.first()), row.dateOf(at.last()))
         Text(
             stringResource(Res.string.tests_best_last, bestWords, testCount(test, at.last().result)),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
     }
     test.target?.let {
         Text(
             stringResource(Res.string.tests_pass, testCount(test, it)),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
     }
@@ -271,7 +271,7 @@ private fun ColumnScope.Attempts(row: TestRow, kg: Double?) {
 /** What to weigh before starting: how long since the last attempt, a hard day carried, and the warm-up. */
 @Composable
 private fun ColumnScope.Advice(row: TestRow, taxed: Boolean) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val since = row.daysSince?.let { daysAgo(it) }
     val retest = when (row.retest) {
         Retest.Never -> null
@@ -280,10 +280,10 @@ private fun ColumnScope.Advice(row: TestRow, taxed: Boolean) {
         Retest.Due -> Res.string.tests_due
     }
     if (retest != null && since != null) {
-        Text(stringResource(retest, since), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(stringResource(retest, since), style = BellcrushTheme.type.meta, color = palette.textDim)
     }
-    if (taxed) Text(stringResource(Res.string.tests_taxed), style = IntervalTheme.type.meta, color = palette.text)
-    Text(stringResource(Res.string.tests_warm_up), style = IntervalTheme.type.meta, color = palette.textDim)
+    if (taxed) Text(stringResource(Res.string.tests_taxed), style = BellcrushTheme.type.meta, color = palette.text)
+    Text(stringResource(Res.string.tests_warm_up), style = BellcrushTheme.type.meta, color = palette.textDim)
 }
 
 /** The tests in their previews: the snatch test due again, one done lately, and the rest still to do. */
@@ -311,11 +311,11 @@ private val previewTests = TestsUiState(
 @PreviewFormFactors
 @Composable
 private fun TestsScreenPreview() {
-    IntervalTheme { TestsScreen(previewTests, onStart = { _, _ -> }, onBack = {}) }
+    BellcrushTheme { TestsScreen(previewTests, onStart = { _, _ -> }, onBack = {}) }
 }
 
 @PreviewFormFactors
 @Composable
 private fun TestSheetPreview() {
-    IntervalTheme { TestsScreen(previewTests, onStart = { _, _ -> }, onBack = {}, open = TestId.SnatchTest) }
+    BellcrushTheme { TestsScreen(previewTests, onStart = { _, _ -> }, onBack = {}, open = TestId.SnatchTest) }
 }

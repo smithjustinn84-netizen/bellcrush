@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui.bell
+package dev.justinsmith.bellcrush.ui.bell
 
 /**
  * A kettlebell with a face, solid and lit: a ball flattened where it stands, a steel handle run into it, and two dials

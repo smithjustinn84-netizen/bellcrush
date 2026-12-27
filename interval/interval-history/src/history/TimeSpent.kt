@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.history_hours_minutes
-import dev.justinsmith.interval.history.resources.home_minutes
-import dev.justinsmith.interval.timer.SECONDS_PER_HOUR
-import dev.justinsmith.interval.timer.SECONDS_PER_MINUTE
-import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.history_hours_minutes
+import dev.justinsmith.bellcrush.history.resources.home_minutes
+import dev.justinsmith.bellcrush.timer.SECONDS_PER_HOUR
+import dev.justinsmith.bellcrush.timer.SECONDS_PER_MINUTE
+import dev.justinsmith.bellcrush.timer.formatClock
 import org.jetbrains.compose.resources.stringResource
 
 /**

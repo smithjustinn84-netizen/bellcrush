@@ -1,10 +1,10 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
-import dev.justinsmith.interval.history.HistoryDay
-import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.history.todayAgenda
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.sensor.SensorCard
+import dev.justinsmith.bellcrush.history.HistoryDay
+import dev.justinsmith.bellcrush.history.UpNextItem
+import dev.justinsmith.bellcrush.history.todayAgenda
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.sensor.SensorCard
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

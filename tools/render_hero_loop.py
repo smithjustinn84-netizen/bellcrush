@@ -32,7 +32,7 @@ WORDS = 0.38  # The share of a picture that the app's name stands on, inside Her
 INK = (0x10, 0x11, 0x13)
 WHITE = (0xF6, 0xF6, 0xF2)
 YELLOW = (0xF5, 0xB2, 0x1A)
-NAME = "Interval"
+NAME = "Bellcrush"
 LINES = ("Kettlebells", "and a clock.")
 
 
@@ -67,8 +67,8 @@ def loop(frames: list[Path], out: Path) -> None:
 
 def fitted(words: str, width: float) -> ImageFont.FreeTypeFont:
     """The app's wide letters as large as [words] fit in [width]."""
-    trial = ImageFont.truetype(str(FONTS / "interval_wide.ttf"), 100)
-    return ImageFont.truetype(str(FONTS / "interval_wide.ttf"), 100 * width / trial.getlength(words))
+    trial = ImageFont.truetype(str(FONTS / "bellcrush_wide.ttf"), 100)
+    return ImageFont.truetype(str(FONTS / "bellcrush_wide.ttf"), 100 * width / trial.getlength(words))
 
 
 def named(frame: Path, size: tuple[int, int], out: Path) -> None:

@@ -4,10 +4,10 @@ package dev.justinsmith.lift.today
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.justinsmith.interval.platform.DAY_CHECK_MILLIS
-import dev.justinsmith.interval.platform.TimestampFormatter
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.platform.days
+import dev.justinsmith.bellcrush.platform.DAY_CHECK_MILLIS
+import dev.justinsmith.bellcrush.platform.TimestampFormatter
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.platform.days
 import dev.justinsmith.lift.data.GearStore
 import dev.justinsmith.lift.data.IntervalActivity
 import dev.justinsmith.lift.data.IntervalWorkout

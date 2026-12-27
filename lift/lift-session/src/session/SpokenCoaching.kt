@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.session
 
-import dev.justinsmith.interval.platform.Speaker
-import dev.justinsmith.interval.platform.SpokenLines
+import dev.justinsmith.bellcrush.platform.Speaker
+import dev.justinsmith.bellcrush.platform.SpokenLines
 import dev.justinsmith.lift.data.IntervalActivity
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise

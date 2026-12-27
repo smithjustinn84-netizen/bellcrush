@@ -1,14 +1,14 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval.about
+package dev.justinsmith.bellcrush.about
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.runUiTest
-import dev.justinsmith.interval.ui.setThemedContent
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -25,7 +25,7 @@ class AboutScreenTest {
                 onShowPrivacy = { calls += "privacy" },
             )
         }
-        onNodeWithText("Interval").assertIsDisplayed()
+        onNodeWithText("Bellcrush").assertIsDisplayed()
         onNodeWithText("Version 0.1.0").assertIsDisplayed()
         onNodeWithText("Privacy").performClick()
         onNodeWithText("Open-source licenses").performClick()

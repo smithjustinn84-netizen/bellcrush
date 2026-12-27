@@ -13,15 +13,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
-import dev.justinsmith.interval.ui.DemoDisplayMode
-import dev.justinsmith.interval.ui.ExerciseDemoCanvas
-import dev.justinsmith.interval.ui.ExerciseDemoColors
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.rememberRepPlayer
-import dev.justinsmith.interval.ui.surfaceButton
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.DemoDisplayMode
+import dev.justinsmith.bellcrush.ui.ExerciseDemoCanvas
+import dev.justinsmith.bellcrush.ui.ExerciseDemoColors
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.rememberRepPlayer
+import dev.justinsmith.bellcrush.ui.surfaceButton
 
 /**
  * Shared compact animated band for an [ExerciseRep], used on active Lift session cards and Mobility workout
@@ -39,7 +39,7 @@ fun ExerciseBand(
     paused: Boolean = false,
     celebrating: Any? = null,
     shape: Shape = RectangleShape,
-    fill: Color = IntervalTheme.palette.surfaceVariant,
+    fill: Color = BellcrushTheme.palette.surfaceVariant,
     colors: ExerciseDemoColors = ExerciseDemoColors.theme(),
 ) {
     val player = rememberRepPlayer(rep)

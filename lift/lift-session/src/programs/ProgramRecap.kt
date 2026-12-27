@@ -12,15 +12,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.domain.EaseReason
 import dev.justinsmith.lift.domain.Followed
 import dev.justinsmith.lift.domain.Gear
@@ -67,7 +67,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun NextCycleCard(recap: ProgramRecap, actions: ProgramProgressActions, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val next = recap.next
     TitledTile(stringResource(Res.string.recap_next_cycle), modifier) {
         Column(
@@ -85,16 +85,16 @@ internal fun NextCycleCard(recap: ProgramRecap, actions: ProgramProgressActions,
                         is NextCycle.MoveOn -> Res.string.recap_move_on
                     },
                 ),
-                style = IntervalTheme.type.section,
+                style = BellcrushTheme.type.section,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
             Text(
                 stringResource(Res.string.recap_sets_done, recap.setsDone, recap.setsPlanned),
-                style = IntervalTheme.type.body,
+                style = BellcrushTheme.type.body,
                 color = palette.text,
             )
-            Text(nextCycleWhy(next), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(nextCycleWhy(next), style = BellcrushTheme.type.meta, color = palette.textDim)
             NextCycleButtons(next, actions)
         }
     }
@@ -151,8 +151,8 @@ private fun NextCycleButtons(next: NextCycle, actions: ProgramProgressActions) {
             )
             Text(
                 stringResource(Res.string.program_follow_again_hint),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
     }
@@ -175,13 +175,13 @@ internal fun LiftChanges(lifts: List<LiftChange>, modifier: Modifier = Modifier)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
                     Text(
                         liftName(lift.exercise, lift.double),
-                        style = IntervalTheme.type.label,
-                        color = IntervalTheme.palette.text,
+                        style = BellcrushTheme.type.label,
+                        color = BellcrushTheme.palette.text,
                     )
                     Text(
                         stringResource(Res.string.recap_lift_change, setLine(lift.first), setLine(lift.last)),
-                        style = IntervalTheme.type.meta,
-                        color = IntervalTheme.palette.textDim,
+                        style = BellcrushTheme.type.meta,
+                        color = BellcrushTheme.palette.textDim,
                     )
                     if (isLargeText()) LiftGainText(lift)
                 }
@@ -202,7 +202,7 @@ private fun ProgramRecapPreview() {
     val program = program(ProgramId.FirstHundredSwings)
     val sessions = (1..program.totalDays).map { previewDay(program, it) }.asReversed()
     val progress = programProgress(Followed(program, 0), sessions)
-    IntervalTheme {
+    BellcrushTheme {
         ProgramProgressScreen(
             ProgramProgressUiState(
                 progress,

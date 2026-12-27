@@ -18,17 +18,17 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.ToggleRow
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.ToggleRow
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.ExerciseDraft
 import dev.justinsmith.lift.domain.Focus
@@ -105,7 +105,7 @@ private fun NewExerciseSheet(
     onDismiss: () -> Unit,
 ) {
     val title = stringResource(Res.string.exercise_editor_new)
-    IntervalSheet(
+    BellcrushSheet(
         title,
         onDismiss = onDismiss,
         foot = { hide -> SaveAction(state, onSave = { name, cues -> if (onSave(name, cues)) hide() }) },
@@ -113,8 +113,8 @@ private fun NewExerciseSheet(
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             Text(
                 title,
-                style = IntervalTheme.type.title,
-                color = IntervalTheme.palette.text,
+                style = BellcrushTheme.type.title,
+                color = BellcrushTheme.palette.text,
                 modifier = Modifier.semantics { heading() },
             )
             ExerciseEditorForm(state, onChange, onSave = null)
@@ -136,7 +136,7 @@ fun ExerciseEditorForm(
     onArchive: () -> Unit = {},
 ) {
     val draft = state.draft
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = rememberTextFieldState(draft.name)
     val cues = rememberTextFieldState(draft.cues)
     val typed = name.text.toString()
@@ -154,7 +154,7 @@ fun ExerciseEditorForm(
         if (state.archived) {
             Text(
                 stringResource(Res.string.exercise_archived_note),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.text,
             )
         }
@@ -170,13 +170,13 @@ fun ExerciseEditorForm(
         if (taken) {
             Text(
                 stringResource(Res.string.exercise_name_taken),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.danger,
             )
         }
         GroupLabel(stringResource(Res.string.exercise_equipment))
         if (state.locked) {
-            Text(stringResource(Res.string.exercise_locked), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(stringResource(Res.string.exercise_locked), style = BellcrushTheme.type.meta, color = palette.textDim)
         } else {
             ChoiceRow(Equipment.entries, draft.equipment, { equipmentName(it) }, { e ->
                 onChange { it.withEquipment(e) }
@@ -219,8 +219,8 @@ private fun ArchiveControls(archived: Boolean, onArchive: () -> Unit, modifier: 
         if (!archived) {
             Text(
                 stringResource(Res.string.exercise_archive_hint),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
     }
@@ -244,8 +244,8 @@ internal fun SaveAction(
         if (name.isEmpty()) {
             Text(
                 stringResource(Res.string.exercise_name_needed),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
+                style = BellcrushTheme.type.meta,
+                color = BellcrushTheme.palette.textDim,
             )
         }
         AccentButton(
@@ -263,7 +263,7 @@ internal fun SaveAction(
 @PreviewFormFactors
 @Composable
 private fun ExerciseEditorSheetPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         // A page for it to open over.
         Spacer(Modifier.fillMaxSize())
         NewExerciseSheet(ExerciseEditorUiState(), onChange = {}, onSave = { _, _ -> true }, onDismiss = {})

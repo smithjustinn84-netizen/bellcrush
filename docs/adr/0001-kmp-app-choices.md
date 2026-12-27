@@ -12,7 +12,7 @@ choice was made.
 
 ## Context
 
-Interval is an offline training companion with no backend and no account. It has two sides: an interval timer
+Bellcrush (Interval when this was decided) is an offline training companion with no backend and no account. It has two sides: an interval timer
 and Lift, the kettlebell side. On top of those sit a weekly plan, a log, mobility flows and heart-rate sensors.
 It has to:
 

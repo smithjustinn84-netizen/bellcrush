@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.welcome
+package dev.justinsmith.bellcrush.welcome
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,21 +12,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.nav_history
-import dev.justinsmith.interval.resources.nav_today
-import dev.justinsmith.interval.resources.nav_train
-import dev.justinsmith.interval.resources.welcome_log_lead
-import dev.justinsmith.interval.resources.welcome_log_title
-import dev.justinsmith.interval.resources.welcome_today_lead
-import dev.justinsmith.interval.resources.welcome_today_title
-import dev.justinsmith.interval.resources.welcome_train_lead
-import dev.justinsmith.interval.resources.welcome_train_title
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.bell.Said
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.nav_history
+import dev.justinsmith.bellcrush.resources.nav_today
+import dev.justinsmith.bellcrush.resources.nav_train
+import dev.justinsmith.bellcrush.resources.welcome_log_lead
+import dev.justinsmith.bellcrush.resources.welcome_log_title
+import dev.justinsmith.bellcrush.resources.welcome_today_lead
+import dev.justinsmith.bellcrush.resources.welcome_today_title
+import dev.justinsmith.bellcrush.resources.welcome_train_lead
+import dev.justinsmith.bellcrush.resources.welcome_train_title
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.bell.Said
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -38,21 +38,21 @@ import org.jetbrains.compose.resources.stringResource
 internal fun TabWords(page: Int, modifier: Modifier = Modifier) {
     val words = when (page) {
         TODAY_PAGE -> PageWords(
-            IntervalIcons.Today,
+            BellcrushIcons.Today,
             Res.string.nav_today,
             Res.string.welcome_today_title,
             Res.string.welcome_today_lead,
         )
 
         TRAIN_PAGE -> PageWords(
-            IntervalIcons.Bell,
+            BellcrushIcons.Bell,
             Res.string.nav_train,
             Res.string.welcome_train_title,
             Res.string.welcome_train_lead,
         )
 
         else -> PageWords(
-            IntervalIcons.History,
+            BellcrushIcons.History,
             Res.string.nav_history,
             Res.string.welcome_log_title,
             Res.string.welcome_log_lead,
@@ -65,10 +65,10 @@ internal fun TabWords(page: Int, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(words.icon, null, tint = field.ink, modifier = Modifier.size(Sizes.icon))
-            Text(stringResource(words.tab), style = IntervalTheme.type.section, color = field.ink)
+            Text(stringResource(words.tab), style = BellcrushTheme.type.section, color = field.ink)
         }
         Said(stringResource(words.title), field.ink, Modifier.semantics { heading() })
-        Text(stringResource(words.line), style = IntervalTheme.type.body, color = field.ink)
+        Text(stringResource(words.line), style = BellcrushTheme.type.body, color = field.ink)
     }
 }
 

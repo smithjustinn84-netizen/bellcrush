@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.presets
+package dev.justinsmith.bellcrush.presets
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,71 +28,71 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.presets.resources.Res
-import dev.justinsmith.interval.presets.resources.activity_title
-import dev.justinsmith.interval.presets.resources.common_cancel
-import dev.justinsmith.interval.presets.resources.common_done
-import dev.justinsmith.interval.presets.resources.common_save
-import dev.justinsmith.interval.presets.resources.notice_preset_saved
-import dev.justinsmith.interval.presets.resources.preset_editor_add_block
-import dev.justinsmith.interval.presets.resources.preset_editor_block
-import dev.justinsmith.interval.presets.resources.preset_editor_copy_title
-import dev.justinsmith.interval.presets.resources.preset_editor_edit_title
-import dev.justinsmith.interval.presets.resources.preset_editor_new_title
-import dev.justinsmith.interval.presets.resources.preset_editor_prep_hint
-import dev.justinsmith.interval.presets.resources.preset_editor_remove_block
-import dev.justinsmith.interval.presets.resources.preset_editor_reorder_block
-import dev.justinsmith.interval.presets.resources.preset_editor_same_shape
-import dev.justinsmith.interval.presets.resources.preset_editor_save_as_preset
-import dev.justinsmith.interval.presets.resources.preset_editor_saves_as
-import dev.justinsmith.interval.presets.resources.preset_editor_switch_hands
-import dev.justinsmith.interval.presets.resources.preset_editor_switch_hands_text
-import dev.justinsmith.interval.presets.resources.preset_editor_time_cap
-import dev.justinsmith.interval.presets.resources.preset_editor_time_cap_text
-import dev.justinsmith.interval.presets.resources.preset_editor_timer_title
-import dev.justinsmith.interval.presets.resources.preset_editor_total
-import dev.justinsmith.interval.presets.resources.preset_name_count
-import dev.justinsmith.interval.presets.resources.preset_name_label
-import dev.justinsmith.interval.presets.resources.preset_save_title
-import dev.justinsmith.interval.timer.Activity
-import dev.justinsmith.interval.timer.Block
-import dev.justinsmith.interval.timer.ConfigField
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.defaultPresetName
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.sameShape
-import dev.justinsmith.interval.timer.stepped
-import dev.justinsmith.interval.timer.storedName
-import dev.justinsmith.interval.timer.valueOf
-import dev.justinsmith.interval.timer.withBlockAdded
-import dev.justinsmith.interval.timer.withBlockMoved
-import dev.justinsmith.interval.timer.withCapped
-import dev.justinsmith.interval.timer.withValue
-import dev.justinsmith.interval.timer.withoutBlock
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.ActivitySheet
-import dev.justinsmith.interval.ui.DragHandle
-import dev.justinsmith.interval.ui.FieldRow
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.ToggleRow
-import dev.justinsmith.interval.ui.ValueSheet
-import dev.justinsmith.interval.ui.labelRes
-import dev.justinsmith.interval.ui.rememberReorderState
-import dev.justinsmith.interval.ui.reorderItem
+import dev.justinsmith.bellcrush.presets.resources.Res
+import dev.justinsmith.bellcrush.presets.resources.activity_title
+import dev.justinsmith.bellcrush.presets.resources.common_cancel
+import dev.justinsmith.bellcrush.presets.resources.common_done
+import dev.justinsmith.bellcrush.presets.resources.common_save
+import dev.justinsmith.bellcrush.presets.resources.notice_preset_saved
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_add_block
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_block
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_copy_title
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_edit_title
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_new_title
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_prep_hint
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_remove_block
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_reorder_block
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_same_shape
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_save_as_preset
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_saves_as
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_switch_hands
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_switch_hands_text
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_time_cap
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_time_cap_text
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_timer_title
+import dev.justinsmith.bellcrush.presets.resources.preset_editor_total
+import dev.justinsmith.bellcrush.presets.resources.preset_name_count
+import dev.justinsmith.bellcrush.presets.resources.preset_name_label
+import dev.justinsmith.bellcrush.presets.resources.preset_save_title
+import dev.justinsmith.bellcrush.timer.Activity
+import dev.justinsmith.bellcrush.timer.Block
+import dev.justinsmith.bellcrush.timer.ConfigField
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.defaultPresetName
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.sameShape
+import dev.justinsmith.bellcrush.timer.stepped
+import dev.justinsmith.bellcrush.timer.storedName
+import dev.justinsmith.bellcrush.timer.valueOf
+import dev.justinsmith.bellcrush.timer.withBlockAdded
+import dev.justinsmith.bellcrush.timer.withBlockMoved
+import dev.justinsmith.bellcrush.timer.withCapped
+import dev.justinsmith.bellcrush.timer.withValue
+import dev.justinsmith.bellcrush.timer.withoutBlock
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.ActivitySheet
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.DragHandle
+import dev.justinsmith.bellcrush.ui.FieldRow
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.NameField
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.ToggleRow
+import dev.justinsmith.bellcrush.ui.ValueSheet
+import dev.justinsmith.bellcrush.ui.labelRes
+import dev.justinsmith.bellcrush.ui.rememberReorderState
+import dev.justinsmith.bellcrush.ui.reorderItem
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -157,7 +157,7 @@ internal fun PresetEditor(
     onSaveAsPreset: () -> Unit = {},
     onAlternateHands: (Boolean) -> Unit = {},
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val name = rememberTextFieldState(draft.name)
     val placeholder = draft.config.defaultPresetName()
     val total = formatClock(draft.config.copy(prepSeconds = prepSeconds).totalSeconds)
@@ -180,7 +180,7 @@ internal fun PresetEditor(
         if (!timer) notices.show(savedText)
         hide()
     }
-    IntervalSheet(
+    BellcrushSheet(
         title = title,
         onDismiss = onDismiss,
         foot = { hide -> EditorFoot(total, timer, onSave = { save(hide) }, onSaveAsPreset = onSaveAsPreset) },
@@ -240,18 +240,18 @@ private fun EditorName(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.space4), verticalAlignment = Alignment.Bottom) {
             Text(
                 stringResource(Res.string.preset_name_label),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.textDim,
                 modifier = Modifier.weight(1f).clearAndSetSemantics {},
             )
             Text(
                 stringResource(Res.string.preset_name_count, name.text.length, Preset.MAX_NAME_LENGTH),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.textDim,
             )
         }
@@ -294,7 +294,7 @@ private fun EditorBlocks(
                     .reorderItem(order, index)
                     // Each block's rows read after its number, so "Edit work" says which block's.
                     .semantics { isTraversalGroup = true },
-                fill = IntervalTheme.palette.surfaceVariant,
+                fill = BellcrushTheme.palette.surfaceVariant,
             ) {
                 if (config.isSequence) {
                     BlockHeader(
@@ -356,11 +356,11 @@ private fun BlockHeader(
         handle()
         Text(
             stringResource(Res.string.preset_editor_block, number),
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.label,
+            color = BellcrushTheme.palette.text,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
-        IconAction(IntervalIcons.Close, stringResource(Res.string.preset_editor_remove_block, number), onRemove)
+        IconAction(BellcrushIcons.Close, stringResource(Res.string.preset_editor_remove_block, number), onRemove)
     }
 }
 
@@ -377,7 +377,7 @@ private fun EditorWorkoutCard(
     hands: Boolean? = null,
     onHands: (Boolean) -> Unit = {},
 ) {
-    ListCard(modifier, fill = IntervalTheme.palette.surfaceVariant) {
+    ListCard(modifier, fill = BellcrushTheme.palette.surfaceVariant) {
         val fields = listOfNotNull(ConfigField.BlockRest.takeIf { config.isSequence }) + ConfigField.bookends
         fields.forEachIndexed { index, field ->
             if (index > 0) RowDivider()
@@ -412,8 +412,8 @@ private fun EditorHeader(title: String, onCancel: () -> Unit, modifier: Modifier
         QuietTextButton(stringResource(Res.string.common_cancel), onClick = onCancel)
         Text(
             title,
-            style = IntervalTheme.type.section,
-            color = IntervalTheme.palette.text,
+            style = BellcrushTheme.type.section,
+            color = BellcrushTheme.palette.text,
             textAlign = TextAlign.Center,
             modifier = Modifier.weight(1f),
         )
@@ -426,8 +426,8 @@ private fun EditorHeader(title: String, onCancel: () -> Unit, modifier: Modifier
 private fun EditorHint(text: String) {
     Text(
         text,
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
+        style = BellcrushTheme.type.meta,
+        color = BellcrushTheme.palette.textDim,
         modifier = Modifier.padding(horizontal = Spacing.space4),
     )
 }
@@ -438,7 +438,7 @@ private fun EditorHint(text: String) {
  */
 @Composable
 private fun EditorFoot(total: String, timer: Boolean, onSave: () -> Unit, onSaveAsPreset: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = Spacing.space4, vertical = Spacing.space8),
@@ -446,11 +446,11 @@ private fun EditorFoot(total: String, timer: Boolean, onSave: () -> Unit, onSave
         ) {
             Text(
                 stringResource(Res.string.preset_editor_total),
-                style = IntervalTheme.type.body,
+                style = BellcrushTheme.type.body,
                 color = palette.textDim,
                 modifier = Modifier.weight(1f),
             )
-            Text(total, style = IntervalTheme.type.value, color = palette.text)
+            Text(total, style = BellcrushTheme.type.value, color = palette.text)
         }
         AccentButton(
             stringResource(if (timer) Res.string.common_done else Res.string.common_save),
@@ -464,7 +464,7 @@ private fun EditorFoot(total: String, timer: Boolean, onSave: () -> Unit, onSave
 @PreviewFormFactors
 @Composable
 private fun PresetEditorPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         // A page for it to open over.
         Spacer(Modifier.fillMaxSize())
         PresetEditor(

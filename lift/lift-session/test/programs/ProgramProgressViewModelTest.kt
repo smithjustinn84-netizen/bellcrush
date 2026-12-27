@@ -2,7 +2,7 @@
 
 package dev.justinsmith.lift.programs
 
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.data.SessionEntity

@@ -13,11 +13,11 @@ import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.drawable.IconCompat
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.platform.WallClock
-import dev.justinsmith.interval.platform.bellPicture
-import dev.justinsmith.interval.platform.notificationIcon
-import dev.justinsmith.interval.platform.openAppIntent
-import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.bellcrush.platform.WallClock
+import dev.justinsmith.bellcrush.platform.bellPicture
+import dev.justinsmith.bellcrush.platform.notificationIcon
+import dev.justinsmith.bellcrush.platform.openAppIntent
+import dev.justinsmith.bellcrush.timer.formatClock
 import dev.justinsmith.lift.domain.EmomClock
 import dev.justinsmith.lift.platform.resources.Res
 import dev.justinsmith.lift.platform.resources.density_title
@@ -257,7 +257,7 @@ class TimerService : Service(), KoinComponent {
         /** Beside the workout's, which is 1. */
         private const val NOTIFICATION_ID = 2
         private const val REQUEST_OPEN = 10
-        private const val WAKE_LOCK_TAG = "interval:timer"
+        private const val WAKE_LOCK_TAG = "bellcrush:timer"
         private const val TICK_MILLIS = 1_000L
         private const val MILLIS_PER_SECOND = 1_000L
         private const val LINGER_MILLIS = 1_500L

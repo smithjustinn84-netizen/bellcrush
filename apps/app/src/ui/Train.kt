@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -11,13 +11,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavKey
-import dev.justinsmith.interval.nav.ConditioningTab
-import dev.justinsmith.interval.nav.MobilityTab
-import dev.justinsmith.interval.nav.Tab
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.train_conditioning
-import dev.justinsmith.interval.resources.train_mobility
-import dev.justinsmith.interval.resources.train_strength
+import dev.justinsmith.bellcrush.nav.ConditioningTab
+import dev.justinsmith.bellcrush.nav.MobilityTab
+import dev.justinsmith.bellcrush.nav.Tab
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.train_conditioning
+import dev.justinsmith.bellcrush.resources.train_mobility
+import dev.justinsmith.bellcrush.resources.train_strength
 import dev.justinsmith.lift.nav.LiftTab
 import org.jetbrains.compose.resources.stringResource
 
@@ -82,5 +82,5 @@ private val PillarSaver = Saver<MutableIntState, Any>(
 @PreviewFormFactors
 @Composable
 private fun PillarPickerPreview() {
-    IntervalTheme { PillarPicker(TrainPillars.first(), onSelect = {}) }
+    BellcrushTheme { PillarPicker(TrainPillars.first(), onSelect = {}) }
 }

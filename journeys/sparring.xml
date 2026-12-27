@@ -2,7 +2,7 @@
   <description>
     On a BJJ day Today offers the sparring timer: a sheet sets how long a round is, the rest between and how
     many, and Start runs them as sparring, on a bell, each round called by its number. A finished one is the day's
-    class. Run on a fresh install (adb shell pm clear dev.justinsmith.interval), with the sound up.
+    class. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush), with the sound up.
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

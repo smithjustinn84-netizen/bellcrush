@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
-import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.isSparring
+import dev.justinsmith.bellcrush.timer.SparringSetup
+import dev.justinsmith.bellcrush.timer.isSparring
 
 // The sparring timer on a BJJ day, beside the driver, which is at its size limit.
 

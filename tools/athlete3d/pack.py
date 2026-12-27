@@ -47,7 +47,7 @@ def kotlin(name, about, data):
     lines = textwrap.wrap(base64.b64encode(data).decode(), 116)
     return "\n".join(
         [
-            "package dev.justinsmith.interval.ui.athlete",
+            "package dev.justinsmith.bellcrush.ui.athlete",
             "",
             "// Made by tools/athlete3d/build.py: change the cage and run that, not this.",
             "",

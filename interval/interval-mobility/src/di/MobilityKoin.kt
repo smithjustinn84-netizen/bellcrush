@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
-import dev.justinsmith.interval.mobility.FlowCopy
-import dev.justinsmith.interval.mobility.FlowEditorViewModel
-import dev.justinsmith.interval.mobility.MobilityViewModel
+import dev.justinsmith.bellcrush.mobility.FlowCopy
+import dev.justinsmith.bellcrush.mobility.FlowEditorViewModel
+import dev.justinsmith.bellcrush.mobility.MobilityViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf

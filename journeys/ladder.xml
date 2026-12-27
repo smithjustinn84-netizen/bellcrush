@@ -1,7 +1,7 @@
 <journey name="Ladder">
   <description>
     Set a climbing ladder on the Timer, run the workout into its second round and check that it works longer than the
-    first. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    first. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

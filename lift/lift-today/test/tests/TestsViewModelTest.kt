@@ -2,7 +2,7 @@
 
 package dev.justinsmith.lift.tests
 
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
 import dev.justinsmith.lift.data.SportDay
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Load

@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class, InternalComposeUiApi::class)
 
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.runtime.Composer
 import androidx.compose.runtime.CompositionLocalProvider
@@ -19,9 +19,9 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.bell.LocalSolidBells
-import dev.justinsmith.interval.ui.runUiTest
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.bell.LocalSolidBells
+import dev.justinsmith.bellcrush.ui.runUiTest
 import java.awt.image.BufferedImage
 import java.io.File
 import java.lang.reflect.Method

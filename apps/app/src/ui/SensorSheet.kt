@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,23 +16,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.platform.ClassSensor
-import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
-import dev.justinsmith.interval.platform.LOW_SENSOR_BATTERY
-import dev.justinsmith.interval.platform.LiveHeartRate
-import dev.justinsmith.interval.platform.LiveHeartRateState
-import dev.justinsmith.interval.platform.SensorStatus
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.sensor_sheet_battery
-import dev.justinsmith.interval.resources.sensor_sheet_battery_low
-import dev.justinsmith.interval.resources.sensor_sheet_looking
-import dev.justinsmith.interval.resources.sensor_sheet_no_bluetooth
-import dev.justinsmith.interval.resources.sensor_sheet_no_contact
-import dev.justinsmith.interval.resources.sensor_sheet_recording
-import dev.justinsmith.interval.resources.sensor_sheet_settings
-import dev.justinsmith.interval.resources.sensor_sheet_settings_hint
-import dev.justinsmith.interval.resources.sensor_sheet_title
+import dev.justinsmith.bellcrush.platform.ClassSensor
+import dev.justinsmith.bellcrush.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.bellcrush.platform.LOW_SENSOR_BATTERY
+import dev.justinsmith.bellcrush.platform.LiveHeartRate
+import dev.justinsmith.bellcrush.platform.LiveHeartRateState
+import dev.justinsmith.bellcrush.platform.SensorStatus
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.sensor_sheet_battery
+import dev.justinsmith.bellcrush.resources.sensor_sheet_battery_low
+import dev.justinsmith.bellcrush.resources.sensor_sheet_looking
+import dev.justinsmith.bellcrush.resources.sensor_sheet_no_bluetooth
+import dev.justinsmith.bellcrush.resources.sensor_sheet_no_contact
+import dev.justinsmith.bellcrush.resources.sensor_sheet_recording
+import dev.justinsmith.bellcrush.resources.sensor_sheet_settings
+import dev.justinsmith.bellcrush.resources.sensor_sheet_settings_hint
+import dev.justinsmith.bellcrush.resources.sensor_sheet_title
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -89,7 +89,7 @@ private val Int?.isLow: Boolean get() = this != null && this < LOW_SENSOR_BATTER
 @Composable
 internal fun SensorSheet(pulse: SensorPulse, battery: Int?, onOpenSettings: () -> Unit, onDismiss: () -> Unit) {
     var toSettings by remember { mutableStateOf(false) }
-    IntervalSheet(
+    BellcrushSheet(
         title = stringResource(Res.string.sensor_sheet_title),
         onDismiss = {
             onDismiss()
@@ -105,8 +105,8 @@ internal fun SensorSheet(pulse: SensorPulse, battery: Int?, onOpenSettings: () -
 
 @Composable
 private fun ColumnScope.SensorSheetContent(pulse: SensorPulse, battery: Int?, onOpenSettings: () -> Unit) {
-    val palette = IntervalTheme.palette
-    Text(pulse.name, style = IntervalTheme.type.title, color = palette.text)
+    val palette = BellcrushTheme.palette
+    Text(pulse.name, style = BellcrushTheme.type.title, color = palette.text)
     val bpm = pulse.bpm
     if (bpm != null && !pulse.recording) {
         val zone = heartRateZone(bpm, pulse.maxBpm, LocalRestingHeartRate.current)
@@ -124,7 +124,7 @@ private fun ColumnScope.SensorSheetContent(pulse: SensorPulse, battery: Int?, on
                     else -> Res.string.sensor_sheet_no_bluetooth
                 },
             ),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = palette.text,
         )
     }
@@ -132,7 +132,7 @@ private fun ColumnScope.SensorSheetContent(pulse: SensorPulse, battery: Int?, on
         val low = battery < LOW_SENSOR_BATTERY
         Text(
             stringResource(if (low) Res.string.sensor_sheet_battery_low else Res.string.sensor_sheet_battery, battery),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = if (low) palette.danger else palette.textDim,
         )
     }
@@ -152,9 +152,9 @@ private val LiveHeartRateState.isSearching: Boolean
 @PreviewFormFactors
 @Composable
 private fun SensorSheetPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(
-            Modifier.background(IntervalTheme.palette.surface).padding(Spacing.space24),
+            Modifier.background(BellcrushTheme.palette.surface).padding(Spacing.space24),
             verticalArrangement = Arrangement.spacedBy(Spacing.space16),
         ) {
             SensorSheetContent(

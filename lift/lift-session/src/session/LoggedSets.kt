@@ -21,20 +21,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.Role
-import dev.justinsmith.interval.ui.Burst
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Shockwave
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.rememberArrival
-import dev.justinsmith.interval.ui.risingEnter
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Burst
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Shockwave
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.rememberArrival
+import dev.justinsmith.bellcrush.ui.risingEnter
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.session.resources.Res
@@ -120,7 +120,7 @@ private fun SetRow(
     Box {
         if (stamp) {
             Burst(
-                listOf(IntervalTheme.palette.accent),
+                listOf(BellcrushTheme.palette.accent),
                 Modifier.matchParentSize(),
                 delayMillis = Motion.ENTER_MILLIS,
                 stroke = Sizes.rowBurstStroke,
@@ -129,7 +129,7 @@ private fun SetRow(
         }
         if (mark == SetMark.LadderTopped) {
             Shockwave(
-                IntervalTheme.palette.accent,
+                BellcrushTheme.palette.accent,
                 Modifier.matchParentSize(),
                 delayMillis = Motion.ENTER_MILLIS,
                 stroke = Sizes.rowShockwaveStroke,
@@ -152,13 +152,13 @@ private fun SetRow(
         ) {
             Text(
                 line,
-                style = IntervalTheme.type.label,
-                color = IntervalTheme.palette.text,
+                style = BellcrushTheme.type.label,
+                color = BellcrushTheme.palette.text,
                 modifier = Modifier.weight(1f),
             )
             if (record) RecordTag(Modifier.padding(end = Spacing.space8), stamp = stamp)
             IconAction(
-                IntervalIcons.Close,
+                BellcrushIcons.Close,
                 stringResource(Res.string.session_remove_set_cd, line),
                 onClick = { onRemove(removed) },
                 haptic = HapticFeedbackType.SegmentTick,

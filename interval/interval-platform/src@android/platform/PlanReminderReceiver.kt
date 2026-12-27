@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,10 +7,10 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.platform.resources.Res
-import dev.justinsmith.interval.platform.resources.notification_channel_reminders
-import dev.justinsmith.interval.platform.resources.notification_channel_reminders_description
-import dev.justinsmith.interval.storage.catchingFailures
+import dev.justinsmith.bellcrush.platform.resources.Res
+import dev.justinsmith.bellcrush.platform.resources.notification_channel_reminders
+import dev.justinsmith.bellcrush.platform.resources.notification_channel_reminders_description
+import dev.justinsmith.bellcrush.storage.catchingFailures
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

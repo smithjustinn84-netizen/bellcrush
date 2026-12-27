@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
-import dev.justinsmith.interval.timer.Block
-import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Block
+import dev.justinsmith.bellcrush.timer.IntervalConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

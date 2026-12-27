@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
-import dev.justinsmith.interval.model.Sport
+import dev.justinsmith.bellcrush.model.Sport
 
 /**
  * One move of a [Flow]: [name]d, done for [seconds], on each side in turn when [sided], and explained in one line

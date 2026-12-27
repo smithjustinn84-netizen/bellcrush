@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.export
+package dev.justinsmith.bellcrush.export
 
-import dev.justinsmith.interval.timer.Flow
-import dev.justinsmith.interval.timer.FlowUse
-import dev.justinsmith.interval.timer.Move
+import dev.justinsmith.bellcrush.timer.Flow
+import dev.justinsmith.bellcrush.timer.FlowUse
+import dev.justinsmith.bellcrush.timer.Move
 
 /** A flow from a file, its moves in their ranges: one with none, or too many, or no name, makes the file unreadable. */
 internal fun FlowExport.toDomain(): Flow {

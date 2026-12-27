@@ -1,8 +1,8 @@
 package dev.justinsmith.lift.session
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.timer.formatElapsed
-import dev.justinsmith.interval.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.timer.formatElapsed
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.PersonalRecord
 import dev.justinsmith.lift.domain.tonnage

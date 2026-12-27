@@ -6,8 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.ui.SheetList
-import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.bellcrush.ui.SheetList
+import dev.justinsmith.bellcrush.ui.Spacing
 import dev.justinsmith.lift.library.ExerciseEditorForm
 import dev.justinsmith.lift.library.rememberExerciseEditor
 import dev.justinsmith.lift.library.rememberPickerList

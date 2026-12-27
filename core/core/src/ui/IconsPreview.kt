@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,25 +22,25 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 private val previewIcons: List<Pair<String, ImageVector>> = listOf(
-    "KbSwing" to IntervalIcons.KbSwing,
-    "KbClean" to IntervalIcons.KbClean,
-    "KbSnatch" to IntervalIcons.KbSnatch,
-    "KbPress" to IntervalIcons.KbPress,
-    "TurkishGetUp" to IntervalIcons.TurkishGetUp,
-    "TimerEmom" to IntervalIcons.TimerEmom,
-    "TimerTabata" to IntervalIcons.TimerTabata,
-    "TimerAmrap" to IntervalIcons.TimerAmrap,
+    "KbSwing" to BellcrushIcons.KbSwing,
+    "KbClean" to BellcrushIcons.KbClean,
+    "KbSnatch" to BellcrushIcons.KbSnatch,
+    "KbPress" to BellcrushIcons.KbPress,
+    "TurkishGetUp" to BellcrushIcons.TurkishGetUp,
+    "TimerEmom" to BellcrushIcons.TimerEmom,
+    "TimerTabata" to BellcrushIcons.TimerTabata,
+    "TimerAmrap" to BellcrushIcons.TimerAmrap,
 )
 
 private val PREVIEW_LARGE_ICON = 48.dp
 
-/** Visual showcase of the kettlebell movement and timer mode [IntervalIcons] at large, standard, and list-row sizes. */
+/** The kettlebell movement and timer mode [BellcrushIcons] at large, standard, and list-row sizes. */
 @OptIn(ExperimentalLayoutApi::class)
 @Preview
 @Composable
-private fun IntervalIconsPreview() {
-    IntervalTheme {
-        val palette = IntervalTheme.palette
+private fun BellcrushIconsPreview() {
+    BellcrushTheme {
+        val palette = BellcrushTheme.palette
         Column(
             Modifier
                 .fillMaxSize()
@@ -86,7 +86,7 @@ private fun IntervalIconsPreview() {
                                 modifier = Modifier.size(Sizes.iconInline),
                             )
                         }
-                        Text(label, style = IntervalTheme.type.caption, color = palette.textDim)
+                        Text(label, style = BellcrushTheme.type.caption, color = palette.textDim)
                     }
                 }
             }
@@ -107,7 +107,7 @@ private fun IntervalIconsPreview() {
                             tint = palette.textDim,
                             modifier = Modifier.size(Sizes.icon),
                         )
-                        Text(label, style = IntervalTheme.type.label, color = palette.text)
+                        Text(label, style = BellcrushTheme.type.label, color = palette.text)
                     }
                 }
             }

@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
-import dev.justinsmith.interval.timer.Activity
+import dev.justinsmith.bellcrush.timer.Activity
 
 /**
  * A finished kettlebell session from Lift, as History, the week, the streak and the goal count it. [title]

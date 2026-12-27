@@ -1,11 +1,11 @@
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.window.ComposeUIViewController
-import dev.justinsmith.interval.nav.Shortcut
-import dev.justinsmith.interval.platform.StatusBarHost
+import dev.justinsmith.bellcrush.nav.Shortcut
+import dev.justinsmith.bellcrush.platform.StatusBarHost
 
 /** A Home Screen quick action to open, from [openShortcut]; null once the app has opened it. */
 private var shortcut by mutableStateOf<Shortcut?>(null)

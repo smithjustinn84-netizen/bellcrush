@@ -3,10 +3,10 @@
     A fresh install opens on the welcome, once: what the app is, then a page each for Today, Train and Log, then
     Set up. From then Today carries a First week card (build the week, do the first workout, follow a flow, and
     with a sport planned log a day of it), each ticked as it is done, until it is hidden. Someone who had the app
-    before never sees either. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    before never sees either. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
-    <action>Open the app and verify that, after the intro, it shows a yellow kettlebell awake on a large number, its colour running up behind the status bar, over "Interval", "Kettlebells and intervals, planned around your week.", "Three pages, then four questions.", a "Get started" button and "Skip to Set up", with no words or buttons under the status bar or the gesture bar</action>
+    <action>Open the app and verify that, after the intro, it shows a yellow kettlebell awake on a large number, its colour running up behind the status bar, over "Bellcrush", "Kettlebells and intervals, planned around your week.", "Three pages, then four questions.", a "Get started" button and "Skip to Set up", with no words or buttons under the status bar or the gesture bar</action>
     <action>Tap "Get started" and verify a page titled "Lift me and we start." over "Today has what is next in your week. Hold the bell, pull up, and it begins.", with the bell drawn large, three marks at the top with the first lit, Back and "Skip"</action>
     <action>Tap "Next" and verify "Light is work. Dark is rest." over "Kettlebell programs, intervals and mobility flows, every change called aloud.", and the first two marks lit</action>
     <action>Swipe back (or press Back) and verify that "Lift me and we start." is shown again, not Today itself; tap "Next" twice</action>

@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.KettlebellPoses
-import dev.justinsmith.interval.ui.KettlebellReps
+import dev.justinsmith.bellcrush.ui.KettlebellPoses
+import dev.justinsmith.bellcrush.ui.KettlebellReps
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Fault

@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.today
+package dev.justinsmith.bellcrush.today
 
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.timer.IntervalConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

@@ -1,12 +1,12 @@
-package dev.justinsmith.interval.di
+package dev.justinsmith.bellcrush.di
 
-import dev.justinsmith.interval.history.ClassDetailViewModel
-import dev.justinsmith.interval.history.HistoryViewModel
-import dev.justinsmith.interval.history.WorkoutDetailViewModel
-import dev.justinsmith.interval.plan.PlanReminderScheduler
-import dev.justinsmith.interval.plan.PlanViewModel
-import dev.justinsmith.interval.platform.PlanReminderSource
-import dev.justinsmith.interval.trends.TrendsViewModel
+import dev.justinsmith.bellcrush.history.ClassDetailViewModel
+import dev.justinsmith.bellcrush.history.HistoryViewModel
+import dev.justinsmith.bellcrush.history.WorkoutDetailViewModel
+import dev.justinsmith.bellcrush.plan.PlanReminderScheduler
+import dev.justinsmith.bellcrush.plan.PlanViewModel
+import dev.justinsmith.bellcrush.platform.PlanReminderSource
+import dev.justinsmith.bellcrush.trends.TrendsViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.bind

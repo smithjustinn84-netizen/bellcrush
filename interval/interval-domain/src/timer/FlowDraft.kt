@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
 /**
  * A flow as the user lays it out, before it is saved: its [name], when it is for ([use]), an optional [note]

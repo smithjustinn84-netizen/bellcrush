@@ -1,18 +1,18 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.FixedTimestampFormatter
-import dev.justinsmith.interval.fakes.RecordingPlanReminders
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.fakes.noonOf
-import dev.justinsmith.interval.fakes.tabataPreset
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.platform.DAY_CHECK_MILLIS
-import dev.justinsmith.interval.platform.PlanReminder
-import dev.justinsmith.interval.platform.PlanReminders
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.FixedTimestampFormatter
+import dev.justinsmith.bellcrush.fakes.RecordingPlanReminders
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.fakes.noonOf
+import dev.justinsmith.bellcrush.fakes.tabataPreset
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.platform.DAY_CHECK_MILLIS
+import dev.justinsmith.bellcrush.platform.PlanReminder
+import dev.justinsmith.bellcrush.platform.PlanReminders
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi

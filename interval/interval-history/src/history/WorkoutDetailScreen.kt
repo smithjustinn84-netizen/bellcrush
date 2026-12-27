@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.history
+package dev.justinsmith.bellcrush.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,82 +22,82 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.data.FlowStore
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_cancel
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.detail_cap_block
-import dev.justinsmith.interval.history.resources.detail_cap_pace
-import dev.justinsmith.interval.history.resources.detail_cap_rounds
-import dev.justinsmith.interval.history.resources.detail_cap_splits
-import dev.justinsmith.interval.history.resources.detail_close_cd
-import dev.justinsmith.interval.history.resources.detail_delete_confirm
-import dev.justinsmith.interval.history.resources.detail_delete_menu
-import dev.justinsmith.interval.history.resources.detail_delete_text
-import dev.justinsmith.interval.history.resources.detail_delete_title
-import dev.justinsmith.interval.history.resources.detail_how_it_went
-import dev.justinsmith.interval.history.resources.detail_note_placeholder
-import dev.justinsmith.interval.history.resources.detail_plan_again
-import dev.justinsmith.interval.history.resources.detail_planned_done
-import dev.justinsmith.interval.history.resources.detail_repeat
-import dev.justinsmith.interval.history.resources.detail_share_menu
-import dev.justinsmith.interval.history.resources.detail_work
-import dev.justinsmith.interval.history.resources.history_calories
-import dev.justinsmith.interval.history.resources.history_ended_early
-import dev.justinsmith.interval.history.resources.history_more_options_cd
-import dev.justinsmith.interval.history.resources.notice_undo
-import dev.justinsmith.interval.history.resources.notice_workout_deleted
-import dev.justinsmith.interval.model.CapScore
-import dev.justinsmith.interval.model.PerceivedEffort
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.SnatchCount
-import dev.justinsmith.interval.plan.AddToPlanSheet
-import dev.justinsmith.interval.plan.DayChoice
-import dev.justinsmith.interval.platform.HeartRate
-import dev.justinsmith.interval.platform.Recovery
-import dev.justinsmith.interval.platform.Sharer
-import dev.justinsmith.interval.platform.days
-import dev.justinsmith.interval.platform.heartLoad
-import dev.justinsmith.interval.platform.heartRateZone
-import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
-import dev.justinsmith.interval.timer.SECONDS_PER_MINUTE
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.timer.formatCount
-import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.HeartReading
-import dev.justinsmith.interval.ui.HowWasIt
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalMenu
-import dev.justinsmith.interval.ui.IntervalMenuItem
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.LocalRestingHeartRate
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.Poster
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.ScaledHeartRateChart
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SnatchQuestion
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.Timeline
-import dev.justinsmith.interval.ui.ZoneBreakdown
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.LoggedPoster
-import dev.justinsmith.interval.ui.bell.StageCaption
-import dev.justinsmith.interval.ui.bell.StagePile
-import dev.justinsmith.interval.ui.bell.loggedField
-import dev.justinsmith.interval.ui.effortWord
-import dev.justinsmith.interval.ui.field
-import dev.justinsmith.interval.ui.seam
-import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.bellcrush.data.FlowStore
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_cancel
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.detail_cap_block
+import dev.justinsmith.bellcrush.history.resources.detail_cap_pace
+import dev.justinsmith.bellcrush.history.resources.detail_cap_rounds
+import dev.justinsmith.bellcrush.history.resources.detail_cap_splits
+import dev.justinsmith.bellcrush.history.resources.detail_close_cd
+import dev.justinsmith.bellcrush.history.resources.detail_delete_confirm
+import dev.justinsmith.bellcrush.history.resources.detail_delete_menu
+import dev.justinsmith.bellcrush.history.resources.detail_delete_text
+import dev.justinsmith.bellcrush.history.resources.detail_delete_title
+import dev.justinsmith.bellcrush.history.resources.detail_how_it_went
+import dev.justinsmith.bellcrush.history.resources.detail_note_placeholder
+import dev.justinsmith.bellcrush.history.resources.detail_plan_again
+import dev.justinsmith.bellcrush.history.resources.detail_planned_done
+import dev.justinsmith.bellcrush.history.resources.detail_repeat
+import dev.justinsmith.bellcrush.history.resources.detail_share_menu
+import dev.justinsmith.bellcrush.history.resources.detail_work
+import dev.justinsmith.bellcrush.history.resources.history_calories
+import dev.justinsmith.bellcrush.history.resources.history_ended_early
+import dev.justinsmith.bellcrush.history.resources.history_more_options_cd
+import dev.justinsmith.bellcrush.history.resources.notice_undo
+import dev.justinsmith.bellcrush.history.resources.notice_workout_deleted
+import dev.justinsmith.bellcrush.model.CapScore
+import dev.justinsmith.bellcrush.model.PerceivedEffort
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.SnatchCount
+import dev.justinsmith.bellcrush.plan.AddToPlanSheet
+import dev.justinsmith.bellcrush.plan.DayChoice
+import dev.justinsmith.bellcrush.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.Recovery
+import dev.justinsmith.bellcrush.platform.Sharer
+import dev.justinsmith.bellcrush.platform.days
+import dev.justinsmith.bellcrush.platform.heartLoad
+import dev.justinsmith.bellcrush.platform.heartRateZone
+import dev.justinsmith.bellcrush.timer.MILLIS_PER_SECOND
+import dev.justinsmith.bellcrush.timer.SECONDS_PER_MINUTE
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.timer.formatCount
+import dev.justinsmith.bellcrush.timer.weekdayOf
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushMenu
+import dev.justinsmith.bellcrush.ui.BellcrushMenuItem
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.HeartReading
+import dev.justinsmith.bellcrush.ui.HowWasIt
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.LocalRestingHeartRate
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.Poster
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.ScaledHeartRateChart
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SnatchQuestion
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.Timeline
+import dev.justinsmith.bellcrush.ui.ZoneBreakdown
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.LoggedPoster
+import dev.justinsmith.bellcrush.ui.bell.StageCaption
+import dev.justinsmith.bellcrush.ui.bell.StagePile
+import dev.justinsmith.bellcrush.ui.bell.loggedField
+import dev.justinsmith.bellcrush.ui.effortWord
+import dev.justinsmith.bellcrush.ui.field
+import dev.justinsmith.bellcrush.ui.seam
+import dev.justinsmith.bellcrush.ui.workoutDescription
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -195,7 +195,7 @@ fun WorkoutDetailScreen(
             DetailPoster(workout, title, coach, insets, beside = inPane) {
                 if (inPane) {
                     Spacer(Modifier.weight(1f))
-                    IconAction(IntervalIcons.Close, stringResource(Res.string.detail_close_cd), onBack, tint = ink)
+                    IconAction(BellcrushIcons.Close, stringResource(Res.string.detail_close_cd), onBack, tint = ink)
                 } else {
                     BackAction(onBack, Modifier.offset(x = -Spacing.space12), tint = ink)
                     Spacer(Modifier.weight(1f))
@@ -255,22 +255,22 @@ fun WorkoutDetailScreen(
 @Composable
 private fun DetailMenu(ink: Color, onShare: () -> Unit, onDelete: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    IntervalMenu(
+    BellcrushMenu(
         expanded = open,
         onExpandedChange = { open = it },
         items = {
-            IntervalMenuItem(
+            BellcrushMenuItem(
                 stringResource(Res.string.detail_share_menu),
                 onClick = {
                     open = false
                     onShare()
                 },
             )
-            IntervalMenuItem(stringResource(Res.string.detail_delete_menu), onDelete, destructive = true)
+            BellcrushMenuItem(stringResource(Res.string.detail_delete_menu), onDelete, destructive = true)
         },
     ) {
         IconAction(
-            IntervalIcons.More,
+            BellcrushIcons.More,
             stringResource(Res.string.history_more_options_cd),
             onClick = { open = true },
             tint = ink,
@@ -295,7 +295,7 @@ private fun DetailPoster(
     LoggedPoster(coach, workout.total, insets, pile = StagePile(workout.rounds), beside = beside, bar = bar) {
         StageCaption(title, field.ink, Modifier.fillMaxWidth())
         if (workout.presetName != null) {
-            Text(workoutDescription(workout.config), style = IntervalTheme.type.label, color = field.ink)
+            Text(workoutDescription(workout.config), style = BellcrushTheme.type.label, color = field.ink)
         }
         val moment = stringResource(Res.string.common_joined, dayHeading(workout.day), workout.time)
         val badge = when {
@@ -303,8 +303,8 @@ private fun DetailPoster(
             workout.planned -> stringResource(Res.string.detail_planned_done)
             else -> null
         }
-        JoinedText(moment, style = IntervalTheme.type.label, color = field.ink)
-        badge?.let { Text(it, style = IntervalTheme.type.label, color = field.ink) }
+        JoinedText(moment, style = BellcrushTheme.type.label, color = field.ink)
+        badge?.let { Text(it, style = BellcrushTheme.type.label, color = field.ink) }
     }
 }
 
@@ -381,12 +381,12 @@ private fun DetailTotal(workout: FinishedWorkout, modifier: Modifier = Modifier)
  */
 @Composable
 private fun CapFigures(cap: CapScore, block: Int?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         block?.let {
             Text(
                 stringResource(Res.string.detail_cap_block, it + 1),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.textDim,
             )
         }
@@ -408,7 +408,7 @@ private fun CapFigures(cap: CapScore, block: Int?) {
                     formatClock((fastest / MILLIS_PER_SECOND).toInt()),
                     formatClock((slowest / MILLIS_PER_SECOND).toInt()),
                 ),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
             )
         }
@@ -485,7 +485,7 @@ private fun WorkoutDetailPreview(workout: FinishedWorkout) {
         days = (0 until 14).map { DayChoice(PREVIEW_TODAY + it, weekdayOf(PREVIEW_TODAY + it), 15 + it) },
         todayWeekday = 4,
     )
-    IntervalTheme {
+    BellcrushTheme {
         WorkoutDetailScreen(
             state = state,
             onBack = {},

@@ -15,16 +15,16 @@ from pathlib import Path
 
 from mkdocs.structure.files import File
 
-WIDE = Path(__file__).resolve().parent.parent / "core/core/composeResources/font/interval_wide.ttf"
+WIDE = Path(__file__).resolve().parent.parent / "core/core/composeResources/font/bellcrush_wide.ttf"
 
-REPO_BLOB = "https://github.com/smithjustinn84-netizen/interval/blob/main/"
+REPO_BLOB = "https://github.com/smithjustinn84-netizen/bellcrush/blob/main/"
 
 # [text](target) or [text](target#anchor), not images' own (those are always on the site), not absolute URLs.
 LINK = re.compile(r"(?<!!)\[(?P<text>[^\]]*)\]\((?P<target>[^)\s#]+)(?P<anchor>#[^)\s]*)?\)")
 
 
 def on_files(files, config, **kwargs):
-    files.append(File.generated(config, "assets/fonts/interval_wide.ttf", abs_src_path=str(WIDE)))
+    files.append(File.generated(config, "assets/fonts/bellcrush_wide.ttf", abs_src_path=str(WIDE)))
     return files
 
 

@@ -24,22 +24,22 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StandardEasing
-import dev.justinsmith.interval.ui.ToggleRow
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.BellPortrait
-import dev.justinsmith.interval.ui.bell.tallBy
-import dev.justinsmith.interval.ui.bell.wideBy
-import dev.justinsmith.interval.ui.surfaceButton
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.StandardEasing
+import dev.justinsmith.bellcrush.ui.ToggleRow
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.BellPortrait
+import dev.justinsmith.bellcrush.ui.bell.tallBy
+import dev.justinsmith.bellcrush.ui.bell.wideBy
+import dev.justinsmith.bellcrush.ui.surfaceButton
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.DEFAULT_BAR_KG
 import dev.justinsmith.lift.domain.Doubles
@@ -152,8 +152,8 @@ private fun SizedChoices(
     if (!owns) {
         Text(
             stringResource(if (dumbbell) Res.string.log_no_dumbbells else Res.string.log_no_bells),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
+            style = BellcrushTheme.type.meta,
+            color = BellcrushTheme.palette.textDim,
         )
     }
     if (exercise.doubles == Doubles.Optional) {
@@ -210,7 +210,7 @@ private fun BellChoices(
 @Composable
 private fun BellChoice(text: String, body: BellBody, selected: Boolean, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val plate by animateColorAsState(
         if (selected) palette.text else Color.Transparent,
         tween(Motion.STATE_MILLIS, easing = StandardEasing),
@@ -237,7 +237,7 @@ private fun BellChoice(text: String, body: BellBody, selected: Boolean, onClick:
         )
         Text(
             text,
-            style = IntervalTheme.type.value,
+            style = BellcrushTheme.type.value,
             color = if (selected) palette.background else palette.text,
             modifier = Modifier
                 .clip(Corners.control)
@@ -299,7 +299,7 @@ fun LoadStepper(
             onStep = onStep,
             compact = compact,
         )
-        note?.let { Text(it, style = IntervalTheme.type.meta, color = IntervalTheme.palette.textDim) }
+        note?.let { Text(it, style = BellcrushTheme.type.meta, color = BellcrushTheme.palette.textDim) }
     }
 }
 

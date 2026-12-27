@@ -2,9 +2,9 @@ package dev.justinsmith.lift.today
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.LinkRow
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.RowDivider
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.today.resources.Res

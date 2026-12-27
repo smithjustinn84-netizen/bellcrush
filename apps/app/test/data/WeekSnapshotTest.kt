@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
-import dev.justinsmith.interval.fakes.TODAY
-import dev.justinsmith.interval.timer.WeekStanding
+import dev.justinsmith.bellcrush.fakes.TODAY
+import dev.justinsmith.bellcrush.timer.WeekStanding
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

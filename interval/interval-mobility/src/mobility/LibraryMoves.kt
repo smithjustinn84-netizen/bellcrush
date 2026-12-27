@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.mobility
+package dev.justinsmith.bellcrush.mobility
 
 import androidx.compose.runtime.Composable
-import dev.justinsmith.interval.timer.Move
+import dev.justinsmith.bellcrush.timer.Move
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.Measure

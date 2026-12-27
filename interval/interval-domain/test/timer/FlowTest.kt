@@ -1,6 +1,6 @@
-package dev.justinsmith.interval.timer
+package dev.justinsmith.bellcrush.timer
 
-import dev.justinsmith.interval.model.Sport
+import dev.justinsmith.bellcrush.model.Sport
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

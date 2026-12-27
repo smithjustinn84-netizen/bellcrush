@@ -30,18 +30,18 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.fadeThroughContent
-import dev.justinsmith.interval.ui.pressScale
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.fadeThroughContent
+import dev.justinsmith.bellcrush.ui.pressScale
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Exercise
@@ -122,7 +122,7 @@ fun ExerciseDetailSheet(
     val exercise = state.exercise
     var editing by rememberSaveable { mutableStateOf(false) }
     val title = if (editing) stringResource(Res.string.exercise_editor_edit) else exerciseName(exercise)
-    IntervalSheet(title, onDismiss = onDismiss) { hide ->
+    BellcrushSheet(title, onDismiss = onDismiss) { hide ->
         val modifier = Modifier.padding(vertical = Spacing.space8)
         // The page and the form take one another's place with a fade through, as a session's faces do.
         AnimatedContent(
@@ -184,21 +184,21 @@ fun ExerciseDetailContent(
  */
 @Composable
 private fun ColumnScope.ExerciseHead(exercise: Exercise, onEdit: (() -> Unit)?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(
                 exerciseName(exercise),
-                style = IntervalTheme.type.section,
+                style = BellcrushTheme.type.section,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(exerciseFacts(exercise), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(exerciseFacts(exercise), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
         onEdit?.let { QuietTextButton(stringResource(Res.string.detail_edit), it) }
     }
     if ((exercise as? CustomExercise)?.archived == true) {
-        Text(stringResource(Res.string.exercise_archived_note), style = IntervalTheme.type.meta, color = palette.text)
+        Text(stringResource(Res.string.exercise_archived_note), style = BellcrushTheme.type.meta, color = palette.text)
     }
     when (exercise) {
         is BuiltInExercise -> {
@@ -225,7 +225,7 @@ private fun ColumnScope.ExerciseHead(exercise: Exercise, onEdit: (() -> Unit)?) 
             if (exercise.cues.isBlank()) {
                 Text(
                     stringResource(Res.string.detail_no_cues),
-                    style = IntervalTheme.type.meta,
+                    style = BellcrushTheme.type.meta,
                     color = palette.textDim,
                 )
             } else {
@@ -241,14 +241,14 @@ private fun ColumnScope.ExerciseHead(exercise: Exercise, onEdit: (() -> Unit)?) 
 /** How to do it, a line each, in a card. */
 @Composable
 private fun Cues(lines: List<String>) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     GroupLabel(stringResource(Res.string.exercise_cues))
-    ListCard(fill = IntervalTheme.palette.surfaceVariant) {
+    ListCard(fill = BellcrushTheme.palette.surfaceVariant) {
         lines.forEachIndexed { i, line ->
             if (i > 0) RowDivider()
             Text(
                 line,
-                style = IntervalTheme.type.body,
+                style = BellcrushTheme.type.body,
                 color = palette.text,
                 modifier = Modifier.padding(Spacing.space16),
             )
@@ -263,7 +263,7 @@ private fun Works(exercise: Exercise) {
     if (map.isEmpty) return
     val note = (exercise as? CustomExercise)?.let { stringResource(Res.string.detail_works_focus, focusName(it.focus)) }
     GroupLabel(stringResource(Res.string.detail_works))
-    MusclesWorkedCard(map, fill = IntervalTheme.palette.surfaceVariant, note = note)
+    MusclesWorkedCard(map, fill = BellcrushTheme.palette.surfaceVariant, note = note)
 }
 
 /**
@@ -273,24 +273,24 @@ private fun Works(exercise: Exercise) {
  */
 @Composable
 private fun ColumnScope.History(state: ExerciseDetailUiState, onOpen: ((uid: String) -> Unit)?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val history = state.history
     GroupLabel(stringResource(Res.string.detail_history))
     // Snatches counted on 15:15 count in its reps in all and pace with no session of it logged here.
     if (history.timesDone == 0 && state.lifetime == 0) {
-        Text(stringResource(Res.string.detail_never), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(stringResource(Res.string.detail_never), style = BellcrushTheme.type.meta, color = palette.textDim)
         return
     }
     if (history.timesDone > 0) {
         Text(
             pluralStringResource(Res.plurals.detail_done, history.timesDone, history.timesDone, state.lastDone),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
     }
     if (history.records.isNotEmpty()) {
         GroupLabel(stringResource(Res.string.detail_best))
-        ListCard(fill = IntervalTheme.palette.surfaceVariant) {
+        ListCard(fill = BellcrushTheme.palette.surfaceVariant) {
             history.records.forEachIndexed { i, record ->
                 if (i > 0) RowDivider()
                 // Named only when one bell and two each have one, to tell them apart.
@@ -301,7 +301,7 @@ private fun ColumnScope.History(state: ExerciseDetailUiState, onOpen: ((uid: Str
     if (state.lifetime > 0) {
         Text(
             stringResource(Res.string.detail_lifetime, state.lifetime),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
     }
@@ -312,7 +312,7 @@ private fun ColumnScope.History(state: ExerciseDetailUiState, onOpen: ((uid: Str
                 formatPace(pace.perMinute),
                 weightValue(pace.kg, pace.exercise.equipment),
             ),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
         )
     }
@@ -326,10 +326,10 @@ private fun ColumnScope.History(state: ExerciseDetailUiState, onOpen: ((uid: Str
  */
 @Composable
 private fun PastSessionCard(dated: DatedSession, onOpen: ((uid: String) -> Unit)?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     GroupLabel(dated.date)
-    ListCard(fill = IntervalTheme.palette.surfaceVariant) {
+    ListCard(fill = BellcrushTheme.palette.surfaceVariant) {
         Row(
             Modifier
                 .fillMaxWidth()
@@ -365,14 +365,14 @@ private fun PastSessionCard(dated: DatedSession, onOpen: ((uid: String) -> Unit)
                                 setLine(run.set),
                             )
                         },
-                        style = IntervalTheme.type.body,
+                        style = BellcrushTheme.type.body,
                         color = palette.text,
                     )
                 }
             }
             if (onOpen != null) {
                 Icon(
-                    IntervalIcons.Chevron,
+                    BellcrushIcons.Chevron,
                     contentDescription = null,
                     tint = palette.textDim,
                     modifier = Modifier.size(Sizes.icon),
@@ -386,11 +386,11 @@ private fun PastSessionCard(dated: DatedSession, onOpen: ((uid: String) -> Unit)
 @PreviewFormFactors
 @Composable
 private fun ExerciseDetailBellPathPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         Column(
             Modifier
                 .fillMaxSize()
-                .background(IntervalTheme.palette.surface)
+                .background(BellcrushTheme.palette.surface)
                 .verticalScroll(rememberScrollState())
                 .padding(Spacing.space16),
         ) {

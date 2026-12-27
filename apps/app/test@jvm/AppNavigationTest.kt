@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTestApi::class)
 
-package dev.justinsmith.interval
+package dev.justinsmith.bellcrush
 
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -16,14 +16,14 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.navigationevent.NavigationEvent
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.sameShape
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.Window
-import dev.justinsmith.interval.ui.onMainThread
-import dev.justinsmith.interval.ui.performClick
-import dev.justinsmith.interval.ui.scrollToText
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.sameShape
+import dev.justinsmith.bellcrush.ui.Motion
+import dev.justinsmith.bellcrush.ui.Window
+import dev.justinsmith.bellcrush.ui.onMainThread
+import dev.justinsmith.bellcrush.ui.performClick
+import dev.justinsmith.bellcrush.ui.scrollToText
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -261,8 +261,8 @@ class AppNavigationTest {
     @Test
     fun `settings leads to about, about to the licenses, and back again`() = appTest {
         onNodeWithContentDescription("Settings").performClick()
-        scrollToText("About Interval")
-        onNodeWithText("About Interval").performClick()
+        scrollToText("About Bellcrush")
+        onNodeWithText("About Bellcrush").performClick()
         onNodeWithText("Version 1.2.3").assertExists()
         onNodeWithText("Workout and cues").assertDoesNotExist()
 
@@ -273,7 +273,7 @@ class AppNavigationTest {
         onNodeWithText("Version 1.2.3").assertExists()
         onNodeWithContentDescription("Back").performClick()
         // Back on Settings where it was left, scrolled down to About.
-        onNodeWithText("About Interval").assertExists()
+        onNodeWithText("About Bellcrush").assertExists()
     }
 
     @Test

@@ -1,9 +1,9 @@
-package dev.justinsmith.interval.model
+package dev.justinsmith.bellcrush.model
 
-import dev.justinsmith.interval.timer.IntervalConfig
-import dev.justinsmith.interval.timer.Preset
-import dev.justinsmith.interval.timer.sameShape
-import dev.justinsmith.interval.timer.weekdayOf
+import dev.justinsmith.bellcrush.timer.IntervalConfig
+import dev.justinsmith.bellcrush.timer.Preset
+import dev.justinsmith.bellcrush.timer.sameShape
+import dev.justinsmith.bellcrush.timer.weekdayOf
 
 /** When a planned workout falls: every week on one weekday, or once on one day. */
 sealed interface PlanSchedule {

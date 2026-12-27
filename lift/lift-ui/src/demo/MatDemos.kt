@@ -5,8 +5,8 @@ package dev.justinsmith.lift.ui.demo
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.RepDepth
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.RepDepth
 
 // The mat Pilates lifts, nearly all on the floor, so each is grounded by its hips over whatever rests on the mat.
 // Lying on the back the head is to the left: a leg's angle of 270 lies along the mat toward the feet, 180 points

@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.domain
 
-import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.bellcrush.timer.WeightUnit
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor

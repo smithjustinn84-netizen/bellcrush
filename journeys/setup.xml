@@ -5,7 +5,7 @@
     for on the days between, the bells and a goal. A fresh install comes to it from the welcome, once (`welcome.xml`); after that Today's card
     offers it while nothing is planned, and Settings always has it, where it shows what stands and builds again
     without starting the program over. Run on a fresh
-    install (adb shell pm clear dev.justinsmith.interval), on a Thursday or with the days below moved to suit.
+    install (adb shell pm clear dev.justinsmith.bellcrush), on a Thursday or with the days below moved to suit.
   </description>
   <actions>
     <action>Open the app, tap "Skip to Set up" on the welcome it opens on, and verify that "Set up" is shown, with Back in its title bar</action>
@@ -28,6 +28,6 @@
     <action>Open Settings and tap "Set up"; verify that "Your week" now reads "15:15 MVO2" over "Wed" and "Goal: 5 days a week"; tap "Build my week"</action>
     <action>Open Settings, tap "Set up", then "Skip for now", and verify that Settings is shown again with nothing changed</action>
     <action>Close the app from Recents and open it from its icon; verify that it opens on Today, not on the welcome or "Set up"</action>
-    <action>Clear the app (adb shell pm clear dev.justinsmith.interval), open it, tap "Skip to Set up" on the welcome and verify "Set up" again; tap "Skip for now" and verify that Today says "Nothing planned" with "Set up your week" first; close and open the app again and verify that it opens on Today</action>
+    <action>Clear the app (adb shell pm clear dev.justinsmith.bellcrush), open it, tap "Skip to Set up" on the welcome and verify "Set up" again; tap "Skip for now" and verify that Today says "Nothing planned" with "Set up your week" first; close and open the app again and verify that it opens on Today</action>
   </actions>
 </journey>

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.trends
+package dev.justinsmith.bellcrush.trends
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,43 +18,43 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.history.SummaryCard
-import dev.justinsmith.interval.history.WentCounts
-import dev.justinsmith.interval.history.WorkoutKind
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.trends_close_cd
-import dev.justinsmith.interval.history.resources.trends_empty
-import dev.justinsmith.interval.history.resources.trends_records_count
-import dev.justinsmith.interval.history.resources.trends_records_title
-import dev.justinsmith.interval.history.resources.trends_recovery_bpm
-import dev.justinsmith.interval.history.resources.trends_recovery_cd
-import dev.justinsmith.interval.history.resources.trends_recovery_faster
-import dev.justinsmith.interval.history.resources.trends_recovery_hint
-import dev.justinsmith.interval.history.resources.trends_recovery_range
-import dev.justinsmith.interval.history.resources.trends_recovery_slower
-import dev.justinsmith.interval.history.resources.trends_recovery_steady
-import dev.justinsmith.interval.history.resources.trends_recovery_title
-import dev.justinsmith.interval.history.resources.trends_test_cd
-import dev.justinsmith.interval.history.resources.trends_test_change
-import dev.justinsmith.interval.history.resources.trends_tests_title
-import dev.justinsmith.interval.history.resources.trends_title
-import dev.justinsmith.interval.model.Partner
-import dev.justinsmith.interval.model.Position
-import dev.justinsmith.interval.platform.heartLoad
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ChartEnds
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.history.SummaryCard
+import dev.justinsmith.bellcrush.history.WentCounts
+import dev.justinsmith.bellcrush.history.WorkoutKind
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.trends_close_cd
+import dev.justinsmith.bellcrush.history.resources.trends_empty
+import dev.justinsmith.bellcrush.history.resources.trends_records_count
+import dev.justinsmith.bellcrush.history.resources.trends_records_title
+import dev.justinsmith.bellcrush.history.resources.trends_recovery_bpm
+import dev.justinsmith.bellcrush.history.resources.trends_recovery_cd
+import dev.justinsmith.bellcrush.history.resources.trends_recovery_faster
+import dev.justinsmith.bellcrush.history.resources.trends_recovery_hint
+import dev.justinsmith.bellcrush.history.resources.trends_recovery_range
+import dev.justinsmith.bellcrush.history.resources.trends_recovery_slower
+import dev.justinsmith.bellcrush.history.resources.trends_recovery_steady
+import dev.justinsmith.bellcrush.history.resources.trends_recovery_title
+import dev.justinsmith.bellcrush.history.resources.trends_test_cd
+import dev.justinsmith.bellcrush.history.resources.trends_test_change
+import dev.justinsmith.bellcrush.history.resources.trends_tests_title
+import dev.justinsmith.bellcrush.history.resources.trends_title
+import dev.justinsmith.bellcrush.model.Partner
+import dev.justinsmith.bellcrush.model.Position
+import dev.justinsmith.bellcrush.platform.heartLoad
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ChartEnds
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.IntervalSizes
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.PersonalRecord
@@ -90,7 +90,7 @@ fun TrendsRoute(onBack: () -> Unit, modifier: Modifier = Modifier, inPane: Boole
  */
 @Composable
 fun TrendsScreen(state: TrendsUiState, onBack: () -> Unit, modifier: Modifier = Modifier, inPane: Boolean = false) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     var picked by rememberSaveable { mutableStateOf<TrendMetric?>(null) }
     val shown = state.trends.metrics.let { metrics -> picked?.takeIf { it in metrics } ?: metrics.firstOrNull() }
     TabGrid(
@@ -98,7 +98,7 @@ fun TrendsScreen(state: TrendsUiState, onBack: () -> Unit, modifier: Modifier = 
         modifier,
         navigation = if (inPane) null else ({ BackAction(onBack) }),
         actions = {
-            if (inPane) IconAction(IntervalIcons.Close, stringResource(Res.string.trends_close_cd), onBack)
+            if (inPane) IconAction(BellcrushIcons.Close, stringResource(Res.string.trends_close_cd), onBack)
         },
     ) {
         if (state.loading) return@TabGrid
@@ -106,7 +106,7 @@ fun TrendsScreen(state: TrendsUiState, onBack: () -> Unit, modifier: Modifier = 
             item(key = "empty") {
                 Text(
                     stringResource(Res.string.trends_empty),
-                    style = IntervalTheme.type.body,
+                    style = BellcrushTheme.type.body,
                     color = palette.textDim,
                     modifier = Modifier.padding(horizontal = Spacing.space16),
                 )
@@ -136,19 +136,19 @@ fun TrendsScreen(state: TrendsUiState, onBack: () -> Unit, modifier: Modifier = 
 /** The heart's drop a minute into its rests, a workout a point, the first and latest, and which way it is going. */
 @Composable
 private fun RecoveryTrend(trends: Trends, dates: LineDates?) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val drops = trends.recovery.map { it.drop }
     SummaryCard {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             Text(
                 stringResource(Res.string.trends_recovery_title),
-                style = IntervalTheme.type.section,
+                style = BellcrushTheme.type.section,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
             Text(
                 stringResource(Res.string.trends_recovery_hint),
-                style = IntervalTheme.type.caption,
+                style = BellcrushTheme.type.caption,
                 color = palette.textDim,
             )
         }
@@ -158,7 +158,7 @@ private fun RecoveryTrend(trends: Trends, dates: LineDates?) {
             } else {
                 stringResource(Res.string.trends_recovery_range, drops.first(), drops.last())
             },
-            style = IntervalTheme.type.title,
+            style = BellcrushTheme.type.title,
             color = palette.text,
         )
         if (drops.size > 1) {
@@ -181,7 +181,7 @@ private fun RecoveryTrend(trends: Trends, dates: LineDates?) {
                         RecoveryDirection.Slower -> Res.string.trends_recovery_slower
                     },
                 ),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = if (direction == RecoveryDirection.Slower) palette.textDim else palette.text,
             )
         }
@@ -191,12 +191,12 @@ private fun RecoveryTrend(trends: Trends, dates: LineDates?) {
 /** The records set, newest first, a row each: the lift, the record as it stood after, and the day. */
 @Composable
 private fun Records(records: List<RecordLine>, inWeeks: Int) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     TitledTile(stringResource(Res.string.trends_records_title)) {
         if (inWeeks > 0) {
             Text(
                 pluralStringResource(Res.plurals.trends_records_count, inWeeks, inWeeks),
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = palette.textDim,
                 modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12),
             )
@@ -211,7 +211,7 @@ private fun Records(records: List<RecordLine>, inWeeks: Int) {
 
 @Composable
 private fun RecordRow(line: RecordLine) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val record = line.moment.record
     val load = record.load
     Row(
@@ -224,10 +224,10 @@ private fun RecordRow(line: RecordLine) {
     ) {
         LoadArt(load, Modifier.size(IntervalSizes.recordLoad))
         Column(Modifier.weight(1f)) {
-            Text(liftName(record.exercise, record.double), style = IntervalTheme.type.section, color = palette.text)
-            Text(recordLine(record), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(liftName(record.exercise, record.double), style = BellcrushTheme.type.section, color = palette.text)
+            Text(recordLine(record), style = BellcrushTheme.type.meta, color = palette.textDim)
         }
-        Text(line.date, style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(line.date, style = BellcrushTheme.type.meta, color = palette.textDim)
     }
 }
 
@@ -245,7 +245,7 @@ private val PersonalRecord.load: Load?
 /** Each test attempted: its latest result at its bell, the first there beside it, and the line of them. */
 @Composable
 private fun Tests(tests: List<TestTrend>, dates: Map<TestId, LineDates>) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     TitledTile(stringResource(Res.string.trends_tests_title)) {
         tests.forEachIndexed { index, trend ->
             if (index > 0) RowDivider()
@@ -260,8 +260,8 @@ private fun Tests(tests: List<TestTrend>, dates: Map<TestId, LineDates>) {
                 verticalArrangement = Arrangement.spacedBy(Spacing.space8),
             ) {
                 Column {
-                    Text(name, style = IntervalTheme.type.label, color = palette.text)
-                    Text(latest, style = IntervalTheme.type.meta, color = palette.textDim)
+                    Text(name, style = BellcrushTheme.type.label, color = palette.text)
+                    Text(latest, style = BellcrushTheme.type.meta, color = palette.textDim)
                     if (trend.results.size > 1) {
                         Text(
                             stringResource(
@@ -269,7 +269,7 @@ private fun Tests(tests: List<TestTrend>, dates: Map<TestId, LineDates>) {
                                 testCount(test, trend.first),
                                 testCount(test, trend.latest),
                             ),
-                            style = IntervalTheme.type.meta,
+                            style = BellcrushTheme.type.meta,
                             color = palette.accent,
                         )
                     }
@@ -304,7 +304,7 @@ private const val LEVEL_HEIGHT = 0.5f
 @Composable
 private fun TrendsScreenPreview() {
     val trends = previewTrends()
-    IntervalTheme {
+    BellcrushTheme {
         TrendsScreen(
             TrendsUiState(
                 trends = trends,

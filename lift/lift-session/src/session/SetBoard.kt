@@ -19,19 +19,19 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.ui.Field
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
-import dev.justinsmith.interval.ui.RepeatButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.SetOnStage
-import dev.justinsmith.interval.ui.bell.StageLight
-import dev.justinsmith.interval.ui.bell.StagePile
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Field
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LARGE_FONT_SCALE
+import dev.justinsmith.bellcrush.ui.RepeatButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TextScaleAtMost
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.SetOnStage
+import dev.justinsmith.bellcrush.ui.bell.StageLight
+import dev.justinsmith.bellcrush.ui.bell.StagePile
+import dev.justinsmith.bellcrush.ui.isLargeText
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.ui.field
 import dev.justinsmith.lift.ui.loadLine
@@ -93,21 +93,21 @@ internal fun SetWords(board: SetBoard, modifier: Modifier = Modifier) {
         modifier.fillMaxWidth().padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         verticalArrangement = Arrangement.spacedBy(Spacing.space4),
     ) {
-        Text(board.eyebrow, style = IntervalTheme.type.meta, color = field.dim)
+        Text(board.eyebrow, style = BellcrushTheme.type.meta, color = field.dim)
         TextScaleAtMost(LARGE_FONT_SCALE) {
             Text(
                 board.name,
-                style = IntervalTheme.type.poster,
+                style = BellcrushTheme.type.poster,
                 color = field.ink,
                 modifier = Modifier.semantics { heading() },
             )
         }
-        board.detail?.let { JoinedText(it, style = IntervalTheme.type.meta, color = field.dim) }
+        board.detail?.let { JoinedText(it, style = BellcrushTheme.type.meta, color = field.dim) }
         board.count?.let { BoardSteppers(it, board, field) }
         board.note?.let {
             Text(
                 it,
-                style = IntervalTheme.type.meta,
+                style = BellcrushTheme.type.meta,
                 color = field.dim,
                 modifier = Modifier.padding(top = Spacing.space4),
             )
@@ -150,15 +150,15 @@ private fun BoardStepper(words: String, step: BoardStep?, field: Field, modifier
                 .weight(1f)
                 .then(if (step == null) Modifier else Modifier.padding(horizontal = Spacing.space4))
                 .semantics { liveRegion = LiveRegionMode.Polite },
-            style = IntervalTheme.type.value.copy(
+            style = BellcrushTheme.type.value.copy(
                 color = field.ink,
                 textAlign = if (step == null) TextAlign.Start else TextAlign.Center,
             ),
             maxLines = 1,
             softWrap = false,
             autoSize = TextAutoSize.StepBased(
-                minFontSize = IntervalTheme.type.caption.fontSize,
-                maxFontSize = IntervalTheme.type.value.fontSize,
+                minFontSize = BellcrushTheme.type.caption.fontSize,
+                maxFontSize = BellcrushTheme.type.value.fontSize,
             ),
         )
         step?.let { RepeatButton("+", it.more, it.canRaise, { step.onStep(1) }, field = field) }

@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.plan
+package dev.justinsmith.bellcrush.plan
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -29,50 +29,50 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
-import dev.justinsmith.interval.history.resources.history_kind_conditioning
-import dev.justinsmith.interval.history.resources.history_kind_sport
-import dev.justinsmith.interval.history.resources.history_kind_strength
-import dev.justinsmith.interval.history.resources.notice_plan_added
-import dev.justinsmith.interval.history.resources.plan_add_confirm
-import dev.justinsmith.interval.history.resources.plan_add_title
-import dev.justinsmith.interval.history.resources.plan_every_week
-import dev.justinsmith.interval.history.resources.plan_lift_any
-import dev.justinsmith.interval.history.resources.plan_lift_any_text
-import dev.justinsmith.interval.history.resources.plan_lift_days_hint
-import dev.justinsmith.interval.history.resources.plan_lift_days_use
-import dev.justinsmith.interval.history.resources.plan_lift_none_text
-import dev.justinsmith.interval.history.resources.plan_lift_none_title
-import dev.justinsmith.interval.history.resources.plan_lift_program_next
-import dev.justinsmith.interval.history.resources.plan_once
-import dev.justinsmith.interval.history.resources.plan_when
-import dev.justinsmith.interval.history.resources.plan_workout
-import dev.justinsmith.interval.model.PlanWorkout
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.asPlan
-import dev.justinsmith.interval.timer.DAYS_PER_WEEK
-import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.spreadWeekdays
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.DayToggle
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.WeekdayForm
-import dev.justinsmith.interval.ui.WeekdayPicker
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.surfaceButton
-import dev.justinsmith.interval.ui.weekdayMask
-import dev.justinsmith.interval.ui.weekdayText
-import dev.justinsmith.interval.ui.weekdaysOf
+import dev.justinsmith.bellcrush.history.resources.Res
+import dev.justinsmith.bellcrush.history.resources.common_joined
+import dev.justinsmith.bellcrush.history.resources.history_kind_conditioning
+import dev.justinsmith.bellcrush.history.resources.history_kind_sport
+import dev.justinsmith.bellcrush.history.resources.history_kind_strength
+import dev.justinsmith.bellcrush.history.resources.notice_plan_added
+import dev.justinsmith.bellcrush.history.resources.plan_add_confirm
+import dev.justinsmith.bellcrush.history.resources.plan_add_title
+import dev.justinsmith.bellcrush.history.resources.plan_every_week
+import dev.justinsmith.bellcrush.history.resources.plan_lift_any
+import dev.justinsmith.bellcrush.history.resources.plan_lift_any_text
+import dev.justinsmith.bellcrush.history.resources.plan_lift_days_hint
+import dev.justinsmith.bellcrush.history.resources.plan_lift_days_use
+import dev.justinsmith.bellcrush.history.resources.plan_lift_none_text
+import dev.justinsmith.bellcrush.history.resources.plan_lift_none_title
+import dev.justinsmith.bellcrush.history.resources.plan_lift_program_next
+import dev.justinsmith.bellcrush.history.resources.plan_once
+import dev.justinsmith.bellcrush.history.resources.plan_when
+import dev.justinsmith.bellcrush.history.resources.plan_workout
+import dev.justinsmith.bellcrush.model.PlanWorkout
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.asPlan
+import dev.justinsmith.bellcrush.timer.DAYS_PER_WEEK
+import dev.justinsmith.bellcrush.timer.builtInPresets
+import dev.justinsmith.bellcrush.timer.spreadWeekdays
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.Corners
+import dev.justinsmith.bellcrush.ui.DayToggle
+import dev.justinsmith.bellcrush.ui.ListCard
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.WeekdayForm
+import dev.justinsmith.bellcrush.ui.WeekdayPicker
+import dev.justinsmith.bellcrush.ui.joined
+import dev.justinsmith.bellcrush.ui.surfaceButton
+import dev.justinsmith.bellcrush.ui.weekdayMask
+import dev.justinsmith.bellcrush.ui.weekdayText
+import dev.justinsmith.bellcrush.ui.weekdaysOf
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.ui.programDayLine
 import dev.justinsmith.lift.ui.programName
@@ -108,7 +108,7 @@ fun AddToPlanSheet(
     sports: Boolean = false,
     startOnLift: Boolean = false,
 ) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     // The first choice is the Timer's; a preset is the likelier pick when there is one.
     var picked by rememberSaveable { mutableIntStateOf(if (choices.size > 1) 1 else 0) }
     var kind by rememberSaveable {
@@ -145,7 +145,7 @@ fun AddToPlanSheet(
         PlanKind.Lift -> liftPlan(ofProgram && programDay != null)
         PlanKind.Sport -> Sport.picked(sport, sportName.text.toString())?.let(PlanWorkout::SportDay)
     }
-    IntervalSheet(
+    BellcrushSheet(
         title = title,
         onDismiss = onDismiss,
         foot = { hide ->
@@ -161,7 +161,7 @@ fun AddToPlanSheet(
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
             Text(
                 title,
-                style = IntervalTheme.type.title,
+                style = BellcrushTheme.type.title,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
@@ -299,7 +299,7 @@ private fun LiftChoiceList(programDay: ProgramDay?, ofProgram: Boolean, onPick: 
 /** What following a program on Lift does, while none is followed. */
 @Composable
 private fun NoProgram() {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(
         Modifier
             .fillMaxWidth()
@@ -308,15 +308,15 @@ private fun NoProgram() {
             .padding(Spacing.space16),
         verticalArrangement = Arrangement.spacedBy(Spacing.space4),
     ) {
-        Text(stringResource(Res.string.plan_lift_none_title), style = IntervalTheme.type.label, color = palette.text)
-        Text(stringResource(Res.string.plan_lift_none_text), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(stringResource(Res.string.plan_lift_none_title), style = BellcrushTheme.type.label, color = palette.text)
+        Text(stringResource(Res.string.plan_lift_none_text), style = BellcrushTheme.type.meta, color = palette.textDim)
     }
 }
 
 /** The days a week the program asks for, with a tap that spreads them over the week ([suggested]). */
 @Composable
 private fun ProgramPace(pace: Int, suggested: Set<Int>, weekdays: Int, onUse: (Int) -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val bits = weekdayMask(suggested)
     Row(
         Modifier
@@ -329,7 +329,7 @@ private fun ProgramPace(pace: Int, suggested: Set<Int>, weekdays: Int, onUse: (I
     ) {
         Text(
             pluralStringResource(Res.plurals.plan_lift_days_hint, pace, pace),
-            style = IntervalTheme.type.meta,
+            style = BellcrushTheme.type.meta,
             color = palette.textDim,
             modifier = Modifier.weight(1f),
         )
@@ -345,7 +345,7 @@ private fun ProgramPace(pace: Int, suggested: Set<Int>, weekdays: Int, onUse: (I
             ) {
                 Text(
                     stringResource(Res.string.plan_lift_days_use, joined(names)),
-                    style = IntervalTheme.type.label,
+                    style = BellcrushTheme.type.label,
                     color = palette.accent,
                 )
             }
@@ -387,7 +387,7 @@ private const val PREVIEW_TODAY = 20_741L
 @PreviewFormFactors
 @Composable
 private fun AddToPlanSheetPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         // A page for it to open over.
         Spacer(Modifier.fillMaxSize())
         AddToPlanSheet(

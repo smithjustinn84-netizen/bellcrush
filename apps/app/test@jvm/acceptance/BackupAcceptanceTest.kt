@@ -1,7 +1,7 @@
-package dev.justinsmith.interval.acceptance
+package dev.justinsmith.bellcrush.acceptance
 
 import androidx.compose.runtime.key
-import dev.justinsmith.interval.fakes.DAY_MILLIS
+import dev.justinsmith.bellcrush.fakes.DAY_MILLIS
 import dev.justinsmith.lift.data.SessionEntity
 import dev.justinsmith.lift.data.SetEntity
 import dev.justinsmith.lift.domain.BuiltInExercise
@@ -20,7 +20,7 @@ class BackupAcceptanceTest {
     fun `a month on Today asks to back up and an export answers it`() = acceptanceScenario(lift = aSessionAMonthAgo()) {
         see("Back up your log")
         tap("Export")
-        sharedFile("interval-1970-01-01.json")
+        sharedFile("bellcrush-1970-01-01.json")
         seeNo("Back up your log")
 
         openSettings()
@@ -32,7 +32,7 @@ class BackupAcceptanceTest {
         closeShareSheetsUnpicked()
         see("Back up your log")
         tap("Export")
-        sharedFile("interval-1970-01-01.json")
+        sharedFile("bellcrush-1970-01-01.json")
         see("Back up your log")
 
         pickShareTarget()
@@ -51,7 +51,7 @@ class BackupAcceptanceTest {
         openSettings()
         scrollTo("Export a spreadsheet")
         tap("Export a spreadsheet")
-        val sheet = sharedFile("interval-log-1970-01-01.csv")
+        val sheet = sharedFile("bellcrush-log-1970-01-01.csv")
         val lines = sheet.lines()
         assertTrue(lines.first().contains("Date,Time,Kind,Name,Exercise"))
         assertTrue(lines.any { it.contains("Lift session,Swings") })

@@ -1,18 +1,18 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dev.justinsmith.interval.data
+package dev.justinsmith.bellcrush.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import dev.justinsmith.interval.fakes.CountingList
-import dev.justinsmith.interval.fakes.FakeStorage
-import dev.justinsmith.interval.fakes.deferredStorageScope
-import dev.justinsmith.interval.fakes.sparringRecording
-import dev.justinsmith.interval.model.HistoryEntry
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.model.SportClass
-import dev.justinsmith.interval.storage.StorageError
-import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.bellcrush.fakes.CountingList
+import dev.justinsmith.bellcrush.fakes.FakeStorage
+import dev.justinsmith.bellcrush.fakes.deferredStorageScope
+import dev.justinsmith.bellcrush.fakes.sparringRecording
+import dev.justinsmith.bellcrush.model.HistoryEntry
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.model.SportClass
+import dev.justinsmith.bellcrush.storage.StorageError
+import dev.justinsmith.bellcrush.timer.IntervalConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

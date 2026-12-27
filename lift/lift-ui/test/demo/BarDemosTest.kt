@@ -1,7 +1,7 @@
 package dev.justinsmith.lift.ui.demo
 
-import dev.justinsmith.interval.ui.ExerciseRep
-import dev.justinsmith.interval.ui.RepBench
+import dev.justinsmith.bellcrush.ui.ExerciseRep
+import dev.justinsmith.bellcrush.ui.RepBench
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue

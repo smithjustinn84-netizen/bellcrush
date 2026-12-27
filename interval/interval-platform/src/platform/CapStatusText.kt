@@ -1,8 +1,8 @@
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
-import dev.justinsmith.interval.platform.resources.Res
-import dev.justinsmith.interval.platform.resources.notification_cap
-import dev.justinsmith.interval.platform.resources.notification_cap_rounds
+import dev.justinsmith.bellcrush.platform.resources.Res
+import dev.justinsmith.bellcrush.platform.resources.notification_cap
+import dev.justinsmith.bellcrush.platform.resources.notification_cap_rounds
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 

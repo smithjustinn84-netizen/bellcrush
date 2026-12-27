@@ -35,34 +35,34 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.platform.Sharer
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.HowWasIt
-import dev.justinsmith.interval.ui.IconAction
-import dev.justinsmith.interval.ui.IntervalIcons
-import dev.justinsmith.interval.ui.IntervalMenu
-import dev.justinsmith.interval.ui.IntervalMenuItem
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.NoticeAction
-import dev.justinsmith.interval.ui.Poster
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.TitledTile
-import dev.justinsmith.interval.ui.bell.BellBody
-import dev.justinsmith.interval.ui.bell.LocalCoach
-import dev.justinsmith.interval.ui.bell.LoggedPoster
-import dev.justinsmith.interval.ui.bell.StageCaption
-import dev.justinsmith.interval.ui.bell.loggedField
-import dev.justinsmith.interval.ui.effortWord
-import dev.justinsmith.interval.ui.pressScale
-import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.bellcrush.platform.Sharer
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushIcons
+import dev.justinsmith.bellcrush.ui.BellcrushMenu
+import dev.justinsmith.bellcrush.ui.BellcrushMenuItem
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.ConfirmDialog
+import dev.justinsmith.bellcrush.ui.HowWasIt
+import dev.justinsmith.bellcrush.ui.IconAction
+import dev.justinsmith.bellcrush.ui.JoinedText
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.LocalWeightUnit
+import dev.justinsmith.bellcrush.ui.NoticeAction
+import dev.justinsmith.bellcrush.ui.Poster
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.RowDivider
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TabGrid
+import dev.justinsmith.bellcrush.ui.TitledTile
+import dev.justinsmith.bellcrush.ui.bell.BellBody
+import dev.justinsmith.bellcrush.ui.bell.LocalCoach
+import dev.justinsmith.bellcrush.ui.bell.LoggedPoster
+import dev.justinsmith.bellcrush.ui.bell.StageCaption
+import dev.justinsmith.bellcrush.ui.bell.loggedField
+import dev.justinsmith.bellcrush.ui.effortWord
+import dev.justinsmith.bellcrush.ui.pressScale
+import dev.justinsmith.bellcrush.ui.seam
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.MuscleMap
@@ -187,7 +187,7 @@ fun LiftDetailScreen(
             DetailPoster(state, session, body, insets, back = onBack.takeUnless { inPane }) {
                 if (inPane) {
                     IconAction(
-                        IntervalIcons.Close,
+                        BellcrushIcons.Close,
                         stringResource(Res.string.history_close_cd),
                         onBack,
                         tint = field.ink,
@@ -298,22 +298,22 @@ private fun LiftDetailOverlays(
 @Composable
 private fun DetailMenu(ink: Color, onShare: () -> Unit, onDelete: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    IntervalMenu(
+    BellcrushMenu(
         expanded = open,
         onExpandedChange = { open = it },
         items = {
-            IntervalMenuItem(
+            BellcrushMenuItem(
                 stringResource(Res.string.history_share),
                 onClick = {
                     open = false
                     onShare()
                 },
             )
-            IntervalMenuItem(stringResource(Res.string.history_delete), onDelete, destructive = true)
+            BellcrushMenuItem(stringResource(Res.string.history_delete), onDelete, destructive = true)
         },
     ) {
         IconAction(
-            IntervalIcons.More,
+            BellcrushIcons.More,
             stringResource(Res.string.history_more_options_cd),
             onClick = { open = true },
             tint = ink,
@@ -375,7 +375,7 @@ private fun SetLog.sameAs(other: SetLog): Boolean =
 /** [count] sets like [set] as one row, "24 kg × 10" and at its end "4 sets"; a tap opens or shuts the list of them. */
 @Composable
 private fun SetRunRow(set: SetLog, count: Int, open: Boolean, onToggle: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val expanded = stringResource(if (open) Res.string.detail_sets_open else Res.string.detail_sets_shut)
     Row(
@@ -389,14 +389,14 @@ private fun SetRunRow(set: SetLog, count: Int, open: Boolean, onToggle: () -> Un
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
-        Text(setLine(set), Modifier.weight(1f), style = IntervalTheme.type.body, color = palette.text)
+        Text(setLine(set), Modifier.weight(1f), style = BellcrushTheme.type.body, color = palette.text)
         Text(
             pluralStringResource(Res.plurals.share_card_sets, count, count),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = palette.text,
         )
         Icon(
-            IntervalIcons.Chevron,
+            BellcrushIcons.Chevron,
             null,
             tint = palette.textDim,
             modifier = Modifier.size(Sizes.icon).rotate(if (open) CHEVRON_UP else CHEVRON_DOWN),
@@ -410,7 +410,7 @@ private const val CHEVRON_UP = -90f
 /** One set, [line]; a tap, read out as [editLabel], opens it to change. */
 @Composable
 private fun DetailSetRow(line: String, editLabel: String, onClick: () -> Unit) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val interaction = remember { MutableInteractionSource() }
     Row(
         Modifier
@@ -428,8 +428,8 @@ private fun DetailSetRow(line: String, editLabel: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
-        Text(line, style = IntervalTheme.type.body, color = palette.text, modifier = Modifier.weight(1f))
-        Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
+        Text(line, style = BellcrushTheme.type.body, color = palette.text, modifier = Modifier.weight(1f))
+        Icon(BellcrushIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
     }
 }
 
@@ -496,7 +496,7 @@ private fun DetailPoster(
         Spacer(Modifier.height(Spacing.space4))
         JoinedText(
             stringResource(Res.string.common_joined, state.date, state.time),
-            style = IntervalTheme.type.label,
+            style = BellcrushTheme.type.label,
             color = field.ink,
         )
         val program = state.program
@@ -504,7 +504,7 @@ private fun DetailPoster(
         if (program != null && day != null) {
             Text(
                 stringResource(Res.string.history_program_day, programName(program), day),
-                style = IntervalTheme.type.label,
+                style = BellcrushTheme.type.label,
                 color = field.ink,
             )
         }
@@ -531,7 +531,7 @@ private fun LiftDetailScreenPreview() {
         averageBpm = 132,
         peakBpm = 164,
     )
-    IntervalTheme {
+    BellcrushTheme {
         LiftDetailScreen(
             LiftDetailUiState(session, "Saturday, Nov 14", "7:42 AM", newRecords(emptyList(), session)),
             onDelete = {},

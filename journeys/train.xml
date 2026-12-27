@@ -3,7 +3,7 @@
     Train holds what there is to train, by pillar: Strength (the program followed first, then in groups
     the programs, what there is on your own, programs beside a sport logged or planned, the exercises and equipment, and lately; with no program, Start session in the first card, under the way to one), Conditioning (the presets) and Mobility
     (the flows). The picker under the title moves between them, the bar's Train item reopens the one last shown,
-    and Back from any returns to Today. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    and Back from any returns to Today. Run on a fresh install (adb shell pm clear dev.justinsmith.bellcrush).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>

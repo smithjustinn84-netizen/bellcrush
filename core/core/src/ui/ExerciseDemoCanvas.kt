@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -40,10 +40,10 @@ import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
 import dev.justinsmith.core.resources.Res
 import dev.justinsmith.core.resources.rep_bowing
 import dev.justinsmith.core.resources.rep_raising_bell
-import dev.justinsmith.interval.platform.prefersReducedMotion
 import kotlinx.coroutines.flow.filterNotNull
 import org.jetbrains.compose.resources.stringResource
 
@@ -114,7 +114,7 @@ data class ExerciseDemoColors(
     }
 
     companion object {
-        internal fun of(palette: IntervalPalette): ExerciseDemoColors {
+        internal fun of(palette: BellcrushPalette): ExerciseDemoColors {
             val dark = palette.text.luminance() > MID_LUMINANCE
             return ExerciseDemoColors(
                 body = palette.text,
@@ -144,13 +144,13 @@ data class ExerciseDemoColors(
         /** The theme's setup surface colours. */
         @Composable
         @ReadOnlyComposable
-        fun theme(): ExerciseDemoColors = of(IntervalTheme.palette)
+        fun theme(): ExerciseDemoColors = of(BellcrushTheme.palette)
 
         /** The colours of a figure on the workout's own ground. */
         @Composable
         @ReadOnlyComposable
         fun workout(): ExerciseDemoColors {
-            val w = IntervalTheme.workout
+            val w = BellcrushTheme.workout
             val dark = w.onGround.luminance() > MID_LUMINANCE
             return ExerciseDemoColors(
                 body = w.onGround,
@@ -397,8 +397,8 @@ private class DemoPhase(val caption: String, val rep: ExerciseRep, val at: Float
 
 @Composable
 private fun DemoPhases(vararg phases: DemoPhase) {
-    IntervalTheme {
-        val palette = IntervalTheme.palette
+    BellcrushTheme {
+        val palette = BellcrushTheme.palette
         Box(Modifier.fillMaxSize().background(palette.background), contentAlignment = Alignment.TopCenter) {
             Column(
                 Modifier.widthIn(max = Sizes.content).padding(Spacing.space16),
@@ -409,7 +409,7 @@ private fun DemoPhases(vararg phases: DemoPhase) {
                         Modifier.fillMaxWidth().clip(Corners.tile).background(palette.surface)
                             .padding(Spacing.space12),
                     ) {
-                        Text(phase.caption, style = IntervalTheme.type.caption, color = palette.textDim)
+                        Text(phase.caption, style = BellcrushTheme.type.caption, color = palette.textDim)
                         ExerciseDemoCanvas(
                             phase.rep,
                             Modifier.fillMaxWidth().height(Sizes.figurePage),

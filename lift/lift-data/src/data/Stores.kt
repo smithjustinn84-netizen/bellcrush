@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.data
 
-import dev.justinsmith.interval.platform.HeartRate
+import dev.justinsmith.bellcrush.platform.HeartRate
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BandColour
 import dev.justinsmith.lift.domain.CustomExercise

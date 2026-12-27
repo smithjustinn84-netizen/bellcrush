@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.weeksetup
+package dev.justinsmith.bellcrush.weeksetup
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -21,25 +21,25 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.interval.model.Sport
-import dev.justinsmith.interval.resources.Res
-import dev.justinsmith.interval.resources.setup_build
-import dev.justinsmith.interval.resources.setup_built
-import dev.justinsmith.interval.resources.setup_intro
-import dev.justinsmith.interval.resources.setup_skip
-import dev.justinsmith.interval.resources.setup_title
-import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TitleBar
-import dev.justinsmith.interval.ui.fadeWhenMoreBelow
-import dev.justinsmith.interval.ui.weekdayMask
+import dev.justinsmith.bellcrush.model.Sport
+import dev.justinsmith.bellcrush.resources.Res
+import dev.justinsmith.bellcrush.resources.setup_build
+import dev.justinsmith.bellcrush.resources.setup_built
+import dev.justinsmith.bellcrush.resources.setup_intro
+import dev.justinsmith.bellcrush.resources.setup_skip
+import dev.justinsmith.bellcrush.resources.setup_title
+import dev.justinsmith.bellcrush.timer.WeightUnit
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BackAction
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.LocalNotices
+import dev.justinsmith.bellcrush.ui.PreviewFormFactors
+import dev.justinsmith.bellcrush.ui.QuietTextButton
+import dev.justinsmith.bellcrush.ui.Sizes
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.TitleBar
+import dev.justinsmith.bellcrush.ui.fadeWhenMoreBelow
+import dev.justinsmith.bellcrush.ui.weekdayMask
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.program
 import org.jetbrains.compose.resources.stringResource
@@ -118,7 +118,7 @@ class WeekSetupActions(
  */
 @Composable
 fun WeekSetupScreen(state: WeekSetupUiState, actions: WeekSetupActions, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     val scroll = rememberScrollState()
     Box(modifier.fillMaxSize().background(palette.background), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -141,7 +141,7 @@ fun WeekSetupScreen(state: WeekSetupUiState, actions: WeekSetupActions, modifier
             ) {
                 Text(
                     stringResource(Res.string.setup_intro),
-                    style = IntervalTheme.type.body,
+                    style = BellcrushTheme.type.body,
                     color = palette.textDim,
                     modifier = Modifier.padding(
                         start = Spacing.space16,
@@ -193,7 +193,7 @@ private val previewBells = setOf(16.0)
 @PreviewFormFactors
 @Composable
 private fun WeekSetupScreenPreview() {
-    IntervalTheme {
+    BellcrushTheme {
         WeekSetupScreen(
             state = WeekSetupUiState(
                 sport = 0,

@@ -19,17 +19,17 @@ import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ModalBackHandler
-import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.SegmentedPicker
-import dev.justinsmith.interval.ui.SheetColumns
-import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.sheetIsSideways
+import dev.justinsmith.bellcrush.timer.formatClock
+import dev.justinsmith.bellcrush.ui.AccentButton
+import dev.justinsmith.bellcrush.ui.BellcrushSheet
+import dev.justinsmith.bellcrush.ui.BellcrushTheme
+import dev.justinsmith.bellcrush.ui.GroupLabel
+import dev.justinsmith.bellcrush.ui.ModalBackHandler
+import dev.justinsmith.bellcrush.ui.SecondaryButton
+import dev.justinsmith.bellcrush.ui.SegmentedPicker
+import dev.justinsmith.bellcrush.ui.SheetColumns
+import dev.justinsmith.bellcrush.ui.Spacing
+import dev.justinsmith.bellcrush.ui.sheetIsSideways
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.domain.Side
@@ -116,7 +116,7 @@ internal fun LogSetSheet(
     } else {
         null
     }
-    IntervalSheet(
+    BellcrushSheet(
         logSheetTitle(draft.exercise, reading, adding != null, editing),
         onDismiss = onClose,
         list = list,
@@ -132,15 +132,15 @@ internal fun LogSetSheet(
         CloseWhenTimed(timing = hold != null, offering = state.otherSide != null, hide)
         if (hold != null && holdState != null) {
             HoldCountdown(hold, holdState, actions.onStopHold)
-            return@IntervalSheet
+            return@BellcrushSheet
         }
         state.detail?.takeIf { reading }?.let { detail ->
             ExercisePage(detail, onBack = { reading = false }, actions)
-            return@IntervalSheet
+            return@BellcrushSheet
         }
         adding?.let { name ->
             NewExercise(name, onSave = { adding = null })
-            return@IntervalSheet
+            return@BellcrushSheet
         }
         // The set and what it is done with first, then the rest of it and the action: side by side on a phone on its
         // side.
@@ -309,18 +309,18 @@ private fun SheetAction(kind: LogKind, editing: Boolean, actions: SessionActions
  */
 @Composable
 internal fun ExerciseCard(exercise: Exercise, onChange: (() -> Unit)?, onHowTo: (() -> Unit)? = null) {
-    val palette = IntervalTheme.palette
+    val palette = BellcrushTheme.palette
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space12)) {
         Column {
             Text(
                 exerciseName(exercise),
-                style = IntervalTheme.type.title,
+                style = BellcrushTheme.type.title,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(exerciseFacts(exercise), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(exerciseFacts(exercise), style = BellcrushTheme.type.meta, color = palette.textDim)
             (exercise as? CustomExercise)?.cues?.takeIf { it.isNotBlank() }?.let { cues ->
-                Text(cues, style = IntervalTheme.type.meta, color = palette.text)
+                Text(cues, style = BellcrushTheme.type.meta, color = palette.text)
             }
         }
         if (onHowTo != null || onChange != null) {

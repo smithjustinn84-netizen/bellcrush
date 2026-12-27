@@ -1,9 +1,9 @@
 @file:OptIn(ExperimentalForeignApi::class)
 
-package dev.justinsmith.interval.platform
+package dev.justinsmith.bellcrush.platform
 
 import co.touchlab.kermit.Logger
-import dev.justinsmith.interval.storage.catchingFailures
+import dev.justinsmith.bellcrush.storage.catchingFailures
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

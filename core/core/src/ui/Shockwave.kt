@@ -1,4 +1,4 @@
-package dev.justinsmith.interval.ui
+package dev.justinsmith.bellcrush.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.isSpecified
-import dev.justinsmith.interval.platform.prefersReducedMotion
+import dev.justinsmith.bellcrush.platform.prefersReducedMotion
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
 
@@ -62,7 +62,7 @@ fun Shockwave(
  */
 @Composable
 @ReadOnlyComposable
-internal fun onDarkGround(): Boolean = IntervalTheme.palette.background.luminance() < MID_LUMINANCE
+internal fun onDarkGround(): Boolean = BellcrushTheme.palette.background.luminance() < MID_LUMINANCE
 
 /**
  * A shockwave [spent] of the way through, 0 to 1, out from [origin] toward [reach] with a front that set out
