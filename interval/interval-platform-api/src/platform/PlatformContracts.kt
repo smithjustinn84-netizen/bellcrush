@@ -220,6 +220,8 @@ data class StatusColors(
     val done: Int,
     val paused: Int,
     val setRest: Int = rest,
+    /** The bell in whose paint [work] is, in kilograms, one a competition bell comes in: its picture goes with them. */
+    val bellKg: Int? = null,
 ) {
     /** [phase]'s colour; the warm-up shares get ready's, the cool-down rest's. */
     fun of(phase: Phase): Int = when (phase) {

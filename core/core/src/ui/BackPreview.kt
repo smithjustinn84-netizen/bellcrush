@@ -72,7 +72,7 @@ private fun BackPreviewCorners(content: @Composable () -> Unit) {
     }.collectAsState(initial = false)
     val swiping = leaving && inProgress
     val corner = animateDpAsState(
-        if (swiping) Radius.radius24 else 0.dp,
+        if (swiping) Radius.sheet else 0.dp,
         backPreviewSpring(),
         label = "backPreviewCorner",
     )

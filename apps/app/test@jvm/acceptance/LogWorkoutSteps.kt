@@ -10,6 +10,8 @@ import dev.justinsmith.interval.timer.nameOf
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
+import dev.justinsmith.lift.domain.sets
+
 // Logging a workout after the fact, from a day's sheet in the Log; beside the driver, which is at its size limit.
 
 /** On Plan: a weekday's + and the add sheet as it opens, on the Timer's workout, then Add to plan. */

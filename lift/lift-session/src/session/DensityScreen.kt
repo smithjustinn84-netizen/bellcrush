@@ -1,34 +1,32 @@
 package dev.justinsmith.lift.session
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import dev.justinsmith.interval.platform.LiveHeartRateState
+import dev.justinsmith.interval.ui.CountUp
 import dev.justinsmith.interval.ui.HeartBeatBadge
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
 import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RingDial
-import dev.justinsmith.interval.ui.RingZone
-import dev.justinsmith.interval.ui.RollingText
+import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.TextScaleAtMost
-import dev.justinsmith.interval.ui.rememberRingZone
+import dev.justinsmith.interval.ui.bell.Moment
+import dev.justinsmith.interval.ui.bell.Press
+import dev.justinsmith.interval.ui.bell.StagePile
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.DensityPhase
 import dev.justinsmith.lift.domain.DensityState
-import dev.justinsmith.lift.domain.EmomClock
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.Side
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.density_best
 import dev.justinsmith.lift.session.resources.density_cap
 import dev.justinsmith.lift.session.resources.density_go
-import dev.justinsmith.lift.session.resources.density_left
 import dev.justinsmith.lift.session.resources.density_round_done
 import dev.justinsmith.lift.session.resources.density_rounds
 import dev.justinsmith.lift.session.resources.density_stop_text
@@ -41,11 +39,10 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A density block, in the EMOM's look ([TimedBlockScaffold]): the phase colour on the band, the ring (the cap
- * going by) with the time left in it, the rounds done rolling up under it beside the best to beat, a ghost
- * doing the lift before them ([BlockFigure]), and one big Round done. Count-in amber, work red for the whole cap,
- * done green. A haptic marks each change of phase and each round; the beeps and the calls of the clock come from
- * the session's timers.
+ * A density block, on the EMOM's stage ([TimedBlockScaffold]): its bell, two for a lift with one in each
+ * hand, presses the whole cap flat while the rounds are done, rolling up under it beside the best to beat, a ghost
+ * doing the lift ([BlockFigure]), and one big Round done. A haptic marks each change of phase and each round; the beeps
+ * and the calls of the clock come from the session's timers.
  */
 @Composable
 fun DensityScreen(
@@ -56,14 +53,23 @@ fun DensityScreen(
     modifier: Modifier = Modifier,
     progress: () -> Float = { state.progress },
     heart: @Composable () -> Unit = {},
-    zone: RingZone? = null,
 ) {
-    val colors = IntervalTheme.workout
+    val over = state.phase == DensityPhase.Done
+    val body = blockBell(run.load)
+    // The rounds on the floor, with the room for as many as the best of the block before.
+    val pile = StagePile(state.rounds, maxOf(run.best ?: 0, PILE_ROOM))
+    val seconds = if (state.phase == DensityPhase.GetReady) countInSeconds else state.minutes * minuteSeconds
     val block = TimedBlock(
-        color = when (state.phase) {
-            DensityPhase.GetReady -> colors.prep
-            DensityPhase.Work -> colors.work
-            DensityPhase.Done -> colors.done
+        scene = when (state.phase) {
+            DensityPhase.GetReady -> blockScene(body, Press.Waiting, seconds, run.load, pile)
+            DensityPhase.Work -> blockScene(body, Press.Down, seconds, run.load, pile)
+            DensityPhase.Done -> blockScene(body, Press.Standing, 1, run.load, pile, state.rounds.toString())
+        },
+        says = when {
+            state.phase == DensityPhase.GetReady -> Moment.Ready to state.minutes
+            over -> Moment.Done to 0
+            state.secondsLeft <= minuteSeconds -> Moment.Last to 0
+            else -> Moment.Work to state.rounds
         },
         phaseWord = stringResource(
             when (state.phase) {
@@ -82,63 +88,58 @@ fun DensityScreen(
         stopTitle = stringResource(Res.string.density_stop_title),
         stopText = stringResource(Res.string.density_stop_text),
         secondsLeft = state.secondsLeft,
-        clockNote = stringResource(Res.string.density_left, state.minutes).takeIf { state.phase == DensityPhase.Work },
-        clockKey = state.phase,
         beat = state.phase to state.rounds,
-        dial = densityDial(state),
         working = state.phase == DensityPhase.Work,
-        over = state.phase == DensityPhase.Done,
-        largeAction = true,
+        over = over,
+        came = pluralStringResource(Res.plurals.density_rounds, state.rounds, state.rounds),
     )
     TimedBlockScaffold(
         block,
-        progress,
+        left = { (1f - progress()) * seconds },
         onFinishRound,
         onStop,
         modifier,
         heart,
-        tally = { Rounds(run, state, it) },
-        figure = { at, staged -> BlockFigure(run.exercise, run.double, still = block.over, at, staged) },
-        zone = zone,
+        figure = { BlockFigure(run.exercise, run.double, still = over) },
+        track = { Rounds(run, state) },
     )
 }
 
-/** The rounds done, rolling up as each is, and the best of the block before to beat, "Best: 14". */
+/** The rounds a block's pile has room for before it packs down. */
+private const val PILE_ROOM = 10
+
+/** The rounds done, rolling up as each is, and at the other end the best of the block before to beat, "Best: 14". */
 @Composable
-private fun Rounds(run: DensityRun, state: DensityState, modifier: Modifier = Modifier) {
+private fun Rounds(run: DensityRun, state: DensityState) {
     val colors = IntervalTheme.workout
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        // The largest thing under the ring already: it grows as far as large text begins, then stays on its line.
-        TextScaleAtMost(LARGE_FONT_SCALE) {
-            RollingText(
+    // Large as they are, they grow no further than large text begins, which keeps the two on one line.
+    TextScaleAtMost(LARGE_FONT_SCALE) {
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
+        ) {
+            CountUp(
+                state.rounds,
                 pluralStringResource(Res.plurals.density_rounds, state.rounds, state.rounds),
-                rising = true,
-                style = IntervalTheme.type.stat,
-                color = colors.onGround,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                Modifier.alignByBaseline(),
             )
-        }
-        run.best?.let {
-            Text(
-                stringResource(Res.string.density_best, it),
-                style = IntervalTheme.type.label,
-                color = colors.onGroundDim,
-            )
+            run.best?.let {
+                Text(
+                    stringResource(Res.string.density_best, it),
+                    Modifier.weight(1f).alignByBaseline(),
+                    style = IntervalTheme.type.section,
+                    color = colors.onGround,
+                    textAlign = TextAlign.End,
+                )
+            }
         }
     }
-}
-
-/** The ring as a dial of what it fills over: the count-in, then the whole cap; none once the block is over. */
-private fun densityDial(state: DensityState): RingDial? = when (state.phase) {
-    DensityPhase.GetReady -> RingDial((EmomClock.COUNT_IN_MILLIS / EmomClock.SECOND_MILLIS).toInt())
-    DensityPhase.Work -> RingDial(state.minutes * (EmomClock.MINUTE_MILLIS / EmomClock.SECOND_MILLIS).toInt())
-    DensityPhase.Done -> null
 }
 
 @PreviewFormFactors
 @Composable
 private fun DensityScreenPreview() {
-    IntervalTheme(darkTheme = true) {
+    IntervalTheme {
         DensityScreen(
             DensityRun(
                 BuiltInExercise.ArmorBuildingComplex,
@@ -160,7 +161,7 @@ private fun DensityScreenPreview() {
 @PreviewFormFactors
 @Composable
 private fun DensityScreenHeartPreview() {
-    IntervalTheme(darkTheme = true) {
+    IntervalTheme {
         DensityScreen(
             DensityRun(
                 BuiltInExercise.ArmorBuildingComplex,
@@ -176,7 +177,6 @@ private fun DensityScreenHeartPreview() {
             onFinishRound = {},
             onStop = {},
             heart = { HeartBeatBadge(LiveHeartRateState.Reading(bpm = 164)) },
-            zone = rememberRingZone(LiveHeartRateState.Reading(bpm = 164)),
         )
     }
 }

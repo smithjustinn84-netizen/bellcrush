@@ -15,7 +15,7 @@ Optional arguments (after `--`):
     --formats portrait landscape
     --samples 96
     --screenshots-dir docs/screenshots
-    --output-dir build/store_frames   # then tools/compose_store_frames.py sets them in the studio
+    --output-dir build/store_frames   # then tools/compose_store_frames.py sets them on their fields
     --save-blend              # Also save .blend files alongside renders for inspection
 """
 
@@ -125,12 +125,12 @@ class CompositionSpec:
 COMPOSITIONS: dict[str, CompositionSpec] = {
     "hero_timer": CompositionSpec(
         name="hero_timer",
-        description="Single hero angled phone featuring 07_timer.png",
+        description="Single hero angled phone featuring 09_workout.png",
         placements_by_format={
             "portrait": [
                 DevicePlacement(
                     key="HeroPhone",
-                    screenshot="07_timer.png",
+                    screenshot="09_workout.png",
                     spec=PHONE_SPEC,
                     location=(0.0, 0.0, 0.0),
                     rotation_deg=(-4.5, 0.0, -16.0),
@@ -139,7 +139,7 @@ COMPOSITIONS: dict[str, CompositionSpec] = {
             "landscape": [
                 DevicePlacement(
                     key="HeroPhone",
-                    screenshot="07_timer.png",
+                    screenshot="09_workout.png",
                     spec=PHONE_SPEC,
                     location=(0.0, 0.0, 0.0),
                     rotation_deg=(-4.5, 0.0, -18.0),
@@ -153,10 +153,10 @@ COMPOSITIONS: dict[str, CompositionSpec] = {
     ),
     "dual_today_workout": CompositionSpec(
         name="dual_today_workout",
-        description="Dual overlapping phones featuring 01_today.png and 09_workout.png",
+        description="Dual overlapping phones featuring 01_today.png and 18_rest.png",
         placements_by_format={
-            # Foreground left: 01_today.png (full weekly streak & Start card unobstructed)
-            # Rear right: 09_workout.png (active Work 0:16 ring & controls cleanly framed)
+            # Foreground left: 01_today.png (the day's bell on its minutes, and Start)
+            # Rear right: 18_rest.png (the lights down, the rounds done flat under the bell)
             "portrait": [
                 DevicePlacement(
                     key="TodayPhone",
@@ -167,7 +167,7 @@ COMPOSITIONS: dict[str, CompositionSpec] = {
                 ),
                 DevicePlacement(
                     key="WorkoutPhone",
-                    screenshot="09_workout.png",
+                    screenshot="18_rest.png",
                     spec=PHONE_SPEC,
                     location=(0.038, 0.020, 0.026),
                     rotation_deg=(-3.5, 0.0, -9.0),
@@ -183,7 +183,7 @@ COMPOSITIONS: dict[str, CompositionSpec] = {
                 ),
                 DevicePlacement(
                     key="WorkoutPhone",
-                    screenshot="09_workout.png",
+                    screenshot="18_rest.png",
                     spec=PHONE_SPEC,
                     location=(0.040, 0.018, 0.010),
                     rotation_deg=(-3.5, 0.0, -9.5),
@@ -197,7 +197,7 @@ COMPOSITIONS: dict[str, CompositionSpec] = {
     ),
     "companion_tablet_phone": CompositionSpec(
         name="companion_tablet_phone",
-        description="Tablet + phone companion featuring 16_tablet_today.png and 14_library.png",
+        description="Tablet + phone companion featuring 16_tablet_today.png and 12_log_week.png",
         placements_by_format={
             # Portrait cascades the phone lower-right so both screens stay large & legible
             "portrait": [
@@ -209,8 +209,8 @@ COMPOSITIONS: dict[str, CompositionSpec] = {
                     rotation_deg=(-4.0, 0.0, 14.0),
                 ),
                 DevicePlacement(
-                    key="LibraryPhone",
-                    screenshot="14_library.png",
+                    key="LogPhone",
+                    screenshot="12_log_week.png",
                     spec=COMPANION_PHONE_SPEC,
                     location=(0.062, -0.026, -0.046),
                     rotation_deg=(-3.5, 0.0, -11.0),
@@ -226,8 +226,8 @@ COMPOSITIONS: dict[str, CompositionSpec] = {
                     rotation_deg=(-4.0, 0.0, 10.0),
                 ),
                 DevicePlacement(
-                    key="LibraryPhone",
-                    screenshot="14_library.png",
+                    key="LogPhone",
+                    screenshot="12_log_week.png",
                     spec=COMPANION_PHONE_SPEC,
                     location=(0.112, -0.024, -0.014),
                     rotation_deg=(-3.5, 0.0, -12.0),

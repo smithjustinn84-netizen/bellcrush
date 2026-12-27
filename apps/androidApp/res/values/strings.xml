@@ -3,14 +3,13 @@
     <!-- The launcher shortcuts (res/xml/shortcuts.xml): short labels fit about ten characters. -->
     <string name="shortcut_start_workout">Workout</string>
     <string name="shortcut_start_workout_long">Start a workout</string>
-    <string name="shortcut_lift_session">Lift</string>
+    <string name="shortcut_lift_session">Strength</string>
     <string name="shortcut_lift_session_long">Start a strength session</string>
-    <!-- The home-screen widget (src/widget/): the week's ring, its words, and the picker's description. Its
+    <!-- The home-screen widget (src/widget/): the week's figure, its words, and the picker's description. Its
          buttons say the shortcuts' labels. -->
     <string name="widget_week_label">This week</string>
-    <string name="widget_week_description">This week\'s days trained against your goal, with Workout and Lift to start one</string>
+    <string name="widget_week_description">This week\'s days trained against your goal, with Workout and Strength to start one</string>
     <string name="widget_this_week">This week</string>
-    <string name="widget_goal_ring">%1$d/%2$d</string>
     <string name="widget_goal_cd">%1$d of %2$d days trained this week</string>
     <string name="widget_goal_met">Goal met this week</string>
     <plurals name="widget_goal_left">

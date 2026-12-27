@@ -1,31 +1,17 @@
 package dev.justinsmith.interval.ui
 
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /**
  * The interval side's own fixed dimensions, beside core's [Sizes]: the Timer's pills and start, the workout's
  * controls and marks, History's charts and calendar, the sheets' steppers.
  */
 object IntervalSizes {
-    /** Width of each side rail of workout controls in landscape. */
-    val rail = 120.dp
-
     /** Start workout's height, and the Timer's square start button. */
     val start = 60.dp
 
     /** The play glyph inside Start workout. */
     val playIcon = 22.dp
-
-    /**
-     * Start's launch: the square its ring of the accent opens across, centred on the button and reaching past a
-     * phone's top from its foot, and the ring's stroke as it sets out, between a screen's burst and a row's.
-     */
-    val launchBurst = 480.dp
-    val launchStroke = 10.dp
-
-    /** The largest a Timer stepper value grows to when the row has room; it never shrinks below a stat. */
-    val stepperValueMax = 72.sp
 
     /**
      * An app icon's card in Settings: the squircle, the ring round the one worn and the gap between them, and the
@@ -45,27 +31,12 @@ object IntervalSizes {
     /** The hero card's stepped workout intensity waveform, and the gap between its segments. */
     val timeline = 28.dp
 
-    /**
-     * The timeline on a workout shared as a picture (`WorkoutShareCard`), taller as it is the card's art, and
-     * taller again with no heart rate under it.
-     */
-    val shareTimeline = 44.dp
-    val shareTimelineAlone = 96.dp
+    /** The timeline on a workout shared as a picture (`WorkoutShareCard`). */
     val timelineGap = 2.dp
 
-    /** The tallest bar of the History tab's week chart. */
-    val weekBar = 56.dp
-
-    /** The ring of this week's workouts against the weekly goal, and its stroke. */
-    val goalRing = 76.dp
-    val goalRingStroke = 8.dp
-
-    /** The gap between two laps of the goal ring, a workout each. */
-    val goalLapGap = 6.dp
-
-    /** A day on History's month calendar: the cell that takes the tap, and the round mark of its state. */
-    val calendarCell = 48.dp
-    val calendarDay = 34.dp
+    /** The short bar under today's number on the calendar. */
+    val todayMarkWidth = 14.dp
+    val todayMarkHeight = 3.dp
 
     /** The name of a kind beside its bar on Log's week, and the room for its "1 of 2". */
     val kindLabel = 104.dp
@@ -74,19 +45,50 @@ object IntervalSizes {
     /** The swatch of a kind's colour over a look before Start. */
     val kindSwatch = 16.dp
 
-    /** A step's number on Today's day card: the room two digits take, so the steps' words start level. */
+    /** A move's number in a flow's list: the room two digits take, so the moves' names start level. */
     val stepNumber = 32.dp
 
     /** The least width of a later step's quiet button on Today, so "Log it" and "Do it now" end level. */
     val stepButton = 104.dp
 
-    /** Today's and Train's editorial studio artwork band heights. */
-    val todayArtHeight = 104.dp
-    val trainArtHeight = 88.dp
+    /** Trends' twelve weeks, and the bell beside a record. */
+    val trendChart = 220.dp
+    val recordLoad = 48.dp
 
-    /** Today's compact weekly goal dial beside "This week", and its lap stroke. */
-    val weekMiniRing = 36.dp
-    val weekMiniRingStroke = 3.5.dp
+    /** The Timer as it is set, across the head of Conditioning. */
+    val timerBoard = 148.dp
+
+    /** The Timer's rounds: their name over a number that reads from where the times do. */
+    val countedRow = 80.dp
+
+    /** A workout's work and rest as two blocks on a list's row, and the time in each. */
+    val pairBar = 34.dp
+    val barFigure = 14.dp
+
+    /** A flow's film: how tall its frames are, and how wide a minute of it is. */
+    val film = 72.dp
+    val filmMinute = 84.dp
+
+    /** A week's bells on their bars: on the Log, and on Today, where they are one thing among others. */
+    val weekOfBells = 184.dp
+
+    /** The hand the coach is drawn to on the Timer, and the most, where a wide window leaves it the room. */
+    val timerCoach = 58.dp
+    val timerCoachMost = 150.dp
+
+    /** The least a number on the Timer stands, and what it stands on a page that scrolls. */
+    val stepperFigure = 30.dp
+    val stepperFigureLoose = 64.dp
+
+    /** A week of a month's bells, on their bars. */
+    val monthShelf = 64.dp
+    val weekOfBellsSmall = 104.dp
+
+    /** The widest the Log's pile of weeks is drawn. */
+    val pile = 520.dp
+
+    /** The plate that leads a pillar of Train. */
+    val trainArtHeight = 168.dp
 
     /** The pill of phase colour at the start of a History row. */
     val historyMarkHeight = 40.dp
@@ -97,31 +99,11 @@ object IntervalSizes {
     /** The stripe beside a value sheet's title, as tall as the title and its hint. */
     val sheetHeaderStripe = 48.dp
 
-    /** Room the workout leaves under its ring for the "Tap anywhere to pause" line. */
-    val tapHint = 48.dp
-
-    /** Room the workout leaves under that line for the live zone scale, while a heart-rate sensor is in use. */
-    val zoneScaleRoom = 120.dp
-
     /** A phase's colour stripe at the start of a field row, and a history mark's width. */
     val stripe = 6.dp
 
-    /** The curved accent border hugging a standalone card's start edge (presets, mobility flows, timer rows). */
-    val accentEdge = 4.dp
-
     /** A time cap's Round done: the workout's biggest target, for a tap mid-effort without looking. */
     val roundDone = 96.dp
-
-    /** A round's mark on the workout screen: a short bar, widening on the active round. */
-    val roundMarkWidth = 24.dp
-    val roundMarkActiveWidth = 36.dp
-    val roundMarkHeight = 6.dp
-
-    /** The ring around Done on the summary. */
-    val summaryRing = 260.dp
-
-    /** The least the summary's ring shrinks to, on a phone too short for it and "How was it?" both. */
-    val summaryRingLeast = 160.dp
 
     /** Minimum height of a Timer interval row. */
     val intervalRow = 72.dp

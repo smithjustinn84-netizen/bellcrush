@@ -6,6 +6,8 @@ import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -27,8 +29,10 @@ import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.RepRange
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import dev.justinsmith.lift.ui.liftAppTest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -51,7 +55,7 @@ class PlanFlowTest {
         startDay()
         onNodeWithText("16 kg").assertExists()
         onAllNodesWithText("Change").onFirst().performScrollTo().performClick()
-        waitForText("Exercise")
+        waitForText("How it runs")
         onNodeWithText("28").performScrollTo().performClick()
         onNodeWithText("Done").performScrollTo().performClick()
         waitForText("28 kg")
@@ -97,10 +101,9 @@ class PlanFlowTest {
         startDay()
         onNodeWithText("Skip lift").performScrollTo().performClick()
         waitForText("Up next · 1 of 6 sets")
-        onNodeWithText("Row").assertExists()
-        onNodeWithText("Today's plan").performScrollTo().performClick()
+        onNode(hasText("Row") and isHeading()).assertExists()
         waitForText("Skipped")
-        onNodeWithText("0 of 0 done").assertExists()
+        onNodeWithText("0 of 0 done").assertDoesNotExist()
     }
 
     @Test
@@ -109,14 +112,14 @@ class PlanFlowTest {
         onNodeWithText("Log set").performClick()
         waitForText("Up next · 2 of 9 sets")
         onAllNodesWithText("Change").onFirst().performScrollTo().performClick()
-        waitForText("Exercise")
+        waitForText("Skip the rest")
         // The sheet's Change, over Up next's.
-        onAllNodesWithText("Change").onLast().performClick()
+        onAllNodesWithText("Change").onLast().performScrollTo().performClick()
         waitForText("Search exercises")
         onNode(hasSetTextAction()).performTextInput("front squat")
         waitForText("Front squat")
         onAllNodesWithText("Front squat").onLast().performScrollTo().performClick()
-        waitForText("Exercise")
+        waitForText("Skip the rest")
         onNodeWithText("Done").performScrollTo().performClick()
         waitForText("Front squat")
         onNodeWithText("Up next · 2 of 9 sets").assertExists()
@@ -126,7 +129,6 @@ class PlanFlowTest {
             listOf("GobletSquat", "FrontSquat"),
             app.storage.sessions.sets.value.map { it.exercise },
         )
-        onNodeWithText("Today's plan").performScrollTo().performClick()
         waitForText("Changed")
         onNodeWithText("2 of 3 done").assertExists()
     }
@@ -135,7 +137,7 @@ class PlanFlowTest {
     fun `a change kept on finishing goes in a copy followed from the next day`() = liftAppTest(followed()) { app ->
         startDay()
         onAllNodesWithText("Change").onFirst().performScrollTo().performClick()
-        waitForText("Exercise")
+        waitForText("How it runs")
         onNodeWithText("28").performScrollTo().performClick()
         onNodeWithText("Done").performScrollTo().performClick()
         waitForText("28 kg")
@@ -162,7 +164,7 @@ class PlanFlowTest {
     private fun DesktopComposeUiTest.finishChanged() {
         startDay()
         onAllNodesWithText("Change").onFirst().performScrollTo().performClick()
-        waitForText("Exercise")
+        waitForText("How it runs")
         onNodeWithText("28").performScrollTo().performClick()
         onNodeWithText("Done").performScrollTo().performClick()
         waitForText("28 kg")
@@ -220,7 +222,7 @@ class PlanFlowTest {
         onNodeWithText("Finish").performClick()
         waitForText("Finish early?")
         onNodeWithText("Finish day").performClick()
-        waitForText("Done")
+        waitForText("How was it?")
         // A skip is for the day it was skipped: nothing to keep.
         onNodeWithText("Keep today's changes?").assertDoesNotExist()
         assertTrue(app.storage.programs.rows.value.isEmpty())
@@ -269,7 +271,6 @@ class PlanFlowTest {
         onNodeWithText("18 kg").assertExists()
         assertEquals(18.0, app.storage.sessions.sets.value.single().bellKg)
         assertTrue(app.storage.sessions.sessions.value.single().plan.orEmpty().contains("\"kg\":18.0"))
-        onNodeWithText("Today's plan").performScrollTo().performClick()
         waitForText("Changed")
     }
 
@@ -277,9 +278,9 @@ class PlanFlowTest {
     fun `the Log sheet starts on the set up next`() = liftAppTest(followed()) { app ->
         startDay()
         onNodeWithContentDescription("Add set or EMOM").performClick()
-        waitForText("Exercise")
+        waitForText("Warm-up")
         onNodeWithText("Kettlebell · Reps · Lower body").assertExists()
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("Up next · 2 of 9 sets")
         val set = app.storage.sessions.sets.value.single()
         assertEquals(Triple("GobletSquat", 16.0, 10), Triple(set.exercise, set.bellKg, set.reps))
@@ -314,8 +315,8 @@ class PlanFlowTest {
         onNodeWithText("Log set").performClick()
         waitForText("Today's sets are done. Finish when you are.")
         onNodeWithText("Extra set").performClick()
-        waitForText("Exercise")
-        onNodeWithText("Log set").performScrollTo().performClick()
+        waitForText("Warm-up")
+        onNodeWithText("Log set").performClick()
         assertEquals(2, app.storage.sessions.sets.value.size)
     }
 
@@ -340,7 +341,7 @@ class PlanFlowTest {
     fun `How to on the Log sheet shows the page in place and goes back to the set`() = liftAppTest(followed()) {
         startDay()
         onNodeWithContentDescription("Add set or EMOM").performClick()
-        waitForText("Exercise")
+        waitForText("Warm-up")
         // The sheet's, over Up next's.
         onAllNodesWithText("How to").onLast().performClick()
         waitForText("Sit between your heels with the chest up")

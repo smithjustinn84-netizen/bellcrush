@@ -7,9 +7,9 @@
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>
     <action>Tap the "Train" tab, which opens on "Strength", then scroll to "Exercises" under "Exercises and equipment" and tap it</action>
-    <action>Verify that a page titled "Exercises" shows "Search exercises", the chips "Kettlebell", "Barbell", "Dumbbell", "Bodyweight", "Band" and "Mat", "146 exercises" and "Filters" with a chevron, a "New exercise" button in the title bar, and cards headed "Kettlebell · 30" and "Barbell · 20" (side by side on a tablet)</action>
+    <action>Verify that a page titled "Exercises" shows "Search exercises", the chips "Kettlebell", "Barbell", "Dumbbell", "Bodyweight", "Band" and "Mat", "146 exercises" and "Filters" with a chevron, a "New exercise" button in the title bar, and groups headed "Kettlebell" with "30" at the end and "Barbell" with "20" (side by side on a tablet)</action>
     <action>Type "PUSHUP" into "Search exercises"</action>
-    <action>Verify that "3 exercises" is shown with "Push-up", "Incline push-up" and "Pike push-up", in a card headed "Bodyweight · 3", each over "Reps · Upper body", and a "Clear" button</action>
+    <action>Verify that "3 exercises" is shown with "Push-up", "Incline push-up" and "Pike push-up", in a group headed "Bodyweight" with "3" at the end, each over "Reps · Upper body", and a "Clear" button</action>
     <action>Tap "Clear"</action>
     <action>Verify that the search is empty and "146 exercises" is shown</action>
     <action>Tap the "Mat" chip</action>
@@ -27,7 +27,7 @@
     <action>Tap "Time", turn on "One side at a time", tap "Core"</action>
     <action>Type "Top knee on the bench" into the "Cues" field</action>
     <action>Tap "Save exercise"</action>
-    <action>Verify that the library is shown, the sheet gone, still searching "Copenhagen plank", with "1 exercise": a card headed "Yours · 1" with "Copenhagen plank" over "Bodyweight · Time a side · Core" and a chevron</action>
+    <action>Verify that the library is shown, the sheet gone, still searching "Copenhagen plank", with "1 exercise": a group headed "Yours" with "1" at the end, and in it "Copenhagen plank" over "Bodyweight · Time a side · Core" and a chevron</action>
     <action>Tap "Copenhagen plank"</action>
     <action>Verify that its page opens in a sheet: "Copenhagen plank" over "Bodyweight · Time a side · Core", "Cues" with "Top knee on the bench", an "Edit" button, no figure and no drawing of it from the side, "Works" with a body marked from the front and back and "From its focus: Core", and under "Your history" "Not logged yet. Its sets will show here."</action>
     <action>Tap "Edit"</action>
@@ -36,14 +36,14 @@
     <action>Tap "New exercise" in the title bar, type "copenhagen PLANK" into the "Name" field</action>
     <action>Verify that "One of yours already has this name." is shown and "Save exercise" is disabled</action>
     <action>Tap "Back" to close the sheet, then "Back" to return to Train's Strength pillar</action>
-    <action>Tap "Start session", then "Add set or EMOM" in the title bar, then "Change" on the exercise card</action>
+    <action>Tap "Start session", then "Add set or EMOM" in the title bar, then "Change" under the exercise's name</action>
     <action>Type "copen" into "Search exercises" and tap "Copenhagen plank"</action>
-    <action>Verify that the exercise card reads "Copenhagen plank" over "Bodyweight · Time a side · Core" with "Top knee on the bench" under it, and "Held" reads "0:30"</action>
+    <action>Verify that the sheet reads "Copenhagen plank" over "Bodyweight · Time a side · Core" with "Top knee on the bench" under it, and "Held" reads "0:30"</action>
     <action>Tap "Log set" at the bottom of the sheet</action>
     <action>Verify that the session shows "Copenhagen plank" with a set "0:30 · Left"</action>
-    <action>Tap "Add set or EMOM" in the title bar, then "Change" on the exercise card, then clear the search and type "Turkish sit-up"</action>
+    <action>Tap "Add set or EMOM" in the title bar, then "Change" under the exercise's name, then clear the search and type "Turkish sit-up"</action>
     <action>Tap "Add “Turkish sit-up” as an exercise": the same sheet turns into the new exercise's form. Tap "Save exercise"</action>
-    <action>Verify that the sheet is back with its exercise card reading "Turkish sit-up" over "Bodyweight · Reps · Full body"</action>
+    <action>Verify that the sheet is back, reading "Turkish sit-up" over "Bodyweight · Reps · Full body"</action>
     <action>Swipe the sheet down, tap "Finish", then "Close"</action>
     <action>Tap the "Exercises" card, type "copenhagen", tap "Copenhagen plank"</action>
     <action>Verify that its page shows "Done 1 time · last" with today's date, "Your best" with "Longest 0:30", and a card with "0:30 · Left"; then tap "Edit"</action>

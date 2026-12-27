@@ -1,5 +1,6 @@
 package dev.justinsmith.interval.workout
 
+import androidx.compose.foundation.layout.add
 import androidx.compose.runtime.Composable
 import dev.justinsmith.core.resources.heart_rate_unit
 import dev.justinsmith.interval.platform.HeartRate
@@ -23,6 +24,7 @@ import dev.justinsmith.interval.workout.resources.workout_stat_rounds
 import dev.justinsmith.interval.workout.resources.workout_stat_rounds_value
 import dev.justinsmith.interval.workout.resources.workout_stat_time
 import dev.justinsmith.interval.workout.resources.workout_stat_work
+import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.stringResource
 import dev.justinsmith.core.resources.Res as CoreRes
 
@@ -49,18 +51,14 @@ internal fun SummaryShareSheet(
         onSharePicture = onSharePicture,
         onDismiss = onDismiss,
         hasHeartRate = state.hasShareHeartChart,
-        hasWeekBadge = state.week != null,
+        hasWeek = state.week != null,
         hasMovement = state.shareMovement() != null,
     ) { config ->
         SummaryShareCard(state, config)
     }
 }
 
-/**
- * The finished workout as a printed telemetry card: Done (or Ended), its name and shape, its week standing
- * badge, optional movement figure, timeline waveform, heart-rate zone-banding chart, and clean
- * tabular Barlow Condensed stats.
- */
+/** The finished workout as a picture to send: Done (or Ended), its name and shape, its time, and what it came to. */
 @Composable
 internal fun SummaryShareCard(state: WorkoutUiState, config: ShareCardConfig = ShareCardConfig()) {
     val counted = if (state.caps.isNotEmpty()) {
@@ -71,7 +69,6 @@ internal fun SummaryShareCard(state: WorkoutUiState, config: ShareCardConfig = S
     val peakBpm = state.heartRateSamples?.filter { it in HeartRate.BPM_RANGE }?.maxOrNull()
         ?: state.heartRate?.peakBpm?.takeIf { it in HeartRate.BPM_RANGE }
     val stats = buildList {
-        add(ShareStat(formatClock(state.elapsedSeconds), stringResource(Res.string.workout_stat_time)))
         if (state.workSeconds > 0) {
             add(ShareStat(formatClock(state.workSeconds), stringResource(Res.string.workout_stat_work)))
         }
@@ -81,7 +78,6 @@ internal fun SummaryShareCard(state: WorkoutUiState, config: ShareCardConfig = S
                     value = peakBpm.toString(),
                     label = stringResource(Res.string.workout_stat_peak_bpm),
                     unit = stringResource(CoreRes.string.heart_rate_unit),
-                    accent = true,
                 ),
             )
         }
@@ -111,7 +107,9 @@ internal fun SummaryShareCard(state: WorkoutUiState, config: ShareCardConfig = S
         eyebrow = stringResource(if (state.ended) Res.string.workout_ended else Res.string.workout_done),
         title = presetNameOrCustom(state.presetName),
         subtitle = workoutDescription(state.config),
-        config = state.config,
+        rounds = state.pile.done,
+        body = state.bell,
+        figure = ShareStat(formatClock(state.elapsedSeconds), stringResource(Res.string.workout_stat_time)),
         stats = stats,
         week = state.week,
         heartRateSamples = state.heartRateSamples,
@@ -122,4 +120,4 @@ internal fun SummaryShareCard(state: WorkoutUiState, config: ShareCardConfig = S
     )
 }
 
-private const val MAX_SUMMARY_SHARE_STATS = 4
+private const val MAX_SUMMARY_SHARE_STATS = 3

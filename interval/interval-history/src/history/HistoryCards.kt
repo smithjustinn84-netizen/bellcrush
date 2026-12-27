@@ -1,6 +1,5 @@
 package dev.justinsmith.interval.history
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,9 +34,7 @@ import dev.justinsmith.interval.history.resources.sport_log_it
 import dev.justinsmith.interval.plan.sportTitle
 import dev.justinsmith.interval.timer.weekdayOf
 import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.ChipButton
 import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
@@ -46,7 +44,9 @@ import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.StripeMark
+import dev.justinsmith.interval.ui.TitledTile
 import dev.justinsmith.interval.ui.WeekdayForm
+import dev.justinsmith.interval.ui.bell.CoachLight
 import dev.justinsmith.interval.ui.isLargeText
 import dev.justinsmith.interval.ui.joined
 import dev.justinsmith.interval.ui.longestWordWidth
@@ -54,6 +54,8 @@ import dev.justinsmith.interval.ui.surfaceButton
 import dev.justinsmith.interval.ui.weekdayText
 import dev.justinsmith.interval.ui.workoutDescription
 import dev.justinsmith.lift.domain.program
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onStart
 import org.jetbrains.compose.resources.stringResource
 
 /** The next plan with a way to start it, the two after it in a line, and the way to the plan. */
@@ -73,7 +75,7 @@ internal fun UpNextCard(upNext: List<UpNextItem>, actions: HistoryActions, modif
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 GroupLabelText(stringResource(Res.string.history_up_next, dayHeading(next.day)), Modifier.weight(1f))
-                EditPlan(actions.onPlan)
+                ChipButton(stringResource(Res.string.history_edit_plan), actions.onPlan)
             }
             UpNextLead(next, actions)
             UpNextLater(upNext.drop(1))
@@ -82,8 +84,8 @@ internal fun UpNextCard(upNext: List<UpNextItem>, actions: HistoryActions, modif
 }
 
 /**
- * Every plan of the next seven days in a card, a schedule: a row each, keyed by its day in a column. Over the card,
- * the way to the plan. A row opens a look at it ([onLook], by its place).
+ * Every plan of the next seven days in a card, a schedule: a row each, keyed by its day in a column. At its title's
+ * end, the way to the plan. A row opens a look at it ([onLook], by its place).
  */
 @Composable
 internal fun ComingUp(
@@ -92,18 +94,16 @@ internal fun ComingUp(
     onLook: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            GroupLabel(stringResource(Res.string.history_coming_up), Modifier.weight(1f))
-            EditPlan(actions.onPlan, Modifier.padding(bottom = Spacing.space8))
-        }
+    TitledTile(
+        stringResource(Res.string.history_coming_up),
+        modifier,
+        trailing = { ChipButton(stringResource(Res.string.history_edit_plan), actions.onPlan) },
+    ) {
         // One raised Start a card, as Today has one: the first of today's that starts; the rest are quiet.
         val lead = upNext.indexOfFirst { it.day == HistoryDay.Today && it !is UpNextItem.SportDay }
-        ListCard {
-            upNext.forEachIndexed { index, item ->
-                if (index > 0) RowDivider()
-                ComingUpRow(item, actions, onLook = { onLook(index) }, raised = index == lead)
-            }
+        upNext.forEachIndexed { index, item ->
+            if (index > 0) RowDivider()
+            ComingUpRow(item, actions, onLook = { onLook(index) }, raised = index == lead)
         }
     }
 }
@@ -143,7 +143,7 @@ private fun ComingUpRow(
                 },
             )
             .heightIn(min = Sizes.listRow)
-            .padding(start = Spacing.space16, end = Spacing.space12, top = Spacing.space12, bottom = Spacing.space12),
+            .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         gap = Spacing.space12,
         mainMinWidth = with(LocalDensity.current) { lead.roundToPx() } +
             longestWordWidth(name, IntervalTheme.type.label),
@@ -156,9 +156,8 @@ private fun ComingUpRow(
             ) {
                 DayLabel(dayColumn(item.day, item.epochDay), today)
                 StripeMark(kindColor(upNextKind(item)), height = IntervalSizes.historyMarkHeight)
-                // Today's row has the pill where the figure would stand, so its length goes into the line.
-                val meta = joined(listOfNotNull(upNextGlance(item), figure.takeIf { today }))
-                UpNextText(name, listOf(meta), Modifier.weight(1f))
+                // Today's row has the pill where the figure would stand; its look says how long it is.
+                UpNextText(name, upNextMeta(item), Modifier.weight(1f))
             }
         },
         trailing = {
@@ -182,12 +181,6 @@ private fun ComingUpRow(
             }
         },
     )
-}
-
-/** The quiet action to the plan, beside Up next's heading and Coming up's. */
-@Composable
-private fun EditPlan(onPlan: () -> Unit, modifier: Modifier = Modifier) {
-    ChipButton(stringResource(Res.string.history_edit_plan), onPlan, modifier)
 }
 
 /**
@@ -227,7 +220,7 @@ private fun UpNextLead(next: UpNextItem, actions: HistoryActions, modifier: Modi
                 horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
             ) {
                 StripeMark(kindColor(upNextKind(next)), height = IntervalSizes.historyMarkHeight)
-                UpNextText(name, upNextLines(next), Modifier.weight(1f))
+                UpNextText(name, joined(listOfNotNull(upNextMeta(next), upNextFigure(next))), Modifier.weight(1f))
             }
         },
         trailing = { UpNextAction(next, actions) },
@@ -267,12 +260,16 @@ private fun UpNextAction(item: UpNextItem, actions: HistoryActions, raised: Bool
     }
 }
 
-/** Up next's headline: its name over [lines] of what it is, each of which wraps after a dot, never before one. */
+/** Up next's headline: its name over a line of what it is, which wraps after a dot, never before one. */
 @Composable
-private fun UpNextText(name: String, lines: List<String>, modifier: Modifier = Modifier) {
+private fun UpNextText(name: String, detail: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         Text(name, style = IntervalTheme.type.label, color = IntervalTheme.palette.text)
-        lines.forEach { JoinedText(it, style = IntervalTheme.type.meta, color = IntervalTheme.palette.textDim) }
+        JoinedText(
+            detail,
+            style = IntervalTheme.type.meta,
+            color = IntervalTheme.palette.textDim,
+        )
     }
 }
 
@@ -297,18 +294,16 @@ fun StartPill(
             .heightIn(min = Sizes.segment)
             .surfaceButton(
                 interaction,
-                Corners.full,
-                if (primary) palette.accentFill else palette.recess,
+                Corners.control,
+                if (primary) palette.accent else palette.surfaceVariant,
                 onClick,
-                gloss = primary,
             )
-            .then(if (primary) Modifier else Modifier.border(Sizes.hairline, palette.edge, Corners.full))
             .padding(horizontal = Spacing.space16),
         verticalAlignment = Alignment.CenterVertically,
         // Centred, for a pill held wider than its words.
         horizontalArrangement = Arrangement.spacedBy(Spacing.space8, Alignment.CenterHorizontally),
     ) {
-        val ink = if (primary) palette.onFill(palette.accentFill) else palette.text
+        val ink = if (primary) palette.onAccent else palette.text
         if (primary) Icon(IntervalIcons.Play, null, tint = ink, modifier = Modifier.size(Sizes.chipIcon))
         Text(label, style = IntervalTheme.type.label, color = ink)
     }
@@ -318,9 +313,8 @@ fun StartPill(
 @Composable
 internal fun MostDone(rows: List<ShapeRow>, modifier: Modifier = Modifier) {
     val palette = IntervalTheme.palette
-    Column(modifier.padding(top = Spacing.space8)) {
-        GroupLabel(stringResource(Res.string.history_most_done))
-        ListCard {
+    TitledTile(stringResource(Res.string.history_most_done), modifier) {
+        Column {
             rows.forEachIndexed { index, row ->
                 if (index > 0) RowDivider()
                 Row(
@@ -331,7 +325,7 @@ internal fun MostDone(rows: List<ShapeRow>, modifier: Modifier = Modifier) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
                 ) {
-                    StripeMark(palette.workMark, height = IntervalSizes.historyMarkHeight)
+                    StripeMark(CoachLight.paint, height = IntervalSizes.historyMarkHeight)
                     Column(Modifier.weight(1f)) {
                         val shape = workoutDescription(row.config)
                         Text(row.name ?: shape, style = IntervalTheme.type.label, color = palette.text)
@@ -353,11 +347,19 @@ internal fun MostDone(rows: List<ShapeRow>, modifier: Modifier = Modifier) {
     }
 }
 
-/** A day in a line of them: "Today", "Tomorrow", else its weekday, "Fri"; [midSentence], after "Then", "tomorrow". */
+/**
+ * A day of the week to come: "Today", "Tomorrow", else its weekday, "Fri" in a line of them or in full by [form];
+ * [midSentence], after "Then", "tomorrow".
+ */
 @Composable
-fun shortDay(day: HistoryDay, epochDay: Long, midSentence: Boolean = false): String = when (day) {
+fun shortDay(
+    day: HistoryDay,
+    epochDay: Long,
+    midSentence: Boolean = false,
+    form: WeekdayForm = WeekdayForm.Short,
+): String = when (day) {
     HistoryDay.Today, HistoryDay.Tomorrow, HistoryDay.Yesterday ->
         dayHeading(day).let { if (midSentence) it.replaceFirstChar { first -> first.lowercase() } else it }
 
-    is HistoryDay.On -> weekdayText(weekdayOf(epochDay), WeekdayForm.Short)
+    is HistoryDay.On -> weekdayText(weekdayOf(epochDay), form)
 }

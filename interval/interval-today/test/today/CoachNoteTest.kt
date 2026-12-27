@@ -5,6 +5,7 @@ import dev.justinsmith.interval.history.UpNextItem
 import dev.justinsmith.interval.timer.IntervalConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 /** What the coach says of a plain training day: never nothing, so the day's cards keep their place. */
 class CoachNoteTest {
@@ -19,16 +20,16 @@ class CoachNoteTest {
     }
 
     @Test
-    fun `a training day with the goal met or none says how much the day holds`() {
-        assertEquals(CoachNote.Steps(count = 2, started = false), twoSteps.note(taxed = null, trained = 4, goal = 4))
-        assertEquals(CoachNote.Steps(count = 2, started = false), twoSteps.note(taxed = null))
+    fun `a training day with the goal met or none is left to the bell`() {
+        assertNull(twoSteps.note(taxed = null, trained = 4, goal = 4))
+        assertNull(twoSteps.note(taxed = null))
     }
 
     @Test
-    fun `a training day under way says how much is left`() {
+    fun `a training day under way is left to the bell`() {
         val started = twoSteps.copy(done = listOf(DoneStep.Workout("Daily five", IntervalConfig(), 300)))
         // Today counts already, so it takes the week nowhere new.
-        assertEquals(CoachNote.Steps(count = 2, started = true), started.note(taxed = null, trained = 2, goal = 4))
+        assertNull(started.note(taxed = null, trained = 2, goal = 4))
     }
 
     @Test

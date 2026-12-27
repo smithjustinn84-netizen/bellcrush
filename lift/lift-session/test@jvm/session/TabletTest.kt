@@ -23,25 +23,25 @@ import dev.justinsmith.lift.history.LiftDetailUiState
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-/** A session's pages on a tablet: a finished session in two columns, an EMOM's readout in a bigger ring. */
+/** A session's pages on a tablet: a finished session in two columns, an EMOM's readout across the page. */
 class TabletTest {
     @Test
-    fun `a finished session on a tablet stands in two columns`() = runUiTest(Window.Tablet) {
+    fun `a finished session on a tablet lays its cards beside its numbers`() = runUiTest(Window.Tablet) {
         val sets = listOf(
             SetLog.of(1, BuiltInExercise.TwoHandSwing, 24.0, 10, null, 0),
             SetLog.of(2, BuiltInExercise.GobletSquat, 20.0, 8, null, 0),
         )
         val state = LiftDetailUiState(LiftSession("s", 0, 600_000, "Swings and squats", sets), "Saturday", "1:21 PM")
         setThemedContent(dark = true) { LiftDetailScreen(state, onDelete = {}, onBack = {}) }
-        val moved = onNodeWithText("Moved").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val time = onNodeWithText("Time").assertIsDisplayed().getUnclippedBoundsInRoot()
         val went = onNodeWithText("How it went").assertIsDisplayed().getUnclippedBoundsInRoot()
         onNodeWithText("24 kg × 10").assertIsDisplayed()
         onNodeWithContentDescription("More options").assertIsDisplayed()
-        assertTrue(went.left > moved.right)
+        assertTrue(went.left > time.right)
     }
 
     @Test
-    fun `an EMOM on a tablet keeps its readout inside a bigger ring`() = runUiTest(Window.Tablet) {
+    fun `an EMOM on a tablet lies as a workout does with a bigger clock`() = runUiTest(Window.Tablet) {
         val run =
             EmomRun(BuiltInExercise.TwoHandSwing, Load.Bell(24.0), 10, 10, firstSide = Side.Left, startedAtMillis = 0)
         setThemedContent(dark = true) {
@@ -50,8 +50,8 @@ class TabletTest {
         val clock = onNodeWithText("0:45").assertIsDisplayed().getUnclippedBoundsInRoot()
         val phase = onNodeWithText("Work").assertIsDisplayed().getUnclippedBoundsInRoot()
         val task = onNodeWithText("Two-hand swing · 24 kg × 10").assertIsDisplayed().getUnclippedBoundsInRoot()
-        // Over and under the clock, as on an upright phone, not beside it as on a phone on its side.
-        assertTrue(phase.bottom <= clock.top && task.top >= clock.bottom)
+        // Beside the clock, as on a phone on its side.
+        assertTrue(phase.left >= clock.right && task.left >= clock.right)
         // Bigger than a phone's 96sp clock.
         assertTrue(clock.bottom - clock.top > 150.dp)
         onNodeWithText("Set done").assertIsDisplayed()

@@ -157,7 +157,7 @@ class WeekSetupAcceptanceTest {
         buildMyWeek()
 
         weekHolds(sportDays = 2, programDays = 0, program = null, bells = emptyList(), goal = 2)
-        seeUpNext("Climbing")
+        see("Climbing")
     }
 
     @Test

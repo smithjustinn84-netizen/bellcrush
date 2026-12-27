@@ -5,7 +5,8 @@ package dev.justinsmith.lift.library
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.runUiTest
 import dev.justinsmith.interval.ui.setThemedContent
@@ -20,8 +21,8 @@ class TabletTest {
         setThemedContent(dark = true) {
             ExerciseLibraryScreen(LibraryList(offeredExercises(emptyList())), onFilters = {}, onBack = {})
         }
-        val bells = onNodeWithText("Kettlebell · 30").assertIsDisplayed().getUnclippedBoundsInRoot()
-        val bars = onNodeWithText("Barbell · 20").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val bells = onNode(hasText("Kettlebell") and isHeading()).assertIsDisplayed().getUnclippedBoundsInRoot()
+        val bars = onNode(hasText("Barbell") and isHeading()).assertIsDisplayed().getUnclippedBoundsInRoot()
         assertTrue(bars.left >= bells.right)
         assertTrue(bars.top < bells.bottom)
     }

@@ -113,8 +113,8 @@ class WeekSetupActions(
 )
 
 /**
- * Set up: what else you train, on which days, what you train with (and bell/barbell details when picked), and
- * how long a session is, then the week those come to and the button that builds it.
+ * Set up: what you train with (and bell/barbell details when picked), how long a session is, and what else you
+ * train on which days, then the week those come to and the button that builds it.
  */
 @Composable
 fun WeekSetupScreen(state: WeekSetupUiState, actions: WeekSetupActions, modifier: Modifier = Modifier) {
@@ -137,18 +137,18 @@ fun WeekSetupScreen(state: WeekSetupUiState, actions: WeekSetupActions, modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .fadeWhenMoreBelow(scroll)
-                    .verticalScroll(scroll)
-                    .padding(horizontal = Spacing.space16)
-                    .padding(bottom = Spacing.space24),
+                    .verticalScroll(scroll),
             ) {
                 Text(
                     stringResource(Res.string.setup_intro),
                     style = IntervalTheme.type.body,
                     color = palette.textDim,
-                    modifier = Modifier.padding(horizontal = Spacing.space4),
+                    modifier = Modifier.padding(
+                        start = Spacing.space16,
+                        end = Spacing.space16,
+                        bottom = Spacing.space16,
+                    ),
                 )
-                SportQuestion(state, actions)
-                AnimatedVisibility(state.asksDays) { DaysQuestion(state.weekdays, actions.onWeekdays) }
                 EquipmentQuestion(state.equipment, actions.onEquipment)
                 AnimatedVisibility(state.hasKettlebells) {
                     BellsQuestion(state, actions.onBell, actions.onUnit)
@@ -168,6 +168,8 @@ fun WeekSetupScreen(state: WeekSetupUiState, actions: WeekSetupActions, modifier
                     )
                 }
                 MinutesQuestion(state.minutes, actions.onMinutes)
+                SportQuestion(state, actions)
+                AnimatedVisibility(state.asksDays) { DaysQuestion(state.weekdays, actions.onWeekdays) }
                 YourWeek(state, actions.onPrograms)
             }
             HorizontalDivider(color = palette.line, thickness = Sizes.hairline)

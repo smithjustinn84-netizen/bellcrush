@@ -1,25 +1,45 @@
 package dev.justinsmith.lift.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.Choice
-import dev.justinsmith.interval.ui.ChoiceRow
+import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.LocalWeightUnit
+import dev.justinsmith.interval.ui.Motion
+import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.StandardEasing
 import dev.justinsmith.interval.ui.ToggleRow
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.BellPortrait
+import dev.justinsmith.interval.ui.bell.tallBy
+import dev.justinsmith.interval.ui.bell.wideBy
+import dev.justinsmith.interval.ui.surfaceButton
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.DEFAULT_BAR_KG
 import dev.justinsmith.lift.domain.Doubles
@@ -32,9 +52,7 @@ import dev.justinsmith.lift.domain.formatWeightNumber
 import dev.justinsmith.lift.domain.stepped
 import dev.justinsmith.lift.domain.steppedBand
 import dev.justinsmith.lift.ui.resources.Res
-import dev.justinsmith.lift.ui.resources.common_joined
 import dev.justinsmith.lift.ui.resources.load_last_time
-import dev.justinsmith.lift.ui.resources.load_more_sizes
 import dev.justinsmith.lift.ui.resources.load_set_weight
 import dev.justinsmith.lift.ui.resources.log_added
 import dev.justinsmith.lift.ui.resources.log_added_none
@@ -46,6 +64,7 @@ import dev.justinsmith.lift.ui.resources.log_heavier
 import dev.justinsmith.lift.ui.resources.log_lighter
 import dev.justinsmith.lift.ui.resources.log_no_bells
 import dev.justinsmith.lift.ui.resources.log_no_dumbbells
+import kotlinx.coroutines.flow.filterNotNull
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -53,8 +72,7 @@ import org.jetbrains.compose.resources.stringResource
  * weight added to bodyweight, a band, or nothing on the mat. [kg] is the bell, the dumbbell, the total or the weight
  * added, [band] the band, each among [bells], [dumbbells] and [bands]. With [lastTime], a plan's load, it can also
  * be left to what was used last time: null. Without [ownsBells] a hint says where to add them, and with no
- * [dumbbells] said every size dumbbells come in shows, with where to say which are owned. A [hint] is said right
- * under the loads.
+ * [dumbbells] said every size dumbbells come in shows, with where to say which are owned.
  */
 @Composable
 fun LoadPicker(
@@ -72,16 +90,15 @@ fun LoadPicker(
     ownsBells: Boolean = true,
     bar: Double? = null,
     dumbbells: List<Double> = emptyList(),
-    hint: String? = null,
 ) {
     val nothing: List<Nothing?> = if (lastTime) listOf(null) else emptyList()
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         when (exercise.equipment) {
-            Equipment.Kettlebell -> SizedChoices(exercise, double, kg, nothing + bells, onKg, onDouble, ownsBells, hint)
+            Equipment.Kettlebell -> SizedChoices(exercise, double, kg, nothing + bells, onKg, onDouble, ownsBells)
 
             Equipment.Dumbbell -> {
                 val sizes = dumbbells.ifEmpty { dumbbellSizes(LocalWeightUnit.current) }
-                SizedChoices(exercise, double, kg, nothing + sizes, onKg, onDouble, dumbbells.isNotEmpty(), hint)
+                SizedChoices(exercise, double, kg, nothing + sizes, onKg, onDouble, owns = dumbbells.isNotEmpty())
             }
 
             Equipment.Barbell -> BarChoices(kg, bar, lastTime, onKg)
@@ -106,19 +123,7 @@ fun LoadPicker(
 
             Equipment.Mat -> Unit
         }
-        // A bell's or a dumbbell's is said right under its sizes, before two of them is asked.
-        if (exercise.equipment != Equipment.Kettlebell &&
-            exercise.equipment != Equipment.Dumbbell
-        ) {
-            hint?.let { Hint(it) }
-        }
     }
-}
-
-/** A line under the loads on what they are, such as what picking last time does. */
-@Composable
-private fun Hint(text: String) {
-    Text(text, style = IntervalTheme.type.meta, color = IntervalTheme.palette.textDim)
 }
 
 /**
@@ -134,45 +139,16 @@ private fun SizedChoices(
     onKg: (Double?) -> Unit,
     onDouble: () -> Unit,
     owns: Boolean,
-    hint: String?,
 ) {
     val dumbbell = exercise.equipment == Equipment.Dumbbell
     val unit = LocalWeightUnit.current
     val last = stringResource(Res.string.load_last_time)
-    // The unit once, over the numbers, rather than on every one.
-    val name = stringResource(if (dumbbell) Res.string.log_dumbbell else Res.string.log_bell)
-    GroupLabel(stringResource(Res.string.common_joined, name, unitLabel(unit)))
-    // Every size there is, before any is said to be owned, is a wall of numbers: the usual ones, then the rest.
-    var all by rememberSaveable { mutableStateOf(false) }
-    val short = remember(options, kg, unit) {
-        if (options.size <=
-            MANY_SIZES
-        ) {
-            options
-        } else {
-            options.filter { it == null || it == kg || usual(it, dumbbell, unit) }
-        }
+    GroupLabel(stringResource(if (dumbbell) Res.string.log_dumbbell else Res.string.log_bell))
+    if (kg != null && null !in options) {
+        KgStepper(Load.of(exercise.equipment, kg, exercise.doubled(double)), options, onKg)
     }
-    val shown = if (all) options else short
-    ChoiceRow(
-        shown,
-        kg,
-        { it?.let { size -> sizeNumber(size, exercise.equipment, unit) } ?: last },
-        onKg,
-        more = if (short.size < options.size && !all) {
-            {
-                Choice(
-                    stringResource(Res.string.load_more_sizes),
-                    selected = false,
-                    onClick = { all = true },
-                    role = Role.Button,
-                )
-            }
-        } else {
-            null
-        },
-    )
-    hint?.let { Hint(it) }
+    val label = @Composable { size: Double? -> size?.let { sizeNumber(it, exercise.equipment, unit) } ?: last }
+    if (dumbbell) ChoiceRow(options, kg, label, onKg) else BellChoices(options, kg, label, onKg)
     if (!owns) {
         Text(
             stringResource(if (dumbbell) Res.string.log_no_dumbbells else Res.string.log_no_bells),
@@ -187,19 +163,6 @@ private fun SizedChoices(
     }
 }
 
-/** Whether [kg] is a size most lifts are done with: every 4 kg from 8, or a [dumbbell] in pounds every 10 of them. */
-private fun usual(kg: Double, dumbbell: Boolean, unit: WeightUnit): Boolean = if (dumbbell && unit == WeightUnit.Lb) {
-    displayWeight(kg, Equipment.Dumbbell, unit) % USUAL_LB_STEP == 0.0
-} else {
-    kg in USUAL_KG
-}
-
-/** More sizes than this are two rows and more of a phone's sheet. */
-private const val MANY_SIZES = 12
-
-private val USUAL_KG = setOf(8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 32.0)
-private const val USUAL_LB_STEP = 10.0
-
 /** A bell's or a dumbbell's bare weight number in [unit], for a chip: "16", "35", "12.5". */
 private fun sizeNumber(kg: Double, equipment: Equipment, unit: WeightUnit): String =
     formatWeightNumber(displayWeight(kg, equipment, unit))
@@ -210,7 +173,78 @@ private fun AddedChoices(kg: Double?, options: List<Double?>, onKg: (Double?) ->
     val last = stringResource(Res.string.load_last_time)
     val none = stringResource(Res.string.log_added_none)
     GroupLabel(stringResource(Res.string.log_added))
-    ChoiceRow(options, kg, { option -> option?.let { if (it == 0.0) none else bellNumber(it) } ?: last }, onKg)
+    if (kg != null && null !in options) {
+        KgStepper(Load.Bodyweight(kg), options, onKg)
+    }
+    BellChoices(options, kg, { option -> option?.let { if (it == 0.0) none else bellNumber(it) } ?: last }, onKg)
+}
+
+/**
+ * Bells to pick among as they stand on a rack, to one scale, each over its number: the one picked is awake, the rest
+ * asleep. Last time's (null) and none (0) are no bell, and stay plain.
+ */
+@Composable
+private fun BellChoices(
+    options: List<Double?>,
+    selected: Double?,
+    label: @Composable (Double?) -> String,
+    onSelect: (Double?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FlowRow(
+        modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
+        verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+        itemVerticalAlignment = Alignment.Bottom,
+    ) {
+        options.forEach { kg ->
+            if (kg == null || kg == 0.0) {
+                Choice(label(kg), kg == selected, onClick = { onSelect(kg) })
+            } else {
+                BellChoice(label(kg), BellBody(kg), kg == selected, onClick = { onSelect(kg) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun BellChoice(text: String, body: BellBody, selected: Boolean, onClick: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val palette = IntervalTheme.palette
+    val plate by animateColorAsState(
+        if (selected) palette.text else Color.Transparent,
+        tween(Motion.STATE_MILLIS, easing = StandardEasing),
+        label = "plate",
+    )
+    Column(
+        Modifier
+            .sizeIn(minWidth = Sizes.pillHeight, minHeight = Sizes.pillHeight)
+            .surfaceButton(
+                interaction,
+                Corners.control,
+                Color.Transparent,
+                onClick = onClick,
+                role = Role.RadioButton,
+                haptic = HapticFeedbackType.SegmentTick,
+            )
+            .semantics { this.selected = selected },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        BellPortrait(
+            body,
+            Modifier.size(body.wideBy(LiftSizes.pickHand), body.tallBy(LiftSizes.pickHand)),
+            asleep = !selected,
+        )
+        Text(
+            text,
+            style = IntervalTheme.type.value,
+            color = if (selected) palette.background else palette.text,
+            modifier = Modifier
+                .clip(Corners.control)
+                .background(plate)
+                .padding(horizontal = Spacing.space8),
+        )
+    }
 }
 
 /**
@@ -267,4 +301,17 @@ fun LoadStepper(
         )
         note?.let { Text(it, style = IntervalTheme.type.meta, color = IntervalTheme.palette.textDim) }
     }
+}
+
+/** [load], a bell, a dumbbell or weight added, a step at a time among [options]. */
+@Composable
+private fun KgStepper(load: Load, options: List<Double?>, onKg: (Double?) -> Unit) {
+    val sizes = options.filterNotNull()
+    val stepped = { step: Int -> load.stepped(step, sizes, bar = null, offered = emptyList(), dumbbells = sizes) }
+    LoadStepper(
+        loadLine(load).orEmpty(),
+        canLower = stepped(-1) != null,
+        canRaise = stepped(1) != null,
+        onStep = { step -> stepped(step)?.let { onKg(it.kg) } },
+    )
 }

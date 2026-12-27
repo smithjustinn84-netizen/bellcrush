@@ -5,6 +5,8 @@ package dev.justinsmith.lift.library
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -29,7 +31,7 @@ class ExerciseLibraryTest {
         onNode(hasSetTextAction()).performTextInput("PUSHUP")
         // The push-up and its two variations, in a card of their own, each with its facts.
         waitForText("3 exercises")
-        onNodeWithText("Bodyweight · 3").assertExists()
+        onNode(hasText("Bodyweight") and isHeading()).assertExists()
         onNodeWithText("Push-up").assertExists()
         onNodeWithText("Pike push-up").assertExists()
         onAllNodesWithText("Reps · Upper body").assertCountEquals(3)

@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import dev.justinsmith.interval.timer.ConfigField
+import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.runUiTest
 import dev.justinsmith.interval.ui.setThemedContent
 import kotlin.test.Test
@@ -93,9 +94,13 @@ class TimerRowsTest {
         // An 844 dp phone leaves the tab about this much between the status bar and the navigation bar.
         setThemedContent { Box(Modifier.requiredHeight(740.dp)) { Screen() } }
         listOf("0:40", "0:20", "×6").forEach { value ->
-            // The text itself: its card, which the merged tree gives, is taller than the room it leaves the value.
+            // The figure itself: its card, which the merged tree gives, is taller than the room it leaves the value.
+            // It is set wide, so it reads at less height than a line of text would.
             val height = onNodeWithText(value, useUnmergedTree = true).getUnclippedBoundsInRoot().height
-            assertTrue(height >= 40.dp, "$value is ${height.value} dp tall, less than its smallest size")
+            assertTrue(
+                height >= IntervalSizes.stepperFigure,
+                "$value is ${height.value} dp tall, less than its smallest size",
+            )
         }
     }
 }

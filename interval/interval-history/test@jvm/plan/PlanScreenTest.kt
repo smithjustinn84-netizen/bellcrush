@@ -3,13 +3,17 @@
 package dev.justinsmith.interval.plan
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
@@ -18,6 +22,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import dev.justinsmith.interval.fakes.FixedTimestampFormatter
 import dev.justinsmith.interval.fakes.TODAY
@@ -35,6 +40,7 @@ import dev.justinsmith.interval.ui.setThemedContent
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.builtInPrograms
+import kotlinx.coroutines.flow.map
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -90,11 +96,16 @@ class PlanScreenTest {
         )
     }
 
+    /** Brings what stands below the fold into view, the page being a lazy one. */
+    private fun ComposeUiTest.scrollTo(matcher: SemanticsMatcher) {
+        onNode(hasScrollToNodeAction()).performScrollToNode(matcher)
+    }
+
     @Test
     fun `on a tablet the routine sits beside the goal and the one-offs`() = runUiTest(Window.TabletPortrait) {
         setThemedContent { Screen(state) }
         val goal = onNodeWithText(
-            "Days a week you train: strength, conditioning, mobility or a sport",
+            "Days a week you train: strength, conditioning, mobility or a sport · 5-week streak",
         ).fetchSemanticsNode().boundsInRoot
         val routine = onNodeWithText("Routine").fetchSemanticsNode().boundsInRoot
         val oneOffs = onNodeWithText("One-offs").fetchSemanticsNode().boundsInRoot
@@ -113,7 +124,8 @@ class PlanScreenTest {
     @Test
     fun `the goal steps either way and shows the streak`() = runUiTest {
         setThemedContent { Screen(state) }
-        onNodeWithText("5-week streak").assertExists()
+        onNodeWithText("Days a week you train: strength, conditioning, mobility or a sport · 5-week streak")
+            .assertExists()
         onNodeWithContentDescription("Raise the goal").performClick()
         onNodeWithContentDescription("Lower the goal").performClick()
         assertEquals(listOf("goal 1", "goal -1"), events)
@@ -152,6 +164,7 @@ class PlanScreenTest {
     fun `routine and one-off workouts come off with their own buttons`() = runUiTest {
         setThemedContent { Screen(state) }
         onNodeWithContentDescription("Remove Tabata from Monday").performClick()
+        scrollTo(hasContentDescription("Remove HIIT 30/30, Tomorrow"))
         onNodeWithContentDescription("Remove HIIT 30/30, Tomorrow").performClick()
         assertEquals(listOf("remove 1", "remove 2"), events)
     }
@@ -180,7 +193,7 @@ class PlanScreenTest {
         )
         setThemedContent { Screen(lifting) }
         onNodeWithText("Press ladders 1-2-3").assertExists()
-        onNodeWithText("2 of its 3 days have no place in your week").assertExists()
+        onNodeWithText("2 of its 3 days have no place in your week", substring = true).assertExists()
         onNodeWithContentDescription("Remove Next program day from Monday").assertExists()
         onNodeWithText("day 3", useUnmergedTree = true).assertExists()
 
@@ -208,6 +221,7 @@ class PlanScreenTest {
     @Test
     fun `with no program followed Lift offers any session`() = runUiTest {
         setThemedContent { Screen(state) }
+        scrollTo(hasText("Add on a date"))
         onNodeWithText("Add on a date").performClick()
         onNode(hasText("Strength") and isSelectable()).performClick()
         onNodeWithText("No program followed").assertExists()
@@ -219,8 +233,9 @@ class PlanScreenTest {
     @Test
     fun `adding on a date plans one day`() = runUiTest {
         setThemedContent { Screen(state) }
+        scrollTo(hasText("Add on a date"))
         onNodeWithText("Add on a date").performClick()
-        onNodeWithText("On the Timer").performClick()
+        onNodeWithText("On the Timer").performScrollTo().performClick()
         onNodeWithContentDescription("Saturday · 17").performScrollTo().performClick()
         clickAdd()
         assertEquals(listOf("once 40/20 ×6 ${TODAY + 2}"), events)

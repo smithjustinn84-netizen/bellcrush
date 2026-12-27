@@ -19,8 +19,8 @@ class LicensesScreenTest {
     @Test
     fun `every credit names its license and holder`() = runUiTest {
         setThemedContent { LicensesScreen(onBack = {}) }
-        onNodeWithText("Barlow").assertIsDisplayed()
-        onNodeWithText("SIL Open Font License 1.1 · The Barlow Project Authors").assertIsDisplayed()
+        onNodeWithText("Archivo").assertIsDisplayed()
+        onNodeWithText("SIL Open Font License 1.1 · The Archivo Project Authors").assertIsDisplayed()
         onNodeWithText("MIT License · Composable Horizons").assertExists()
         onNodeWithText("Public domain").assertExists()
     }
@@ -30,7 +30,7 @@ class LicensesScreenTest {
         setThemedContent { LicensesScreen(onBack = {}) }
         val ofl = hasText("SIL OPEN FONT LICENSE Version 1.1", substring = true)
         onNode(ofl).assertDoesNotExist()
-        onNodeWithText("Barlow").assertHasClickAction().performClick()
+        onNodeWithText("Archivo").assertHasClickAction().performClick()
         waitUntilExactlyOneExists(ofl)
         onNodeWithText("SQLite").assertHasNoClickAction()
     }

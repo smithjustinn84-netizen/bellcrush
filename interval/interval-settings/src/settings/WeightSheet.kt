@@ -55,7 +55,7 @@ internal fun WeightSheet(
     val shown = weight ?: unit.default
     val canClear = rememberSaveable { weight != null }
     IntervalSheet(title = stringResource(Res.string.settings_weight), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.settings_weight), style = IntervalTheme.type.value, color = palette.text)
+        Text(stringResource(Res.string.settings_weight), style = IntervalTheme.type.title, color = palette.text)
         SegmentedPicker(WeightUnit.entries, unit, label = { stringResource(it.labelRes) }, onSelect = onSetUnit)
         SheetStepper(
             shown,

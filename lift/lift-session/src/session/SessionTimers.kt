@@ -1,5 +1,6 @@
 package dev.justinsmith.lift.session
 
+import androidx.compose.runtime.key
 import dev.justinsmith.interval.platform.WallClock
 import dev.justinsmith.lift.data.SetStore
 import dev.justinsmith.lift.domain.DensityClock
@@ -14,6 +15,7 @@ import dev.justinsmith.lift.domain.RestState
 import dev.justinsmith.lift.domain.SafetyLine
 import dev.justinsmith.lift.domain.SavedTimer
 import dev.justinsmith.lift.domain.Side
+import dev.justinsmith.lift.domain.band
 import dev.justinsmith.lift.platform.ActiveTimers
 import dev.justinsmith.lift.platform.Beeper
 import dev.justinsmith.lift.platform.Coaching
@@ -34,6 +36,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 
 /**

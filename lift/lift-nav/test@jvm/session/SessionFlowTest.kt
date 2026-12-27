@@ -2,6 +2,7 @@
 
 package dev.justinsmith.lift.session
 
+import androidx.compose.runtime.key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -9,6 +10,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -17,6 +20,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import dev.justinsmith.interval.ui.performClick
+import dev.justinsmith.interval.ui.scrollToText
 import dev.justinsmith.interval.ui.waitForText
 import dev.justinsmith.lift.data.BarEntity
 import dev.justinsmith.lift.data.CustomProgramEntity
@@ -29,12 +33,17 @@ import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.EmomCue
 import dev.justinsmith.lift.domain.HoldClock
 import dev.justinsmith.lift.domain.ProgramId
+import dev.justinsmith.lift.domain.band
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeIntervalActivity
 import dev.justinsmith.lift.fakes.FakeLiftStorage
+import dev.justinsmith.lift.ui.cues
 import dev.justinsmith.lift.ui.liftAppTest
+import kotlinx.coroutines.flow.map
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 
 /** A session from Today to the summary, through the whole app over fakes. */
 class SessionFlowTest {
@@ -61,7 +70,7 @@ class SessionFlowTest {
         pick("Band pull-apart", equipment = "Band")
         // On the medium band to start.
         waitForText("Medium")
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("Medium × 10")
         onNodeWithText("0 kg").assertExists()
         val set = app.storage.sessions.sets.value.single()
@@ -80,7 +89,7 @@ class SessionFlowTest {
         onNodeWithText("An EMOM").assertDoesNotExist()
         onAllNodesWithContentDescription("Five seconds more").onLast().performScrollTo().performClick()
         waitForText("0:35")
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("0:35 · Left")
         val set = app.storage.sessions.sets.value.single()
         assertEquals(Triple(35, 0, "Left"), Triple(set.seconds, set.reps, set.side))
@@ -92,13 +101,13 @@ class SessionFlowTest {
         waitForText("Log set")
         onNodeWithContentDescription("Add set or EMOM").performClick()
         pick("Band pull-apart", equipment = "Band")
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("Medium × 10")
         onNodeWithContentDescription("Add set or EMOM").performClick()
         // The Band chip is still on from the first pick: tapping it again lets the plank through.
         pick("Plank", search = "plank", equipment = "Band")
         waitForText("Held")
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("0:30")
         onNodeWithText("Finish").performClick()
         waitForText("New records")
@@ -155,7 +164,7 @@ class SessionFlowTest {
         repeat(17) { onAllNodesWithContentDescription("Heavier").onLast().performClick() }
         waitForText("62.5 kg")
         onAllNodesWithText("20 kg bar · 20 + 1.25 a side").assertCountEquals(2)
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("62.5 kg × 10")
         val set = app.storage.sessions.sets.value.single()
         assertEquals(Triple("BarbellPowerClean", "Barbell", 62.5), Triple(set.exercise, set.equipment, set.bellKg))
@@ -168,10 +177,10 @@ class SessionFlowTest {
         onNodeWithContentDescription("Add set or EMOM").performClick()
         pick("Push-up", search = "pushup")
         waitForText("Added weight")
-        // On the card's stepper and the sheet's chip.
-        onAllNodesWithText("None").assertCountEquals(2)
+        // On the card's stepper, the sheet's, and its chip.
+        onAllNodesWithText("None").assertCountEquals(3)
         onNodeWithText("8").performScrollTo().performClick()
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("+8 kg × 10")
         // The card, ready for the next, and the set's group.
         onAllNodesWithText("Push-up").assertCountEquals(2)
@@ -198,7 +207,7 @@ class SessionFlowTest {
         onNodeWithText("Log set").performClick()
         waitForText("Rest")
         onNodeWithText("1:30").assertExists()
-        // One clock for the rest, at the foot: the count since the set waits until it is over.
+        // What is left of the rest says how long it has been.
         onNodeWithText("Since last set").assertDoesNotExist()
         onNodeWithContentDescription("Rest 15 seconds more").performClick()
         waitForText("1:45")
@@ -216,10 +225,12 @@ class SessionFlowTest {
         // A two-hand swing can't be doubled; a clean can, and then has no side.
         onNodeWithText("Two bells").assertDoesNotExist()
         pick("Clean", search = "clean")
+        // The board says the side with the reps, and its tile and the sheet have the choice.
+        onNodeWithText("Left × 10").assertExists()
         onAllNodesWithText("Left").assertCountEquals(2)
         onAllNodesWithText("Two bells").onLast().performScrollTo().performClick()
         onNodeWithText("Left").assertDoesNotExist()
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("2 × 16 kg × 10")
         onAllNodesWithText("Clean · Two bells").assertCountEquals(2)
         onNodeWithText("320 kg").assertExists()
@@ -243,7 +254,8 @@ class SessionFlowTest {
         onNodeWithText("1:30").assertExists()
         assertTrue(app.storage.sessions.sessions.value.single().finishedAtEpochMillis != null)
         onNodeWithText("Close").performClick()
-        waitForText("Last session")
+        waitForText("Start session")
+        scrollToText("Last session")
         onNodeWithText("Two-hand swing").assertExists()
     }
 
@@ -263,7 +275,7 @@ class SessionFlowTest {
         onNodeWithContentDescription("Add set or EMOM").performClick()
         waitForText("24")
         onNodeWithText("24").performClick()
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("24 kg × 10")
         onNodeWithText("Record").assertExists()
         onNodeWithText("New record · 24 kg × 10").assertExists()
@@ -303,8 +315,8 @@ class SessionFlowTest {
         onNodeWithText("Finish").performClick()
         waitForText("Leave")
         onNodeWithText("Leave").performClick()
-        waitForText("No sessions yet")
-        onNodeWithText("Start session").assertExists()
+        waitForText("Start session")
+        scrollToText("No sessions yet")
         assertTrue(app.storage.sessions.sessions.value.isEmpty())
     }
 
@@ -372,7 +384,7 @@ class SessionFlowTest {
         waitForText("Start EMOM")
         onNodeWithText("Reps each minute").assertExists()
         onNodeWithText("Minutes").performScrollTo().assertExists()
-        onNodeWithText("Start EMOM").performScrollTo().performClick()
+        onNodeWithText("Start EMOM").performClick()
         waitForText("Set done")
         // Before its first set there is nothing to keep; once one is done, the EMOM's own words.
         it.back()
@@ -443,9 +455,9 @@ class SessionFlowTest {
         onNodeWithText("Time it").assertExists()
 
         // Skipping a block shows an Undo notice that brings it straight back.
-        onNodeWithText("Skip lift").performClick()
+        onNodeWithText("Skip lift").performScrollTo().performClick()
         waitForText("Skipped Plank")
-        onNodeWithText("Two-hand swing").assertExists()
+        onNode(hasText("Two-hand swing") and isHeading()).assertExists()
         onNodeWithText("Undo").performClick()
         waitForText("Plank")
 
@@ -466,7 +478,7 @@ class SessionFlowTest {
         onNodeWithContentDescription("Add set or EMOM").performClick()
         pick("Suitcase carry", search = "suitcase")
         waitForText("Held")
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("16 kg · 0:30 · Left")
         val set = app.storage.sessions.sets.value.single()
         assertEquals(Triple("SuitcaseCarry", 16.0, 30), Triple(set.exercise, set.bellKg, set.seconds))

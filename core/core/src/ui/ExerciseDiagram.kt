@@ -358,7 +358,7 @@ private fun DiagramSheet(rep: ExerciseRep, moments: List<Float>) {
                     row.forEach { at ->
                         ExerciseDiagram(
                             rep,
-                            Modifier.weight(1f).fillMaxHeight().clip(Corners.radius18).background(palette.surface)
+                            Modifier.weight(1f).fillMaxHeight().clip(Corners.tile).background(palette.surface)
                                 .padding(Spacing.space8),
                             progress = at,
                         )
@@ -394,7 +394,7 @@ private fun ExerciseDiagramScrubbablePreview() {
             listOf(KettlebellReps.GetUp, KettlebellReps.Swing).forEach { rep ->
                 ExerciseDiagram(
                     rep,
-                    Modifier.weight(1f).fillMaxWidth().clip(Corners.radius18).background(palette.surface)
+                    Modifier.weight(1f).fillMaxWidth().clip(Corners.tile).background(palette.surface)
                         .padding(Spacing.space12),
                     progress = rep.still,
                     controls = true,

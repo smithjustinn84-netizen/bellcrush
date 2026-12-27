@@ -9,7 +9,7 @@ import platform.UIKit.supportsAlternateIcons
 
 /**
  * iOS's alternate icons: the kettlebell is the app's primary icon (`AppIcon` in the asset catalog, no alternate
- * name) and the ring the alternate one (`AppIconRing`, which the Xcode project lists in
+ * name) and the flat one the alternate (`AppIconRing`, which the Xcode project lists in
  * `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`). iOS says the icon changed in an alert of its own. Built and
  * called on the main thread, as a screen does.
  */

@@ -47,7 +47,7 @@ class SequenceAcceptanceTest {
         heard(Speech.Work(lastRound = false, block = 2))
         letTimePass((2 * 40 + 20).seconds)
         see("Saved to your log")
-        see("4/4")
+        see("4 rounds. That's the lot.")
         workoutKeptAsSequence(blocks = 2)
     }
 

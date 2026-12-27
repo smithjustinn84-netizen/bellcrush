@@ -1,13 +1,14 @@
 package dev.justinsmith.interval.history
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,9 +18,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.data.FlowStore
@@ -41,7 +41,6 @@ import dev.justinsmith.interval.history.resources.detail_plan_again
 import dev.justinsmith.interval.history.resources.detail_planned_done
 import dev.justinsmith.interval.history.resources.detail_repeat
 import dev.justinsmith.interval.history.resources.detail_share_menu
-import dev.justinsmith.interval.history.resources.detail_total
 import dev.justinsmith.interval.history.resources.detail_work
 import dev.justinsmith.interval.history.resources.history_calories
 import dev.justinsmith.interval.history.resources.history_ended_early
@@ -57,34 +56,47 @@ import dev.justinsmith.interval.plan.DayChoice
 import dev.justinsmith.interval.platform.HeartRate
 import dev.justinsmith.interval.platform.Recovery
 import dev.justinsmith.interval.platform.Sharer
+import dev.justinsmith.interval.platform.days
+import dev.justinsmith.interval.platform.heartLoad
+import dev.justinsmith.interval.platform.heartRateZone
 import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
 import dev.justinsmith.interval.timer.SECONDS_PER_MINUTE
 import dev.justinsmith.interval.timer.builtInPresets
 import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.interval.timer.formatCount
 import dev.justinsmith.interval.timer.weekdayOf
 import dev.justinsmith.interval.ui.AccentButton
 import dev.justinsmith.interval.ui.BackAction
 import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.FigureText
-import dev.justinsmith.interval.ui.HeartSummary
+import dev.justinsmith.interval.ui.HeartReading
 import dev.justinsmith.interval.ui.HowWasIt
 import dev.justinsmith.interval.ui.IconAction
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalMenu
 import dev.justinsmith.interval.ui.IntervalMenuItem
 import dev.justinsmith.interval.ui.IntervalTheme
+import dev.justinsmith.interval.ui.JoinedText
 import dev.justinsmith.interval.ui.LocalNotices
+import dev.justinsmith.interval.ui.LocalRestingHeartRate
 import dev.justinsmith.interval.ui.NoticeAction
+import dev.justinsmith.interval.ui.Poster
 import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.ScrollPage
+import dev.justinsmith.interval.ui.ScaledHeartRateChart
 import dev.justinsmith.interval.ui.SecondaryButton
-import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.SnatchQuestion
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TabGrid
 import dev.justinsmith.interval.ui.Timeline
+import dev.justinsmith.interval.ui.ZoneBreakdown
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.interval.ui.bell.LoggedPoster
+import dev.justinsmith.interval.ui.bell.StageCaption
+import dev.justinsmith.interval.ui.bell.StagePile
+import dev.justinsmith.interval.ui.bell.loggedField
 import dev.justinsmith.interval.ui.effortWord
-import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.interval.ui.field
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.interval.ui.workoutDescription
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -169,49 +181,47 @@ fun WorkoutDetailScreen(
     onSharePicture: suspend (ByteArray) -> Unit = {},
 ) {
     val workout = state.workout ?: return
-    var menu by rememberSaveable { mutableStateOf(false) }
     var sharing by rememberSaveable { mutableStateOf(false) }
     var confirming by rememberSaveable { mutableStateOf(false) }
     var planning by rememberSaveable { mutableStateOf(false) }
     val title = workout.presetName ?: workoutDescription(workout.config)
     val shareText = workoutShareText(workout)
-    ScrollPage(
+    val coach = LocalCoach.current
+    val ink = loggedField(coach).ink
+    TabGrid(
         title,
         modifier,
-        navigation = { if (!inPane) BackAction(onBack) },
-        actions = {
-            if (inPane) IconAction(IntervalIcons.Close, stringResource(Res.string.detail_close_cd), onBack)
-            IntervalMenu(
-                expanded = menu,
-                onExpandedChange = { menu = it },
-                items = {
-                    IntervalMenuItem(
-                        stringResource(Res.string.detail_share_menu),
-                        onClick = {
-                            menu = false
-                            sharing = true
-                        },
-                    )
-                    IntervalMenuItem(
-                        stringResource(Res.string.detail_delete_menu),
-                        onClick = { confirming = true },
-                        destructive = true,
-                    )
-                },
-            ) {
-                IconAction(
-                    IntervalIcons.More,
-                    stringResource(Res.string.history_more_options_cd),
-                    onClick = { menu = true },
-                )
+        poster = Poster(loggedField(coach)) { insets ->
+            DetailPoster(workout, title, coach, insets, beside = inPane) {
+                if (inPane) {
+                    Spacer(Modifier.weight(1f))
+                    IconAction(IntervalIcons.Close, stringResource(Res.string.detail_close_cd), onBack, tint = ink)
+                } else {
+                    BackAction(onBack, Modifier.offset(x = -Spacing.space12), tint = ink)
+                    Spacer(Modifier.weight(1f))
+                }
+                DetailMenu(ink, onShare = { sharing = true }, onDelete = { confirming = true })
             }
         },
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
-            DetailFigures(workout, onUseMax, onEffortChange, onNoteChange)
-            workout.snatches?.let { ask -> SummaryCard { SnatchQuestion(ask, onCountSnatches) } }
-            AccentButton(stringResource(Res.string.detail_repeat), onRepeat, Modifier.fillMaxWidth())
-            SecondaryButton(stringResource(Res.string.detail_plan_again), { planning = true }, Modifier.fillMaxWidth())
+        item(key = "total") { DetailTotal(workout, Modifier.seam()) }
+        workout.heartRate?.let { item(key = "heart") { DetailHeart(workout, it, onUseMax, Modifier.seam()) } }
+        item(key = "how") { DetailHow(workout, onEffortChange, onNoteChange, Modifier.seam()) }
+        workout.snatches?.let { ask ->
+            item(key = "snatches") { SummaryCard(Modifier.seam()) { SnatchQuestion(ask, onCountSnatches) } }
+        }
+        item(key = "again") {
+            Column(
+                Modifier.padding(Spacing.space16),
+                verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+            ) {
+                AccentButton(stringResource(Res.string.detail_repeat), onRepeat, Modifier.fillMaxWidth())
+                SecondaryButton(
+                    stringResource(Res.string.detail_plan_again),
+                    { planning = true },
+                    Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
     if (planning) {
@@ -241,77 +251,126 @@ fun WorkoutDetailScreen(
     }
 }
 
-/** When it was, its shape, its total with any badge, its timeline and its figures. */
+/** The page's overflow in the poster's [ink]: Share, as a picture or in words, and Delete, which asks first. */
 @Composable
-private fun DetailFigures(
-    workout: FinishedWorkout,
-    onUseMax: (Int) -> Unit,
-    onEffortChange: (PerceivedEffort?) -> Unit,
-    onNoteChange: (String) -> Unit,
-) {
-    val palette = IntervalTheme.palette
-    Column(Modifier.padding(horizontal = Spacing.space4)) {
-        Text(
-            stringResource(Res.string.common_joined, dayHeading(workout.day), workout.time),
-            style = IntervalTheme.type.label,
-            color = palette.textDim,
+private fun DetailMenu(ink: Color, onShare: () -> Unit, onDelete: () -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    IntervalMenu(
+        expanded = open,
+        onExpandedChange = { open = it },
+        items = {
+            IntervalMenuItem(
+                stringResource(Res.string.detail_share_menu),
+                onClick = {
+                    open = false
+                    onShare()
+                },
+            )
+            IntervalMenuItem(stringResource(Res.string.detail_delete_menu), onDelete, destructive = true)
+        },
+    ) {
+        IconAction(
+            IntervalIcons.More,
+            stringResource(Res.string.history_more_options_cd),
+            onClick = { open = true },
+            tint = ink,
         )
-        if (workout.presetName != null) {
-            Text(workoutDescription(workout.config), style = IntervalTheme.type.body, color = palette.textDim)
-        }
     }
-    SummaryCard {
+}
+
+/**
+ * The workout with the lights down: the coach asleep on how long it went, and under it its name, its shape, when it was
+ * and whether it was planned or cut short.
+ */
+@Composable
+private fun DetailPoster(
+    workout: FinishedWorkout,
+    title: String,
+    coach: BellBody,
+    insets: PaddingValues,
+    beside: Boolean,
+    bar: @Composable RowScope.() -> Unit,
+) {
+    val field = loggedField(coach)
+    LoggedPoster(coach, workout.total, insets, pile = StagePile(workout.rounds), beside = beside, bar = bar) {
+        StageCaption(title, field.ink, Modifier.fillMaxWidth())
+        if (workout.presetName != null) {
+            Text(workoutDescription(workout.config), style = IntervalTheme.type.label, color = field.ink)
+        }
+        val moment = stringResource(Res.string.common_joined, dayHeading(workout.day), workout.time)
         val badge = when {
             workout.endedEarly -> stringResource(Res.string.history_ended_early)
             workout.planned -> stringResource(Res.string.detail_planned_done)
             else -> null
         }
-        // Beside the clock, or under it with large text, which leaves the clock the card's width.
-        val beside = !isLargeText()
-        Row(verticalAlignment = Alignment.Bottom) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    stringResource(Res.string.detail_total),
-                    style = IntervalTheme.type.caption,
-                    color = palette.textDim,
-                )
-                FigureText(workout.total, IntervalTheme.type.display, color = palette.text)
+        JoinedText(moment, style = IntervalTheme.type.label, color = field.ink)
+        badge?.let { Text(it, style = IntervalTheme.type.label, color = field.ink) }
+    }
+}
+
+/**
+ * Its heart rate as a workout's summary reads it: the average, its dot held still, with the heart rate drawn and its
+ * time in each zone; under them the peak, the recovery and the load.
+ */
+@Composable
+private fun DetailHeart(
+    workout: FinishedWorkout,
+    heartRate: HeartRate,
+    onUseMax: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SummaryCard(modifier) {
+        HeartReading(
+            heartRate.averageBpm,
+            heartRateZone(heartRate.averageBpm, workout.maxHeartRate, LocalRestingHeartRate.current),
+            onWorkoutGround = false,
+            beating = false,
+        )
+        val samples = workout.heartRateSamples
+        if (!samples.isNullOrEmpty()) {
+            ScaledHeartRateChart(samples, maxBpm = workout.maxHeartRate)
+            ZoneBreakdown(samples, maxBpm = workout.maxHeartRate)
+        }
+        HeartInsights(heartRate.peakBpm, workout.recovery, workout.heartLoad)
+        workout.peakAboveMax?.let { peak -> MaxNudge(peak, workout.maxHeartRate, onUse = { onUseMax(peak) }) }
+    }
+}
+
+/** How hard it felt and the note on it. */
+@Composable
+private fun DetailHow(
+    workout: FinishedWorkout,
+    onEffortChange: (PerceivedEffort?) -> Unit,
+    onNoteChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    key(workout.id) {
+        HowWasIt(
+            title = stringResource(Res.string.detail_how_it_went),
+            efforts = PerceivedEffort.entries,
+            effort = workout.effort,
+            effortLabel = { effortWord(it.level) },
+            onEffortChange = { picked -> onEffortChange(if (picked == workout.effort) null else picked) },
+            note = workout.note.orEmpty(),
+            onNoteChange = onNoteChange,
+            notePlaceholder = stringResource(Res.string.detail_note_placeholder),
+            noteMaxLength = PerceivedEffort.NOTE_MAX_LENGTH,
+            modifier = modifier,
+        )
+    }
+}
+
+/** What its time went on: its rounds as bars, the work in it, and any time cap's rounds. */
+@Composable
+private fun DetailTotal(workout: FinishedWorkout, modifier: Modifier = Modifier) {
+    SummaryCard(modifier) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
+            Timeline(workout.config, Modifier.fillMaxWidth())
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
+                Stat(stringResource(Res.string.detail_work), workout.work)
+                workout.calories?.let { Stat(stringResource(Res.string.history_calories), formatCount(it)) }
             }
-            if (beside) badge?.let { Badge(it, check = !workout.endedEarly) }
-        }
-        if (!beside) badge?.let { Badge(it, check = !workout.endedEarly) }
-        Timeline(workout.config, Modifier.fillMaxWidth())
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-            Stat(stringResource(Res.string.detail_work), workout.work)
-            workout.calories?.let { Stat(stringResource(Res.string.history_calories), it.toString()) }
-        }
-        workout.caps.forEach { cap -> CapFigures(cap, block = cap.block.takeIf { workout.config.isSequence }) }
-    }
-    workout.heartRate?.let { heartRate ->
-        SummaryCard {
-            HeartSummary(
-                heartRate.averageBpm,
-                workout.heartRateSamples,
-                workout.maxHeartRate,
-                heartCaption(heartRate.peakBpm, workout.recovery, workout.heartLoad),
-            )
-            RecoveryTrendLine(workout.recovery)
-            workout.peakAboveMax?.let { peak -> MaxNudge(peak, workout.maxHeartRate, onUse = { onUseMax(peak) }) }
-        }
-    }
-    SummaryCard {
-        key(workout.id) {
-            HowWasIt(
-                title = stringResource(Res.string.detail_how_it_went),
-                efforts = PerceivedEffort.entries,
-                effort = workout.effort,
-                effortLabel = { effortWord(it.level) },
-                onEffortChange = { picked -> onEffortChange(if (picked == workout.effort) null else picked) },
-                note = workout.note.orEmpty(),
-                onNoteChange = onNoteChange,
-                notePlaceholder = stringResource(Res.string.detail_note_placeholder),
-                noteMaxLength = PerceivedEffort.NOTE_MAX_LENGTH,
-            )
+            workout.caps.forEach { cap -> CapFigures(cap, block = cap.block.takeIf { workout.config.isSequence }) }
         }
     }
 }
@@ -356,24 +415,6 @@ private fun CapFigures(cap: CapScore, block: Int?) {
     }
 }
 
-/** A small pill of state beside the total: "Planned · done", or "ended early". */
-@Composable
-private fun Badge(text: String, check: Boolean) {
-    val palette = IntervalTheme.palette
-    Row(
-        Modifier
-            .padding(bottom = Spacing.space12)
-            .clip(Corners.full)
-            .background(palette.surfaceVariant)
-            .padding(horizontal = Spacing.space12, vertical = Spacing.space4),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-    ) {
-        if (check) Icon(IntervalIcons.Check, null, tint = palette.accent, modifier = Modifier.size(Sizes.chipIcon))
-        Text(text, style = IntervalTheme.type.caption, color = palette.text)
-    }
-}
-
 /** The preview's today, a Thursday the 15th. */
 private const val PREVIEW_TODAY = 20_741L
 
@@ -389,6 +430,7 @@ private fun WorkoutDetailScreenPreview() {
         time = "7:05 AM",
         total = "9:40",
         work = "5:00",
+        rounds = hiit.config.blocks.sumOf { it.rounds },
         calories = 84,
         endedEarly = false,
         planned = true,
@@ -417,6 +459,7 @@ private fun WorkoutDetailScreenHeartPreview() {
             time = "7:05 AM",
             total = "9:40",
             work = "5:00",
+            rounds = hiit.config.blocks.sumOf { it.rounds },
             calories = 84,
             endedEarly = false,
             planned = true,

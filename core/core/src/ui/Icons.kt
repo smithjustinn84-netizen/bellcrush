@@ -45,8 +45,12 @@ object IntervalIcons {
             "M4 10h16M8 2v4M16 2v4",
         )
 
-    /** A kettlebell: its handle and its bell. */
-    val Bell: ImageVector = lineIcon("Bell", "M9 9V7a3 3 0 0 1 6 0v2", "M18 15a6 6 0 1 1 -12 0a6 6 0 1 1 12 0")
+    /** The bell that coaches, by its face: a handle as wide as the ball, and two eyes with a quarter of them gone. */
+    val Bell: ImageVector = strokeIcon("Bell") {
+        addStroke("M6.6 9.5V6a3 3 0 0 1 3-3h4.8a3 3 0 0 1 3 3v3.5")
+        addStroke("M9.1 20.9a6.9 6.9 0 1 1 5.8 0z")
+        addPath(addPathNodes(eye(9.3f) + eye(14.3f)), fill = SolidColor(Color.Black))
+    }
 
     /** A pennant on its pole: a day of a sport trained away from the app. */
     val Sport: ImageVector = lineIcon("Sport", "M6 21V4", "M6 4.5l12 4.25L6 13")
@@ -246,18 +250,21 @@ private const val STROKE_WIDTH = 2f
 private const val BELL_RADIUS = 3.6f
 
 private fun lineIcon(name: String, vararg paths: String, autoMirror: Boolean = false): ImageVector =
-    ImageVector.Builder(name, Sizes.icon, Sizes.icon, VIEWPORT, VIEWPORT, autoMirror = autoMirror).apply {
-        paths.forEach { path ->
-            addPath(
-                pathData = addPathNodes(path),
-                fill = null,
-                stroke = SolidColor(Color.Black),
-                strokeLineWidth = STROKE_WIDTH,
-                strokeLineCap = StrokeCap.Round,
-                strokeLineJoin = StrokeJoin.Round,
-            )
-        }
-    }.build()
+    strokeIcon(name, autoMirror) { paths.forEach { addStroke(it) } }
+
+private fun ImageVector.Builder.addStroke(path: String) {
+    addPath(
+        pathData = addPathNodes(path),
+        fill = null,
+        stroke = SolidColor(Color.Black),
+        strokeLineWidth = STROKE_WIDTH,
+        strokeLineCap = StrokeCap.Round,
+        strokeLineJoin = StrokeJoin.Round,
+    )
+}
+
+/** An eye of the bell about [x]: a clock from three round to twelve. */
+private fun eye(x: Float): String = "M$x 14.6h1.6a1.6 1.6 0 1 1 -1.6 -1.6z"
 
 private fun strokeIcon(
     name: String,

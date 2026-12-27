@@ -1,12 +1,16 @@
 package dev.justinsmith.interval.acceptance
 
+import androidx.compose.runtime.key
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import dev.justinsmith.lift.data.SessionEntity
 import dev.justinsmith.lift.data.SetEntity
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.TestId
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeLiftStorage
+import kotlinx.coroutines.flow.map
 import kotlin.test.Test
 
 /** `journeys/trends.xml`: the Log's All time opens Trends, which draws the weeks, the records and the tests. */
@@ -21,17 +25,18 @@ class TrendsAcceptanceTest {
     ) {
         openTab("Log")
         openTrends()
-        see("Time a week")
-        see("Lifted a week")
-        seeNo("Heart load a week")
-        see("Records")
+        see(hasText("usual week", substring = true))
+        seeMeasures("Time", "Weight")
+        measure("Weight")
+        see(hasText("this week so far", substring = true))
+        seeOnPage(hasText("Records"))
         see("1 record in 12 weeks")
         see(hasText("Heaviest 16 kg × 10", substring = true))
-        see("Snatch test")
+        seeOnPage(hasText("Snatch test"))
         see("100 reps with 16 kg")
         see("80 reps → 100 reps")
         goBack()
-        seeNo("Time a week")
+        seeNo("Records")
         tap("Trends")
         see("Snatch test")
     }
@@ -55,14 +60,27 @@ class TrendsAcceptanceTest {
         goBack()
 
         openTrends()
-        see("Rounds a week")
-        see(hasText("3") and hasText("this week so far"))
-        see("Against better")
+        seeMeasures("Heart", "Rounds")
+        measure("Rounds")
+        see(hasText("3"))
+        see("this week so far")
+        seeOnPage(hasText("Against better"))
         see("1 round · 1 went well")
         see("Stuck most in")
         see("Half guard × 1")
     }
 }
+
+/** What Trends can chart, one at a time, by the picker over its bars: [names] and no more. */
+private fun IntervalAcceptanceDriver.seeMeasures(vararg names: String) {
+    names.forEach { see(hasText(it) and isSelectable()) }
+    listOf("Time", "Weight", "Heart", "Rounds").filterNot { it in names }.forEach {
+        seeNo(hasText(it) and isSelectable())
+    }
+}
+
+/** Trends' bars, turned to [name]. */
+private fun IntervalAcceptanceDriver.measure(name: String) = tap(hasText(name) and isSelectable())
 
 private fun IntervalAcceptanceDriver.openTrends() {
     tap("All time")

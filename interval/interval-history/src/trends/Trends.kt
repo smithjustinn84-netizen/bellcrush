@@ -1,7 +1,10 @@
 package dev.justinsmith.interval.trends
 
+import androidx.compose.runtime.getValue
 import dev.justinsmith.interval.history.WentCounts
+import dev.justinsmith.interval.history.WorkoutKind
 import dev.justinsmith.interval.history.asLiftWorkouts
+import dev.justinsmith.interval.history.kind
 import dev.justinsmith.interval.history.wentCounts
 import dev.justinsmith.interval.model.HistoryEntry
 import dev.justinsmith.interval.model.Partner
@@ -20,9 +23,12 @@ import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.domain.TestId
 import dev.justinsmith.lift.domain.at
 import dev.justinsmith.lift.domain.attempts
+import dev.justinsmith.lift.domain.dayOf
 import dev.justinsmith.lift.domain.newRecords
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.domain.strengthTests
 import dev.justinsmith.lift.domain.tonnage
+import kotlinx.coroutines.flow.map
 import kotlin.math.roundToInt
 
 /** The weeks Trends draws, this one last: about a quarter, enough to see a block of training come and go. */
@@ -60,7 +66,17 @@ data class TrendWeek(
     val heartLoad: Int,
     val current: Boolean,
     val rounds: Int = 0,
+    /** The time by kind of training, in the kinds' order; a kind with none is left out. */
+    val time: List<KindTime> = emptyList(),
+    /** What was lifted by the bell it was lifted with, the lightest first, anything else last. */
+    val moved: List<BellMoved> = emptyList(),
 )
+
+/** The [seconds] a week had of one [kind] of training. */
+data class KindTime(val kind: WorkoutKind, val seconds: Int)
+
+/** What a bell of [kg] came to over a week, a pair counting both; null for all that was lifted with anything else. */
+data class BellMoved(val kg: Double?, val lifted: Double)
 
 /** The [rounds] tagged as against a [partner] of that level and how they went, of those tagged so too. */
 data class PartnerRounds(val partner: Partner, val rounds: Int, val went: WentCounts)
@@ -154,12 +170,16 @@ fun trends(
     val firstWeek = current - (TREND_WEEKS - 1) * DAYS_PER_WEEK
     fun weekOf(epochMillis: Long): Long = weekStartOf(dayOf(epochMillis))
 
-    val seconds = mutableMapOf<Long, Int>()
-    history.forEach { seconds.add(weekOf(it.finishedAtEpochMillis), it.elapsedSeconds) }
-    finished.asLiftWorkouts().forEach { seconds.add(weekOf(it.finishedAtEpochMillis), it.elapsedSeconds) }
+    val seconds = WorkoutKind.entries.associateWith { mutableMapOf<Long, Int>() }
+    history.forEach {
+        seconds.getValue(it.config.kind).add(weekOf(it.finishedAtEpochMillis), it.elapsedSeconds)
+    }
+    finished.asLiftWorkouts().forEach {
+        seconds.getValue(WorkoutKind.Strength).add(weekOf(it.finishedAtEpochMillis), it.elapsedSeconds)
+    }
 
-    val lifted = finished.groupBy { weekOf(it.finishedAtEpochMillis ?: 0) }
-        .mapValues { (_, done) -> done.sumOf { session -> session.workingSets.sumOf { it.tonnage(unit) } } }
+    val moved = finished.groupBy { weekOf(it.finishedAtEpochMillis ?: 0) }
+        .mapValues { (_, done) -> done.flatMap { it.workingSets }.movedByBell(unit) }
 
     val load = mutableMapOf<Long, Int>()
     fun addLoad(epochMillis: Long, samples: List<Int>?) {
@@ -176,13 +196,17 @@ fun trends(
 
     val weeks = (0 until TREND_WEEKS).map { i ->
         val start = firstWeek + i * DAYS_PER_WEEK
+        val time = seconds.mapNotNull { (kind, spent) -> spent[start]?.takeIf { it > 0 }?.let { KindTime(kind, it) } }
+        val bells = moved[start].orEmpty()
         TrendWeek(
             weekStart = start,
-            minutes = (seconds[start] ?: 0) / SECONDS_PER_MINUTE,
-            lifted = lifted[start] ?: 0.0,
+            minutes = time.sumOf { it.seconds } / SECONDS_PER_MINUTE,
+            lifted = bells.sumOf { it.lifted },
             heartLoad = load[start] ?: 0,
             current = start == current,
             rounds = rounds.getOrElse(start) { 0 },
+            time = time,
+            moved = bells,
         )
     }
 
@@ -198,6 +222,13 @@ fun trends(
     )
 }
 
+/** These sets' weight moved in [unit] by the bell it was moved with, the lightest first, then everything else. */
+private fun List<SetLog>.movedByBell(unit: WeightUnit): List<BellMoved> =
+    groupBy { (it.load as? Load.Bell)?.kg }
+        .map { (kg, sets) -> BellMoved(kg, sets.sumOf { it.tonnage(unit) }) }
+        .filter { it.lifted > 0 }
+        .sortedBy { it.kg ?: Double.MAX_VALUE }
+
 /** The rounds of [classes] tagged with a partner, by the partner's level, and how those tagged so too went. */
 private fun partnerRounds(classes: List<SportClass>): List<PartnerRounds> {
     val tagged = classes.flatMap { it.rounds }.filter { it.tags.partner != null }
@@ -211,7 +242,7 @@ private fun partnerRounds(classes: List<SportClass>): List<PartnerRounds> {
  * The positions the rounds of the BJJ [classes] got stuck in, the most often first, ties in the positions' order:
  * the [STUCK_LISTED] most often and every one as often as the last of them, so a tie is never cut by that order.
  */
-private fun stuckRounds(classes: List<SportClass>): List<StuckRounds> {
+fun stuckRounds(classes: List<SportClass>): List<StuckRounds> {
     val ranked = classes
         .filter { it.sport == Sport.Bjj }
         .flatMap { it.rounds }

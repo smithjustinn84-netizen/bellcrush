@@ -1,13 +1,26 @@
 package dev.justinsmith.interval.history
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -50,10 +63,14 @@ import dev.justinsmith.interval.model.Position
 import dev.justinsmith.interval.model.RoundTags
 import dev.justinsmith.interval.model.RoundWent
 import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Choice
+import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
+import dev.justinsmith.interval.ui.Motion
+import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.StandardEasing
+import dev.justinsmith.interval.ui.surfaceButton
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -73,7 +90,7 @@ fun RoundTagSheet(round: RoundLine, offersStuck: Boolean, onTag: (RoundTags) -> 
                 stringResource(Res.string.class_round, round.number),
                 round.length,
             ),
-            style = IntervalTheme.type.value,
+            style = IntervalTheme.type.title,
             color = palette.text,
         )
         Text(stringResource(Res.string.class_tags_hint), style = IntervalTheme.type.meta, color = palette.textDim)
@@ -114,14 +131,40 @@ private fun <T> TagChoices(
             verticalArrangement = Arrangement.spacedBy(Spacing.space8),
         ) {
             choices.forEach { choice ->
-                // One choice of a few, which a second tap clears.
-                Choice(
-                    stringResource(word(choice)),
-                    selected = choice == picked,
-                    onClick = { onPick(choice.takeUnless { it == picked }) },
-                )
+                TagChip(stringResource(word(choice)), selected = choice == picked) {
+                    onPick(choice.takeUnless { it == picked })
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun TagChip(text: String, selected: Boolean, onClick: () -> Unit) {
+    val palette = IntervalTheme.palette
+    val shape = Corners.control
+    val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
+    val fill by animateColorAsState(if (selected) palette.accentTint else palette.surface, spec, label = "fill")
+    val line by animateColorAsState(if (selected) palette.accent else palette.line, spec, label = "line")
+    val interaction = remember { MutableInteractionSource() }
+    Box(
+        Modifier
+            .heightIn(min = Sizes.pillHeight)
+            // One choice of a few, which a second tap clears: read out as a radio button, selected or not.
+            .surfaceButton(
+                interaction,
+                shape,
+                fill,
+                onClick = onClick,
+                role = Role.RadioButton,
+                haptic = HapticFeedbackType.SegmentTick,
+            )
+            .border(Sizes.border, line, shape)
+            .semantics { this.selected = selected }
+            .padding(horizontal = Spacing.space16, vertical = Spacing.space8),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = IntervalTheme.type.label, color = palette.text)
     }
 }
 
@@ -173,7 +216,8 @@ private fun wentRowWord(went: RoundWent) = when (went) {
     RoundWent.Well -> Res.string.class_went_well_row
 }
 
-internal fun stuckWord(position: Position) = when (position) {
+/** The word for a position a round got stuck in: "Half guard". */
+fun stuckWord(position: Position): StringResource = when (position) {
     Position.Standing -> Res.string.class_stuck_standing
     Position.ClosedGuard -> Res.string.class_stuck_closed_guard
     Position.HalfGuard -> Res.string.class_stuck_half_guard

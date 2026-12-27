@@ -5,7 +5,8 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * The icons the app can wear on the Home Screen: the rendered kettlebell every install starts on
- * (`tools/render_icon_3d.py`'s), and the flat mark, the workout's ring (`tools/generate_icons.py`'s).
+ * (`tools/render_icon_3d.py`'s), and the same bell flat (`tools/generate_icons.py`'s), still called the
+ * ring it once was, since installed apps know its alias by that name.
  */
 enum class AppIcon { Kettlebell, Ring }
 

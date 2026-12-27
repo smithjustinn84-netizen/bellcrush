@@ -1,6 +1,7 @@
 package dev.justinsmith.lift.ui
 
 import androidx.compose.runtime.Composable
+import dev.justinsmith.interval.platform.days
 import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
@@ -12,6 +13,7 @@ import dev.justinsmith.lift.domain.Program
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
+import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.ui.resources.Res
 import dev.justinsmith.lift.ui.resources.block_density
 import dev.justinsmith.lift.ui.resources.block_emom
@@ -356,10 +358,6 @@ fun blockLine(block: Block, bands: List<Band> = emptyList(), withLoad: Boolean =
     return stringResource(Res.string.common_joined, line, load)
 }
 
-/** What an EMOM of [reps] over [minutes] runs: "10 every minute for 10 minutes". */
-@Composable
-fun emomLine(minutes: Int, reps: Int): String = pluralStringResource(Res.plurals.block_emom, minutes, minutes, reps)
-
 /**
  * The load [block] names in words, "24 kg", "2 × 16 kg", a bar's "60 kg", "+10 kg" or a band's name; null for
  * none named.
@@ -407,7 +405,7 @@ private fun blockShape(block: Block): String = when (block.kind) {
         stringResource(Res.string.block_sets, block.rounds, block.reps)
     }
 
-    BlockKind.Emom -> emomLine(block.rounds, block.reps)
+    BlockKind.Emom -> pluralStringResource(Res.plurals.block_emom, block.rounds, block.rounds, block.reps)
 
     BlockKind.Ladder -> pluralStringResource(
         if (block.exercise.sided(block.double)) Res.plurals.block_ladder_sided else Res.plurals.block_ladder,

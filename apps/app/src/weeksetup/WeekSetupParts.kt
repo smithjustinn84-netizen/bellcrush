@@ -4,24 +4,22 @@ package dev.justinsmith.interval.weeksetup
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import dev.justinsmith.core.resources.ic_equip_double_kb
-import dev.justinsmith.core.resources.ic_equip_dumbbell
-import dev.justinsmith.core.resources.ic_equip_kettlebell
 import dev.justinsmith.interval.model.AppSettings
 import dev.justinsmith.interval.model.Sport
 import dev.justinsmith.interval.plan.sportName
@@ -42,12 +40,10 @@ import dev.justinsmith.interval.resources.setup_equip_dumbbells
 import dev.justinsmith.interval.resources.setup_equip_kettlebells
 import dev.justinsmith.interval.resources.setup_equip_pullup_bar
 import dev.justinsmith.interval.resources.setup_equipment
-import dev.justinsmith.interval.resources.setup_goal
 import dev.justinsmith.interval.resources.setup_minutes
 import dev.justinsmith.interval.resources.setup_minutes_value
 import dev.justinsmith.interval.resources.setup_pair_cd
 import dev.justinsmith.interval.resources.setup_pairs
-import dev.justinsmith.interval.resources.setup_pick_program
 import dev.justinsmith.interval.resources.setup_sport
 import dev.justinsmith.interval.resources.setup_sport_another
 import dev.justinsmith.interval.resources.setup_sport_name_label
@@ -55,51 +51,30 @@ import dev.justinsmith.interval.resources.setup_sport_name_placeholder
 import dev.justinsmith.interval.resources.setup_sport_none
 import dev.justinsmith.interval.resources.setup_unit_kg
 import dev.justinsmith.interval.resources.setup_unit_lb
-import dev.justinsmith.interval.resources.setup_week
-import dev.justinsmith.interval.resources.setup_week_days
-import dev.justinsmith.interval.resources.setup_week_empty
-import dev.justinsmith.interval.resources.setup_week_kept
-import dev.justinsmith.interval.resources.setup_week_name_sport
-import dev.justinsmith.interval.resources.setup_week_no_bell
-import dev.justinsmith.interval.resources.setup_week_no_day
-import dev.justinsmith.interval.resources.setup_week_no_equipment
-import dev.justinsmith.interval.resources.setup_week_no_room
-import dev.justinsmith.interval.resources.setup_week_no_room_conditioning
-import dev.justinsmith.interval.resources.setup_week_pick_days
 import dev.justinsmith.interval.timer.WeightUnit
-import dev.justinsmith.interval.ui.Choice
-import dev.justinsmith.interval.ui.ChoiceRow
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
+import dev.justinsmith.interval.ui.LocalWeightUnit
 import dev.justinsmith.interval.ui.NameField
-import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.SegmentedPicker
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.WeekdayForm
+import dev.justinsmith.interval.ui.TitledTile
 import dev.justinsmith.interval.ui.WeekdayPicker
-import dev.justinsmith.interval.ui.joined
-import dev.justinsmith.interval.ui.weekdayText
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.bars
 import dev.justinsmith.lift.domain.dumbbellWeight
 import dev.justinsmith.lift.domain.formatWeightNumber
-import dev.justinsmith.lift.ui.bellNumber
-import dev.justinsmith.lift.ui.estimateLine
-import dev.justinsmith.lift.ui.programName
+import dev.justinsmith.lift.ui.BellPicker
+import dev.justinsmith.lift.ui.Choice
+import dev.justinsmith.lift.ui.ChoiceRow
 import dev.justinsmith.lift.ui.weightValue
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import dev.justinsmith.core.resources.Res as CoreRes
 
 // Set up's questions and the week they come to.
 
 /** What else you train: the sports named, one of your own (named under the picks), or nothing else. */
 @Composable
 internal fun SportQuestion(state: WeekSetupUiState, actions: WeekSetupActions) {
-    Column {
-        GroupLabel(stringResource(Res.string.setup_sport))
+    Question(stringResource(Res.string.setup_sport)) {
         ChoiceRow(
             options = (0..SPORT_NONE).toList(),
             selected = state.sport.takeIf { it != SPORT_UNANSWERED },
@@ -130,8 +105,7 @@ internal fun SportQuestion(state: WeekSetupUiState, actions: WeekSetupActions) {
 /** On which days the sport is, none picked to begin with. */
 @Composable
 internal fun DaysQuestion(weekdays: Int, onChange: (Int) -> Unit) {
-    Column {
-        GroupLabel(stringResource(Res.string.setup_days))
+    Question(stringResource(Res.string.setup_days)) {
         WeekdayPicker(weekdays, onChange, allowNone = true)
     }
 }
@@ -139,8 +113,7 @@ internal fun DaysQuestion(weekdays: Int, onChange: (Int) -> Unit) {
 /** What equipment the user trains with: multi-select strength gear, or conditioning only. */
 @Composable
 internal fun EquipmentQuestion(selected: Set<SetupEquipment>, onToggle: (SetupEquipment) -> Unit) {
-    Column {
-        GroupLabel(stringResource(Res.string.setup_equipment))
+    Question(stringResource(Res.string.setup_equipment)) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
             verticalArrangement = Arrangement.spacedBy(Spacing.space8),
@@ -163,41 +136,26 @@ internal fun EquipmentQuestion(selected: Set<SetupEquipment>, onToggle: (SetupEq
     }
 }
 
-/** The bells owned, each a size in the chosen unit (kg or lb) to tick. */
+/** The bells owned, on the rack Your equipment picks them from, in the chosen unit (kg or lb). */
 @Composable
 internal fun BellsQuestion(
     state: WeekSetupUiState,
     onToggle: (Double) -> Unit,
     onUnit: (WeightUnit) -> Unit,
 ) {
-    Column {
-        val heading = if (state.unit == WeightUnit.Lb) Res.string.setup_bells_lb else Res.string.setup_bells
-        GroupLabel(stringResource(heading), icon = CoreRes.drawable.ic_equip_kettlebell)
-        SegmentedPicker(
-            WeightUnit.entries,
-            state.unit,
-            label = { stringResource(if (it == WeightUnit.Lb) Res.string.setup_unit_lb else Res.string.setup_unit_kg) },
-            onSelect = onUnit,
-            modifier = Modifier.padding(bottom = Spacing.space12),
-        )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-            verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-        ) {
-            state.bellChoices.forEach { kg ->
-                val size = bellNumber(kg, state.unit)
-                val described = stringResource(
-                    Res.string.setup_bell_cd,
-                    weightValue(kg, Equipment.Kettlebell, state.unit),
-                )
-                Choice(
-                    size,
-                    kg in state.bells,
-                    onClick = { onToggle(kg) },
-                    modifier = Modifier.semantics { contentDescription = described },
-                    role = Role.Checkbox,
-                )
-            }
+    val heading = if (state.unit == WeightUnit.Lb) Res.string.setup_bells_lb else Res.string.setup_bells
+    TitledTile(stringResource(heading), Modifier.seam()) {
+        UnitPicker(state.unit, onUnit, Modifier.padding(horizontal = Spacing.space16))
+        CompositionLocalProvider(LocalWeightUnit provides state.unit) {
+            BellPicker(
+                state.bells,
+                onToggle,
+                Modifier.padding(top = Spacing.space12),
+                sizes = state.bellChoices,
+                described = {
+                    stringResource(Res.string.setup_bell_cd, weightValue(it, Equipment.Kettlebell, state.unit))
+                },
+            )
         }
     }
 }
@@ -205,27 +163,41 @@ internal fun BellsQuestion(
 /** Which of the bells owned there are two of: a pair opens the programs done with both hands full. */
 @Composable
 internal fun PairsQuestion(state: WeekSetupUiState, onToggle: (Double) -> Unit) {
-    Column {
-        GroupLabel(stringResource(Res.string.setup_pairs), icon = CoreRes.drawable.ic_equip_double_kb)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-            verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-        ) {
-            state.bellChoices.filter { it in state.bells }.forEach { kg ->
-                val size = bellNumber(kg, state.unit)
-                val described = stringResource(
-                    Res.string.setup_pair_cd,
-                    weightValue(kg, Equipment.Kettlebell, state.unit),
-                )
-                Choice(
-                    size,
-                    kg in state.pairs,
-                    onClick = { onToggle(kg) },
-                    modifier = Modifier.semantics { contentDescription = described },
-                    role = Role.Checkbox,
-                )
-            }
+    TitledTile(stringResource(Res.string.setup_pairs), Modifier.seam()) {
+        CompositionLocalProvider(LocalWeightUnit provides state.unit) {
+            BellPicker(
+                state.pairs,
+                onToggle,
+                sizes = state.bellChoices.filter { it in state.bells },
+                pairs = true,
+                described = {
+                    stringResource(Res.string.setup_pair_cd, weightValue(it, Equipment.Kettlebell, state.unit))
+                },
+            )
         }
+    }
+}
+
+/** Kilograms or pounds, for the sizes under it. */
+@Composable
+private fun UnitPicker(unit: WeightUnit, onUnit: (WeightUnit) -> Unit, modifier: Modifier = Modifier) {
+    SegmentedPicker(
+        WeightUnit.entries,
+        unit,
+        label = { stringResource(if (it == WeightUnit.Lb) Res.string.setup_unit_lb else Res.string.setup_unit_kg) },
+        onSelect = onUnit,
+        modifier = modifier,
+    )
+}
+
+/** A question as a tile of the page: what it asks, and its answers inside the tile's edges. */
+@Composable
+private fun Question(title: String, content: @Composable ColumnScope.() -> Unit) {
+    TitledTile(title, Modifier.seam()) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = Spacing.space16).padding(bottom = Spacing.space16),
+            content = content,
+        )
     }
 }
 
@@ -237,18 +209,9 @@ internal fun BarbellQuestion(
     onUnit: (WeightUnit) -> Unit,
     showUnit: Boolean,
 ) {
-    Column {
-        GroupLabel(stringResource(Res.string.setup_bar))
+    Question(stringResource(Res.string.setup_bar)) {
         if (showUnit) {
-            SegmentedPicker(
-                WeightUnit.entries,
-                state.unit,
-                label = {
-                    stringResource(if (it == WeightUnit.Lb) Res.string.setup_unit_lb else Res.string.setup_unit_kg)
-                },
-                onSelect = onUnit,
-                modifier = Modifier.padding(bottom = Spacing.space12),
-            )
+            UnitPicker(state.unit, onUnit, Modifier.padding(bottom = Spacing.space12))
         }
         ChoiceRow(
             options = bars,
@@ -270,19 +233,10 @@ internal fun DumbbellsQuestion(
     onUnit: (WeightUnit) -> Unit,
     showUnit: Boolean,
 ) {
-    Column {
-        val heading = if (state.unit == WeightUnit.Lb) Res.string.setup_dumbbells_lb else Res.string.setup_dumbbells
-        GroupLabel(stringResource(heading), icon = CoreRes.drawable.ic_equip_dumbbell)
+    val heading = if (state.unit == WeightUnit.Lb) Res.string.setup_dumbbells_lb else Res.string.setup_dumbbells
+    Question(stringResource(heading)) {
         if (showUnit) {
-            SegmentedPicker(
-                WeightUnit.entries,
-                state.unit,
-                label = {
-                    stringResource(if (it == WeightUnit.Lb) Res.string.setup_unit_lb else Res.string.setup_unit_kg)
-                },
-                onSelect = onUnit,
-                modifier = Modifier.padding(bottom = Spacing.space12),
-            )
+            UnitPicker(state.unit, onUnit, Modifier.padding(bottom = Spacing.space12))
         }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
@@ -308,130 +262,13 @@ internal fun DumbbellsQuestion(
 /** How long a session is. */
 @Composable
 internal fun MinutesQuestion(minutes: Int, onPick: (Int) -> Unit) {
-    Column {
-        GroupLabel(stringResource(Res.string.setup_minutes))
+    Question(stringResource(Res.string.setup_minutes)) {
         SegmentedPicker(
             AppSettings.SESSION_MINUTES,
             minutes,
             label = { stringResource(Res.string.setup_minutes_value, it) },
             onSelect = onPick,
+            check = false,
         )
-    }
-}
-
-/**
- * The week the answers come to, before it is built: the sport on its days, the program by name with about how
- * long a day of it takes and the days it goes on, any conditioning days, and the goal they add up to.
- */
-@Composable
-internal fun YourWeek(state: WeekSetupUiState, onPrograms: () -> Unit) {
-    val week = state.week
-    Column {
-        GroupLabel(stringResource(Res.string.setup_week))
-        ListCard {
-            if (state.unanswered) {
-                Text(
-                    stringResource(Res.string.setup_week_empty),
-                    style = IntervalTheme.type.meta,
-                    color = IntervalTheme.palette.textDim,
-                    modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12),
-                )
-            } else {
-                if (state.asksDays) {
-                    SportLine(state)
-                    RowDivider()
-                }
-                val showStrength = !state.isConditioningOnly || week.program != null
-                if (showStrength) {
-                    StrengthLine(state)
-                }
-                ConditioningLine(state, showStrength)
-                week.goal?.let { goal ->
-                    RowDivider()
-                    WeekLine(pluralStringResource(Res.plurals.setup_goal, goal, goal))
-                }
-            }
-        }
-        if (week.program != null) {
-            QuietTextButton(
-                stringResource(Res.string.setup_pick_program),
-                onPrograms,
-                Modifier.padding(top = Spacing.space4),
-            )
-        }
-    }
-}
-
-/** Weekly conditioning days, or a note when conditioning-only has no free day left. */
-@Composable
-private fun ConditioningLine(state: WeekSetupUiState, afterStrength: Boolean) {
-    val week = state.week
-    val conditioning = week.conditioning
-    when {
-        conditioning != null && week.conditioningDays.isNotEmpty() -> Column {
-            if (afterStrength) RowDivider()
-            WeekLine(conditioning.name, daysLine(week.conditioningDays))
-        }
-
-        state.isConditioningOnly && week.program == null ->
-            WeekLine(stringResource(Res.string.setup_week_no_room_conditioning))
-    }
-}
-
-/** The sport and its days, or what is still missing of them. */
-@Composable
-private fun SportLine(state: WeekSetupUiState) {
-    val sport = state.answeredSport
-    val name = sport?.let { sportName(it) } ?: stringResource(Res.string.setup_sport_another)
-    val detail = when {
-        sport == null -> stringResource(Res.string.setup_week_name_sport)
-        state.week.sportDays.isEmpty() -> stringResource(Res.string.setup_week_pick_days)
-        else -> daysLine(state.week.sportDays)
-    }
-    WeekLine(name, detail)
-}
-
-/** The program and its days, or why there is none. */
-@Composable
-private fun StrengthLine(state: WeekSetupUiState) {
-    val week = state.week
-    val program = week.program
-    if (program == null) {
-        val why = when {
-            state.equipment.isEmpty() -> Res.string.setup_week_no_equipment
-            state.hasKettlebells && state.bells.isEmpty() && state.equipment.size == 1 -> Res.string.setup_week_no_bell
-            else -> Res.string.setup_week_no_room
-        }
-        WeekLine(stringResource(why))
-        return
-    }
-    val about = if (week.keepsProgram) {
-        stringResource(Res.string.setup_week_kept)
-    } else {
-        state.programMinutes?.let { estimateLine(it) }
-    }
-    val days = if (week.liftDays.isEmpty()) stringResource(Res.string.setup_week_no_day) else daysLine(week.liftDays)
-    WeekLine(programName(program), joined(listOfNotNull(about, days)))
-}
-
-/** "Mon, Wed, Fri". */
-@Composable
-private fun daysLine(days: Set<Int>): String = days.sorted()
-    .map { weekdayText(it, WeekdayForm.Short) }
-    .reduce { all, day -> stringResource(Res.string.setup_week_days, all, day) }
-
-/** A line of the week: what it is over how it stands, read out as one. */
-@Composable
-private fun WeekLine(name: String, detail: String? = null) {
-    val palette = IntervalTheme.palette
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .semantics(mergeDescendants = true) {}
-            .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
-        horizontalAlignment = Alignment.Start,
-    ) {
-        Text(name, style = IntervalTheme.type.label, color = palette.text)
-        if (detail != null) Text(detail, style = IntervalTheme.type.meta, color = palette.textDim)
     }
 }

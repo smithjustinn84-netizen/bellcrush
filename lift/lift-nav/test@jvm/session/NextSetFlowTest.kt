@@ -2,18 +2,19 @@
 
 package dev.justinsmith.lift.session
 
+import androidx.compose.runtime.key
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import dev.justinsmith.interval.ui.Window
@@ -24,12 +25,15 @@ import dev.justinsmith.lift.data.SetEntity
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.domain.Side
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import dev.justinsmith.lift.ui.liftAppTest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 
 /** A free session's Next set card: the set to log composed on the screen, and logged in one tap. */
 class NextSetFlowTest {
@@ -54,7 +58,7 @@ class NextSetFlowTest {
         waitUntil { onAllNodesWithText("16 kg × 10").fetchSemanticsNodes().size == 2 }
         // The card still reads the same set.
         onNodeWithText("16 kg").assertExists()
-        onNodeWithText("× 10").assertExists()
+        onNodeWithText("10 reps").assertExists()
         assertEquals(listOf(16.0 to 10, 16.0 to 10), app.storage.sessions.sets.value.map { it.bellKg to it.reps })
     }
 
@@ -65,7 +69,7 @@ class NextSetFlowTest {
         onNodeWithContentDescription("Heavier").performClick()
         waitForText("18 kg")
         onNodeWithContentDescription("More reps").performClick()
-        waitForText("× 11")
+        waitForText("11 reps")
         onNodeWithText("Log set").performClick()
         waitForText("18 kg × 11")
         assertEquals(18.0 to 11, app.storage.sessions.sets.value.single().let { it.bellKg to it.reps })
@@ -84,6 +88,8 @@ class NextSetFlowTest {
         onAllNodesWithText("Press").onLast().performScrollTo().performClick()
         waitForText("12 kg")
         onNode(hasText("Last time · 12 kg × 8", substring = true)).assertExists()
+        // Said with the reps on the board, and in the choice under it.
+        onNodeWithText("Left × 10").assertExists()
         onNodeWithText("Left").assertExists()
         onNodeWithText("Right").assertExists()
         // Its bell, not its reps: those stay as set.
@@ -107,8 +113,8 @@ class NextSetFlowTest {
         waitForText("Clean")
         onAllNodesWithText("Clean").onLast().performScrollTo().performClick()
         waitForText("Two bells")
-        onNodeWithText("Left").assertExists()
-        onNodeWithText("Two bells").performClick()
+        onNodeWithText("Left × 10").assertExists()
+        onNodeWithText("Two bells").performScrollTo().performClick()
         onNodeWithText("Left").assertDoesNotExist()
         waitForText("2 × 16 kg")
         onNodeWithText("Clean · Two bells").assertExists()
@@ -148,11 +154,11 @@ class NextSetFlowTest {
         waitForText("18 kg")
         onNodeWithContentDescription("Add set or EMOM").performClick()
         waitForText("Reps")
-        // The sheet's sizes have the one the card set picked.
-        onNode(hasText("18") and isSelected()).assertExists()
+        // The sheet's stepper reads what the card set.
+        onAllNodesWithText("18 kg").assertCountEquals(2)
         onAllNodesWithContentDescription("More reps").onLast().performScrollTo().performClick()
         app.back()
-        waitForText("× 11")
+        waitForText("11 reps")
         onAllNodesWithText("Log set").assertCountEquals(1)
     }
 
@@ -182,20 +188,21 @@ class NextSetFlowTest {
         // The card's heading and the set's group.
         onAllNodesWithText("Press").assertCountEquals(2)
         onNodeWithText("24 kg").assertExists()
-        onNodeWithText("× 5").assertExists()
+        onNodeWithText("Right × 5").assertExists()
         onNodeWithText("Log set").performClick()
         waitForText("24 kg × 5 · Right")
         assertEquals(listOf("Left", "Right"), app.storage.sessions.sets.value.map { it.side })
     }
 
     @Test
-    fun `on a tablet the next set sits beside the session's numbers`() = liftAppTest(window = Window.Tablet) {
+    fun `on a tablet the next set's words stand beside its bell`() = liftAppTest(window = Window.Tablet) {
         onNodeWithText("Start session").performClick()
         waitForText("Next set")
         val time = onNodeWithText("Time").assertIsDisplayed().getUnclippedBoundsInRoot()
         val next = onNodeWithText("Next set").assertIsDisplayed().getUnclippedBoundsInRoot()
         val log = onNodeWithText("Log set").assertIsDisplayed().getUnclippedBoundsInRoot()
-        assertTrue(next.left > time.right, "the card beside the numbers: $next vs $time")
-        assertTrue(log.left < next.left, "Log set in the left column: $log vs $next")
+        val window = onRoot().getUnclippedBoundsInRoot()
+        assertTrue(next.left >= window.right / 2, "the words in the half beside the bell: $next in $window")
+        assertTrue(next.top >= time.bottom && log.top > next.bottom, "from the numbers down: $time, $next, $log")
     }
 }

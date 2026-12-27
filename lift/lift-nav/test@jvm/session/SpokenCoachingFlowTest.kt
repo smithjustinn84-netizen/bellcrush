@@ -2,10 +2,11 @@
 
 package dev.justinsmith.lift.session
 
+import androidx.compose.runtime.key
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performScrollTo
 import dev.justinsmith.interval.ui.UI_TEST_TIMEOUT
 import dev.justinsmith.interval.ui.performClick
 import dev.justinsmith.interval.ui.waitForText
@@ -13,6 +14,7 @@ import dev.justinsmith.lift.data.SessionEntity
 import dev.justinsmith.lift.data.SetEntity
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.RestClock
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeIntervalActivity
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import dev.justinsmith.lift.ui.liftAppTest
@@ -39,7 +41,7 @@ class SpokenCoachingFlowTest {
         onNodeWithContentDescription("Add set or EMOM").performClick()
         onNodeWithText("An EMOM").performClick()
         waitForText("Start EMOM")
-        onNodeWithText("Start EMOM").performScrollTo().performClick()
+        onNodeWithText("Start EMOM").performClick()
         waitForText("Get ready")
 
         app.clock.set(app.clock.get() + 2_000)
@@ -52,7 +54,7 @@ class SpokenCoachingFlowTest {
         onNodeWithText("Start session").performClick()
         waitForText("Log set")
         // The Next set card shows what the rest will say of the swing.
-        onNodeWithText("Watch for · $swingFault").assertExists()
+        onNode(hasText("Watch for") and hasText(swingFault)).assertExists()
         onNodeWithText("Log set").performClick()
         waitForText("Rest")
         waitUntil(timeoutMillis = timeout) { app.speaker.lines.value == listOf(swingFault) }

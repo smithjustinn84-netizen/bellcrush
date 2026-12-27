@@ -45,9 +45,9 @@ import dev.justinsmith.interval.storage.catchingFailures
 import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.Preset
 import dev.justinsmith.interval.timer.SparringSetup
-import dev.justinsmith.interval.timer.matRoundsIntervals
 import dev.justinsmith.lift.data.LiftActivity
 import dev.justinsmith.lift.data.LiftReadiness
+import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.ReadinessReason
 import kotlinx.coroutines.CoroutineDispatcher
@@ -96,6 +96,8 @@ data class HomeUiState(
     val taxed: ReadinessReason? = null,
     /** Whether the program's next day has an easier plan to start it with, on a taxed day. */
     val easier: Boolean = false,
+    /** What the program's next day is done with, which its poster wears; null for a day done with no weight. */
+    val load: Load? = null,
     /** The sparring timer as it was last set, which a BJJ day's card offers and its sheet opens on. */
     val sparring: SparringSetup = SparringSetup(),
     /** The sheet moving one of today's plans to a day after, while it is open. */
@@ -241,7 +243,7 @@ class HomeViewModel(
     fun startSparring(setup: SparringSetup) {
         val valid = setup.valid()
         settingsStore.updateAppSettings { it.copy(sparring = valid) }
-        presetStore.applyPreset(Preset(matRoundsIntervals.name, valid.config))
+        presetStore.applyPreset(valid.preset)
     }
 
     /** Puts [preset] on the Timer, for the workout about to start: a pick's, which keeps its id. */
@@ -355,7 +357,7 @@ class HomeViewModel(
         // Today's block is ticked once the day's steps are, as its card has them: a warm-up done leaves it planned.
         val open = todayPlan(todayAgenda(upNext), done).steps.isNotEmpty()
         return HomeUiState(
-            week = week.map { timestamps.dayCell(it) }.withProgramDay(upNext).map { cell ->
+            week = week.map { timestamps.dayCell(it) }.withProgramDay(upNext, lifting).map { cell ->
                 if (cell.today && open && cell.state == DayState.Done) cell.copy(state = DayState.Planned) else cell
             },
             weekGoal = WeekGoal(
@@ -368,6 +370,7 @@ class HomeViewModel(
                 intervals = week.sumOf { it.conditioning },
             ),
             upNext = upNext,
+            load = lifting.programDay?.let(lifting::loadOf),
             sparring = app.sparring ?: SparringSetup(),
             hasPlans = planned.isNotEmpty() || lifting.programDay != null,
             done = done,

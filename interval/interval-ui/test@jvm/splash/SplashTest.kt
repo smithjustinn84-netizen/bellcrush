@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PixelMap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
@@ -19,9 +21,6 @@ import dev.justinsmith.interval.ui.StateRestoration
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.runUiTest
 import dev.justinsmith.interval.ui.setThemedContent
-import kotlin.math.cos
-import kotlin.math.roundToInt
-import kotlin.math.sin
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -29,19 +28,31 @@ import kotlin.test.assertTrue
 
 class SplashTest {
     @Test
-    fun `opens on the splash screen's mark on ground`() = runUiTest {
+    fun `opens on the splash screen's bell alone on ground`() = runUiTest {
         mainClock.autoAdvance = false
         // Unthemed, as App() hosts it.
         setContent { Splash(ready = false, onFinish = {}) }
         val pixels = onRoot().captureToImage().toPixelMap()
         assertEquals(PhaseColors.ground, pixels[2, 2])
-        // The middle of the Work arc, 288dp across the 108-unit canvas at density 1.
-        val unit = 288f / Mark.CANVAS
-        val angle = Math.toRadians(160.0)
-        val x = Window.Phone.width / 2f + (Mark.RING_RADIUS * unit * sin(angle)).toFloat()
-        val y = Window.Phone.height / 2f - (Mark.RING_RADIUS * unit * cos(angle)).toFloat()
-        assertEquals(PhaseColors.work, pixels[x.roundToInt(), y.roundToInt()])
+        // The belly's middle, at density 1, under the eyes.
+        val belly = pixels[Window.Phone.width / 2, Window.Phone.height / 2 + 38]
+        assertTrue(belly.luminance() > 0.2f, "$belly")
+        assertFalse(pixels.litBesideTheBell(), "Nothing but the bell is there yet")
     }
+
+    @Test
+    fun `the app's name comes up under the bell while the app loads`() = runUiTest {
+        mainClock.autoAdvance = false
+        setContent { Splash(ready = false, onFinish = {}) }
+        mainClock.advanceTimeBy(2_000)
+        assertTrue(onRoot().captureToImage().toPixelMap().litBesideTheBell())
+    }
+
+    /** Whether anything is lit in the lower half clear of the bell on its left, where the name begins. */
+    private fun PixelMap.litBesideTheBell(): Boolean =
+        (Window.Phone.height / 2 until Window.Phone.height step 4).any { y ->
+            (0 until Window.Phone.width / 2 - 90 step 4).any { x -> this[x, y].luminance() > 0.2f }
+        }
 
     @Test
     fun `holds until the app is ready, then opens onto it and finishes`() = runUiTest {

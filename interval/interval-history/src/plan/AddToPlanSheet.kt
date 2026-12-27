@@ -82,8 +82,8 @@ import org.jetbrains.compose.resources.stringResource
 /** Whether a new plan repeats every week or falls once. */
 enum class PlanRepeat { Weekly, Once }
 
-/** The kinds of plan the sheet offers, in the order Log a workout has them. */
-private enum class PlanKind { Lift, Interval, Sport }
+/** The kinds of plan the sheet offers. */
+private enum class PlanKind { Interval, Lift, Sport }
 
 /** What the add sheet offers on Lift's side: the next day of the program followed, when one is. */
 data class LiftChoices(val programDay: ProgramDay?)
@@ -303,7 +303,7 @@ private fun NoProgram() {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(Corners.radius18)
+            .clip(Corners.tile)
             .background(palette.surfaceVariant)
             .padding(Spacing.space16),
         verticalArrangement = Arrangement.spacedBy(Spacing.space4),
@@ -321,7 +321,7 @@ private fun ProgramPace(pace: Int, suggested: Set<Int>, weekdays: Int, onUse: (I
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(Corners.radius12)
+            .clip(Corners.control)
             .background(palette.surfaceVariant)
             .padding(start = Spacing.space12, end = Spacing.space4, top = Spacing.space4, bottom = Spacing.space4),
         verticalAlignment = Alignment.CenterVertically,
@@ -339,7 +339,7 @@ private fun ProgramPace(pace: Int, suggested: Set<Int>, weekdays: Int, onUse: (I
             Box(
                 Modifier
                     .heightIn(min = Sizes.pillHeight)
-                    .surfaceButton(interaction, Corners.radius12, palette.surface, { onUse(bits) })
+                    .surfaceButton(interaction, Corners.control, palette.surface, { onUse(bits) })
                     .padding(horizontal = Spacing.space12),
                 contentAlignment = Alignment.Center,
             ) {

@@ -8,12 +8,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import dev.justinsmith.interval.history.SummaryCard
 import dev.justinsmith.interval.history.resources.Res
 import dev.justinsmith.interval.history.resources.common_joined
 import dev.justinsmith.interval.history.resources.trends_against_better
 import dev.justinsmith.interval.history.resources.trends_against_even
 import dev.justinsmith.interval.history.resources.trends_against_newer
-import dev.justinsmith.interval.history.resources.trends_rounds_title
 import dev.justinsmith.interval.history.resources.trends_stuck
 import dev.justinsmith.interval.history.resources.trends_stuck_title
 import dev.justinsmith.interval.history.roundsWent
@@ -22,26 +22,20 @@ import dev.justinsmith.interval.model.Partner
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.JoinedText
 import dev.justinsmith.interval.ui.Spacing
+import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.roundToInt
 
 /**
- * The rounds found in the classes, a bar a week, from the first class; under them, once a round is tagged, how the
- * rounds against each partner's level went and where the BJJ rounds got stuck most.
+ * Under the rounds found in the classes, once one is tagged: how the rounds against each partner's level went and where
+ * the BJJ rounds got stuck most.
  */
 @Composable
-internal fun RoundsTrend(trends: Trends, since: String) {
-    WeekTrend(
-        stringResource(Res.string.trends_rounds_title),
-        trends.weeks,
-        { it.rounds.toDouble() },
-        since,
-        tone = IntervalTheme.palette.textDim,
-        footer = {
-            if (trends.partners.isNotEmpty()) Partners(trends.partners)
-            if (trends.stuck.isNotEmpty()) Stuck(trends.stuck)
-        },
-    ) { it.roundToInt().toString() }
+internal fun RoundTags(trends: Trends) {
+    if (trends.partners.isEmpty() && trends.stuck.isEmpty()) return
+    SummaryCard {
+        if (trends.partners.isNotEmpty()) Partners(trends.partners)
+        if (trends.stuck.isNotEmpty()) Stuck(trends.stuck)
+    }
 }
 
 /** A line a partner's level: the rounds against it and how those tagged so went ("3 rounds · 1 went well"). */

@@ -43,16 +43,16 @@ import dev.justinsmith.interval.ui.BackAction
 import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.EnterEasing
 import dev.justinsmith.interval.ui.ExitEasing
-import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.Motion
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.ScrollPage
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.interval.ui.settleSpring
 import dev.justinsmith.interval.ui.surfaceButton
 import kotlinx.coroutines.Dispatchers
@@ -73,16 +73,14 @@ fun LicensesRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun LicensesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ScrollPage(stringResource(Res.string.licenses_title), modifier = modifier, navigation = { BackAction(onBack) }) {
-        GroupLabel(stringResource(Res.string.licenses_fonts))
-        CreditList(fontCredits)
-        GroupLabel(stringResource(Res.string.licenses_libraries))
-        CreditList(libraryCredits)
+        CreditList(stringResource(Res.string.licenses_fonts), fontCredits, Modifier.seam())
+        CreditList(stringResource(Res.string.licenses_libraries), libraryCredits)
     }
 }
 
 @Composable
-private fun CreditList(credits: List<Credit>, modifier: Modifier = Modifier) {
-    ListCard(modifier) {
+private fun CreditList(title: String, credits: List<Credit>, modifier: Modifier = Modifier) {
+    TitledTile(title, modifier) {
         credits.forEachIndexed { index, credit ->
             if (index > 0) RowDivider()
             CreditRow(credit)
@@ -152,7 +150,7 @@ private fun CreditRow(credit: Credit, modifier: Modifier = Modifier) {
 private fun Modifier.creditToggle(expanded: Boolean, onToggle: () -> Unit): Modifier {
     val interaction = remember { MutableInteractionSource() }
     val label = stringResource(if (expanded) Res.string.licenses_hide else Res.string.licenses_show)
-    return surfaceButton(interaction, Corners.radius12, Color.Transparent, onToggle, onClickLabel = label)
+    return surfaceButton(interaction, Corners.control, Color.Transparent, onToggle, onClickLabel = label)
         .semantics {
             if (expanded) {
                 collapse {

@@ -42,7 +42,7 @@ class WorkoutOutlineTest {
         val work = WorkoutEngine.advance(WorkoutEngine.start(config).state).state
         val state = WorkoutEngine.addTime(WorkoutEngine.tick(work, 5_000).state)
         val outline = WorkoutOutline.of(state)
-        // As the screen's ring: the interval becomes the time left, 25 s and the 10 added, and starts again.
+        // As the screen's ground: the interval becomes the time left, 25 s and the 10 added, and starts again.
         assertEquals(35, outline.intervals[1].seconds)
         assertEquals(30, outline.intervals[3].seconds)
         assertEquals(10, outline.elapsedSeconds)

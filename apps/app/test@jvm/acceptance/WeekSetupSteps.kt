@@ -1,5 +1,6 @@
 package dev.justinsmith.interval.acceptance
 
+import androidx.compose.runtime.key
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -13,6 +14,8 @@ import dev.justinsmith.interval.timer.snatchIntervals
 import dev.justinsmith.lift.data.LiftRepository
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
+import dev.justinsmith.lift.domain.program
+import kotlinx.coroutines.flow.map
 import kotlin.test.assertEquals
 
 // Set up's steps, apart from the driver they extend: it is as large as a class may be.
@@ -47,8 +50,8 @@ fun IntervalAcceptanceDriver.trainWith(vararg names: String) = names.forEach {
 
 /** The third: each bell of [kg] tapped, which turns it on or off; then each of [twoOf] tapped as owned two of. */
 fun IntervalAcceptanceDriver.ownBells(vararg kg: Int, twoOf: List<Int> = emptyList()) {
-    kg.forEach { tap(hasContentDescription("$it kg") and isToggleable()) }
-    twoOf.forEach { tap(hasContentDescription("Two of $it kg") and isToggleable()) }
+    kg.forEach { tap(hasText("$it kg") and isToggleable()) }
+    twoOf.forEach { tap(hasText("Two of $it kg") and isToggleable()) }
 }
 
 /** Ticks the dumbbells of each of [sizes], as its chip is described: "10 kg", "25 lb". */
@@ -60,8 +63,8 @@ fun IntervalAcceptanceDriver.pickWeightUnit(unit: String) = tap(hasText(unit) an
 
 /** Ticks bells in pounds on Set up (e.g. 35, 53), and any owned two of. */
 fun IntervalAcceptanceDriver.ownBellsLb(vararg lb: Int, twoOf: List<Int> = emptyList()) {
-    lb.forEach { tap(hasContentDescription("$it lb") and isToggleable()) }
-    twoOf.forEach { tap(hasContentDescription("Two of $it lb") and isToggleable()) }
+    lb.forEach { tap(hasText("$it lb") and isToggleable()) }
+    twoOf.forEach { tap(hasText("Two of $it lb") and isToggleable()) }
 }
 
 /** The fourth: how long a session is. */
@@ -70,7 +73,7 @@ fun IntervalAcceptanceDriver.sessionOf(minutes: Int) = tap(hasText("$minutes min
 fun IntervalAcceptanceDriver.seeAnswered(sport: String, weekday: String, kg: Int) {
     see(hasText(sport) and isSelected())
     see(hasContentDescription(weekday) and isOn())
-    see(hasContentDescription("$kg kg") and isOn())
+    see(hasText("$kg kg") and isOn())
 }
 
 /** A line of "Your week": what it names, and the days it falls on or how it stands. */

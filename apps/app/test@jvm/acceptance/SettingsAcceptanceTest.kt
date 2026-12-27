@@ -1,6 +1,7 @@
 package dev.justinsmith.interval.acceptance
 
 import dev.justinsmith.interval.fakes.FakeStorage
+import dev.justinsmith.interval.platform.AppIcon
 import kotlin.test.Test
 
 /** `journeys/settings.xml`: change a cue and the theme, see both kept, then put the theme back. */
@@ -79,11 +80,11 @@ class SettingsAcceptanceTest {
     @Test
     fun `the app icon picked in settings is the one put on the home screen`() = acceptanceScenario {
         openSettings()
-        seeAppIcon("Kettlebell")
-        pickAppIcon("Ring")
-        seeAppIcon("Ring")
+        seeAppIcon(AppIcon.Kettlebell, "Kettlebell")
+        pickAppIcon("Flat")
+        seeAppIcon(AppIcon.Ring, "Flat")
         pickAppIcon("Kettlebell")
-        seeAppIcon("Kettlebell")
+        seeAppIcon(AppIcon.Kettlebell, "Kettlebell")
     }
 
     @Test

@@ -33,7 +33,7 @@ class WorkoutUiStateTest {
         assertFalse(after(19_900).toUiState(running = false).countingDown, "paused")
     }
 
-    // The screen recomposes as its state changes, and the ring's progress, which moves every tick, is apart from it.
+    // The screen recomposes as its state changes, and the ground's progress, which moves every tick, is apart from it.
     @Test
     fun `the screen's state stands still between ticks of one second`() {
         assertEquals(after(16_100).toUiState(running = true), after(16_900).toUiState(running = true))

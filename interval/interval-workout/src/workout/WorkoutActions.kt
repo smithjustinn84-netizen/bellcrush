@@ -20,7 +20,7 @@ internal class WorkoutActions(
     /** A round of the time cap is done, and the last one taken back. */
     val onFinishRound: () -> Unit = {},
     val onUndoRound: () -> Unit = {},
-    /** Turns the heart rate under the ring between the zones' scale and its trace so far. */
+    /** Turns the heart rate under the clock between the zones' scale and its trace so far. */
     val onToggleHeart: () -> Unit = {},
 )
 

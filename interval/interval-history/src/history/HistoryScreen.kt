@@ -38,15 +38,13 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.data.FlowStore
 import dev.justinsmith.interval.history.resources.Res
+import dev.justinsmith.interval.history.resources.history_earlier
 import dev.justinsmith.interval.history.resources.history_empty
 import dev.justinsmith.interval.history.resources.history_empty_plan
 import dev.justinsmith.interval.history.resources.history_empty_start
 import dev.justinsmith.interval.history.resources.history_empty_title
 import dev.justinsmith.interval.history.resources.history_setup
 import dev.justinsmith.interval.history.resources.history_title
-import dev.justinsmith.interval.history.resources.history_today
-import dev.justinsmith.interval.history.resources.history_tomorrow
-import dev.justinsmith.interval.history.resources.history_yesterday
 import dev.justinsmith.interval.history.resources.notice_undo
 import dev.justinsmith.interval.model.PlanWorkout
 import dev.justinsmith.interval.model.Sport
@@ -55,6 +53,7 @@ import dev.justinsmith.interval.timer.DAYS_PER_WEEK
 import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.builtInPresets
 import dev.justinsmith.interval.ui.AccentButton
+import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LocalNotices
 import dev.justinsmith.interval.ui.NoticeAction
@@ -62,12 +61,12 @@ import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.QuietTextButton
 import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.SettingsAction
-import dev.justinsmith.interval.ui.SetupLanes
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.TabGrid
 import dev.justinsmith.interval.ui.TitleBar
 import dev.justinsmith.interval.ui.fadeThroughContent
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.program
@@ -334,7 +333,7 @@ fun HistoryScreen(
                 // While loading, neither: no first run's card for a moment, and no summary of nothing.
                 if (state.isEmpty) {
                     item(key = "empty", span = StaggeredGridItemSpan.FullLine) {
-                        FirstRun(actions, Modifier.animateItem().then(Gutter))
+                        FirstRun(actions, Modifier.animateItem().seam())
                     }
                 } else if (!state.loading) {
                     summaryItems(state, actions, onLook = { looking = it })
@@ -391,7 +390,6 @@ private fun SummaryBesideLog(
     onLook: (Int) -> Unit,
 ) {
     Box(Modifier.fillMaxSize().background(IntervalTheme.palette.background), contentAlignment = Alignment.TopCenter) {
-        SetupLanes(Modifier.matchParentSize())
         Column(Modifier.widthIn(max = Sizes.listMax).fillMaxSize()) {
             TitleBar(title, actions = titleActions)
             Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.Center) {
@@ -403,17 +401,17 @@ private fun SummaryBesideLog(
                         .padding(bottom = Spacing.space24),
                 ) {
                     RangePicker(state.range, actions.onRange, Gutter.padding(bottom = Spacing.space16))
-                    SummaryFor(state, actions, Gutter)
+                    SummaryFor(state, actions, Modifier.seam())
                     if (state.showsComingUp) {
                         ComingUp(
                             state.upNext,
                             actions,
                             onLook,
-                            Gutter.padding(top = Spacing.space16),
+                            Modifier.seam(),
                         )
                     }
-                    if (state.showsUpNext) UpNextCard(state.upNext, actions, Gutter.padding(top = Spacing.space16))
-                    if (state.showsMostDone) MostDone(state.mostDone, Gutter)
+                    if (state.showsUpNext) UpNextCard(state.upNext, actions, Modifier.seam())
+                    if (state.showsMostDone) MostDone(state.mostDone, Modifier.seam())
                 }
                 LazyColumn(
                     Modifier.weight(1f).fillMaxHeight(),
@@ -451,16 +449,16 @@ private fun LazyListScope.logColumnItems(
         return
     }
     groups.forEach { (heading, sections) ->
-        heading?.let {
-            item(key = it.name, contentType = it) { LogHeading(it, Modifier.animateItem().then(Gutter)) }
+        if (heading == LogGroup.Earlier) {
+            item(key = heading.name, contentType = heading) { EarlierHeading(Modifier.animateItem()) }
         }
         if (heading == LogGroup.ThisWeek) {
             item(key = DONE_WEEK, contentType = DONE_WEEK) {
-                WeekDoneCard(sections, actions, selected, Modifier.animateItem().then(DoneWeekCard))
+                WeekDoneCard(sections, actions, selected, Modifier.animateItem().seam())
             }
         } else {
             items(sections, key = { it.dayNumber }, contentType = { DAY_SECTION }) { section ->
-                DaySection(section, actions, selected, Modifier.animateItem().then(Gutter))
+                DaySection(section, actions, selected, Modifier.animateItem().seam())
             }
         }
     }
@@ -480,7 +478,7 @@ private fun LazyStaggeredGridScope.filterAndLogItems(
                 onFilter = actions.onFilter,
                 onQuery = actions.onQuery,
                 onClear = actions.onClearFilters,
-                modifier = Modifier.animateItem().then(Gutter).padding(top = Spacing.space16),
+                modifier = Modifier.animateItem().then(Gutter).padding(vertical = Spacing.space16),
             )
         }
     }
@@ -506,19 +504,19 @@ private fun LazyStaggeredGridScope.logItems(
     selected: (HistoryItem) -> Boolean,
 ) {
     groups.forEach { (heading, sections) ->
-        heading?.let {
-            item(key = it.name, contentType = it, span = StaggeredGridItemSpan.FullLine) {
-                LogHeading(it, Modifier.animateItem().then(Gutter))
+        if (heading == LogGroup.Earlier) {
+            item(key = heading.name, contentType = heading, span = StaggeredGridItemSpan.FullLine) {
+                EarlierHeading(Modifier.animateItem())
             }
         }
         if (heading == LogGroup.ThisWeek) {
             item(key = DONE_WEEK, contentType = DONE_WEEK, span = StaggeredGridItemSpan.FullLine) {
-                WeekDoneCard(sections, actions, selected, Modifier.animateItem().then(DoneWeekCard))
+                WeekDoneCard(sections, actions, selected, Modifier.animateItem().seam())
             }
         } else {
             // A day is one cell, its label with its card, so a column never splits a day.
             items(sections, key = { it.dayNumber }, contentType = { DAY_SECTION }) { section ->
-                DaySection(section, actions, selected, Modifier.animateItem().then(Gutter))
+                DaySection(section, actions, selected, Modifier.animateItem().seam())
             }
         }
     }
@@ -527,7 +525,6 @@ private fun LazyStaggeredGridScope.logItems(
 /** The week's done card's key in the lists. */
 private const val DONE_WEEK = "doneWeek"
 private const val DAY_SECTION = "day"
-private val DoneWeekCard = Gutter
 
 /** The range picker, its summary card, and Up next or the most done shapes under it. */
 private fun LazyStaggeredGridScope.summaryItems(
@@ -543,7 +540,7 @@ private fun LazyStaggeredGridScope.summaryItems(
         )
     }
     item(key = "summary", span = StaggeredGridItemSpan.FullLine) {
-        SummaryFor(state, actions, Modifier.animateItem().then(Gutter))
+        SummaryFor(state, actions, Modifier.animateItem().seam())
     }
     if (state.showsComingUp) {
         item(key = "comingUp", span = StaggeredGridItemSpan.FullLine) {
@@ -551,7 +548,7 @@ private fun LazyStaggeredGridScope.summaryItems(
                 state.upNext,
                 actions,
                 onLook,
-                Modifier.animateItem().then(Gutter).padding(top = Spacing.space16),
+                Modifier.animateItem().seam(),
             )
         }
     }
@@ -560,13 +557,13 @@ private fun LazyStaggeredGridScope.summaryItems(
             UpNextCard(
                 state.upNext,
                 actions,
-                Modifier.animateItem().then(Gutter).padding(top = Spacing.space16),
+                Modifier.animateItem().seam(),
             )
         }
     }
     if (state.showsMostDone) {
         item(key = "mostDone", span = StaggeredGridItemSpan.FullLine) {
-            MostDone(state.mostDone, Modifier.animateItem().then(Gutter))
+            MostDone(state.mostDone, Modifier.animateItem().seam())
         }
     }
 }
@@ -620,6 +617,28 @@ private val HistoryUiState.showsComingUp: Boolean
 private val HistoryUiState.showsUpNext: Boolean
     get() = upNext.isNotEmpty() && range == TrainingRange.Month
 
+/**
+ * The log's days in their groups: on the week, this week's under "Done this week" and the rest under "Earlier";
+ * on the month and all time, every day under no heading, as the summary above already says which.
+ */
+private fun HistoryUiState.logGroups(): List<Pair<LogGroup?, List<HistorySection>>> {
+    if (range != TrainingRange.Week) return listOf(null to sections)
+    val (week, earlier) = sections.partition { it.dayNumber >= weekStart }
+    return listOfNotNull(
+        week.takeIf { it.isNotEmpty() }?.let { LogGroup.ThisWeek to it },
+        earlier.takeIf { it.isNotEmpty() }?.let { LogGroup.Earlier to it },
+    )
+}
+
+/** A group of the log's days on the week. */
+private enum class LogGroup { ThisWeek, Earlier }
+
+/** The heading over the days before this week, which each have a tile of their own. */
+@Composable
+private fun EarlierHeading(modifier: Modifier = Modifier) {
+    GroupLabel(stringResource(Res.string.history_earlier), modifier)
+}
+
 /** All time lists the shapes done most, once there are any. */
 private val HistoryUiState.showsMostDone: Boolean
     get() = range == TrainingRange.AllTime && mostDone.isNotEmpty()
@@ -650,21 +669,13 @@ private fun FirstRun(actions: HistoryActions, modifier: Modifier = Modifier) {
     }
 }
 
-/** A day's heading: "Today", "Yesterday", "Tomorrow", or the date. */
-@Composable
-fun dayHeading(day: HistoryDay): String = when (day) {
-    HistoryDay.Today -> stringResource(Res.string.history_today)
-    HistoryDay.Yesterday -> stringResource(Res.string.history_yesterday)
-    HistoryDay.Tomorrow -> stringResource(Res.string.history_tomorrow)
-    is HistoryDay.On -> day.date
-}
-
 /** How far into its program the preview's lift day is. */
 private const val PREVIEW_DAYS_DONE = 3
+private const val PREVIEW_KG = 24.0
 
 /** Monday to Sunday, today a Thursday: two days done, one missed, and three still planned. */
 private val PreviewWeek = listOf(
-    DayState.Done to 240,
+    DayState.Done to 1_620,
     DayState.Missed to 0,
     DayState.Done to 755,
     DayState.Planned to 0,
@@ -672,134 +683,167 @@ private val PreviewWeek = listOf(
     DayState.Rest to 0,
     DayState.Planned to 0,
 ).mapIndexed { index, (state, seconds) ->
-    DayCell(20_738L + index, index + 1, 12 + index, state, seconds, today = index == 3)
+    DayCell(
+        20_738L + index,
+        index + 1,
+        12 + index,
+        state,
+        seconds,
+        today = index == 3,
+        liftSeconds = if (index == 0) seconds else 0,
+        bellKg = PREVIEW_KG.takeIf { index == 0 },
+    )
 }
 
-private const val PREVIEW_FIRST_WEEK = 20_661L
-
-/** The preview's days trained a week, a digit a week. */
-private const val PREVIEW_WEEKS = "231430343423"
-
-/** The week in progress for the previews, with a log under it, as [range] shows it. */
-private fun previewState(range: TrainingRange = TrainingRange.Week): HistoryUiState {
-    val (tabata, hiit) = builtInPresets
-    return HistoryUiState(
-        sections = listOf(
-            HistorySection(
-                HistoryDay.On("Wednesday, Oct 14"),
-                dayNumber = 20_740,
-                listOf(
-                    HistoryItem(
-                        hiit.name,
-                        hiit.config,
-                        endedEarly = false,
-                        "7:05 AM",
-                        "9:40",
-                        id = 2,
-                        planned = true,
+/** A week half done, with a class in it. */
+private val previewState: HistoryUiState
+    get() {
+        val (tabata, hiit) = builtInPresets
+        return HistoryUiState(
+            sections = listOf(
+                HistorySection(
+                    HistoryDay.On("Wednesday, Oct 14"),
+                    dayNumber = 20_740,
+                    listOf(
+                        HistoryItem(
+                            hiit.name,
+                            hiit.config,
+                            endedEarly = false,
+                            "7:05 AM",
+                            "9:40",
+                            id = 2,
+                            planned = true,
+                        ),
+                        HistoryItem(
+                            null,
+                            tabata.config.copy(workSeconds = 30),
+                            endedEarly = false,
+                            "6:15 PM",
+                            "2:55",
+                            id = 3,
+                        ),
                     ),
-                    HistoryItem(
-                        null,
-                        tabata.config.copy(workSeconds = 30),
-                        endedEarly = false,
-                        "6:15 PM",
-                        "2:55",
-                        id = 3,
-                    ),
-                ),
-                sports = listOf(Sport.Bjj),
-                classes = listOf(
-                    ClassRow(
-                        PREVIEW_CLASS_STARTED,
-                        Sport.Bjj,
-                        rounds = 5,
-                        "1:02:10",
-                        WentCounts(well = 2, rough = 1),
+                    sports = listOf(Sport.Bjj),
+                    classes = listOf(
+                        ClassRow(
+                            PREVIEW_CLASS_STARTED,
+                            Sport.Bjj,
+                            rounds = 5,
+                            "1:02:10",
+                            WentCounts(well = 2, rough = 1),
+                        ),
                     ),
                 ),
             ),
-        ),
-        summary = RangeSummary(
-            days = 3,
-            totalSeconds = 995,
-            calories = 149,
-            plannedDone = 2,
-            plannedDue = 3,
-        ),
-        weekCount = 3,
-        goal = 4,
-        streak = Streak(current = 5, best = 7),
-        week = PreviewWeek,
-        upNext = listOfNotNull(
-            program(ProgramId.EasyStrength).dayAfter(PREVIEW_DAYS_DONE)?.let {
-                UpNextItem.Lift(epochDay = 20_741, HistoryDay.Today, it)
-            },
-            UpNextItem.Planned(planId = 1, epochDay = 20_741, HistoryDay.Today, tabata.name, tabata.config),
-            UpNextItem.Planned(planId = 2, epochDay = 20_742, HistoryDay.Tomorrow, hiit.name, hiit.config),
-        ),
-        hasPlans = true,
-        range = range,
-        month = MonthView("October 2026", previewMonth, current = true),
-        weeks = PREVIEW_WEEKS.mapIndexed { i, count ->
-            WeekCount(
-                PREVIEW_FIRST_WEEK + i * DAYS_PER_WEEK,
-                count.digitToInt(),
-                current = i == PREVIEW_WEEKS.lastIndex,
-            )
-        },
-        heatmap = previewHeatmap,
-        mostDone = listOf(
-            ShapeRow(hiit.name, hiit.config, count = 9, totalSeconds = 5_220),
-            ShapeRow(tabata.name, tabata.config, count = 6, totalSeconds = 1_440),
-        ),
-    )
-}
-
-/** October 2026, a Thursday first, today the 15th: strength, conditioning and a rest day in turn. */
-private val previewMonth = List(5 * DAYS_PER_WEEK) { i ->
-    val day = i - 2
-    val state = when {
-        day < 1 || day > 31 -> DayState.Rest
-        day > 15 -> if (day % 3 == 0) DayState.Planned else DayState.Rest
-        day == 15 -> DayState.Planned
-        day % 5 == 0 -> DayState.Missed
-        day % 2 == 0 -> DayState.Done
-        else -> DayState.Rest
+            summary = RangeSummary(
+                days = 3,
+                totalSeconds = 995,
+                calories = 149,
+                plannedDone = 2,
+                plannedDue = 3,
+            ),
+            weekCount = 3,
+            goal = 4,
+            streak = Streak(current = 5, best = 7),
+            week = PreviewWeek,
+            upNext = listOfNotNull(
+                program(ProgramId.EasyStrength).dayAfter(PREVIEW_DAYS_DONE)?.let {
+                    UpNextItem.Lift(epochDay = 20_741, HistoryDay.Today, it)
+                },
+                UpNextItem.Planned(planId = 1, epochDay = 20_741, HistoryDay.Today, tabata.name, tabata.config),
+                UpNextItem.Planned(planId = 2, epochDay = 20_742, HistoryDay.Tomorrow, hiit.name, hiit.config),
+            ),
+            hasPlans = true,
+        )
     }
-    DayCell(
-        20_724L + i,
-        i % DAYS_PER_WEEK + 1,
-        dayOfMonth = if (day < 1) {
-            30 + day
-        } else if (day > 31) {
-            day - 31
-        } else {
-            day
-        },
-        state,
-        seconds = if (state == DayState.Done) 1_200 else 0,
-        today = day == 15,
-        inMonth = day in 1..31,
-        liftSeconds = if (state == DayState.Done && day % 4 == 0) 1_200 else 0,
-    )
-}
 
 @PreviewFormFactors
 @Composable
 private fun HistoryScreenPreview() {
-    IntervalTheme { HistoryScreen(previewState(), HistoryActions()) }
+    IntervalTheme { HistoryScreen(previewState, HistoryActions()) }
 }
 
 @PreviewFormFactors
 @Composable
 private fun HistoryScreenMonthPreview() {
-    IntervalTheme { HistoryScreen(previewState(TrainingRange.Month), HistoryActions()) }
+    IntervalTheme {
+        HistoryScreen(
+            previewState.copy(
+                range = TrainingRange.Month,
+                summary = RangeSummary(
+                    days = 14,
+                    totalSeconds = 20_100,
+                    calories = 2_410,
+                    plannedDone = 11,
+                    plannedDue = 14,
+                ),
+                month = MonthView("October 2026", previewMonth, current = true),
+            ),
+            HistoryActions(),
+        )
+    }
 }
 
 @PreviewFormFactors
 @Composable
 private fun HistoryScreenAllTimePreview() {
-    IntervalTheme { HistoryScreen(previewState(TrainingRange.AllTime), HistoryActions()) }
+    IntervalTheme {
+        HistoryScreen(
+            previewState.copy(
+                range = TrainingRange.AllTime,
+                summary = RangeSummary(
+                    days = 41,
+                    totalSeconds = 61_200,
+                    calories = 7_310,
+                    plannedDone = 30,
+                    plannedDue = 38,
+                    since = "Aug 3, 2026",
+                ),
+                heatmap = previewHeatmap,
+            ),
+            HistoryActions(),
+        )
+    }
+}
+
+/** October 2026 to the 22nd: strength twice a week, intervals and a flow between, a class on Thursdays. */
+private val previewMonth = List(PREVIEW_CELLS) { index ->
+    val day = index - PREVIEW_LEAD + 1
+    val inMonth = day in 1..PREVIEW_MONTH_DAYS
+    val weekday = index % DAYS_PER_WEEK + 1
+    val done = day <= PREVIEW_TODAY && weekday in setOf(1, 2, 4, 6) && day != PREVIEW_MISSED
+    // Longer and heavier as the month goes on, and shorter on some days than on others.
+    val minutes = if (done && weekday != PREVIEW_CLASS_WEEKDAY) PREVIEW_SECONDS * (day + weekday * 7) / 20 else 0
+    DayCell(
+        epochDay = index.toLong(),
+        weekday = weekday,
+        dayOfMonth = when {
+            day < 1 -> day + PREVIEW_MONTH_DAYS - 1
+            inMonth -> day
+            else -> day - PREVIEW_MONTH_DAYS
+        },
+        state = when {
+            done -> DayState.Done
+            day == PREVIEW_MISSED -> DayState.Missed
+            weekday in setOf(1, 4) && day > PREVIEW_TODAY -> DayState.Planned
+            else -> DayState.Rest
+        },
+        seconds = minutes,
+        today = day == PREVIEW_TODAY,
+        inMonth = inMonth,
+        liftSeconds = if (weekday == 1) minutes else 0,
+        mobilitySeconds = if (weekday == 6) minutes else 0,
+        sport = Sport.Bjj.takeIf { weekday == PREVIEW_CLASS_WEEKDAY },
+        sportLogged = done && weekday == PREVIEW_CLASS_WEEKDAY,
+        bellKg = (if (day < 10) 20.0 else PREVIEW_KG).takeIf { weekday == 1 },
+    )
 }
 
 private const val PREVIEW_CLASS_STARTED = 1_760_000_000_000L
+private const val PREVIEW_CELLS = 35
+private const val PREVIEW_LEAD = 3
+private const val PREVIEW_MONTH_DAYS = 31
+private const val PREVIEW_TODAY = 22
+private const val PREVIEW_MISSED = 13
+private const val PREVIEW_CLASS_WEEKDAY = 4
+private const val PREVIEW_SECONDS = 1_200

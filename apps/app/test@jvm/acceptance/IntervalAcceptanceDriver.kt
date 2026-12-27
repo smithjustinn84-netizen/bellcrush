@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onNodeWithText
@@ -31,6 +32,7 @@ import dev.justinsmith.interval.fakes.RecordingNotificationCheck
 import dev.justinsmith.interval.fakes.RecordingSharer
 import dev.justinsmith.interval.model.PlanWorkout
 import dev.justinsmith.interval.nav.Shortcut
+import dev.justinsmith.interval.platform.AppIcon
 import dev.justinsmith.interval.platform.AppIconSwitcher
 import dev.justinsmith.interval.platform.BatteryCheck
 import dev.justinsmith.interval.platform.BatteryUse
@@ -55,7 +57,9 @@ import dev.justinsmith.interval.ui.JOURNEY_TIMEOUT
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.performClick
 import dev.justinsmith.lift.data.LiftRepository
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeLiftStorage
+import kotlinx.coroutines.flow.map
 import kotlin.test.assertEquals
 import kotlin.time.Duration
 
@@ -136,7 +140,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
         see("Start")
     }
 
-    /** The move's figure between its name and the ring on the workout screen; a tap on it opens the move's page. */
+    /** The move's figure between its name and the clock on the workout screen; a tap on it opens the move's page. */
     fun seeMoveFigure(name: String) = see(hasContentDescription("How $name goes"))
 
     fun openMoveFigure(name: String) {
@@ -232,8 +236,9 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
 
     // Today
 
+    /** Today, headed by the day: the app's clock starts on a Thursday. */
     fun seeTodayTab() {
-        see("This week")
+        see(hasContentDescription("Thursday"))
         ui.tab("Today").assertIsSelected()
     }
 
@@ -241,7 +246,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
 
     /** The plan has nothing left for now: not the first run's card, which offers a first plan. */
     fun seeNothingMoreDue() {
-        see("Nothing more due")
+        see("Nothing else due. I'm off to sleep.")
         seeNo("Plan your week")
     }
 
@@ -257,7 +262,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
     }
 
     /** The picks by time folded to their row, which says the length picked. */
-    fun seePicksFolded(minutes: Int) = see("Pick by time · $minutes min")
+    fun seePicksFolded(minutes: Int) = seeOnPage(hasText("Pick by time · $minutes min"))
 
     /** Or pick by time: one of its lengths, which the presets under it then fit. */
     fun pickMinutes(minutes: Int) = tap(hasText("$minutes min") and isSelectable())
@@ -277,7 +282,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
     fun seeUpNextTakes(words: String) = see(hasText(words, substring = true))
 
     /** Today's block on the week strip, read as done. */
-    fun seeTodayDoneOnTheWeek() = see(hasContentDescription("Today, done"))
+    fun seeTodayDoneOnTheWeek() = seeSportOnTheWeek("Today, done")
 
     /** The Timer was handed this shape, which the workout then runs. */
     fun timerHolds(workSeconds: Int, restSeconds: Int, rounds: Int) =
@@ -354,7 +359,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
 
     fun undoRound() = tapDescribed("Take back the last round")
 
-    /** The rounds done in the cap so far, under its ring: "2 rounds". */
+    /** The rounds done in the cap so far, under its clock: "2 rounds". */
     fun seeCapRounds(rounds: String) = see(rounds)
 
     /** The workout History holds was kept as a time cap with [rounds] done in it. */
@@ -386,7 +391,8 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
     /** The running workout's phase, once its page is the only one on screen: the Timer under it says "Work" too. */
     fun seePhase(name: String) {
         seeNo("Start workout")
-        see(name)
+        // Alone, or with what it is part of: "Move 1 of 5", "Get ready · Left side".
+        see(hasText(name) or hasText("$name ", substring = true))
     }
 
     /** Lets a running workout count on by [duration], which its next tick catches up in one step. */
@@ -407,8 +413,11 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
 
     fun skipPhase() = tapDescribed("Skip to next interval")
 
-    /** Ends the workout from its End control, which asks first. */
-    fun askToEnd() = tapDescribed("End workout")
+    /** Ends the workout from its End control, which is there once it is paused and asks first. */
+    fun askToEnd() {
+        pause()
+        tapDescribed("End workout")
+    }
 
     fun seeEndDialogSaying(words: String) {
         see("End workout?")
@@ -445,7 +454,11 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
         app.storage.history.failWrites = true
     }
 
-    fun seeSaveFailed() = see("Couldn't save. Try again.")
+    /** On the summary, which stays: the app's notice of it goes by while the bell is still coming down. */
+    fun seeSaveFailed() {
+        see("Couldn't save it to your log")
+        seeNo("Saved to your log")
+    }
 
     // History and Plan
 
@@ -463,7 +476,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
         see(goal.toString())
     }
 
-    /** This week's words beside its ring, which reads as "1 of 3 days trained this week". */
+    /** This week's words beside its blocks, which read as "1 of 3 days trained this week". */
     fun seeThisWeek(done: Int, goal: Int) {
         see("${goal - done} to go")
         see(hasContentDescription("$done of $goal days trained this week"))
@@ -473,7 +486,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
         // The week's done card, and its row marked Today: the Today tab's label is on screen everywhere.
         see("Done this week")
         tap(hasText("Today") and hasText(name))
-        see("Repeat now")
+        seeOnPage(hasText("Repeat now"))
     }
 
     fun seeEndedEarly() {
@@ -516,19 +529,19 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
     fun seeSportPlannedOn(name: String, weekday: String) = see(hasContentDescription("Remove $name from $weekday"))
 
     /** A day of the week strip as it is read out, its sport after its state: "Today, BJJ planned". */
-    fun seeSportOnTheWeek(day: String) = see(hasContentDescription(day))
+    fun seeSportOnTheWeek(day: String) = seeOnPage(hasContentDescription(day))
 
     /** Today's Log it: the class's own when it leads the day, or its step's after what does. */
-    fun logClassFromToday() = tap("Log it")
+    fun logClassFromToday() {
+        scrollTo("Log it")
+        tap("Log it")
+    }
 
     /** A step of today's after the one that leads, in the day's card. */
-    fun seeStepAfter(name: String) = see(name)
+    fun seeStepAfter(name: String) = seeOnPage(hasText(name))
 
-    /** The line over the day: what kind of day it is, and what there is to say of it. */
-    fun seeCoachSays(kind: String, words: String) {
-        see(hasText(kind, substring = true))
-        see(words)
-    }
+    /** Under the day's name, or on its card with nothing due: what there is to say of the day. */
+    fun seeCoachSays(words: String) = see(words)
 
     /** Everything today asked for is done: the card says so, with no Start left on the tab. */
     fun seeDoneForToday() {
@@ -588,7 +601,7 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
     }
 
     /** Today's count against the goal, in the week card's own words. */
-    fun seeThisWeekOnToday(words: String) = see(hasText(words, substring = true))
+    fun seeThisWeekOnToday(words: String) = seeOnPage(hasText(words, substring = true))
 
     /** A day of the week strip, by how it is read out, which opens its sheet. */
     fun openDayOnTheWeek(day: String) = tap(hasContentDescription(day))
@@ -604,10 +617,8 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
     fun seeLiftSessionPlannedOn(weekday: String) =
         see(hasContentDescription("Remove Any strength session from $weekday"))
 
-    fun seeUpNext(name: String) {
-        see(hasText("Up next", substring = true))
-        see(name)
-    }
+    /** What leads the day, on the poster at Today's top, by its name. */
+    fun seeUpNext(name: String) = see(hasText(name) and isHeading())
 
     fun startUpNext() = tap("Start")
 
@@ -876,15 +887,15 @@ class IntervalAcceptanceDriver(ui: DesktopComposeUiTest, val app: AppFixture) : 
 
     private val notifications get() = app.koin.koin.get<NotificationCheck>() as RecordingNotificationCheck
 
-    /** Picks [name] ("Kettlebell" or "Ring") as the app's icon. */
+    /** Picks the icon called [name] on Settings ("Kettlebell" or "Flat"). */
     fun pickAppIcon(name: String) {
         scrollTo("App icon")
         tap(name)
     }
 
-    /** The platform was handed the icon called [name], and Settings shows it picked. */
-    fun seeAppIcon(name: String) {
-        waitFor("the $name icon") { app.koin.koin.get<AppIconSwitcher>().icon.value?.name == name }
+    /** The platform was handed [icon], and Settings shows it picked, under its [name]. */
+    fun seeAppIcon(icon: AppIcon, name: String) {
+        waitFor("the $icon icon") { app.koin.koin.get<AppIconSwitcher>().icon.value == icon }
         scrollTo("App icon")
         ui.onNode(hasText(name) and hasClickAction()).assertIsSelected()
     }

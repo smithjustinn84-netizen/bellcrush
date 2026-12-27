@@ -15,7 +15,6 @@ import dev.justinsmith.lift.data.heartLoads
 import dev.justinsmith.lift.data.matSeconds
 import dev.justinsmith.lift.data.snatchSets
 import dev.justinsmith.lift.domain.Band
-import dev.justinsmith.lift.domain.DEFAULT_BELL_KG
 import dev.justinsmith.lift.domain.Gear
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.Program
@@ -28,7 +27,9 @@ import dev.justinsmith.lift.domain.easier
 import dev.justinsmith.lift.domain.gripLoad
 import dev.justinsmith.lift.domain.lighterDayThan
 import dev.justinsmith.lift.domain.offeredBands
+import dev.justinsmith.lift.domain.openingBellKg
 import dev.justinsmith.lift.domain.plannedLoad
+import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.domain.readiness
 import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.domain.shippedPrograms
@@ -188,7 +189,7 @@ class EasierDay(
         return day.today.easier(
             loadOf = { block ->
                 block.plannedSets().firstOrNull()
-                    ?.let { plannedLoad(it, history, bar, bands, DEFAULT_BELL_KG, Band.Default, owned, dumbbells) }
+                    ?.let { plannedLoad(it, history, bar, bands, openingBellKg(owned), Band.Default, owned, dumbbells) }
             },
             gear = Gear(
                 gearStore.bells.value.ifEmpty { standardBells },

@@ -5,14 +5,14 @@ import androidx.compose.ui.test.hasText
 // The welcome's steps and the First week card's, apart from the driver they extend: it is as large as a class may be.
 
 /** The opening page, which a new install opens on. */
-fun IntervalAcceptanceDriver.seeWelcome() = see("Strength, conditioning and mobility, in one week.")
+fun IntervalAcceptanceDriver.seeWelcome() = see("Three pages, then four questions.")
 
 /** A tab's page of the welcome, by its title. */
 fun IntervalAcceptanceDriver.seeWelcomePage(title: String) = see(title)
 
-/** The Log page's last line: the heart rate is kept too, and where all of it stays. */
+/** The Log page's line: what counts, and where all of it stays. */
 fun IntervalAcceptanceDriver.seeKeptOnThisDevice() =
-    see("Wear a sensor or a watch and your heart rate is kept too. All of it stays on this device.")
+    see("Sessions, workouts, classes and climbs all go toward your week. They stay on this device.")
 
 /** Past the welcome from its opening page, to Set up. */
 fun IntervalAcceptanceDriver.skipWelcome() {

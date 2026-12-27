@@ -340,12 +340,10 @@ class HistoryViewModel(
             byKind = week.byKind(),
             weekStart = week.first().epochDay,
             today = today,
-            week = week.map { timestamps.dayCell(it) }.withProgramDay(upNext),
-            month = MonthView(
-                title = timestamps.monthTitle(monthOf),
-                cells = log.month(monthOf).map { timestamps.dayCell(it.day, it.inMonth) }.withProgramDay(upNext),
-                current = monthOf == monthStartOf(today),
-            ),
+            week = week.map { timestamps.dayCell(it) }.withProgramDay(upNext, lifting),
+            month = timestamps.monthView(log, monthOf, today).let { month ->
+                month.copy(cells = month.cells.withProgramDay(upNext, lifting))
+            },
             weeks = log.weeklyCounts(WEEKS_SHOWN),
             heatmap = heatmapDays(log, today, WEEKS_SHOWN, timestamps::dateOfDay),
             mostDone = log.mostDone(MOST_DONE_SHOWN).map { tally ->
@@ -377,6 +375,13 @@ class HistoryViewModel(
         const val MOST_DONE_SHOWN = 3
     }
 }
+
+/** The month from [monthOf] on, its days as [log] has them. */
+private fun TimestampFormatter.monthView(log: TrainingLog, monthOf: Long, today: Long) = MonthView(
+    title = monthTitle(monthOf),
+    cells = log.month(monthOf).map { dayCell(it.day, it.inMonth) },
+    current = monthOf == monthStartOf(today),
+)
 
 /**
  * The days the followed program's next day, as [lifting] has it, can be logged done as planned: from the day it was

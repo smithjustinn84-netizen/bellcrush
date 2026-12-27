@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -36,6 +37,7 @@ import dev.justinsmith.interval.history.StartPreview
 import dev.justinsmith.interval.history.Streak
 import dev.justinsmith.interval.history.UpNextItem
 import dev.justinsmith.interval.history.WeekGoal
+import dev.justinsmith.interval.history.WorkoutKind
 import dev.justinsmith.interval.history.dayHeading
 import dev.justinsmith.interval.history.flowKeyOf
 import dev.justinsmith.interval.history.preview
@@ -58,8 +60,6 @@ import dev.justinsmith.interval.timer.flowBefore
 import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.timer.restDayFlow
 import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.history_edit_plan
-import dev.justinsmith.interval.today.resources.history_empty_plan
 import dev.justinsmith.interval.today.resources.history_kind_conditioning
 import dev.justinsmith.interval.today.resources.history_kind_mobility
 import dev.justinsmith.interval.today.resources.history_kind_strength
@@ -70,26 +70,17 @@ import dev.justinsmith.interval.today.resources.home_before_class
 import dev.justinsmith.interval.today.resources.home_before_climbing
 import dev.justinsmith.interval.today.resources.home_before_run
 import dev.justinsmith.interval.today.resources.home_before_sport
-import dev.justinsmith.interval.today.resources.home_done_text
-import dev.justinsmith.interval.today.resources.home_done_title
-import dev.justinsmith.interval.today.resources.home_empty_text
-import dev.justinsmith.interval.today.resources.home_empty_title
-import dev.justinsmith.interval.today.resources.home_follow_hint
-import dev.justinsmith.interval.today.resources.home_follow_program
 import dev.justinsmith.interval.today.resources.home_minutes
 import dev.justinsmith.interval.today.resources.home_no_pick
 import dev.justinsmith.interval.today.resources.home_no_pick_hint
 import dev.justinsmith.interval.today.resources.home_pick_by_time
 import dev.justinsmith.interval.today.resources.home_pick_time
-import dev.justinsmith.interval.today.resources.home_plan_yourself
-import dev.justinsmith.interval.today.resources.home_setup
 import dev.justinsmith.interval.today.resources.home_something_else
 import dev.justinsmith.interval.today.resources.home_title
 import dev.justinsmith.interval.today.resources.notice_sensor_started
 import dev.justinsmith.interval.today.resources.notice_undo
 import dev.justinsmith.interval.today.resources.preview_open_cd
 import dev.justinsmith.interval.today.resources.sport_counts
-import dev.justinsmith.interval.ui.AccentButton
 import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalSizes
@@ -97,20 +88,22 @@ import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LinkRow
 import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.MiniTimeline
 import dev.justinsmith.interval.ui.NoticeAction
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.SegmentedPicker
 import dev.justinsmith.interval.ui.SettingsAction
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.StripeMark
 import dev.justinsmith.interval.ui.TabGrid
+import dev.justinsmith.interval.ui.WorkoutShape
+import dev.justinsmith.interval.ui.bell.CoachLight
 import dev.justinsmith.interval.ui.configDescription
 import dev.justinsmith.interval.ui.joined
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.interval.ui.workoutDescription
+import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.program
@@ -123,12 +116,12 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * The Today tab, the app's first: this week, what is up next with its Start, and the presets that fit a few
- * minutes. [onStartWorkout] opens the workout the Timer was just handed, or the flow it names, which the Timer
- * is not handed, and [onStartSession] the session Lift
- * was just told to start; the rest lead to the plan, Lift's programs, the History tab, the Timer, Settings and
- * Set up, which [onSetup] opens, and Train's Mobility pillar, which [onOpenMobility] does for the First week card.
- * A class synced from the heart-rate sensor opens its page through [onOpenClass], by the moment it started.
+ * The Today tab, the app's first: what there is to do now under its bell, with its Start, then this week and the
+ * presets that fit a few minutes. [onStartWorkout] opens the workout the Timer was just handed, or the flow it names,
+ * which the Timer is not handed, and [onStartSession] the session Lift was just told to start; the rest lead to the
+ * plan, Lift's programs, the History tab, the Timer, Settings and Set up, which [onSetup] opens, and Train's Mobility
+ * pillar, which [onOpenMobility] does for the First week card. A class synced from the heart-rate sensor opens its
+ * page through [onOpenClass], by the moment it started.
  */
 @Composable
 fun HomeRoute(
@@ -301,16 +294,13 @@ class HomeActions(
 )
 
 /**
- * Today, laid out as a coach would: over the title what kind of day it is ([DayCaption]), the week in a line
- * and a block a day, then the day in order ([DayCard]: the one thing worth saying of it ([coachText]) on its plate,
- * what is done ticked off, the
- * step to do now under the tab's one raised Start, the steps after it behind quiet buttons). Once today's steps
- * are done it says so ([DoneCard]), a day with none is a rest day ([RestCard]), and what comes after stands back
- * with a quiet button ([NextCard]); with nothing to come, the ways to a plan, or a word that the plan is done for
- * now. In a new install's first week, the few things to do once ([FirstWeekCard]). Under them the picks by time,
- * folded to a row on a day that has its plan. A grid of cards as Lift's tab is, so a wide window sets them side by
- * side. Nothing shows until the first state is built. Under the day, with a heart-rate [sensor] paired, the way to
- * record a class on a sport's day and to sync one recorded ([ClassSensorCard]).
+ * Today, laid out as a coach would. It opens on a poster of the one thing to do now ([todayPoster]), on a field of its
+ * own colour, with the tab's one Start; or, once the day is done, on a rest day or with nothing planned, of how it
+ * stands. Under it the day in tiles: what comes after ([LaterTile]), what is done ([DoneTile]), then the week, a tile a
+ * day ([WeekTile]) and the picks by time, folded to a row on a day that has its plan. In a new install's first week,
+ * the few things to do once ([FirstWeekCard]). A wide window sets the tiles side by side. Nothing shows until the
+ * first state is built. With a heart-rate [sensor] paired, the way to record a class on a sport's day and to sync one
+ * recorded ([ClassSensorCard]).
  */
 @Composable
 fun HomeScreen(
@@ -319,51 +309,26 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     sensor: ClassSensorUiState = ClassSensorUiState(),
 ) {
-    val card = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space4)
+    val tile = Modifier.seam()
     // What is being looked at before Start, by where it is: kept by place, so a rotation keeps it open.
     var looking by rememberSaveable { mutableStateOf<String?>(null) }
     // Whether the picks by time are unfolded, on a day whose plan keeps them to a row.
     var picking by rememberSaveable { mutableStateOf(false) }
-    // Whether the sparring timer's sheet is open, from a BJJ day's card.
+    // Whether the sparring timer's sheet is open, from a BJJ day's tile.
     var sparring by rememberSaveable { mutableStateOf(false) }
     // Kept while what it is made of is: the plan is worked out again with every state, its lists new each time
-    // (TodayPlan's sealed steps are compared by instance), so the day's card would compose again for any change.
+    // (TodayPlan's sealed steps are compared by instance), so the day would compose again for any change.
     val plan = remember(state.upNext, state.done) { state.plan }
-    // The line over the day, once there is a day to speak of: a plan, or something done.
-    val coached = state.coached
     val note = state.coachNote(plan)
-    // Level with the title, which starts the same way in from the window's edge.
-    val coachPadding = Modifier.padding(horizontal = Spacing.space16)
+    val onLook = { looking = LEAD }
     TabGrid(
         stringResource(Res.string.home_title),
         modifier,
         actions = { SettingsAction(actions.onOpenSettings) },
-        eyebrow = if (coached) {
-            {
-                DayCaption(
-                    state.week.firstOrNull { it.today }?.weekday,
-                    plan.kind,
-                    coachPadding.padding(top = Spacing.space8),
-                )
-            }
-        } else {
-            null
-        },
+        poster = todayPoster(state, plan, note, actions, onLook),
     ) {
         if (state.loading) return@TabGrid
-        item(key = "week") {
-            Column(
-                Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space8),
-                verticalArrangement = Arrangement.spacedBy(Spacing.space12),
-            ) {
-                // A goal is offered once there is a week to count toward it: until then Set up asks.
-                val offersGoal = state.hasPlans || state.weekGoal.count > 0
-                WeekHeader(state.weekGoal, actions.onPlan.takeIf { offersGoal })
-                // A day leads to the log, where its sheet opens.
-                WeekDots(state.week, onDay = actions.onOpenHistory)
-            }
-        }
-        dayItems(state, plan, note, actions, card, onLook = { looking = LEAD }, onSparring = { sparring = true })
+        dayTiles(state, plan, actions, tile, onLook, onSparring = { sparring = true })
         plan.sensorCard(sensor.card)?.let { shown ->
             item(key = "sensor") {
                 ClassSensorCard(
@@ -371,25 +336,29 @@ fun HomeScreen(
                     sensor.busy,
                     onRecord = actions.onRecordClass,
                     onSync = { actions.onSyncClass(plan.classSport) },
-                    modifier = card,
+                    modifier = tile,
                 )
             }
+        }
+        item(key = "week") {
+            // A day leads to the log, where its sheet opens.
+            WeekTile(state.weekGoal, state.week, actions.onPlan, actions.onOpenHistory, tile)
         }
         state.firstWeek?.let { week ->
             // A flow or a sport's day in the lead has no workout under its Start, and another day's has no Start:
             // that one is picked by time.
-            val first = plan.steps.firstOrNull()
+            val first = plan.featured
             val leads = first is UpNextItem.Planned || first is UpNextItem.Lift
-            item(key = "first-week") { FirstWeekCard(week, leads, actions, card) }
+            item(key = "first-week") { FirstWeekCard(week, leads, actions, tile) }
         }
         if (state.backupDue) {
-            item(key = "backup") { BackupCard(actions.onBackUp, actions.onBackUpLater, card) }
+            item(key = "backup") { BackupCard(actions.onBackUp, actions.onBackUpLater, tile) }
         }
         item(key = "picks") {
             if (plan.settled && !picking) {
-                SomethingElse(state.minutes, { picking = true }, card)
+                SomethingElse(state.minutes, { picking = true }, tile)
             } else {
-                Picks(state.minutes, state.strength, state.picks, actions, { looking = "$PICK$it" }, card)
+                Picks(state.minutes, state.strength, state.picks, actions, { looking = "$PICK$it" }, tile)
             }
         }
     }
@@ -417,38 +386,33 @@ private fun HomeSheets(state: HomeUiState, actions: HomeActions, sparring: Boole
 }
 
 /**
- * The day's cards: its steps while any is left, else that it is done or a rest day; and with no step left, what
- * comes after standing back, or with nothing to come the ways to a plan.
+ * The day's tiles under its poster: the lead's lifts or moves to scan, the steps after it in order, the sparring timer
+ * on a BJJ day, what is done, and what comes after; on a rest day the flow worth doing on one.
  */
-private fun LazyStaggeredGridScope.dayItems(
+private fun LazyStaggeredGridScope.dayTiles(
     state: HomeUiState,
     plan: TodayPlan,
-    note: CoachNote?,
     actions: HomeActions,
-    card: Modifier,
+    tile: Modifier,
     onLook: () -> Unit,
     onSparring: () -> Unit,
 ) {
     val next = plan.next
-    val sparring = state.sparring.takeIf { plan.sparring }
+    val lead = plan.featured
+    if (lead != null && lead.figures.size >= MIN_FIGURES) item(key = "figures") { FiguresTile(lead, tile) }
+    plan.steps.filter { it != lead }.forEachIndexed { index, item ->
+        item(key = "step-$index") { LaterTile(item, plan.spare(item), state.load, actions, tile) }
+    }
+    if (plan.sparring) item(key = "sparring") { SparringTile(state.sparring, onSparring, tile) }
+    plan.done.forEachIndexed { index, step -> item(key = "done-$index") { DoneTile(step, tile) } }
+    if (plan.resting) item(key = "rest") { RestTile(actions, tile) }
     when {
-        plan.steps.isNotEmpty() -> item(key = "day") {
-            DayCard(plan, note, state.easier, actions, onLook, card, sparring, onSparring)
+        lead != null -> (listOfNotNull(next) + plan.later).takeIf { it.isNotEmpty() }?.let { after ->
+            item(key = "then") { ThenTile(after, tile) }
         }
 
-        plan.done.isNotEmpty() -> item(key = "day") { DoneCard(plan.done, note, card, sparring, onSparring) }
-
-        plan.resting && next != null -> item(key = "day") { RestCard(next, note, actions, card) }
-    }
-    if (plan.steps.isNotEmpty()) return
-    item(key = "next") {
-        when {
-            next != null -> NextCard(next, plan.later, plan.waiting, actions, onLook, card)
-
-            // The done card over it wears the plate.
-            state.hasPlans -> NothingDue(actions, card, plate = plan.done.isEmpty())
-
-            else -> NothingPlanned(actions, card)
+        next != null -> item(key = "next") {
+            NextTile(next, plan.later, plan.waiting, state.load, actions, onLook, tile)
         }
     }
 }
@@ -469,7 +433,7 @@ private const val STRENGTH_PLACE = -1
 
 /** What is looked at before Start at [place]: Up next's lead, or a pick by its place in the list. */
 private fun HomeUiState.previewAt(place: String): StartPreview? = when {
-    place == LEAD -> agenda.lead?.preview()
+    place == LEAD -> (plan.featured ?: plan.next)?.preview()
 
     place == "$PICK$STRENGTH_PLACE" -> strength?.let { StartPreview.Lift(it.day, it.minutes) }
 
@@ -508,15 +472,13 @@ internal fun upNextTitle(next: UpNextItem): String = when (next) {
 
 /**
  * The line under it: the workout's shape, or about how long the program's day takes, its day and lifts. A
- * workout's length is on its Start ([upNextLength]). Without [withLifts] a day's lifts are left to its look, and
- * without [withNote] what a flow is for ("before BJJ") to the caption over it.
+ * workout's length is on its Start ([upNextLength]). Without [withLifts] a day's lifts are left to its look.
  */
 @Composable
 internal fun upNextDetail(
     next: UpNextItem,
     withLength: Boolean = true,
     withLifts: Boolean = true,
-    withNote: Boolean = true,
 ): String = when (next) {
     is UpNextItem.Planned -> workoutDescription(next.config)
 
@@ -528,8 +490,7 @@ internal fun upNextDetail(
 
     is UpNextItem.SportDay -> stringResource(Res.string.sport_counts)
 
-    is UpNextItem.Flow ->
-        joined(listOfNotNull(workoutDescription(next.flow.config), next.flow.note.takeIf { withNote }))
+    is UpNextItem.Flow -> joined(listOfNotNull(workoutDescription(next.flow.config), next.flow.note))
 }
 
 /** How long what leads runs, for its Start to say: a workout's or a flow's clock; a session's is only about. */
@@ -537,71 +498,6 @@ internal fun upNextLength(next: UpNextItem): String? = when (next) {
     is UpNextItem.Planned -> formatClock(next.config.totalSeconds)
     is UpNextItem.Flow -> formatClock(next.totalSeconds)
     is UpNextItem.Lift, is UpNextItem.SportDay -> null
-}
-
-/** Nothing up next: what Today is waiting for, and the ways to give it one, Set up's answers first. */
-@Composable
-private fun NothingPlanned(actions: HomeActions, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
-    ListCard(modifier) {
-        DayHeroBand(DayArt.Empty, palette.accent, stringResource(Res.string.home_empty_title))
-        Text(
-            stringResource(Res.string.home_empty_text),
-            style = IntervalTheme.type.body,
-            color = palette.textDim,
-            modifier = Modifier.padding(Spacing.space16),
-        )
-        AccentButton(
-            stringResource(Res.string.home_setup),
-            actions.onSetup,
-            Modifier
-                .fillMaxWidth()
-                .padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
-        )
-        RowDivider()
-        LinkRow(
-            stringResource(Res.string.history_empty_plan),
-            stringResource(Res.string.home_plan_yourself),
-            actions.onPlan,
-        )
-        RowDivider()
-        LinkRow(
-            stringResource(Res.string.home_follow_program),
-            stringResource(Res.string.home_follow_hint),
-            actions.onPrograms,
-        )
-    }
-}
-
-/**
- * A plan with nothing left of it for now: it says so, quietly, and leads to the plan to add to it. Under its own
- * [plate] unless a card over it wears one.
- */
-@Composable
-private fun NothingDue(actions: HomeActions, modifier: Modifier = Modifier, plate: Boolean = true) {
-    val palette = IntervalTheme.palette
-    ListCard(modifier) {
-        val title = stringResource(Res.string.home_done_title)
-        if (plate) DayHeroBand(DayArt.Done, palette.accent, title)
-        Column(
-            Modifier.fillMaxWidth().padding(Spacing.space16),
-            verticalArrangement = Arrangement.spacedBy(Spacing.space4),
-        ) {
-            if (!plate) Text(title, style = IntervalTheme.type.section, color = palette.text)
-            Text(
-                stringResource(Res.string.home_done_text),
-                style = IntervalTheme.type.body,
-                color = palette.textDim,
-            )
-        }
-        SecondaryButton(
-            stringResource(Res.string.history_edit_plan),
-            actions.onPlan,
-            Modifier
-                .fillMaxWidth()
-                .padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
-        )
-    }
 }
 
 /** The picks by time, folded to a row on a day that has its plan: the length picked, opening them. */
@@ -635,6 +531,7 @@ private fun Picks(
             selected = minutes,
             label = { stringResource(Res.string.home_minutes, it) },
             onSelect = actions.onMinutes,
+            check = false,
             maxLines = 2,
         )
         ListCard(Modifier.padding(top = Spacing.space8)) {
@@ -713,17 +610,18 @@ private fun PickRow(pick: QuickPick, onLook: () -> Unit, modifier: Modifier = Mo
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         // A flow takes the rest mark, as mobility does on Train and in History.
-        StripeMark(if (pick.mobility) palette.restMark else palette.workMark, height = IntervalSizes.historyMarkHeight)
+        StripeMark(
+            if (pick.mobility) palette.mobilityMark else CoachLight.paint,
+            height = IntervalSizes.historyMarkHeight,
+        )
         Column(Modifier.weight(1f)) {
             Text(pick.preset.name, style = IntervalTheme.type.label, color = palette.text)
-            Text(
-                joined(listOf(kind, configDescription(pick.preset.config))),
-                style = IntervalTheme.type.meta,
-                color = palette.textDim,
-            )
-            // An interval preset's shape at a glance; a flow's moves are its words, so it has none.
-            if (!pick.mobility) {
-                MiniTimeline(pick.preset.config, Modifier.padding(top = Spacing.space8), work = palette.workMark)
+            // An interval preset's shape at a glance; a flow's moves are its words.
+            val words = joined(listOf(kind, configDescription(pick.preset.config)))
+            if (pick.mobility) {
+                Text(words, style = IntervalTheme.type.meta, color = palette.textDim)
+            } else {
+                WorkoutShape(pick.preset.config, words)
             }
         }
         Text(formatClock(pick.offeredSeconds), style = IntervalTheme.type.value, color = palette.text)
@@ -735,10 +633,11 @@ private fun PickRow(pick: QuickPick, onLook: () -> Unit, modifier: Modifier = Mo
 private const val PREVIEW_TODAY = 20_741L
 private const val PREVIEW_DAYS_DONE = 3
 private const val PREVIEW_MINUTES = 20
+private const val PREVIEW_KG = 24.0
 
 /** Monday to Sunday, today a Thursday still to do: two days done before it, one missed, two more planned. */
 private val PreviewWeek = listOf(
-    DayState.Done to 240,
+    DayState.Done to 1_620,
     DayState.Missed to 0,
     DayState.Done to 755,
     DayState.Planned to 0,
@@ -746,7 +645,17 @@ private val PreviewWeek = listOf(
     DayState.Rest to 0,
     DayState.Planned to 0,
 ).mapIndexed { index, (state, seconds) ->
-    DayCell(PREVIEW_TODAY - 3 + index, index + 1, 12 + index, state, seconds, today = index == 3)
+    DayCell(
+        PREVIEW_TODAY - 3 + index,
+        index + 1,
+        12 + index,
+        state,
+        seconds,
+        today = index == 3,
+        planned = WorkoutKind.Strength.takeIf { state == DayState.Planned },
+        liftSeconds = if (index == 0) seconds else 0,
+        bellKg = PREVIEW_KG.takeIf { index == 0 },
+    )
 }
 
 /** A week under way with [today] as it stands: three workouts of a goal of four, and the picks by time. */
@@ -758,6 +667,7 @@ private fun previewState(today: DayState, upNext: List<UpNextItem>, done: List<D
     minutes = PREVIEW_MINUTES,
     picks = builtInPresets.fitting(PREVIEW_MINUTES, onTimer = IntervalConfig()),
     done = done,
+    load = Load.Bell(kg = 24.0),
 )
 
 /** A training day: a flow done, the program's day to do now and a planned workout after it. */
@@ -769,8 +679,7 @@ private fun HomeScreenPreview() {
     IntervalTheme {
         HomeScreen(
             previewState(
-                // Ticked only once its steps are done, as the ViewModel has it.
-                today = DayState.Planned,
+                today = DayState.Done,
                 upNext = listOfNotNull(
                     program(ProgramId.EasyStrength).dayAfter(PREVIEW_DAYS_DONE)?.let {
                         UpNextItem.Lift(PREVIEW_TODAY, HistoryDay.Today, it, planId = 1, minutes = 35)
@@ -779,6 +688,27 @@ private fun HomeScreenPreview() {
                     UpNextItem.Planned(planId = 3, PREVIEW_TODAY + 1, HistoryDay.Tomorrow, hiit.name, hiit.config),
                 ),
                 done = listOf(DoneStep.Workout(flow.name, flow.config, elapsedSeconds = 310)),
+            ),
+            HomeActions(),
+        )
+    }
+}
+
+/** An interval day: the workout leads, its bars of work and rest across the poster. */
+@PreviewFormFactors
+@Composable
+private fun HomeScreenIntervalDayPreview() {
+    val swings = builtInPresets.first { it.name == "Swings on the minute" }
+    val tabata = builtInPresets.first()
+    IntervalTheme {
+        HomeScreen(
+            previewState(
+                today = DayState.Planned,
+                upNext = listOf(
+                    UpNextItem.Planned(planId = 2, PREVIEW_TODAY, HistoryDay.Today, swings.name, swings.config),
+                    UpNextItem.Planned(planId = 3, PREVIEW_TODAY + 1, HistoryDay.Tomorrow, tabata.name, tabata.config),
+                ),
+                done = emptyList(),
             ),
             HomeActions(),
         )
@@ -841,7 +771,7 @@ private fun HomeScreenDonePreview() {
                 upNext = listOf(
                     UpNextItem.Planned(planId = 3, PREVIEW_TODAY + 1, HistoryDay.Tomorrow, tabata.name, tabata.config),
                 ),
-                done = listOf(DoneStep.Session("Easy Strength", elapsedSeconds = 1_620)),
+                done = listOf(DoneStep.Session("Easy Strength", elapsedSeconds = 1_620, bellKg = 24.0)),
             ).copy(
                 weekGoal = WeekGoal(count = 4, lifts = 2, goal = 4, streak = Streak(current = 6, best = 7)),
             ),
@@ -850,7 +780,7 @@ private fun HomeScreenDonePreview() {
     }
 }
 
-/** Everything done and nothing more due: one plate, the done card's, over the two cards. */
+/** Everything done and nothing more due: the way to the plan, on the done day's poster. */
 @PreviewFormFactors
 @Composable
 private fun HomeScreenNothingDuePreview() {
@@ -861,6 +791,22 @@ private fun HomeScreenNothingDuePreview() {
                 upNext = emptyList(),
                 done = listOf(DoneStep.Session("Easy Strength", elapsedSeconds = 4_000)),
             ),
+            HomeActions(),
+        )
+    }
+}
+
+/** A first workout done before there is any plan: the ways to make one, still on the poster. */
+@PreviewFormFactors
+@Composable
+private fun HomeScreenDoneNoPlanPreview() {
+    IntervalTheme {
+        HomeScreen(
+            previewState(
+                today = DayState.Done,
+                upNext = emptyList(),
+                done = listOf(DoneStep.Workout("Tabata", builtInPresets[0].config, elapsedSeconds = 240)),
+            ).copy(hasPlans = false),
             HomeActions(),
         )
     }

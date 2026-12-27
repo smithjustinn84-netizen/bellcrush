@@ -1,12 +1,9 @@
 package dev.justinsmith.interval.about
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.platform.healthStoreName
 import dev.justinsmith.interval.resources.Res
 import dev.justinsmith.interval.resources.privacy_health
@@ -23,6 +20,8 @@ import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.ScrollPage
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.seam
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -38,7 +37,7 @@ fun PrivacyScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             stringResource(Res.string.privacy_summary),
             style = IntervalTheme.type.body,
             color = IntervalTheme.palette.text,
-            modifier = Modifier.padding(top = Spacing.space16),
+            modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space16),
         )
         Section(stringResource(Res.string.privacy_stored_title), stringResource(Res.string.privacy_stored))
         Section(stringResource(Res.string.privacy_sharing_title), stringResource(Res.string.privacy_sharing))
@@ -51,18 +50,12 @@ fun PrivacyScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 private fun Section(title: String, body: String, modifier: Modifier = Modifier) {
     val palette = IntervalTheme.palette
-    Column(modifier.padding(top = Spacing.space24)) {
-        Text(
-            title,
-            style = IntervalTheme.type.label,
-            color = palette.textDim,
-            modifier = Modifier.semantics { heading() },
-        )
+    TitledTile(title, modifier.seam()) {
         Text(
             body,
             style = IntervalTheme.type.body,
             color = palette.text,
-            modifier = Modifier.padding(top = Spacing.space8),
+            modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space20),
         )
     }
 }

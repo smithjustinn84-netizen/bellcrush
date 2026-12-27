@@ -22,7 +22,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -51,6 +50,12 @@ fun pressSpring(): SpringSpec<Float> = spring(dampingRatio = PRESS_DAMPING, stif
 
 /** A selection indicator sliding to its new option: quick, settling without a bounce. */
 fun <T> settleSpring(): SpringSpec<T> = spring(dampingRatio = SETTLE_DAMPING, stiffness = Spring.StiffnessMedium)
+
+/** Something heavy put down: it comes in quickly, runs a little past its place and settles once. */
+fun <T> landingSpring(): SpringSpec<T> = spring(dampingRatio = LANDING_DAMPING, stiffness = LANDING_STIFFNESS)
+
+private const val LANDING_DAMPING = 0.72f
+private const val LANDING_STIFFNESS = 170f
 
 private const val PRESS_DAMPING = 0.7f
 private const val PRESS_STIFFNESS = 1100f
@@ -142,7 +147,7 @@ fun RollingText(
         },
         label = "rollingText",
     ) { value ->
-        Text(value, style = style, color = color)
+        NameText(value, style, color = color)
     }
 }
 

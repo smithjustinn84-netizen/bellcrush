@@ -1,88 +1,106 @@
 #!/usr/bin/env python3
-"""Draws the docs landing page's hero as a short loop: chalk dust adrift over `docs/hero.png`, its light breathing.
+"""Makes the docs' hero from the app's own stage: the bell crushing an interval of work flat and rising on its rest.
 
-Every mote lives one loop, fading in and out as it drifts, each from its own moment, so the last frame meets the
-first; the still is the poster, which the clip only ever adds a little light to. Needs ffmpeg on the path.
+    uv run --with pillow tools/render_hero_loop.py        # about four minutes; needs ffmpeg on the path
 
-    uv run --with pillow tools/render_hero_loop.py        # writes docs/assets/hero.mp4
+`HeroLoopTest` has core's stage draw every frame (this runs that test, with `-Dhero=build/hero`), and this makes of them
+the landing page's loop (`docs/assets/hero.mp4`) and its poster (`docs/hero.png`), which is the loop's first frame, and
+of that frame, with the app's name beside it, the README's banner (`docs/assets/banner.png`) and the store's feature
+graphic (`docs/assets/feature-graphic.png`). `--keep` uses the frames already in `build/hero`.
 """
 
 from __future__ import annotations
 
-import math
-import random
+import argparse
+import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-POSTER = REPO_ROOT / "docs" / "hero.png"
-OUTPUT = REPO_ROOT / "docs" / "assets" / "hero.mp4"
+ROOT = Path(__file__).resolve().parent.parent
+FRAMES = ROOT / "build" / "hero"
+DOCS = ROOT / "docs"
+FONTS = ROOT / "core" / "core" / "composeResources" / "font"
 
-SECONDS = 6
-FPS = 24
-MOTES = 420
-CHALK = (247, 243, 233)
-# Where the still's own chalk lies (beside the bell), as shares of the picture: most motes rise from there.
-DUST_AT = (0.74, 0.66)
-DUST_SPREAD = (0.13, 0.16)
-BREATH = 0.05
-QUALITY = 27
-
-
-def motes(rng: random.Random) -> list[tuple[float, ...]]:
-    """Each mote's start (as shares of the picture), drift, radius in px, brightness and moment in the loop."""
-    made = []
-    for index in range(MOTES):
-        if index % 5 == 0:
-            x, y = rng.random(), rng.random()
-        else:
-            x, y = rng.gauss(DUST_AT[0], DUST_SPREAD[0]), rng.gauss(DUST_AT[1], DUST_SPREAD[1])
-        drift = (rng.uniform(-0.05, -0.012), rng.uniform(-0.045, 0.01))
-        made.append((x, y, *drift, rng.uniform(0.5, 1.7), rng.uniform(0.1, 0.5), rng.random()))
-    return made
+SIZE = (1376, 688)
+FEATURE = (1024, 500)
+FPS = 30
+FIRST = 45  # Far enough into the work that the number has begun to give.
+QUALITY = 20
+WORDS = 0.38  # The share of a picture that the app's name stands on, inside HeroLoopTest's
+INK = (0x10, 0x11, 0x13)
+WHITE = (0xF6, 0xF6, 0xF2)
+YELLOW = (0xF5, 0xB2, 0x1A)
+NAME = "Interval"
+LINES = ("Kettlebells", "and a clock.")
 
 
-def frame(poster: Image.Image, light: Image.Image, dust: list[tuple[float, ...]], at: float) -> Image.Image:
-    width, height = poster.size
-    layer = Image.new("L", poster.size, 0)
-    draw = ImageDraw.Draw(layer)
-    for x, y, dx, dy, radius, bright, moment in dust:
-        life = (at + moment) % 1.0
-        cx, cy = (x + dx * life) * width, (y + dy * life) * height
-        alpha = round(255 * bright * math.sin(math.pi * life) ** 2)
-        draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill=alpha)
-    layer = layer.filter(ImageFilter.GaussianBlur(0.6))
-    breath = BREATH * (0.5 - 0.5 * math.cos(2 * math.pi * at))
-    lit = ImageChops.add(layer, light.point(lambda v: round(v * breath)))
-    out = poster.copy()
-    out.paste(Image.new("RGB", poster.size, CHALK), mask=lit)
-    return out
+def drawn(keep: bool) -> list[Path]:
+    if not keep:
+        shutil.rmtree(FRAMES, ignore_errors=True)
+        command = [
+            "./kotlin", "test", "-p", "jvm", "-m", "core",
+            "--include-classes", "*HeroLoopTest", f"--jvm-args=-Dhero={FRAMES}",
+        ]
+        subprocess.run(command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    frames = sorted(FRAMES.glob("*.png"))
+    return frames[FIRST:] + frames[:FIRST]
+
+
+def loop(frames: list[Path], out: Path) -> None:
+    command = [
+        "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SIZE[0]}x{SIZE[1]}",
+        "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", str(QUALITY),
+        # Said to be in the colors the web's are in, or a browser guesses and the film's dark parts from its panel's.
+        "-vf", "scale=out_color_matrix=bt709:out_range=tv,"
+        "setparams=colorspace=bt709:color_primaries=bt709:color_trc=iec61966-2-1:range=tv",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out),
+    ]
+    encoder = subprocess.Popen(command, stdin=subprocess.PIPE)
+    for frame in frames:
+        encoder.stdin.write(Image.open(frame).convert("RGB").resize(SIZE, Image.LANCZOS).tobytes())
+    encoder.stdin.close()
+    if encoder.wait():
+        raise SystemExit("ffmpeg failed")
+
+
+def fitted(words: str, width: float) -> ImageFont.FreeTypeFont:
+    """The app's wide letters as large as [words] fit in [width]."""
+    trial = ImageFont.truetype(str(FONTS / "interval_wide.ttf"), 100)
+    return ImageFont.truetype(str(FONTS / "interval_wide.ttf"), 100 * width / trial.getlength(words))
+
+
+def named(frame: Path, size: tuple[int, int], out: Path) -> None:
+    """[frame] beside the app's name on the dark, as its Work stands beside its Rest."""
+    drawing = Image.open(frame).convert("RGB")
+    scale = size[1] / drawing.height
+    drawing = drawing.resize((round(drawing.width * scale), size[1]), Image.LANCZOS)
+    panel = round(size[0] * WORDS)
+    picture = Image.new("RGB", size, INK)
+    picture.paste(drawing.crop((drawing.width - (size[0] - panel), 0, drawing.width, size[1])), (panel, 0))
+    draw = ImageDraw.Draw(picture)
+    margin = panel * 0.11
+    name = fitted(NAME, panel - 2 * margin)
+    line = fitted(max(LINES, key=len), (panel - 2 * margin) * 0.72)
+    foot = size[1] - margin
+    for words in reversed(LINES):
+        draw.text((margin, foot), words, font=line, fill=YELLOW, anchor="ls")
+        foot -= line.size * 1.12
+    draw.text((margin, margin + name.size * 0.72), NAME, font=name, fill=WHITE, anchor="ls")
+    picture.save(out, optimize=True)
 
 
 def main() -> None:
-    poster = Image.open(POSTER).convert("RGB")
-    width, height = poster.size
-    reach = round(width * 0.9)
-    spot = Image.radial_gradient("L").resize((reach, reach)).point(lambda v: 255 - v)
-    light = Image.new("L", poster.size, 0)
-    light.paste(spot, (round(width * 0.8) - reach // 2, round(height * 0.35) - reach // 2))
-    dust = motes(random.Random(15))
-    count = SECONDS * FPS
-    with tempfile.TemporaryDirectory() as frames:
-        for index in range(count):
-            frame(poster, light, dust, index / count).save(Path(frames) / f"{index:04d}.png")
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{frames}/%04d.png",
-                "-c:v", "libx264", "-preset", "slow", "-crf", str(QUALITY), "-pix_fmt", "yuv420p",
-                "-movflags", "+faststart", "-an", str(OUTPUT),
-            ],
-            check=True,
-        )
-    print(f"{OUTPUT.relative_to(REPO_ROOT)} ({OUTPUT.stat().st_size // 1024} KB, {SECONDS} s)")
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--keep", action="store_true", help="use the frames already in build/hero")
+    frames = drawn(parser.parse_args().keep)
+    loop(frames, DOCS / "assets" / "hero.mp4")
+    Image.open(frames[0]).convert("RGB").resize(SIZE, Image.LANCZOS).save(DOCS / "hero.png", optimize=True)
+    named(frames[0], SIZE, DOCS / "assets" / "banner.png")
+    named(frames[0], FEATURE, DOCS / "assets" / "feature-graphic.png")
+    for name in ("hero.png", "assets/hero.mp4", "assets/banner.png", "assets/feature-graphic.png"):
+        print(f"docs/{name} ({(DOCS / name).stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

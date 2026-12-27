@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -44,6 +45,7 @@ import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.ListCard
+import dev.justinsmith.interval.ui.LocalRowInset
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
@@ -52,6 +54,7 @@ import dev.justinsmith.interval.ui.joined
 import dev.justinsmith.interval.ui.weekdayText
 import dev.justinsmith.interval.ui.workoutDescription
 import dev.justinsmith.lift.domain.ProgramDay
+import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.ui.programName
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -122,7 +125,7 @@ private fun DayPlans(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
         ListCard {
             sheet.plans.forEachIndexed { index, plan ->
-                if (index > 0) RowDivider()
+                if (index > 0) RowDivider(Modifier.padding(start = Spacing.space20))
                 PlanRow(plan, sheet, programDay, actions, hide)
             }
         }
@@ -143,12 +146,12 @@ private fun DayDone(sheet: DaySheet, actions: HistoryActions, modifier: Modifier
     if (sheet.workouts.isEmpty() && sports.isEmpty()) return
     ListCard(modifier) {
         sheet.workouts.forEachIndexed { index, item ->
-            if (index > 0) RowDivider()
+            if (index > 0) RowDivider(Modifier.padding(start = Spacing.space20))
             HistoryRow(item, actions.onOpenWorkout, onOpenLift = actions.onOpenLift)
         }
         sports.forEachIndexed { index, line ->
             val first = index == 0 && sheet.workouts.isEmpty()
-            if (!first) RowDivider()
+            if (!first) RowDivider(Modifier.padding(start = Spacing.space20))
             SportRow(line.sport, sheet.epochDay, actions, recorded = line.recorded, logged = line.logged)
         }
     }
@@ -221,7 +224,12 @@ private fun PlanRow(
         Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.listRow)
-            .padding(start = Spacing.space16, end = Spacing.space4, top = Spacing.space8, bottom = Spacing.space8),
+            .padding(
+                start = LocalRowInset.current,
+                end = Spacing.space4,
+                top = Spacing.space8,
+                bottom = Spacing.space8,
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {

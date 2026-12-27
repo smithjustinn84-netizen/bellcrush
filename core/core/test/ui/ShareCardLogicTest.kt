@@ -38,13 +38,13 @@ class ShareCardLogicTest {
     }
 
     @Test
-    fun `the studio backdrop is off until asked for and switching it leaves the other layers be`() {
+    fun `the card is on its colour until iron is asked for and switching leaves the other layers be`() {
         val plain = ShareCardConfig(showHeartRate = false, movementProgress = 0.5f)
-        assertFalse(plain.studioBackdrop)
+        assertFalse(plain.onIron)
 
-        val poster = plain.copy(studioBackdrop = true)
+        val poster = plain.copy(onIron = true)
 
-        assertTrue(poster.studioBackdrop)
-        assertEquals(plain, poster.copy(studioBackdrop = false))
+        assertTrue(poster.onIron)
+        assertEquals(plain, poster.copy(onIron = false))
     }
 }

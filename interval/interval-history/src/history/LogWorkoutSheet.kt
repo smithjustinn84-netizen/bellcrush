@@ -47,7 +47,6 @@ import dev.justinsmith.interval.timer.Flow
 import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.builtInFlows
 import dev.justinsmith.interval.timer.builtInPresets
-import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.ui.AccentButton
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
@@ -246,7 +245,6 @@ private fun FlowChoiceList(flows: List<Flow>, picked: Int, onPick: (Int) -> Unit
                     detail = workoutDescription(flow.config),
                     selected = index == picked,
                     onPick = { onPick(index) },
-                    figure = formatClock(flow.config.offeredSeconds),
                 )
             }
         }

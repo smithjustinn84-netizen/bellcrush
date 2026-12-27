@@ -1,29 +1,24 @@
 package dev.justinsmith.interval.workout
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import dev.justinsmith.interval.model.SnatchCount
 import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.SnatchAsk
 import dev.justinsmith.interval.ui.SnatchQuestion
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.risingEnter
+import dev.justinsmith.interval.ui.tile
 import dev.justinsmith.interval.workout.resources.Res
 import dev.justinsmith.interval.workout.resources.summary_hand_care
 import org.jetbrains.compose.resources.stringResource
@@ -40,15 +35,10 @@ internal fun SummarySnatches(
     onCount: (SnatchCount?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val workout = IntervalTheme.workout
     Column(
         modifier
-            .padding(top = Spacing.space24)
-            .widthIn(max = Sizes.content)
             .fillMaxWidth()
-            .clip(Corners.radius18)
-            .background(workout.control)
-            .border(Sizes.hairline, workout.upcoming, Corners.radius18)
+            .tile()
             .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -57,7 +47,7 @@ internal fun SummarySnatches(
             Text(
                 stringResource(Res.string.summary_hand_care),
                 style = IntervalTheme.type.meta,
-                color = IntervalTheme.workout.onGroundDim,
+                color = IntervalTheme.palette.textDim,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = Spacing.space12),
             )

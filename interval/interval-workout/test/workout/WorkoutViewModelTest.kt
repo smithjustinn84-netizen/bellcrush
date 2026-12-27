@@ -48,7 +48,8 @@ import kotlin.test.assertTrue
 
 /** The page's view of the session: what it maps and hands on. How a workout runs is [WorkoutSessionTest]'s. */
 class WorkoutViewModelTest : MainDispatcherTest(StandardTestDispatcher()) {
-    private val repository = FakeStorage().repository(now = { 7L })
+    private val storage = FakeStorage()
+    private val repository = storage.repository(now = { 7L })
     private val lifts = FakeLiftStorage().repository()
     private val background = RecordingBackgroundWorkout()
     private val health = RecordingHealthStore(HealthStatus.Connected)
@@ -133,15 +134,15 @@ class WorkoutViewModelTest : MainDispatcherTest(StandardTestDispatcher()) {
     fun `with its screen away the state follows nothing and catches up as it comes back`() = runTest(dispatcher) {
         val viewModel = workoutViewModel(workoutSession(), shown = false)
         val opening = viewModel.state.value
-        val ring = viewModel.progress.value
+        val progress = viewModel.progress.value
         run(3_000)
         assertEquals(opening, viewModel.state.value)
-        assertEquals(ring, viewModel.progress.value)
+        assertEquals(progress, viewModel.progress.value)
 
         viewModel.shown()
         runCurrent()
         assertNotEquals(opening.clock, viewModel.state.value.clock)
-        assertNotEquals(ring, viewModel.progress.value)
+        assertNotEquals(progress, viewModel.progress.value)
     }
 
     @Test
@@ -240,6 +241,22 @@ class WorkoutViewModelTest : MainDispatcherTest(StandardTestDispatcher()) {
         val entry = repository.history.history.value.single()
         assertEquals(PerceivedEffort.Hard, entry.effort)
         assertEquals("Felt strong", entry.note)
+    }
+
+    @Test
+    fun `the summary says it is saved only once it is in the log`() = runTest(dispatcher) {
+        val viewModel = workoutViewModel(workoutSession())
+        run(15_000)
+        assertTrue(viewModel.state.value.saved)
+    }
+
+    @Test
+    fun `the summary of a workout whose save failed doesn't say it is saved`() = runTest(dispatcher) {
+        storage.history.failWrites = true
+        val viewModel = workoutViewModel(workoutSession())
+        run(15_000)
+        assertTrue(viewModel.state.value.isDone)
+        assertFalse(viewModel.state.value.saved)
     }
 
     /** The Timer set to a short workout of kettlebell snatches, a hand a work, saved as a preset of the user's. */

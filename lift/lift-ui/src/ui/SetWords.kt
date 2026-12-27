@@ -15,6 +15,7 @@ import dev.justinsmith.lift.domain.Measure
 import dev.justinsmith.lift.domain.Muscle
 import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.domain.Side
+import dev.justinsmith.lift.domain.band
 import dev.justinsmith.lift.domain.barWeight
 import dev.justinsmith.lift.domain.formatWeightNumber
 import dev.justinsmith.lift.domain.platesPerSide
@@ -81,6 +82,7 @@ import dev.justinsmith.lift.ui.resources.set_line_double
 import dev.justinsmith.lift.ui.resources.set_line_reps
 import dev.justinsmith.lift.ui.resources.set_line_warm_up
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.seconds
 
 /** A logged set in words, as [setLine] puts it, a warm-up said as one: "12 kg × 10 · Warm-up". */
 @Composable

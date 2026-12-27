@@ -28,6 +28,8 @@ nonisolated struct IntervalActivityAttributes: ActivityAttributes {
         /// The workout's buttons' words (`WorkoutIntents.swift`); nil for none.
         var toggleLabel: String?
         var endLabel: String?
+        /// The size of the bell that coaches it (`bells/`); nil for the app's own.
+        var bellKg: Int?
 
         struct Segment: Codable, Hashable {
             var length: Int

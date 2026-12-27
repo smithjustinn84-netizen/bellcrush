@@ -12,8 +12,11 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
+import dev.justinsmith.interval.appTest
+import dev.justinsmith.interval.tab
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.performClick
+import dev.justinsmith.interval.ui.scrollToText
 import dev.justinsmith.interval.ui.waitForText
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.data.SessionEntity
@@ -44,7 +47,7 @@ class LiftFlowTest {
         waitUntil(timeoutMillis = STATE_TIMEOUT_MILLIS) { onAllNodes(row).fetchSemanticsNodes().isNotEmpty() }
         onNode(hasText("Strength", substring = true) and hasText("at 90000", substring = true)).assertExists()
         // History's week counts it too.
-        onNodeWithText("1 day trained").assertExists()
+        onNodeWithContentDescription("1 day trained this week").assertExists()
     }
 
     @Test
@@ -126,9 +129,10 @@ class LiftFlowTest {
         },
     ) {
         tab("Train").performClick()
-        waitForText("Day 2 of 8 · week 1")
-        onNodeWithText("Day 2 of 8 · week 1").performClick()
-        waitForText("Days left")
+        waitForText("Day 2 of 8 · week 1", substring = true)
+        onNodeWithText("Day 2 of 8 · week 1", substring = true).performClick()
+        waitForText("Start day 2")
+        scrollToText("Day 1")
         onNodeWithText("Day 1").performClick()
         waitForText("Goblet squat and row · day 1")
     }

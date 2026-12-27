@@ -24,6 +24,7 @@ import dev.justinsmith.interval.platform.ZoneTransition
 import dev.justinsmith.interval.platform.playCue
 import dev.justinsmith.interval.timer.Cue
 import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
 import dev.justinsmith.interval.timer.Phase
 import dev.justinsmith.interval.timer.Step
 import dev.justinsmith.interval.timer.UpcomingChange
@@ -38,6 +39,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -126,9 +128,15 @@ class WorkoutSession(
         if (!restored.over) {
             hold(keep = true)
             startHeartRate(restored)
-            if (restored.running) ticker.start(tick)
+            if (restored.running) ticker.start(untilNextSecond, tick)
             checkpoint()
         }
+    }
+
+    /** Until the clock's next whole second, when its cues are due. */
+    private val untilNextSecond: () -> Long = {
+        val into = (run?.engine?.remainingMillis ?: 0) % MILLIS_PER_SECOND
+        if (into > 0) into else MILLIS_PER_SECOND
     }
 
     override fun togglePause() {
@@ -140,7 +148,7 @@ class WorkoutSession(
             ticker.stop()
             run = current.copy(running = false).turned(phase = null, now)
         } else {
-            ticker.start(tick)
+            ticker.start(untilNextSecond, tick)
             run = current.copy(running = true).turned(current.engine.phase, now)
         }
         checkpoint()
@@ -308,7 +316,7 @@ class WorkoutSession(
         hold(keep = true)
         run?.let { startHeartRate(it) }
         play(start.cues, start.state)
-        ticker.start(tick)
+        ticker.start(untilNextSecond, tick)
         checkpoint()
     }
 

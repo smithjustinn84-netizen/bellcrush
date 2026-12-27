@@ -6,6 +6,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import dev.justinsmith.interval.ui.performClick
+import dev.justinsmith.interval.ui.scrollToText
 import dev.justinsmith.interval.ui.waitForText
 import dev.justinsmith.lift.ui.liftAppTest
 import org.jetbrains.skia.Image
@@ -51,9 +52,10 @@ class ShareFlowTest {
         onNodeWithText("Finish").performClick()
         waitForText("Close")
         onNodeWithText("Close").performClick()
-        waitForText("Last session")
+        waitForText("Start session")
+        scrollToText("Last session")
         onNodeWithText("Last session").performClick()
-        waitForText("Moved")
+        waitForText("How it went")
 
         onNodeWithContentDescription("More options").performClick()
         onNodeWithText("Share session").performClick()

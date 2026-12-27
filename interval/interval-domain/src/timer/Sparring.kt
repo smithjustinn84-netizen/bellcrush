@@ -19,6 +19,9 @@ data class SparringSetup(
             activity = Activity.Grappling,
         )
 
+    /** [config] as the Timer is handed it: under the shipped preset's name, whatever its rounds stand at. */
+    val preset: Preset get() = Preset(matRoundsIntervals.name, config)
+
     /** The rounds and the rests between them, without the get ready. */
     val totalSeconds: Int get() = rounds * roundSeconds + (rounds - 1) * restSeconds
 

@@ -353,9 +353,9 @@ class SettingsScreenTest {
         setThemedContent { Screen(appIcon = AppIcon.Kettlebell) }
         scrollToText("App icon")
         onNodeWithText("Kettlebell").assertIsSelected()
-        onNodeWithText("Ring").assertIsNotSelected()
+        onNodeWithText("Flat").assertIsNotSelected()
         onAllNodesWithText("Interval closes to change its icon").assertCountEquals(0)
-        onNodeWithText("Ring").performScrollTo().performClick()
+        onNodeWithText("Flat").performScrollTo().performClick()
         assertEquals(listOf<Any>(AppIcon.Ring), calls)
     }
 
@@ -363,7 +363,7 @@ class SettingsScreenTest {
     fun `a finger dragged across an icon's card leans it and picks nothing`() = runUiTest {
         setThemedContent { Screen(appIcon = AppIcon.Kettlebell) }
         scrollToText("App icon")
-        onNodeWithText("Ring").performScrollTo().performTouchInput {
+        onNodeWithText("Flat").performScrollTo().performTouchInput {
             down(center)
             moveTo(topRight)
             moveTo(bottomLeft)
@@ -380,12 +380,12 @@ class SettingsScreenTest {
         scrollToText("App icon")
         // Said on the card before anything is picked, and asked again as one is.
         onNodeWithText("Interval closes to change its icon").assertExists()
-        onNodeWithText("Ring").performScrollTo().performClick()
+        onNodeWithText("Flat").performScrollTo().performClick()
         onNodeWithText("Change the app icon?").assertExists()
         onNodeWithText("Cancel").performClick()
         assertEquals(emptyList<Any>(), calls)
 
-        onNodeWithText("Ring").performScrollTo().performClick()
+        onNodeWithText("Flat").performScrollTo().performClick()
         onNodeWithText("Change").performClick()
         waitForIdle()
         assertEquals(listOf<Any>(AppIcon.Ring), calls)

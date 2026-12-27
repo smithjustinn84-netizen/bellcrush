@@ -47,6 +47,7 @@ import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LinkRow
 import dev.justinsmith.interval.ui.ListCard
+import dev.justinsmith.interval.ui.LocalRowInset
 import dev.justinsmith.interval.ui.NameField
 import dev.justinsmith.interval.ui.QuietTextButton
 import dev.justinsmith.interval.ui.RepeatButton
@@ -56,6 +57,7 @@ import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.ToggleRow
 import dev.justinsmith.lift.ui.exerciseName
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The moves a flow can take: the library's mat moves and holds, each by name, and one typed in. [onPick] hands over
@@ -153,7 +155,7 @@ private fun MoveTime(move: Move, onChange: (Move) -> Unit) {
     val palette = IntervalTheme.palette
     ListCard {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = Spacing.space16, vertical = Spacing.space12),
+            Modifier.fillMaxWidth().padding(horizontal = LocalRowInset.current, vertical = Spacing.space12),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
         ) {

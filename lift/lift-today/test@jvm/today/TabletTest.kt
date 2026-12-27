@@ -25,7 +25,7 @@ class TabletTest {
         setThemedContent(dark = true) { TodayScreen(state, onStartSession = {}, onChooseProgram = {}) }
         // The program followed leads, the programs beside the mat and the wall beside it.
         val following = onNodeWithText("Goblet squat and row").assertIsDisplayed().getUnclippedBoundsInRoot()
-        val beside = onNodeWithText("Beside the mat and the wall").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val beside = onNodeWithText("Beside your sport").assertIsDisplayed().getUnclippedBoundsInRoot()
         assertTrue(beside.left >= following.right)
     }
 

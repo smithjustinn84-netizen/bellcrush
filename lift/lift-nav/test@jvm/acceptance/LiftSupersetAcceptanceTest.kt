@@ -30,7 +30,7 @@ class LiftSupersetAcceptanceTest {
         hear("Brace a hand on a bench or your knee with a flat back")
         see("A1 · Goblet squat")
 
-        openTodaysPlan()
+        // The day's plan, under the set up next.
         see("A1 · with Row · rest after the pair")
         see("A2 · with Goblet squat · rest after the pair")
     }

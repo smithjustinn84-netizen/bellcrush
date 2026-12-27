@@ -1,10 +1,6 @@
 package dev.justinsmith.interval.today
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import dev.justinsmith.interval.model.Sport
 import dev.justinsmith.interval.today.resources.Res
 import dev.justinsmith.interval.today.resources.home_coach_conditioning
@@ -15,81 +11,20 @@ import dev.justinsmith.interval.today.resources.home_coach_hard
 import dev.justinsmith.interval.today.resources.home_coach_heart
 import dev.justinsmith.interval.today.resources.home_coach_mat
 import dev.justinsmith.interval.today.resources.home_coach_meets_goal
-import dev.justinsmith.interval.today.resources.home_coach_more
 import dev.justinsmith.interval.today.resources.home_coach_rest
 import dev.justinsmith.interval.today.resources.home_coach_sport
 import dev.justinsmith.interval.today.resources.home_coach_sport_flow
-import dev.justinsmith.interval.today.resources.home_coach_steps
 import dev.justinsmith.interval.today.resources.home_coach_the_mat
 import dev.justinsmith.interval.today.resources.home_coach_the_run
 import dev.justinsmith.interval.today.resources.home_coach_the_wall
 import dev.justinsmith.interval.today.resources.home_coach_toward_goal
-import dev.justinsmith.interval.today.resources.home_day_caption
-import dev.justinsmith.interval.today.resources.home_day_class
-import dev.justinsmith.interval.today.resources.home_day_climbing
-import dev.justinsmith.interval.today.resources.home_day_conditioning
-import dev.justinsmith.interval.today.resources.home_day_done
-import dev.justinsmith.interval.today.resources.home_day_mobility
-import dev.justinsmith.interval.today.resources.home_day_rest
-import dev.justinsmith.interval.today.resources.home_day_run
-import dev.justinsmith.interval.today.resources.home_day_sport
-import dev.justinsmith.interval.today.resources.home_day_strength
-import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.weekdayText
 import dev.justinsmith.lift.domain.ReadinessReason
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The line over the title, as a coach would open the day: the day and what kind it is ("Thursday · class day").
- * On a plain training day it is all Today says of it.
- */
-@Composable
-internal fun DayCaption(weekday: Int?, kind: DayKind, modifier: Modifier = Modifier) {
-    val kindText = dayKindText(kind)
-    Text(
-        weekday?.let { stringResource(Res.string.home_day_caption, weekdayText(it), kindText) } ?: kindText,
-        style = IntervalTheme.type.caption,
-        color = IntervalTheme.palette.textDim,
-        modifier = modifier.fillMaxWidth(),
-    )
-}
-
-/** A day's tone as the theme draws it. */
-@Composable
-internal fun toneColor(tone: DayTone): Color {
-    val palette = IntervalTheme.palette
-    return when (tone) {
-        DayTone.Accent -> palette.accent
-        DayTone.Work -> palette.workMark
-        DayTone.Rest -> palette.restMark
-    }
-}
-
-@Composable
-private fun dayKindText(kind: DayKind): String = when (kind) {
-    is DayKind.SportDay -> when (val sport = kind.sport) {
-        Sport.Bjj -> stringResource(Res.string.home_day_class)
-        Sport.Climbing -> stringResource(Res.string.home_day_climbing)
-        Sport.Running -> stringResource(Res.string.home_day_run)
-        is Sport.Custom -> stringResource(Res.string.home_day_sport, sport.name)
-    }
-
-    DayKind.Strength -> stringResource(Res.string.home_day_strength)
-
-    DayKind.Conditioning -> stringResource(Res.string.home_day_conditioning)
-
-    DayKind.Mobility -> stringResource(Res.string.home_day_mobility)
-
-    DayKind.Rest -> stringResource(Res.string.home_day_rest)
-
-    DayKind.Done -> stringResource(Res.string.home_day_done)
-}
-
-/**
- * The one thing worth saying of the day, as the headline on its card's plate ([DayHeroBand]): that it is a day to
+ * The one thing worth saying of the day, under the day's name on Today's poster: that it is a day to
  * take easier and why, that it is the mat's and to loosen up first, that it is done, that rest is part of the week,
- * or on a plain training day where today takes the week, or how much it holds.
+ * or where today takes the week. A plain training day has none of these, and the bell its own line.
  */
 @Composable
 internal fun coachText(note: CoachNote): String = when (note) {
@@ -127,10 +62,4 @@ internal fun coachText(note: CoachNote): String = when (note) {
     } else {
         stringResource(Res.string.home_coach_toward_goal, note.days, note.goal)
     }
-
-    is CoachNote.Steps -> pluralStringResource(
-        if (note.started) Res.plurals.home_coach_more else Res.plurals.home_coach_steps,
-        note.count,
-        note.count,
-    )
 }

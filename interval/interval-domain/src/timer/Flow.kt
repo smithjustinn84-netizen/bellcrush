@@ -165,6 +165,9 @@ fun flowBefore(sport: Sport): Flow = builtInFlows.first {
     }
 }
 
+/** The flow to do after rolling: the hips and the neck let down again. */
+val flowAfterRolling: Flow get() = builtInFlows.first { it.key == AFTER_ROLLING_KEY }
+
 /** The flow for a day off: the five minutes worth doing every day. */
 val restDayFlow: Flow get() = builtInFlows.first { it.key == DAILY_FIVE_KEY }
 

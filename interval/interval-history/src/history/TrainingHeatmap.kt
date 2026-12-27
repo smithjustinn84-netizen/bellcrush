@@ -1,22 +1,25 @@
 package dev.justinsmith.interval.history
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -26,7 +29,10 @@ import dev.justinsmith.interval.history.resources.Res
 import dev.justinsmith.interval.history.resources.history_heatmap_cd
 import dev.justinsmith.interval.history.resources.history_heatmap_day_cd
 import dev.justinsmith.interval.history.resources.history_heatmap_title
-import dev.justinsmith.interval.history.resources.history_this_week
+import dev.justinsmith.interval.history.resources.history_kind_conditioning
+import dev.justinsmith.interval.history.resources.history_kind_mobility
+import dev.justinsmith.interval.history.resources.history_kind_sport
+import dev.justinsmith.interval.history.resources.history_kind_strength
 import dev.justinsmith.interval.timer.Activity
 import dev.justinsmith.interval.timer.DAYS_PER_WEEK
 import dev.justinsmith.interval.timer.weekStartOf
@@ -34,9 +40,10 @@ import dev.justinsmith.interval.timer.weekdayOf
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.PreviewFormFactors
+import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.TextScaleAtMost
 import dev.justinsmith.interval.ui.WeekdayForm
+import dev.justinsmith.interval.ui.bell.CoachLight
 import dev.justinsmith.interval.ui.weekdayText
 import org.jetbrains.compose.resources.stringResource
 
@@ -52,6 +59,7 @@ data class HeatmapDay(
     val today: Boolean = false,
     val future: Boolean = false,
     val date: String = "",
+    val bellKg: Double? = null,
 ) {
     val totalSeconds: Int get() = liftSeconds + intervalSeconds + mobilitySeconds
     val active: Boolean get() = totalSeconds > 0 || sportLogged
@@ -87,14 +95,14 @@ internal fun heatmapDays(
             today = epochDay == today,
             future = epochDay > today,
             date = dateOf(epochDay),
+            bellKg = day.bellKg,
         )
     }
 }
 
 /**
- * 12-week × 7-day multi-pillar training consistency heatmap: each tile is in the colour and shape of what was trained
- * ([kindShape]), as the key under it says, and a day of two kinds is split between them. Tapping any past or current
- * day opens it via [onDay].
+ * 12-week × 7-day multi-pillar training consistency heatmap: each tile is shaded by its pillar(s) and duration
+ * intensity, with multi-pillar days cleanly split. Tapping any past or current day opens it via [onDay].
  */
 @Composable
 internal fun TrainingHeatmap(
@@ -104,7 +112,9 @@ internal fun TrainingHeatmap(
 ) {
     if (days.isEmpty()) return
     val weeks = days.chunked(DAYS_PER_WEEK)
+    val maxSeconds = days.maxOfOrNull { it.totalSeconds }?.coerceAtLeast(1) ?: 1
     val palette = IntervalTheme.palette
+    val conditioning = CoachLight.paint
     val activeCount = days.count { it.active }
     val summaryCd = stringResource(Res.string.history_heatmap_cd, activeCount, weeks.size)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
@@ -125,8 +135,7 @@ internal fun TrainingHeatmap(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(Modifier.width(WEEKDAY_LABEL_WIDTH), contentAlignment = Alignment.CenterStart) {
-                        // Its row is a tile high, so the initial keeps to it whatever the text size.
-                        TextScaleAtMost(1f) {
+                        if (weekday in LABELED_WEEKDAYS) {
                             Text(
                                 weekdayText(weekday, WeekdayForm.Initial),
                                 style = IntervalTheme.type.caption,
@@ -137,6 +146,12 @@ internal fun TrainingHeatmap(
                     weeks.forEach { week ->
                         HeatmapTile(
                             day = week[rowIndex],
+                            maxSeconds = maxSeconds,
+                            strength = palette.accent,
+                            conditioning = conditioning,
+                            mobility = palette.mobilityMark,
+                            sport = palette.sportMark,
+                            empty = palette.surfaceVariant,
                             onDay = onDay,
                             modifier = Modifier.weight(1f),
                         )
@@ -144,52 +159,37 @@ internal fun TrainingHeatmap(
                 }
             }
         }
-        HeatmapSpan(days.first().date)
-        KindLegend()
-    }
-}
-
-/** Where the weeks start and end, under them: the first one's Monday, and this week. */
-@Composable
-private fun HeatmapSpan(from: String) {
-    Row(
-        Modifier.fillMaxWidth().clearAndSetSemantics {}.padding(start = WEEKDAY_LABEL_WIDTH + TILE_GAP),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        Text(from, style = IntervalTheme.type.caption, color = IntervalTheme.palette.textDim)
-        Text(
-            stringResource(Res.string.history_this_week),
-            style = IntervalTheme.type.caption,
-            color = IntervalTheme.palette.accent,
-        )
+        HeatmapLegend(palette.accent, conditioning, palette.mobilityMark, palette.sportMark)
     }
 }
 
 @Composable
 private fun HeatmapTile(
     day: HeatmapDay,
+    maxSeconds: Int,
+    strength: Color,
+    conditioning: Color,
+    mobility: Color,
+    sport: Color,
+    empty: Color,
     onDay: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val kinds = day.kinds()
-    val empty = IntervalTheme.palette.surfaceVariant
-    val colors = when {
-        day.future -> listOf(empty.copy(alpha = FUTURE_ALPHA))
-        kinds.isEmpty() -> listOf(empty)
-        else -> kinds.map { kindColor(it) }
-    }
-    val shape = kinds.firstOrNull()?.let { kindShape(it) } ?: TileShape
+    val colors = tileColors(day, maxSeconds, strength, conditioning, mobility, sport, empty)
     val dayCd = if (day.date.isNotBlank()) stringResource(Res.string.history_heatmap_day_cd, day.date) else ""
     val clickable = if (!day.future) {
         Modifier.clickable(role = Role.Button, onClickLabel = dayCd.ifBlank { null }) { onDay(day.epochDay) }
     } else {
         Modifier
     }
-    val todayRing = if (day.today) Modifier.todayRing(IntervalTheme.palette, shape) else Modifier
+    val todayRing = if (day.today) {
+        Modifier.border(TODAY_BORDER, strength)
+    } else {
+        Modifier
+    }
     Box(
         modifier
             .aspectRatio(1f)
-            .clip(shape)
             .drawWithCache {
                 // Diagonal split for multi-pillar training days: its lower half built once a size, not each draw.
                 val lower = if (colors.size > 1) {
@@ -212,37 +212,89 @@ private fun HeatmapTile(
     )
 }
 
-/** The kinds trained on a day, the first the one its tile takes the shape of; none on a day still to come. */
-private fun HeatmapDay.kinds(): List<WorkoutKind> = if (future) {
-    emptyList()
-} else {
-    listOfNotNull(
-        WorkoutKind.Strength.takeIf { liftSeconds > 0 },
-        WorkoutKind.Conditioning.takeIf { intervalSeconds > 0 },
-        WorkoutKind.Mobility.takeIf { mobilitySeconds > 0 },
-        WorkoutKind.Sport.takeIf { sportLogged },
-    )
+private fun tileColors(
+    day: HeatmapDay,
+    maxSeconds: Int,
+    strength: Color,
+    conditioning: Color,
+    mobility: Color,
+    sport: Color,
+    empty: Color,
+): List<Color> {
+    if (day.future) return listOf(empty.copy(alpha = FUTURE_ALPHA))
+    if (!day.active) return listOf(empty)
+    val intensity = if (day.totalSeconds > 0) {
+        MIN_ACTIVE_ALPHA + (1f - MIN_ACTIVE_ALPHA) * (day.totalSeconds.toFloat() / maxSeconds).coerceIn(0f, 1f)
+    } else {
+        SPORT_ONLY_ALPHA
+    }
+    val pillars = buildList {
+        if (day.sportLogged) add(sport.copy(alpha = intensity))
+        if (day.liftSeconds > 0) add(strength.copy(alpha = intensity))
+        if (day.intervalSeconds > 0) add(conditioning.copy(alpha = intensity))
+        if (day.mobilitySeconds > 0) add(mobility.copy(alpha = intensity))
+    }
+    return pillars.ifEmpty { listOf(empty) }
 }
 
-private val TileShape = RoundedCornerShape(4.dp)
+@Composable
+private fun HeatmapLegend(strength: Color, conditioning: Color, mobility: Color, sport: Color) {
+    val palette = IntervalTheme.palette
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
+        verticalArrangement = Arrangement.spacedBy(Spacing.space4),
+    ) {
+        LegendDot(strength, stringResource(Res.string.history_kind_strength), palette.textDim)
+        LegendDot(conditioning, stringResource(Res.string.history_kind_conditioning), palette.textDim)
+        LegendDot(mobility, stringResource(Res.string.history_kind_mobility), palette.textDim)
+        LegendDot(
+            sport,
+            stringResource(Res.string.history_kind_sport),
+            palette.textDim,
+        )
+    }
+}
+
+@Composable
+private fun LegendDot(color: Color, label: String, textColor: Color) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.space4),
+    ) {
+        Box(Modifier.size(Sizes.legendSwatch).background(color))
+        Text(label, style = IntervalTheme.type.caption, color = textColor)
+    }
+}
+
+private val LABELED_WEEKDAYS = setOf(1, 3, 5)
 private val TILE_GAP = 3.dp
 private val WEEKDAY_LABEL_WIDTH = 16.dp
+private val TODAY_BORDER = 1.5.dp
 private const val FUTURE_ALPHA = 0.35f
+private const val MIN_ACTIVE_ALPHA = 0.55f
+private const val SPORT_ONLY_ALPHA = 0.72f
 
-/** Twelve weeks of a usual week, for the previews. */
-internal val previewHeatmap = List(12 * DAYS_PER_WEEK) { i ->
+/** Twelve weeks that got heavier: how much of a usual one each came to, and the bell its sessions went up to. */
+private val previewWeeks = listOf(
+    0.4f to 16.0, 0.55f to 16.0, 0.7f to 20.0, 0f to 20.0, 0.6f to 20.0, 0.9f to 20.0,
+    0.75f to 24.0, 1f to 24.0, 0.5f to 16.0, 1.2f to 24.0, 1.35f to 32.0, 0.8f to 24.0,
+)
+
+internal val previewHeatmap = List(previewWeeks.size * DAYS_PER_WEEK) { i ->
     val day = i.toLong()
     val weekday = (i % DAYS_PER_WEEK) + 1
+    val (load, kg) = previewWeeks[i / DAYS_PER_WEEK]
     HeatmapDay(
         epochDay = day,
         weekday = weekday,
-        liftSeconds = if (weekday == 1 || weekday == 4) 1800 else 0,
-        intervalSeconds = if (weekday == 2 || (weekday == 4 && i % 2 == 0)) 1200 else 0,
-        mobilitySeconds = if (weekday == 6) 900 else 0,
-        sportLogged = weekday == 3 && i % 3 != 0,
+        liftSeconds = if (weekday == 1 || weekday == 4) (1800 * load).toInt() else 0,
+        intervalSeconds = if (weekday == 2 || (weekday == 4 && i % 2 == 0)) (1200 * load).toInt() else 0,
+        mobilitySeconds = if (weekday == 6) (900 * load).toInt() else 0,
+        sportLogged = weekday == 3 && i % 3 != 0 && load > 0f,
+        bellKg = kg.takeIf { weekday == 1 },
         today = i == 12 * DAYS_PER_WEEK - 3,
         future = i > 12 * DAYS_PER_WEEK - 3,
-        date = if (i == 0) "Mon, Jul 27" else "",
+        date = "Oct ${i / DAYS_PER_WEEK + 1}",
     )
 }
 

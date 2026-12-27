@@ -117,8 +117,7 @@ import dev.justinsmith.interval.timer.ConfigField
 import dev.justinsmith.interval.timer.Effort
 import dev.justinsmith.interval.timer.WeightUnit
 import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.ui.FieldRow
-import dev.justinsmith.interval.ui.GroupLabel
+import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LinkRow
 import dev.justinsmith.interval.ui.ListCard
@@ -128,14 +127,19 @@ import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.SegmentedPicker
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TitledTile
 import dev.justinsmith.interval.ui.ToggleRow
 import dev.justinsmith.interval.ui.ValueRow
+import dev.justinsmith.interval.ui.editRes
 import dev.justinsmith.interval.ui.enterExpanding
 import dev.justinsmith.interval.ui.exitShrinking
+import dev.justinsmith.interval.ui.hintRes
+import dev.justinsmith.interval.ui.seam
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import dev.justinsmith.interval.ui.labelRes as fieldLabelRes
 
-/** One group of settings, its label over its card, keyed for the grid. */
+/** One group of settings, a tile under its name, keyed for the grid. */
 internal class SettingsGroup(val key: String, val content: @Composable () -> Unit)
 
 /** What the health store's row does: connect, disconnect, or fetch the store where it is missing. */
@@ -217,25 +221,28 @@ internal fun settingsGroups(
     onShowAbout: () -> Unit,
 ): List<SettingsGroup> = listOfNotNull(
     SettingsGroup("workout") {
-        GroupLabel(stringResource(Res.string.settings_workout_and_cues))
-        WorkoutCard(state, onEditPrep, onToggleKeepScreenOn, onToggle, battery, notifications)
+        TitledTile(stringResource(Res.string.settings_workout_and_cues)) {
+            WorkoutCard(state, onEditPrep, onToggleKeepScreenOn, onToggle, battery, notifications)
+        }
     },
     SettingsGroup("body") {
-        GroupLabel(stringResource(Res.string.settings_body))
-        BodyCard(state, onEditWeight, onSetWeightUnit, onEditMaxHeartRate, onEditRestingHeartRate, onSetEffort)
-        ConnectionsCard(state.health, health, sensor, Modifier.padding(top = Spacing.space12))
+        TitledTile(stringResource(Res.string.settings_body)) {
+            BodyCard(state, onEditWeight, onSetWeightUnit, onEditMaxHeartRate, onEditRestingHeartRate, onSetEffort)
+        }
+        ConnectionsCard(state.health, health, sensor, Modifier.padding(top = Sizes.seam))
     },
     SettingsGroup("plan") {
-        GroupLabel(stringResource(Res.string.settings_plan))
-        PlanCard(state.app.weeklyGoal, state.reminderTime, onShowPlan, onShowSetup)
+        TitledTile(stringResource(Res.string.settings_plan)) {
+            PlanCard(state.app.weeklyGoal, state.reminderTime, onShowPlan, onShowSetup)
+        }
     },
     SettingsGroup("appearance") {
-        GroupLabel(stringResource(Res.string.settings_appearance))
-        AppearanceCard(state.app.theme, onSetTheme, appIcon)
+        TitledTile(stringResource(Res.string.settings_appearance)) {
+            AppearanceCard(state.app.theme, onSetTheme, appIcon)
+        }
     },
     SettingsGroup("data") {
-        GroupLabel(stringResource(Res.string.settings_data))
-        ListCard {
+        TitledTile(stringResource(Res.string.settings_data)) {
             LinkRow(
                 stringResource(Res.string.settings_export),
                 state.lastBackup?.let { stringResource(Res.string.settings_export_last, it) }
@@ -268,7 +275,7 @@ internal fun settingsGroups(
     },
     // The page's foot rather than a group of one: no label, set apart from the settings above it.
     SettingsGroup("about") {
-        ListCard(Modifier.padding(top = Spacing.space24)) {
+        ListCard {
             LinkRow(
                 stringResource(Res.string.settings_about_app),
                 stringResource(Res.string.settings_about_app_hint),
@@ -413,7 +420,13 @@ private fun WorkoutCard(
     val halfwayAudible = cues.sound || cues.voice
     Column(modifier) {
         ListCard {
-            FieldRow(ConfigField.Prep, state.prepSeconds, onClick = onEditPrep, compact = true)
+            ValueRow(
+                stringResource(ConfigField.Prep.fieldLabelRes),
+                stringResource(ConfigField.Prep.hintRes),
+                value = formatClock(state.prepSeconds),
+                onClick = onEditPrep,
+                onClickLabel = stringResource(ConfigField.Prep.editRes),
+            )
             RowDivider()
             ToggleRow(
                 stringResource(Res.string.settings_keep_screen_on),
@@ -451,7 +464,7 @@ private fun WorkoutCard(
                 stringResource(Res.string.settings_cues_all_off),
                 style = IntervalTheme.type.meta,
                 color = IntervalTheme.palette.textDim,
-                modifier = Modifier.padding(start = Spacing.space4, top = Spacing.space8),
+                modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
             )
         }
     }
@@ -582,6 +595,7 @@ private fun AppearanceCard(
 /**
  * A setting picked from a few, as a card's row: its [title] and [hint] over a [SegmentedPicker] of the [options].
  * The picker's group takes the title as its name, so a screen reader says what the options are options of.
+ * [check] off where the options are too many for the card's row to keep both their words and the check.
  */
 @Composable
 private fun <T> ChoiceRow(
@@ -592,6 +606,7 @@ private fun <T> ChoiceRow(
     label: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    check: Boolean = true,
 ) {
     Column(
         modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12),
@@ -607,6 +622,7 @@ private fun <T> ChoiceRow(
             label,
             onSelect,
             Modifier.semantics { contentDescription = title },
+            check = check,
         )
     }
 }
@@ -688,6 +704,7 @@ private fun BodyCard(
             label = { stringResource(it.labelRes) },
             onSelect = onSetEffort,
             // Four options inside the card: the chosen one's card says which, and "Hard" keeps its letters.
+            check = false,
         )
     }
 }

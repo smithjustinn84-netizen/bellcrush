@@ -48,6 +48,15 @@ val Exercise.startsLight: Boolean
 private val lightPatterns = setOf(Pattern.Press, Pattern.GetUp, Pattern.Core)
 
 /**
+ * The bell to begin with, of those [owned]: a [DEFAULT_BELL_KG], or the next one up, or the heaviest there is for
+ * someone whose bells are all lighter. [DEFAULT_BELL_KG] with none said.
+ */
+fun openingBellKg(owned: List<Double>): Double {
+    val bells = owned.sorted()
+    return bells.firstOrNull { it >= DEFAULT_BELL_KG } ?: bells.lastOrNull() ?: DEFAULT_BELL_KG
+}
+
+/**
  * The bell [exercise] starts at with no history: [fallback], or for a lift that [startsLight] the lightest of the
  * bells [owned] ([LIGHT_BELL_KG] with none said), never above [fallback].
  */
@@ -98,3 +107,22 @@ fun plannedLoad(
         is Load.Bell, is Load.Dumbbell, is Load.Bar, is Load.Bodyweight, Load.Mat -> named
     }
 }
+
+/**
+ * The load this day is known by, which its poster shows: its first lift done with a bell, a bar or a dumbbell, at the
+ * weight the plan names, else the one last used for that lift in [history], else the one it starts at with the bells
+ * [owned] and the user's [bar]. Null for a day done with none.
+ */
+fun ProgramDay.leadLoad(history: List<SetLog>, owned: List<Double>, bar: Double? = null): Load? {
+    val block = blocks.firstOrNull { it.exercise.equipment in weighed } ?: return null
+    val exercise = block.exercise
+    val kg = if (exercise.equipment == Equipment.Kettlebell) {
+        startingBellKg(exercise, owned, openingBellKg(owned))
+    } else {
+        startingLoadKg(exercise)
+    }
+    return block.load ?: Load.of(exercise.equipment, kg, block.double)
+        .suggestedFor(exercise, history, bar, bands = emptyList())
+}
+
+private val weighed = setOf(Equipment.Kettlebell, Equipment.Barbell, Equipment.Dumbbell)

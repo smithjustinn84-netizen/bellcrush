@@ -25,19 +25,15 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
 - Live heart rate on iPhone too. Any Bluetooth heart-rate strap or armband pairs in Settings and shows your heart
   rate in workouts and Lift sessions as it does on Android, while the app is on screen; locked, it lets go and
   connects again when you come back. It records no class.
-- Your heart on the ring. With a heart-rate strap streaming, the workout's ring and the rings of Lift's EMOM and
-  density pages take your zone's colour in their ticks, and a bezel of marks grows outside the band, bolder and
-  longer the higher the zone. The time left stays on the arc and the clock, so one look says both. It fades in when
-  the strap first reads a heart and out when it stops; the number stays under the ring, or on the badge in Lift.
 - The log as a spreadsheet, and a nudge to back it up. Settings' Export a spreadsheet writes a CSV with a row for
   each workout, sport day, Lift session and set (date and time, name, lift, side, weight in your unit, reps,
   minutes, effort, note, heart rate), to open in a spreadsheet or send to a coach; it isn't for importing. Export
   now says when you last backed up, and a month after that (or after the first thing trained, never backed up)
   with something new in the log, Today asks to back up: Export, or Not now for another month.
 - The lift in view while a timer runs in Lift. An EMOM's and a time cap's page show a small figure doing the lift,
-  drawn as a quiet outline under the ring (beside the rounds on a time cap), through the count-in, the work and the
+  through the count-in, the work and the
   rest. The rest after a set says what it leads to under its clock: the same figure doing the next lift, beside
-  "Next" and the set ("Goblet squat · 24 kg × 5"), once its card is scrolled away. No
+  "Next" and the set ("Goblet squat · 24 kg × 5"), so the movement is in sight while its card is scrolled away. No
   row on a phone held sideways, and no figure for an exercise of your own that names none.
 - Supersets in Lift: two to four sets blocks side by side, A1 to A4, done in turn, a set of each round by round.
   Pair them from a block's sheet in the program editor or in today's plan ("Superset with Row"), and add the next
@@ -80,7 +76,7 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   iOS records no class.
 - A time cap on the Timer: as many rounds as you can in so many minutes. Work's sheet makes the workout one, and
   the editor makes any block of a sequence one ("10 min cap, 2 min rest, 10 min cap"). It runs as one countdown
-  with a big Round done under the ring, which counts the rounds as you tap it, with the best of the same workout
+  with a big Round done under the clock, which counts the rounds as you tap it, with the best of the same workout
   and the pace of the round under way beside the average; Undo takes a tap back. Five minutes and one minute left
   are called, and the end says "Time. 14 rounds." The summary says "14 rounds in 20 min", or a new best, with the
   average, fastest and slowest round, and the Log keeps every round's time, on the workout's row and its page.
@@ -140,7 +136,7 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
 - A mobility flow's move that is one of Lift's exercises is shown by Lift's figure: a still at the end of its row on
   the flow's sheet and Today's look before Start, its page from a tap on the row (its time and words, then the
   figure doing it over its timeline with its cues lit in turn, as on the exercise's page), and the figure moving in
-  a band between the move's name and the ring as the flow runs, held while paused, its page a tap away. Core on
+  a band between the move's name and the clock as the flow runs, held while paused, its page a tap away. Core on
   the mat has them all; a move picked from the library in a flow of your own keeps its figure. The nineteen
   stretches of the other four flows are Lift exercises now too, each with a figure (the hip switch swinging the
   knees over, the lunge stretch dropping the elbow and reaching up, the dog walking its heels, the cat and the cow,
@@ -184,8 +180,6 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   snatches behind them. Exports carry the count (schema 11). Once the count, with the day's other snatches (a Lift
   session's, another 15:15's), comes to a hundred, the summary says how to look after the hands, as a Lift session
   of that many does; and a session of snatches or one-hand swings counts 15:15's from the same day toward its own.
-- Start launches: pressed, it sends one ring of the accent out from its centre across the page as the workout
-  rises, so the workout's ring reads as what the button sent up.
 - Describe reads "then": a workout typed as "8 × 20/10 then 5 × 1:00/0:30" (or "followed by") goes onto the Timer
   as a sequence of those blocks, "1:00 between blocks" is the rest from one to the next, and the sheet shows a row
   a block. A warm-up or cool-down is the whole workout's wherever it is said, a later block keeps the work, rest and
@@ -211,8 +205,8 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   a planned program day, logs every set at the load the program asks for, so its next day, the week and the streak
   move on as if you had run the session. It is offered from the day you took the program up, and not on a day
   before one of its sessions.
-- The week on iOS's Lock Screen: the widget comes in the Lock Screen's three sizes, the ring with "3/5" in it, the
-  ring beside how far to go and the streak, and one line over the clock ("3/5 this week · 2-week streak"), in the
+- The week on iOS's Lock Screen: the widget comes in the Lock Screen's three sizes, a gauge with "3/5" in it, the
+  gauge beside how far to go and the streak, and one line over the clock ("3/5 this week · 2-week streak"), in the
   wallpaper's tint. A tap opens the app.
 - Lift's two safety lines. Before a swing, clean, snatch or other thrown lift's first set at a bell heavier than any
   it has been done at (15:15's snatches counted), with a lighter one owned, the voice says "Groove five light
@@ -222,13 +216,11 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
 - The moments that matter, marked: a set that beats a record has its Record tag stamp in over a ring of the
   accent, with two beats under the thumb, and a session's lifetime bests (a snatch test or Armor Building
   Complex best, a milestone of reps crossed) stand on a Bests card of their own on the summary rather than in
-  its small print. An interval's last three seconds thicken the ring with each beep and tick on the wrist
-  (under the Vibrate switch, with the screen off too), a change of phase sends a ring of the new colour out
-  from the clock, and Lift's rest counts its last seconds down the same way. A finished workout lands under the
-  thumb as its ring closes, firmer when it brings the week to its goal; Lift's summary counts its time, reps
+  its small print. An interval's last three seconds pop the clock with each beep and tick on the wrist
+  (under the Vibrate switch, with the screen off too), and Lift's rest counts its last seconds down the same way. A finished workout lands under the
+  thumb as its figures do, firmer when it brings the week to its goal; Lift's summary counts its time, reps
   and kilograms up as the interval summary does; a streak that grew rolls up a week on both, its flame flaring;
-  on Today a day turning done draws its fill round and lands its check; and the Log's goal ring, closing on the
-  goal, pops and wears the three phase colours.
+  and on Today a day turning done fills its tile from the foot.
 - Today, a new first tab and where the app opens: this week against the goal, what is up next (today's plan, or
   the next day of the program followed) under one Start, and "Or pick by time", which offers the presets that fit
   5, 10, 15, 20 or 30 minutes, each with a Start of its own. With nothing planned it leads to the plan and to Lift's
@@ -272,7 +264,7 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   minutes; Wrists and fingers, 5) and three for after or a day off (Spine and hamstrings, 10; Core on the mat,
   18; Full reset, 25). A flow's sheet lists its moves with how long each is ("0:30 a side") and a line on how it
   is done, and Start runs it on the workout screen: the move, its side and its line over the clock, "Hold" or
-  "Move" in the ring with what comes next, "Move 3 of 6" in the status, ten seconds to get into each move and
+  "Move" over the clock with what comes next, "Move 3 of 6" in the status, ten seconds to get into each move and
   five to change sides. The voice names the move coming, the side and "Switch sides", and the notification the
   move. Starting a flow leaves the Timer's settings as they are.
 - A finished flow counts as a workout toward the weekly goal, the streak and the widget, and the week says how
@@ -345,51 +337,53 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
 - Battery use in Settings, on Android: says whether the system lets the app run unrestricted, optimized or
   restricted, what that means for a timer with the screen off, and opens the app's page in the system's settings
   to change it.
-- The week on iOS's Home Screen, as Android's widget shows it: small and medium widgets with the week's ring
-  ("3/5", or the count alone with no goal), "2 to go" or "Goal met this week", the streak, and Workout and Lift,
+- The week on iOS's Home Screen, as Android's widget shows it: small and medium widgets with the days
+  trained ("3/5" over a block a day, or the count alone with no goal), "2 to go" or "Goal met this week", the streak, and Workout and Lift,
   which open the app as its quick actions do, a workout already running kept. It follows a workout or session as it
   is finished and empties at Monday's midnight without the app.
 
 ### Changed
-- Every screen looked at again, for what could go and what was hard to read. What repeated itself is gone (a caption
-  under its own title, a second clock counting the same rest, a total said twice), figures lead their rows, and the
-  quiet actions (Edit plan, Not today, Change, How to, Tag) look like buttons you can press.
-- One set of marks for your days, told apart by shape as well as colour. Today's week, the Log's month and its twelve
-  weeks draw strength as a circle, conditioning as a square, mobility as a leaf and a sport as a shield; a day planned
-  is a dashed ring, one missed a ring struck through, and in the Log today is a solid ring that its keys name. The
-  month's key names only the kinds it shows, and the twelve weeks name every weekday and date where they start.
-- Strength opens on the program you follow, on a plate as Programs has it, with the day's lifts and their loads as
-  rows. An EMOM is said in words ("10 every minute for 10 minutes").
-- Mobility opens on the flow for any day, with its Start, a tap from Train.
+- A new look, and a coach: a living kettlebell. It stands on the time that is left and crushes it flat as you work; as
+  you rest the number rises under it, and each round you finish stays below as a bar. At the end the last bar throws
+  it up, what you did grows under it, and it lands on that, puts the lights out and goes to sleep. The colour is the
+  bell's own, as competition bells are painted: a set with the 24 is green, with the 32 red, and everything else wears
+  the bell you open with. Names are set wide, and the app draws its own numbers. Every pairing of words and ground is
+  held to 4.5:1, by day and by night.
+- The bell talks. It has something to say of the day, the rest and the finish, and says it as the thing being lifted: the
+  heavier it is, the fewer the words. It never shouts, never praises, and never claims to have seen a rep. Its eyes
+  count what is left of the interval.
+- A workout fills the screen. Light is work and dark is rest, so the phase reads from across the room; the ring is gone.
+  Pause is the one button under your hand. End waits until you pause, and +10s until you pause or rest, so neither is
+  hit by mistake in a set. Lift's rest, EMOM and time cap run the same way.
+- Today opens on the one thing to do now, its bell awake on the number it is known by. Lift the bell by its handle to
+  start, or tap Start. The week under it is a bell on a bar for each day trained, as tall as the time you put in.
+- A set in a session is its reps under its own bell, stepped with − and +, and pressed flat as you log it. Log set stays
+  in view however long its sheet is. A hold's button is its clock, Time it, with Log set beside its figure for one held
+  without it.
+- Your bells are the ones you own, on one shelf and to scale, each in its paint. Switches are bells too, awake when on.
+- Programs leads with the one you follow, on the colour of its next day's bell, and each program says its days, weeks and
+  minutes a day. A program's sheet keeps Follow in view under its days.
+- The Log's months and years are piled up: a slab for each, as thick as the time in it, in the paint of the heaviest bell
+  lifted. A workout or session gone by opens on its bell asleep on what it came to.
+- Trends is one board, a figure at a time (time, weight, heart load, rounds), this week's beside a usual week's.
+- Mobility opens on the flow for any day, on a plate with its Start, a tap from Train.
 - Plan says when a program asks for more days than your week holds ("3 of its 5 days have no place in your week") and
   offers to place them, ahead of everything else on the page.
-- A finished program's recap says how far each lift came ("+12 kg", "+5 reps") in place of a line with no scale.
-- Tests puts the ones due again first.
-- In the preset editor, work, rest and rounds step in place with − and +, without opening a sheet for each. On the set
-  sheet each number is one row. The editor's rows look as the Timer's do.
-- In a block's bells, More sizes stands among the sizes, and Last time explains itself only while it is picked.
-- In a session, How to and Change stand clear of the steppers under them, and an EMOM's "Done it? Log all 10 sets" is
-  a line of its own at the foot of its card. A program's sheet leads with its days and how long each takes.
-- A program's Balance says its sets a week in figures beside the bars, and the charts in the Log, Trends and a test's
-  attempts carry their figures and dates.
-- A finished workout asks how it was, and about its snatches, before it shows the heart rate.
+- A program's page says what its next day holds and starts it from its foot. A finished program's recap says how far
+  each lift came ("+12 kg", "+5 reps") in place of a line with no scale.
+- Tests puts the ones due again first, each result large at its row's end.
+- In the preset editor, work, rest, rounds and a cap step in place with − and +, without opening a sheet for each, and
+  the total stays in view over Save. The flow editor and the exercise editor keep Save in view too.
+- A finished session's page gathers sets that were alike into one row, which opens onto each.
+- A program's Balance says its sets a week in figures beside the bars, a finished workout's heart-rate chart has its
+  scale and its times, and Trends' lines and a test's attempts are dated.
+- A preset that is a time cap says its minutes: a twenty-minute cap reads 20:00, not the get-ready before it as well.
 - A class's round says its tags in full ("Better partner · Went well · Stuck in half guard").
-- The welcome opens on a picture of two bells.
-- Large text again: "Interval" on the welcome, the month's dates, the clock on a preset's and a flow's sheet, and
-  Work, Rest and Rounds in the preset editor no longer break or run off, and Today's week keeps its dates.
-- Programs leads with the one you follow, on a plate of its own with its next day, and gives each family a picture of
-  its gear. A program's row shows its first lift, who it is for and its days and weeks, with its minutes a day large
-  at the end, and a program's sheet keeps Follow in view under its days.
-- The pictures at the top of a page's first card now say something. Today's carries the line for the day ("Today makes
-  3 of 4 this week"), which had a banner of its own, and "Done for today", "Nothing due until tomorrow" and "Nothing
-  planned"; Conditioning's the Timer, with the length on it large; Mobility's the flow for any day.
-- Trends reads at a glance: each card leads with this week's figure beside a usual week's, over bars in a colour of
-  its own (time, weight, heart load, rounds) from a dated start to this week.
-- A strength session ends as a workout does: Done stands in a ring of the week's days, closing as you reach your goal,
-  with the streak under it, and only Share and Close stay at the foot.
-- Your equipment shows the bells you own as cast iron, to scale, on a floor that is there from the start, so the sizes
-  stay put as you tick the first; "12.5 kg" keeps to one line. The exercise library leads each row with the lift rather
-  than showing a glyph and a figure of the same thing.
+- A picture you share is the bell on what you did, over the rounds it flattened.
+- A new app icon: the yellow 16 kg bell, awake on time pressed flat. Settings' App icon has the same bell without the
+  light. The launch screens open on it, and the app's name is the first thing it flattens.
+- The week's widget, on both platforms, is the bell standing on the days you have trained, with Workout and Strength beside
+  it. A workout's Live Activity and notification have the bell, asleep while you rest.
 - Log a set as it went, from its card. The next set's card in a session steps its reps (or a hold's time) as it does
   its load, for that set alone; before, a set short of its reps meant opening Add set, or changing the plan.
 - Leaving a session no longer throws it away. The × asks to leave, keeping the sets for Resume session on Today or
@@ -412,33 +406,11 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   more") on Today and in the Log's Coming up. The day's own page and sheets still list them all.
 - Importing a backup says its sport days and recorded classes as themselves ("New: 12 workouts, 6 sport days, 2
   recorded classes"), where it counted a sport day as a workout and named no class.
-- A studio backdrop for the picture you share, and a cast-iron app icon. Share's sheet has a Backdrop switch
-  beside its other layers: on, the card is printed on chalked slate under a warm light, a poster of the workout
-  or session; off, as before, it is the plain readout. Either way the picture is 1080 by 1350. The kettlebell
-  icon has a cast-iron grain under its coat, a warm light down its side and crisper highlights on the edges of
-  its three arcs, on the Home Screen, in Settings' App icon and on Android's launcher.
-- The welcome's pictures move. Today's page settles its week in a day at a time, then the hand comes round to
-  today; Train's is crossed by a playhead that lights each interval, minute and round as it passes; Log's heart
-  rate runs across its chart. Each moves only on the page you are looking at, and under reduced motion all three
-  are the still pictures they were.
-- A clearer stage for Lift's timers, and light on what is done. An EMOM's page shows its minutes as a row of pips
-  under the heading, those done in gold and the one under way breathing (one bar past 20 minutes), and on a phone
-  held upright the figure doing the lift, on an EMOM and a time cap alike, is larger and stands on a line of
-  floor between the ring and the button. A finished workout's ring glows warm behind it and is crossed once by a
-  pass of light as it closes. The workout's shape (the bars on the Timer, a preset and a share card), the week's
-  bars in the Log and the app's progress bars are lit from the top, the first two standing on a hairline; the
-  week's bars spring up one after another. Under reduced motion nothing breathes, sweeps or springs.
 - Lift's diagrams are lit like its figure. The muscle map under Works (and on a session's summary and the
   balance card) is shaded from the same studio light, each worked muscle graded across with a rim of light on the
   ones worked most, fading in as the card arrives; the front now shows its sternum, abs and kneecaps and the back
   its spine and shoulder blades, so the two read apart at a glance. The barbell under a bar's load has a lit steel
-  shaft with knurled grips, and its plates slide on and off the sleeve as you step the weight. The bells on your
-  rack are shaded cast iron with a lit handle and a shadow on the floor, and one you add or take away springs up
-  or sinks back. Under reduced motion all three stand still.
-- Train's three pillars now share Today's dark-pine editorial plate rhythm: Strength's Following card pairs a
-  gear-matched studio plate (kettlebell, barbell, or bodyweight ring and chalk) with a larger grounded lead
-  figure; Conditioning's Timer card carries a track-and-stopwatch plate; and Mobility opens with a rolled-mat
-  studio plate. All collapse under large text.
+  shaft with knurled grips, and its plates slide on and off the sleeve as you step the weight. Under reduced motion both stand still.
 - The exercise library and picker now show an icon for every kind of equipment (barbell, bodyweight and mat beside
   kettlebell and band) and every movement pattern (lunge, pull and core beside hinge, squat, press, carry and
   get-up), plus a static pose thumbnail on each row with a figure (hidden under large text).
@@ -462,11 +434,6 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   world's greatest stretch, the circles, finger pulls, cat-cow, downward dog and swimming), not "Hold". Core for
   falls' shoulder roll goes from the shoulder to the opposite hip, never over the head, and the seal rolls back to
   the shoulder blades, never the neck.
-- Today has a picture at the top of its card for the kind of day it is: a strength day, conditioning, mobility,
-  BJJ, climbing, running, another sport, a rest day, a day done, or nothing planned. Each plate fades cleanly
-  across the card with no vertical edge seam (in dark mode into the card surface; in light as a framed pine plate).
-  It's left out with large text, so Start stays in view. The week has a small ring beside "This week", a segment a
-  day toward your goal, and the coach's line starts with an icon.
 - Every exercise is shown by a 3D athlete. In place of the drawn figure, one low-poly athlete in a coral tank, blue
   shorts and bright trainers does all 146, with the iron, the bench, the bar or the mat it takes, and a shadow where
   he stands. An exercise's page brings him round as it opens, and a drag across him turns him to see the lift from any
@@ -483,12 +450,6 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   note under them says so before you pick.
 - The desktop is no longer offered as a platform. Its window stays as the developer harness for Compose
   Hot Reload and UI checks; Android and iOS are the apps.
-- A new look: Track & Chalk. Dark mode is the pine of a track's infield after dark, light mode chalk, with a
-  varsity gold for the accent (Start, the selected tab, a strength day, a day done), clay red for work, the
-  infield's green for rest and a warm amber for get-ready. In light the gold that fills a button is bright with dark
-  words on it, and a deeper gold carries words and marks so they read on chalk; a selected chip or card is washed in
-  gold, where the old tint was hard to tell from the page. The app icon, the splash and launch screens, the
-  shortcuts and both platforms' widgets take the same colours. Every pairing of words and ground is held to 4.5:1.
 - A preset's work and rest drawn small under its name on Train's Conditioning, Today's picks and a planned
   workout's step, so Tabata and 15:15 differ at a glance. Log's time for a week or month says "16 min" or "2h 48m"
   rather than a clock.
@@ -546,7 +507,7 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   only a flow, or a flow and a climb, is green rather than the work colour. Today's dot for a Lift session that took
   no time is the accent, as its bar is, not a sport day's dim.
 - The running screens do less work for the same picture. A workout's screen is recomposed once a second, not ten
-  times: the ring's share, which moves every tick, is drawn apart from the rest, as are the countdown's pop and the
+  times: the ground's share, which moves every tick, is drawn apart from the rest, as are the countdown's pop and the
   phase colour's crossfade. An EMOM's, a density block's and a rest's rings and bar likewise, and a session's page
   hears its clocks only when what it says changes. Lift's figure draws every frame on one path and the same strokes
   rather than new ones, and stops taking frames while it is scrolled out of sight.
@@ -570,8 +531,8 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
 - The week's marks and the weekly goal no longer show on Lift's side: Today shows the week, for both sides.
 - History is called Log: the tab, its title, "Clear the log" and "Saved to your log". The bar is Today · Train · Log.
 - Today's week is one glance: "This week" over "2 of 4 done" (or "Goal met", the streak beside it; with no goal,
-  the count and "Set a weekly goal"), then a dot a day, filled and checked in its kind's colour once done,
-  outlined while planned, slashed when missed, today's ringed. The ring and the time bars by day stay on Log.
+  the count and "Set a weekly goal"), then a tile a day, filled in its kind's colour once done,
+  outlined while planned, struck through when missed. The time by day stays on Log.
 - Today's Up next says "Start" over a planned workout or a flow, as the card names what it starts ("Start day 3",
   "Start session" and "Resume session" as before), and "Then tomorrow · Tabata" names the next plan alone, in
   lower case mid-sentence on Log too; Log's Coming up has the rest.
@@ -586,7 +547,7 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   and every row of the log leads with its kind ("Strength · 7:42 AM", "Conditioning · 20s on · 10s off · ×8 ·
   ended early · 7:42 PM", "Mobility · 6 moves") in place of "Planned" and "Kettlebell". "Earlier" keeps a card a
   day under its date.
-- Log's week card says things once: beside the ring, "2 to go" or "Goal met" rather than "2 more to hit 4", and
+- Log's week card says things once: beside the count, "2 to go" or "Goal met" rather than "2 more to hit 4", and
   Time and Calories show once any time is logged this week, not as 0:00 and 0 on a week not begun or of a class
   alone. The month's key
   reads Done, Planned and Missed, the three marks its calendar draws, in place of the week strip's Interval and
@@ -611,12 +572,13 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   program; the equipment is a row rather than a button, and Change program is All programs.
 
 ### Fixed
+- A workout that couldn't be saved says so on its summary for as long as that is open, and no longer says "Saved to your
+  log" there.
 - Clear the log clears strength sessions too. It took out the workouts, sport days and classes and left every strength
   session on Today and in the Log. A session in progress stays, and so does the program followed, whose next day goes
   by the sessions left, as it does when one is deleted.
 - Importing a backup brings back a strength session deleted since it was made. The import failed on it, and left out
   every session, program and exercise in the file, though its workouts came in.
-- The glow round Done at a workout's end is whole; it was cut to a square, plainest in dark theme.
 - Today opens at its top. The day over the title ("Wednesday · strength day") came in once the page had loaded and
   landed under the status bar, faded beside the Dynamic Island.
 - With large text, a Lift session keeps the next set's weight and reps, and their − and +, in view over a running rest.

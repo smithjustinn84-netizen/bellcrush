@@ -1,11 +1,14 @@
 package dev.justinsmith.lift.session
 
+import androidx.compose.runtime.key
 import androidx.lifecycle.SavedStateHandle
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.domain.Side
+import dev.justinsmith.lift.domain.band
 import dev.justinsmith.lift.domain.bandOf
+import kotlin.time.Duration.Companion.seconds
 
 // The Log sheet's draft as saved state holds it: the lift by key, the side by name (not every platform saves an
 // enum) and the band by id, so a process killed with the sheet half set comes back to it.

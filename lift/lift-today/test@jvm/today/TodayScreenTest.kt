@@ -53,7 +53,8 @@ class TodayScreenTest {
                     true
             })
         }
-        onNodeWithText("No sessions yet").performScrollTo().assertExists()
+        onNode(hasScrollToNodeAction()).performScrollToNode(hasText("No sessions yet"))
+        onNodeWithText("No sessions yet").assertExists()
         // The free session is the first card's, under Follow a program, not pinned to the foot and not again under
         // On your own.
         onNodeWithText("Free session").assertDoesNotExist()
@@ -85,8 +86,7 @@ class TodayScreenTest {
             TodayScreen(state, onStartSession = { started += it }, onChooseProgram = {})
         }
         onNodeWithText("Goblet squat and row").assertExists()
-        onNodeWithText("Day 1 of 8 · week 1").assertExists()
-        onNodeWithText("about 10 min").assertExists()
+        onNodeWithText("Day 1 of 8 · week 1 · about 10 min").assertExists()
         onNodeWithText("Goblet squat").assertExists()
         onNodeWithContentDescription("0 of 8 days done").assertExists()
         onNodeWithText("Start session").assertDoesNotExist()
@@ -128,7 +128,7 @@ class TodayScreenTest {
         setThemedContent {
             TodayScreen(TodayUiState(suggested = emptyList()), onStartSession = {}, onChooseProgram = {})
         }
-        onNodeWithText("Beside the mat and the wall").assertDoesNotExist()
+        onNodeWithText("Beside your sport").assertDoesNotExist()
         onNodeWithText("Programs").assertExists()
         onNodeWithText("All programs").assertExists()
     }
@@ -303,7 +303,11 @@ class TodayScreenTest {
     @Test
     fun `the pillar groups what it offers and opens each`() = runUiTest {
         val calls = mutableListOf<String>()
-        val state = TodayUiState(ownedBells = listOf(16.0, 24.0))
+        // Suggested only to someone who logs a sport.
+        val state = TodayUiState(
+            ownedBells = listOf(16.0, 24.0),
+            suggested = listOf(program(ProgramId.BjjOneBell)),
+        )
         setThemedContent(dark = true) {
             TodayScreen(
                 state,
@@ -315,13 +319,13 @@ class TodayScreenTest {
                 onOpenProgramSheet = { calls += "sheet ${it.stored}" },
             )
         }
-        onNodeWithText("Following").assertExists()
-        onNodeWithText("Beside the mat and the wall").assertExists()
-        onNodeWithText("One bell beside BJJ").performClick()
-        onNodeWithText("2 days a week · 6 weeks", substring = true).assertExists()
         onNodeWithContentDescription("New program").performClick()
         onNode(hasScrollToNodeAction()).performScrollToNode(hasText("All programs"))
         onNodeWithText("All programs").performClick()
+        // After the bells' own programs, not before them.
+        onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Beside your sport"))
+        onNodeWithText("One bell beside BJJ").performScrollTo().performClick()
+        onNodeWithText("2 days a week · 6 weeks", substring = true).assertExists()
         onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Exercises and equipment"))
         onNodeWithText("Exercises and equipment").assertExists()
         onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Your equipment"))
@@ -330,9 +334,9 @@ class TodayScreenTest {
         onNodeWithText("Exercises").performClick()
         assertEquals(
             listOf(
-                "sheet ${ProgramKey.BuiltIn(ProgramId.BjjOneBell).stored}",
                 "new",
                 "programs",
+                "sheet ${ProgramKey.BuiltIn(ProgramId.BjjOneBell).stored}",
                 "gear",
                 "exercises",
             ),

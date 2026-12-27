@@ -1,8 +1,8 @@
 import SwiftUI
 import WidgetKit
 
-// The Home Screen widget, Android's `WeekWidget` on iOS: the week's ring (this week's days trained, both kinds, over
-// the goal set on Plan, or the count alone with no goal), its words and the streak, with Workout and Lift, which
+// The Home Screen widget, Android's `WeekWidget` on iOS: the app's bell standing on this week's days trained, both
+// kinds, on its own yellow, with how far the goal set on Plan is, the streak, and Workout and Strength, which
 // open the app as its quick actions do (`interval://shortcut/<id>`, handled by `SceneDelegate`, so a workout
 // already running is kept). Swift alone: the extension can't link the app's Kotlin, so the app writes each
 // standing to the App Group as a `WeekSnapshot` (`WidgetFeed.kt`) and asks WidgetKit to redraw.
@@ -78,7 +78,7 @@ struct WeekProvider: TimelineProvider {
         completion(WeekEntry(date: .now, week: week))
     }
 
-    // Now, and the week's turn at Monday's midnight (Android's `WidgetDayAlarm`): the app needn't run for the ring
+    // Now, and the week's turn at Monday's midnight (Android's `WidgetDayAlarm`): the app needn't run for the blocks
     // to empty. A new timeline is asked for after the turn, and whenever the app writes a standing.
     func getTimeline(in context: Context, completion: @escaping (Timeline<WeekEntry>) -> Void) {
         let now = Date.now
@@ -89,15 +89,16 @@ struct WeekProvider: TimelineProvider {
     }
 }
 
-/// The workout page's colours (core's `PhaseColors`, Android's res/values/colors.xml), on every appearance: a
-/// widget sits on the wallpaper as the workout sits on its dark ground.
+/// The app's colours, on every appearance: a widget is the bell's wall in its own paint, and a Live Activity the
+/// workout's page with the lights down (core's `BellPaint` and `PhaseColors`, Android's res/values/colors.xml).
 enum Palette {
-    static let card = Color(red: 0x15 / 255, green: 0x24 / 255, blue: 0x1E / 255) // control
-    static let done = Color(red: 0xE5 / 255, green: 0xA9 / 255, blue: 0x10 / 255)
-    static let upcoming = Color(red: 0x1E / 255, green: 0x33 / 255, blue: 0x2B / 255)
-    static let onGround = Color(red: 0xF7 / 255, green: 0xF3 / 255, blue: 0xE9 / 255)
-    static let onGroundDim = Color(red: 0x93 / 255, green: 0xAB / 255, blue: 0x9F / 255)
-    static let ink = Color(red: 0x0D / 255, green: 0x18 / 255, blue: 0x14 / 255)
+    static let wall = Color(red: 0xF5 / 255, green: 0xB2 / 255, blue: 0x1A / 255)
+    static let ink = Color(red: 0x15 / 255, green: 0x16 / 255, blue: 0x17 / 255) // on `wall` and `done`
+    static let card = Color(red: 0x10 / 255, green: 0x11 / 255, blue: 0x12 / 255) // ground
+    static let done = Color(red: 0xF3 / 255, green: 0xF3 / 255, blue: 0xEE / 255)
+    static let upcoming = Color(red: 0x37 / 255, green: 0x3B / 255, blue: 0x3F / 255)
+    static let onGround = Color(red: 0xF3 / 255, green: 0xF3 / 255, blue: 0xEE / 255)
+    static let onGroundDim = Color(red: 0xA7 / 255, green: 0xAC / 255, blue: 0xAF / 255)
 }
 
 /// The app's `Shortcut` ids, as the quick actions in Info.plist carry them.
@@ -114,7 +115,7 @@ enum Start {
     var label: LocalizedStringKey {
         switch self {
         case .workout: "Workout"
-        case .lift: "Lift"
+        case .lift: "Strength"
         }
     }
 
@@ -133,16 +134,7 @@ struct WeekWidgetView: View {
     var body: some View {
         switch family {
         case .systemMedium:
-            HStack(spacing: 16) {
-                Ring(week: week)
-                Words(week: week, alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
-                VStack(spacing: 8) {
-                    StartButton(start: .workout)
-                    StartButton(start: .lift)
-                }
-                .frame(width: 96)
-            }
-            .containerBackground(Palette.card, for: .widget)
+            MediumWeek(week: week).containerBackground(Palette.wall, for: .widget)
         case .accessoryCircular:
             LockRing(week: week).containerBackground(.clear, for: .widget)
         case .accessoryRectangular:
@@ -150,16 +142,49 @@ struct WeekWidgetView: View {
         case .accessoryInline:
             LockLine(week: week).containerBackground(.clear, for: .widget)
         default:
-            VStack(spacing: 6) {
-                Ring(week: week, diameter: 60, stroke: 7, figure: 18)
-                Words(week: week, alignment: .center)
-                Spacer(minLength: 0)
-                HStack(spacing: 8) {
-                    StartButton(start: .workout)
-                    StartButton(start: .lift)
-                }
+            SmallWeek(week: week).containerBackground(Palette.wall, for: .widget)
+        }
+    }
+}
+
+/// The week over the two starts, with how far it has to go beside it, before its shadow.
+struct SmallWeek: View {
+    let week: WeekSnapshot
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            GeometryReader { room in
+                WeekPicture(week: week)
+                Words(week: week, streak: false, size: 15)
+                    .padding(.top, 14)
+                    .padding(.trailing, 10)
+                    .frame(width: max(0, room.size.width - room.size.height * 1.08), alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .containerBackground(Palette.card, for: .widget)
+            HStack(spacing: 8) {
+                StartButton(start: .workout)
+                StartButton(start: .lift)
+            }
+            .padding([.horizontal, .bottom], 12)
+        }
+    }
+}
+
+/// The week from the widget's top to its foot, its shadow run out behind the words and the starts.
+struct MediumWeek: View {
+    let week: WeekSnapshot
+
+    var body: some View {
+        ZStack(alignment: .trailing) {
+            WeekPicture(week: week)
+            VStack(alignment: .leading, spacing: 8) {
+                Words(week: week)
+                Spacer(minLength: 0)
+                StartButton(start: .workout)
+                StartButton(start: .lift)
+            }
+            .frame(width: 112)
+            .padding(16)
         }
     }
 }
@@ -169,7 +194,7 @@ extension WeekSnapshot {
     /// "3/4", or the count alone with no goal.
     var figure: String { goal.map { "\(count)/\($0)" } ?? "\(count)" }
 
-    /// The ring's share of the goal: full at a goal of 0, as `Ring` draws it, and empty with no goal.
+    /// The gauge's share of the goal: full at a goal of 0, and empty with no goal.
     var share: Double { goal.map { $0 > 0 ? min(Double(count) / Double($0), 1) : 1 } ?? 0 }
 
     var caption: Text {
@@ -185,30 +210,28 @@ extension WeekSnapshot {
     }
 }
 
-/// The ring with its figure over it: "3/4", or the count alone with no goal.
-struct Ring: View {
-    let week: WeekSnapshot
-    var diameter: CGFloat = 76
-    var stroke: CGFloat = 8
-    var figure: CGFloat = 22
+/// A picture out of the extension's bundle, one of those `tools/render_icon_3d.py` has the app draw of its bell: the
+/// extension links no Kotlin, so it can't.
+struct Drawn: View {
+    let name: String
 
     var body: some View {
-        let share = week.share
-        ZStack {
-            Circle().stroke(Palette.upcoming, lineWidth: stroke)
-            if share > 0 {
-                Circle()
-                    .trim(from: 0, to: share)
-                    .stroke(Palette.done, style: StrokeStyle(lineWidth: stroke, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-            }
-            Text(verbatim: week.figure)
-                .font(.system(size: figure, weight: .bold))
-                .foregroundStyle(Palette.onGround)
-                .minimumScaleFactor(0.6)
+        if let picture = UIImage(named: "\(name).webp") {
+            Image(uiImage: picture).resizable().widgetAccentedRenderingMode(.fullColor)
         }
-        .padding(stroke / 2)
-        .frame(width: diameter, height: diameter)
+    }
+}
+
+/// The bell standing on the days trained, as tall as it is given room for, read as "3 of 5 days trained". The picture
+/// is twice as wide as it is tall for the shadow it throws on the wall, which runs on as far as the widget does.
+struct WeekPicture: View {
+    let week: WeekSnapshot
+
+    var body: some View {
+        GeometryReader { room in
+            Drawn(name: "week_\(min(max(week.count, 0), 7))")
+                .frame(width: room.size.height * 2, height: room.size.height)
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(week.spoken)
     }
@@ -217,30 +240,27 @@ struct Ring: View {
 /// Where the week stands in words, and the streak when there is one.
 struct Words: View {
     let week: WeekSnapshot
-    let alignment: HorizontalAlignment
+    var streak = true
+    var size: CGFloat = 17
 
     var body: some View {
-        VStack(alignment: alignment, spacing: 2) {
-            week.caption
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Palette.onGround)
-            if let streak = week.streakWords {
-                streak
-                    .font(.system(size: 14))
-                    .foregroundStyle(Palette.onGroundDim)
+        VStack(alignment: .leading, spacing: 2) {
+            week.caption.font(.system(size: size, weight: .heavy).width(.expanded))
+            if streak, let words = week.streakWords {
+                words.font(.system(size: 14, weight: .medium)).lineLimit(1)
             }
         }
-        .multilineTextAlignment(alignment == .center ? .center : .leading)
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
+        .foregroundStyle(Palette.ink)
+        .lineLimit(4)
+        .minimumScaleFactor(0.7)
     }
 }
 
 // The Lock Screen's sizes. The system draws them in the wallpaper's tint, so they take its foreground rather than the
-// palette, with the ring as the tinted part. The whole widget is one tap there, and it opens the app as it was: no
+// palette, with the gauge as the tinted part. The whole widget is one tap there, and it opens the app as it was: no
 // Workout or Lift, since a glance at the Lock Screen shouldn't start anything.
 
-/// The ring alone, the figure in it: a gauge of the goal, or the count on the system's disc with none.
+/// The figure in a gauge of the goal, or the count on the system's disc with none.
 struct LockRing: View {
     let week: WeekSnapshot
 
@@ -270,7 +290,7 @@ struct LockRing: View {
     }
 }
 
-/// The ring beside the words: "This week", how far to go (the count, with no goal) and the streak.
+/// The gauge beside the words: "This week", how far to go (the count, with no goal) and the streak.
 struct LockCard: View {
     let week: WeekSnapshot
 
@@ -306,19 +326,23 @@ struct LockLine: View {
     }
 }
 
-/// Workout on the done fill, Lift beside it on the upcoming fill; each opens the app on its quick action.
+/// A workout as solid as the number, a strength session beside it in its shade; each opens the app on its quick action.
 struct StartButton: View {
     let start: Start
 
     var body: some View {
         Link(destination: start.url) {
             Text(start.label)
-                .font(.system(size: 14, weight: .medium))
+                .font(.system(size: 14, weight: .bold))
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .foregroundStyle(start == .workout ? Palette.ink : Palette.onGround)
+                .minimumScaleFactor(0.75)
+                .padding(.horizontal, 4)
+                .foregroundStyle(start == .workout ? Palette.done : Palette.ink)
                 .frame(maxWidth: .infinity, minHeight: 36)
-                .background(start == .workout ? Palette.done : Palette.upcoming, in: Capsule())
+                .background(
+                    start == .workout ? Palette.ink : Palette.ink.opacity(0.14),
+                    in: RoundedRectangle(cornerRadius: 10)
+                )
         }
         .accessibilityLabel(start.description)
     }
@@ -341,5 +365,6 @@ struct WeekWidget: Widget {
         .configurationDisplayName("This week")
         .description("This week's days trained against your goal")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+        .contentMarginsDisabled()
     }
 }

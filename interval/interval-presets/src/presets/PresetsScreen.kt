@@ -3,14 +3,14 @@ package dev.justinsmith.interval.presets
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,8 +26,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.presets.resources.Res
@@ -48,38 +48,42 @@ import dev.justinsmith.interval.presets.resources.presets_timer
 import dev.justinsmith.interval.presets.resources.presets_title
 import dev.justinsmith.interval.presets.resources.presets_with_bell
 import dev.justinsmith.interval.presets.resources.presets_yours
-import dev.justinsmith.interval.presets.resources.train_art_conditioning
 import dev.justinsmith.interval.timer.Preset
 import dev.justinsmith.interval.timer.PresetPurpose
 import dev.justinsmith.interval.timer.builtInPresets
 import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.ui.BackAction
 import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.Corners
+import dev.justinsmith.interval.ui.Fields
 import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IconAction
+import dev.justinsmith.interval.ui.IntervalArt
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LinkRow
 import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.LocalNotices
-import dev.justinsmith.interval.ui.MiniTimeline
 import dev.justinsmith.interval.ui.NoticeAction
+import dev.justinsmith.interval.ui.PairBoard
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.SettingsAction
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StudioTitlePlate
 import dev.justinsmith.interval.ui.TabGrid
-import dev.justinsmith.interval.ui.curvedAccentEdge
+import dev.justinsmith.interval.ui.WorkoutShape
+import dev.justinsmith.interval.ui.artBars
+import dev.justinsmith.interval.ui.field
 import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.interval.ui.pair
 import dev.justinsmith.interval.ui.pressScale
 import dev.justinsmith.interval.ui.rememberArrival
 import dev.justinsmith.interval.ui.risingEnter
-import dev.justinsmith.interval.ui.surfaceButton
+import dev.justinsmith.interval.ui.seam
+import dev.justinsmith.interval.ui.tile
 import dev.justinsmith.interval.ui.workoutDescription
+import kotlinx.coroutines.flow.onStart
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -245,7 +249,6 @@ private fun PresetsList(
                 IntervalIcons.Add,
                 stringResource(Res.string.presets_new_cd),
                 onClick = onNew,
-                bordered = true,
             )
             tab?.let { SettingsAction(it.onOpenSettings) }
         },
@@ -257,7 +260,7 @@ private fun PresetsList(
                     state = state,
                     onOpenTimer = it.onOpenTimer,
                     onSaveCurrent = onSaveCurrent,
-                    modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space4),
+                    modifier = Modifier.seam(),
                 )
             }
         }
@@ -300,8 +303,8 @@ private fun PresetGroup(
     rising: Boolean = false,
 ) {
     Column(
-        modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space4).animateContentSize(),
-        verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+        modifier.fillMaxWidth().animateContentSize(),
+        verticalArrangement = Arrangement.spacedBy(Sizes.seam),
     ) {
         GroupLabel(label)
         val atOpen = remember { items.map { it.preset.id }.toSet() }
@@ -316,70 +319,51 @@ private fun PresetGroup(
 }
 
 /**
- * One preset as its own Track & Chalk card: a curved accent edge in Conditioning's colour, its name over its
- * shape in words and mini waveform, and its total at the end. The one on the Timer says so over its name and
- * takes the accent gold.
+ * One preset as a tile: its name over its shape in words and drawn, and its total, large, at the end. The one on the
+ * Timer says so over its name.
  */
 @Composable
 private fun PresetRow(item: PresetRowItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val palette = IntervalTheme.palette
     val interaction = remember { MutableInteractionSource() }
-    val accent = if (item.selected) palette.accent else palette.workMark
     // A line each, so the cards keep one height; with large text, as many as it takes to say them whole.
     val lines = if (isLargeText()) Int.MAX_VALUE else 1
     Row(
         modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.listRow)
-            .surfaceButton(
+            .tile()
+            .clickable(
                 interaction,
-                Corners.radius18,
-                palette.surface,
-                onClick = onClick,
+                LocalIndication.current,
+                role = Role.Button,
                 onClickLabel = stringResource(Res.string.presets_open_cd),
+                onClick = onClick,
             )
-            .border(Sizes.hairline, palette.line, Corners.radius18)
-            .curvedAccentEdge(accent)
-            .padding(start = Spacing.space20, end = Spacing.space16, top = Spacing.space12, bottom = Spacing.space12),
+            .pressScale(interaction)
+            .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Column(Modifier.weight(1f)) {
             if (item.selected) {
-                val badge = Modifier
-                    .padding(bottom = Spacing.space4)
-                    .clip(Corners.full)
-                    .background(palette.accentTint)
-                    .padding(horizontal = Spacing.space8, vertical = Spacing.space4)
                 Text(
                     stringResource(Res.string.presets_on_timer),
                     style = IntervalTheme.type.caption,
-                    color = palette.accent,
-                    modifier = badge,
+                    color = palette.workMark,
                 )
             }
             Text(
                 item.preset.name,
-                style = IntervalTheme.type.label,
+                style = IntervalTheme.type.section,
                 color = palette.text,
                 maxLines = lines,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(
-                workoutDescription(item.preset.config),
-                style = IntervalTheme.type.meta,
-                color = palette.textDim,
-                maxLines = lines,
-                overflow = TextOverflow.Ellipsis,
-            )
-            // Its shape at a glance, so Tabata and 15:15 differ before their words are read.
-            MiniTimeline(
-                item.preset.config,
-                Modifier.padding(top = Spacing.space8),
-                work = accent,
-            )
+            // Its shape at a glance, so Tabata and 15:15 differ before a word is read.
+            WorkoutShape(item.preset.config, workoutDescription(item.preset.config))
         }
-        Text(item.total, style = IntervalTheme.type.value, color = if (item.selected) palette.accent else palette.text)
+        Text(item.total, style = IntervalTheme.type.value, color = palette.text)
     }
 }
 
@@ -395,13 +379,7 @@ private fun TimerCard(
     onSaveCurrent: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = IntervalTheme.palette
-    val largeText = isLargeText()
-    ListCard(
-        modifier
-            .animateContentSize()
-            .then(if (largeText) Modifier.curvedAccentEdge(palette.accent) else Modifier),
-    ) {
+    ListCard(modifier.animateContentSize()) {
         TimerLead(state, onOpenTimer)
         if (state.canSaveCurrent) {
             RowDivider()
@@ -415,40 +393,54 @@ private fun TimerCard(
 }
 
 /**
- * The Timer on its plate: how long what is on it runs, large, over the preset's name when a preset is on it, else
- * the shape; then that shape drawn, and a chevron. The whole of it opens the Timer.
+ * The Timer as it is set: its work, its rest and its rounds as large as they go ([PairBoard]), or any other shape drawn
+ * whole; under it the preset's name when a preset is on it, else the shape, and how long it runs. The whole of it opens
+ * the Timer.
  */
 @Composable
 private fun TimerLead(state: PresetsUiState, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val palette = IntervalTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val onTimer = state.rows.firstOrNull { it.selected }?.preset?.name
+    val config = state.current
     Column(
         modifier
             .fillMaxWidth()
             .clickable(interaction, LocalIndication.current, role = Role.Button, onClick = onOpen)
             .pressScale(interaction),
     ) {
-        StudioTitlePlate(
-            Res.drawable.train_art_conditioning,
-            formatClock(state.current.totalSeconds),
-            tone = palette.workMark,
-            height = IntervalSizes.trainArtHeight,
-            eyebrow = stringResource(Res.string.presets_timer),
-            detail = onTimer ?: workoutDescription(state.current),
-            style = IntervalTheme.type.stat,
-        )
+        Box(Modifier.fillMaxWidth().height(IntervalSizes.timerBoard).field(Fields.work)) {
+            val pair = config.pair
+            if (pair != null) {
+                PairBoard(pair)
+            } else {
+                IntervalArt(
+                    Fields.work,
+                    Modifier.padding(top = Spacing.space20),
+                    bars = remember(config) { artBars(config) },
+                    tall = 1f,
+                )
+            }
+        }
         Row(
             Modifier.padding(
                 start = Spacing.space16,
                 end = Spacing.space12,
-                top = Spacing.space12,
-                bottom = Spacing.space12,
+                top = Spacing.space16,
+                bottom = Spacing.space16,
             ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
         ) {
-            MiniTimeline(state.current, Modifier.weight(1f), work = palette.workMark)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(Res.string.presets_timer), style = IntervalTheme.type.title, color = palette.text)
+                Text(
+                    onTimer ?: workoutDescription(config),
+                    style = IntervalTheme.type.meta,
+                    color = palette.textDim,
+                )
+            }
+            Text(formatClock(config.totalSeconds), style = IntervalTheme.type.stat, color = palette.text)
             Icon(
                 IntervalIcons.Chevron,
                 contentDescription = null,

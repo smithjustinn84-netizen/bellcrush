@@ -97,14 +97,12 @@ fun LiftSession.tonnage(unit: WeightUnit): Double = when (unit) {
 /** Formats a weight number in either unit, trimming trailing zeros as [formatKg] does. */
 fun formatWeightNumber(value: Double): String = formatKg(value)
 
-/**
- * A total, such as a session's weight moved, with a comma every three digits: "1,440", "12,345.5". A weight on a bell
- * or a bar never needs one ([formatWeightNumber]).
- */
-fun formatGroupedNumber(value: Double): String {
+/** A total weight as [formatWeightNumber] has it, its thousands grouped: "1,440". */
+fun formatTabularWeight(value: Double): String {
     val raw = formatWeightNumber(value)
     val whole = raw.substringBefore('.')
-    return raw.replaceRange(whole.indices, whole.reversed().chunked(THOUSANDS_GROUP).joinToString(",").reversed())
+    val grouped = whole.reversed().chunked(THOUSANDS_GROUP).joinToString(",").reversed()
+    return grouped + raw.drop(whole.length)
 }
 
 private const val THOUSANDS_GROUP = 3

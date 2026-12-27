@@ -1,6 +1,7 @@
 # Mobility
 
-Train's **Mobility** pillar lists the flows by when each is for. Tap one for its sheet: every move with its time
+Train's **Mobility** pillar opens on the flow for any day, *Daily five*, with its **Start**. Under it are the others, by
+when each is for. Tap one for its sheet: every move with its time
 and cue, then **Start**.
 
 <div class="shots" markdown>
@@ -22,7 +23,7 @@ and cue, then **Start**.
 
 A flow runs on the workout screen: the move's name, *Hold* or *Move*, its cue and the clock, with 10 seconds
 between moves and 5 between sides. The voice says what's next (*Next: Cat-cow*, *Left side*, *Switch sides*). A
-move that is one of Lift's exercises is shown by the 3D athlete in a band over the ring; tap it for the
+move that is one of Lift's exercises is shown by the 3D athlete in a band over the clock; tap it for the
 move's page. It leaves the Timer's own settings alone, and is written to Health Connect or Apple Health as
 stretching.
 

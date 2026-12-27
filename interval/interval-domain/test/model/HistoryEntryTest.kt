@@ -97,4 +97,16 @@ class HistoryEntryTest {
     fun `a workout logged by hand has no rests to read`() {
         assertNull(HistoryEntry.loggedByHand(minutes, start).rests())
     }
+
+    @Test
+    fun `the rounds done are all of them in one run out`() {
+        assertEquals(3, ran().roundsDone)
+        assertEquals(40, HistoryEntry.loggedByHand(snatchIntervals.config, start).roundsDone)
+    }
+
+    @Test
+    fun `one ended early counts only the rounds whose work it got through`() {
+        assertEquals(2, ran(elapsedSeconds = 250, endedEarly = true).copy(workActiveSeconds = 130).roundsDone)
+        assertEquals(0, ran(elapsedSeconds = 30, endedEarly = true).copy(workActiveSeconds = 30).roundsDone)
+    }
 }

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="common_joined">%1$s · %2$s</string>
     <string name="history_empty_plan">Plan your week</string>
     <string name="history_this_week">This week</string>
     <string name="history_today">Today</string>
@@ -18,11 +17,11 @@
     <string name="notice_undo">Undo</string>
     <string name="home_title">Today</string>
     <string name="home_empty_title">Nothing planned</string>
-    <string name="home_empty_text">Answer four questions and Today has your training ready each day.</string>
+    <string name="home_empty_line">Tell me about your week. I'll be ready for it.</string>
+    <!-- The bell, tapped: how to start by picking it up, as Start does. -->
+    <string name="home_lift_me">Hold, then lift. That starts it.</string>
     <string name="home_setup">Set up your week</string>
-    <string name="home_plan_yourself">Put each workout on its day yourself</string>
     <string name="home_follow_program">Follow a program</string>
-    <string name="home_follow_hint">Weeks of kettlebell or barbell days, in order</string>
     <!-- The First week card, on Today from a new install's first open until it is hidden.
          "First week · 1 of 4": how many of its steps are done. -->
     <string name="first_week_title">First week · %1$d of %2$d</string>
@@ -50,6 +49,7 @@
     <string name="home_resume_session">Resume session</string>
     <string name="home_pick_by_time">Or pick by time</string>
     <string name="home_minutes">%1$d min</string>
+    <string name="home_minutes_unit">minutes</string>
     <!-- A session's length on its Start: about this long, the tilde saying so. -->
     <string name="home_about_minutes">~%1$d min</string>
     <string name="home_no_pick">Nothing that short yet</string>
@@ -79,43 +79,24 @@
     <string name="home_before_sport">Before %1$s</string>
     <string name="home_do_it_now">Do it now</string>
     <!-- Today, coached: the line over the day ("Thursday · class day"), and what there is to say of it. -->
-    <string name="home_day_caption">%1$s · %2$s</string>
-    <string name="home_day_class">class day</string>
-    <string name="home_day_climbing">climbing day</string>
-    <string name="home_day_run">running day</string>
-    <string name="home_day_sport">%1$s day</string>
-    <string name="home_day_strength">strength day</string>
-    <string name="home_day_conditioning">conditioning day</string>
-    <string name="home_day_mobility">mobility day</string>
-    <string name="home_day_rest">rest day</string>
-    <string name="home_day_done">done</string>
-    <string name="home_coach_hard">The last session felt very hard. Take today a notch easier.</string>
-    <string name="home_coach_conditioning">A workout in the last two days felt very hard. Take today a notch easier.</string>
-    <string name="home_coach_heart">The heart worked a good deal harder than a usual day, today or yesterday. Take today a notch easier.</string>
-    <string name="home_coach_mat">The mat, and a grip that has done more than usual this week. Take today a notch easier.</string>
-    <string name="home_coach_grip">The grip has done a lot more this week than in the weeks before. Take today a notch easier.</string>
-    <string name="home_coach_sport_flow">Today is for %1$s. Loosen up first.</string>
-    <string name="home_coach_sport">Today is for %1$s.</string>
-    <string name="home_coach_the_mat">the mat</string>
-    <string name="home_coach_the_wall">the wall</string>
-    <string name="home_coach_the_run">the run</string>
-    <string name="home_coach_done">That is the day.</string>
-    <string name="home_coach_done_goal">That is the day, and the goal for the week is met.</string>
-    <string name="home_coach_rest">Rest is part of the week.</string>
+    <string name="home_coach_hard">Last session was hard. Take me easier today.</string>
+    <string name="home_coach_conditioning">That last workout was hard. Go easier today.</string>
+    <string name="home_coach_heart">Your heart's had a big couple of days. Easier today.</string>
+    <string name="home_coach_mat">Class has used your grip too. Easier today.</string>
+    <string name="home_coach_grip">Your grip's had a big week. Easier today.</string>
+    <string name="home_coach_sport_flow">%1$s today. Loosen up first.</string>
+    <string name="home_coach_sport">%1$s today. I'll sit this one out.</string>
+    <string name="home_coach_the_mat">BJJ</string>
+    <string name="home_coach_the_wall">Climbing</string>
+    <string name="home_coach_the_run">Running</string>
+    <string name="home_coach_done">Nothing else due. I'm off to sleep.</string>
+    <string name="home_coach_done_goal">That's the week's goal too. I'm off to sleep.</string>
+    <string name="home_coach_rest">Rest is part of the week. I'm taking mine.</string>
     <string name="home_coach_toward_goal">Today makes %1$d of %2$d this week.</string>
     <string name="home_coach_meets_goal">Today meets the week's goal.</string>
-    <plurals name="home_coach_steps">
-        <item quantity="one">One thing today.</item>
-        <item quantity="other">%1$d things today, in order.</item>
-    </plurals>
-    <plurals name="home_coach_more">
-        <item quantity="one">One more today.</item>
-        <item quantity="other">%1$d more today.</item>
-    </plurals>
     <!-- The day's card: its steps, what is done, a rest day, and what can wait. -->
     <string name="home_spare">If there is time</string>
     <string name="home_done_today">Done for today</string>
-    <string name="home_done_logged">Logged</string>
     <string name="home_done_cd">Done</string>
     <string name="home_rest_until">Nothing due until %1$s</string>
     <string name="home_rest_move">If moving feels good</string>

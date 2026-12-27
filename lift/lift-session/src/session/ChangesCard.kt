@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -30,7 +31,9 @@ import dev.justinsmith.lift.domain.PlanChanges
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.SaveScope
 import dev.justinsmith.lift.domain.StepKind
+import dev.justinsmith.lift.domain.bands
 import dev.justinsmith.lift.domain.copyName
+import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.domain.stepKind
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.change_line
@@ -128,7 +131,6 @@ internal fun ChangesCard(finished: Finished, choices: ChangesChoices, onKeep: (S
     if (dismissed) return
     GroupLabel(
         stringResource(if (changes.changes.isEmpty()) Res.string.changes_title_next else Res.string.changes_title),
-        Modifier.padding(top = Spacing.space16),
     )
     ListCard {
         Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {

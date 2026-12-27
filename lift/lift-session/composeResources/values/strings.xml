@@ -5,7 +5,6 @@
     <string name="session_since_last">Since last set</string>
     <string name="session_rest">Rest</string>
     <string name="session_rest_skip">Skip</string>
-    <string name="session_rest_next">Next</string>
     <string name="session_rest_heart_down">easing</string>
     <string name="session_rest_heart_ready">ready</string>
     <string name="session_rest_heart_high">high</string>
@@ -27,7 +26,7 @@
     <string name="session_set_removed">Removed %1$s</string>
     <string name="session_undo">Undo</string>
     <string name="session_leave_title">Leave the session?</string>
-    <string name="session_leave_text">Your sets are saved. Resume from Today or Train.</string>
+    <string name="session_leave_text">Its sets are kept. Resume session, on Today or Train, picks it up.</string>
     <string name="session_leave_emom_text">The EMOM stops. Its sets so far are kept. Resume session, on Today or Train, picks it up.</string>
     <string name="session_leave_density_text">The clock stops. Its rounds so far are kept. Resume session, on Today or Train, picks it up.</string>
     <string name="session_leave_empty_text">Nothing is logged yet, so the session isn't kept.</string>
@@ -44,6 +43,8 @@
     <string name="log_edit_title">Change the set</string>
     <string name="log_edit_save">Save set</string>
     <!-- A switch on the Log sheet: the set is a warm-up, kept but counted toward nothing -->
+    <string name="log_lighter">Lighter</string>
+    <string name="log_heavier">Heavier</string>
     <string name="log_warm_up">Warm-up</string>
     <string name="log_warm_up_note">Not counted toward records, progress or totals</string>
     <string name="log_edit_remove">Remove set</string>
@@ -52,7 +53,6 @@
     <string name="log_kind_emom">An EMOM</string>
     <string name="log_reps_each_minute">Reps each minute</string>
     <string name="log_first_side">First side</string>
-    <string name="log_exercise">Exercise</string>
     <string name="log_held">Held</string>
     <string name="log_less_time">Five seconds less</string>
     <string name="log_more_time">Five seconds more</string>
@@ -65,6 +65,12 @@
     <string name="log_side">Side</string>
     <string name="log_fewer_reps">Fewer reps</string>
     <string name="log_more_reps">More reps</string>
+    <!-- After the weight moved, large: "1,280" "kg moved". -->
+    <string name="summary_moved">%1$s moved</string>
+    <plurals name="summary_reps_done">
+        <item quantity="one">rep</item>
+        <item quantity="other">reps</item>
+    </plurals>
     <string name="summary_done">Done</string>
     <!-- The summary's way out, under its title "Done": a second Done would say nothing new. -->
     <string name="summary_close">Close</string>
@@ -88,10 +94,13 @@
     <string name="summary_note_placeholder">A note on it</string>
     <string name="detail_how_it_went">How it went</string>
     <string name="detail_muscles_worked">Muscles worked</string>
+    <!-- Sets alike in a session, folded into one row that opens onto each: "Set 2", and how the row reads aloud. -->
+    <string name="detail_set_number">Set %1$d</string>
+    <string name="detail_sets_open">Each set shown</string>
+    <string name="detail_sets_shut">Shown as one</string>
     <string name="summary_share">Share</string>
     <string name="share_session_figures">%1$s · %2$s moved · %3$d reps</string>
     <string name="share_session_record">%1$s: %2$s</string>
-    <string name="summary_shared">Counts toward your week and your goal</string>
     <string name="summary_program_finished">%1$s finished · every day done</string>
     <string name="summary_week_of_goal">%1$d of %2$d days this week</string>
     <plurals name="summary_week_count">
@@ -173,8 +182,15 @@
     <string name="program_switch">Switch</string>
     <string name="program_keep">Keep current</string>
     <string name="program_see_progress">Days done and left</string>
-    <string name="program_days_done_label">Days done</string>
-    <string name="program_days_left_label">Days left</string>
+    <!-- After the day a program is at as a big number: "4", "of 40 days". -->
+    <string name="program_day_label">Day</string>
+    <string name="program_day_out_of">of %1$d</string>
+    <!-- After the days a finished program came to as a big number: "40", "days". -->
+    <plurals name="program_days_total">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <string name="program_days">Day by day</string>
     <string name="program_week">Week %1$d</string>
     <string name="program_day_cd">Day %1$d: %2$s</string>
     <string name="program_day_done">done</string>
@@ -200,7 +216,6 @@
     <string name="recap_go_again">Go again</string>
     <string name="recap_ease_off">Ease in, then go again</string>
     <string name="recap_move_on">Ready to move on</string>
-    <string name="recap_share">%1$d%</string>
     <string name="recap_sets_done">You did %1$d of %2$d planned sets.</string>
     <string name="recap_from_last">Each lift starts at the load you last lifted it with.</string>
     <string name="recap_from_plan">It starts again from day 1, at the loads it names.</string>
@@ -294,7 +309,7 @@
     <string name="superset_switch_then">%1$s, then %2$s</string>
     <string name="superset_rest_alternating">rest after each</string>
     <string name="notice_straight_on">Straight on to %1$s</string>
-    <string name="load_last_time_hint">Each day starts from the weight you used the time before.</string>
+    <string name="load_last_time_hint">Last time starts from what you used for it last.</string>
     <string name="next_title">Up next</string>
     <string name="next_progress">%1$d of %2$d sets</string>
     <string name="next_emom">Start EMOM</string>
@@ -303,13 +318,23 @@
         <item quantity="other">Done it? Log all %1$d sets</item>
     </plurals>
     <string name="next_day_done">Today's sets are done. Finish when you are.</string>
+    <plurals name="next_sets_done">
+        <item quantity="one">%1$d set</item>
+        <item quantity="other">%1$d sets</item>
+    </plurals>
     <string name="next_change">Change</string>
     <string name="next_skip">Skip lift</string>
-    <string name="next_plan">Today's plan</string>
     <string name="next_how_to">How to</string>
     <string name="next_how_to_cd">How to do %1$s</string>
     <string name="next_figure_cd">A figure doing %1$s</string>
     <string name="next_last_time">Last time · %1$s</string>
+    <!-- What the number on the next set's board counts, between its − and +. -->
+    <plurals name="board_reps">
+        <item quantity="one">%1$d rep</item>
+        <item quantity="other">%1$d reps</item>
+    </plurals>
+    <string name="board_reps_side">%1$s × %2$d</string>
+    <string name="board_hold_side">%1$s %2$s</string>
     <string name="next_free_title">Next set</string>
     <!-- A free session taking a day of a program: the row under its Next set card, and the sheet it opens. -->
     <string name="next_program_day">Do a program day</string>
@@ -318,7 +343,8 @@
     <string name="pick_day_built_in">Built-in</string>
     <string name="pick_day_all">All programs</string>
     <string name="pick_day_next">Next</string>
-    <string name="next_watch_for">Watch for · %1$s</string>
+    <string name="next_watch_for">Watch for</string>
+    <string name="next_start_with">Start with</string>
     <string name="log_back_to_set">Back to the set</string>
     <string name="session_plan_title">Today's plan</string>
     <string name="plan_block_title">Today's block</string>
@@ -349,12 +375,14 @@
     <string name="density_start">Start the clock</string>
     <string name="density_cap">%1$d min cap</string>
     <string name="density_go">Go</string>
-    <!-- Under the clock: "9:05" "left of 20 min". -->
-    <string name="density_left">left of %1$d min</string>
     <string name="density_round_done">Round done</string>
     <string name="density_best">Best: %1$d</string>
     <string name="density_stop_title">End the block?</string>
     <string name="density_stop_text">Rounds done so far stay in the session.</string>
+    <plurals name="emom_minutes_done">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
     <plurals name="density_rounds">
         <item quantity="one">%1$d round</item>
         <item quantity="other">%1$d rounds</item>
@@ -385,7 +413,6 @@
     <string name="common_joined">%1$s · %2$s</string>
     <string name="exercise_editor_new">New exercise</string>
     <string name="library_title">Exercises</string>
-    <string name="lift_double">Two bells</string>
     <string name="session_moved">Moved</string>
     <string name="session_time">Time</string>
     <string name="summary_reps">Reps</string>
@@ -401,14 +428,9 @@
     <string name="session_test_part_add">Add to the count</string>
     <!-- A session shared as a picture (`SessionShareCard`): a record's tag (as lift-ui's), a lift's sets, and the
          records or lifts past those it has room for. -->
-    <string name="record_tag">Record</string>
-    <string name="share_card_moved">%1$s moved</string>
-    <string name="share_card_volume">Moved</string>
-    <string name="share_card_peak_bpm">Peak BPM</string>
+    <string name="share_card_records">New records</string>
+    <string name="share_card_peak_bpm">Peak</string>
     <string name="share_card_tut">Tension</string>
-    <string name="detail_set_number">Set %1$d</string>
-    <string name="detail_sets_open">Each set shown</string>
-    <string name="detail_sets_shut">Shown as one</string>
     <plurals name="share_card_sets">
         <item quantity="one">%1$d set</item>
         <item quantity="other">%1$d sets</item>

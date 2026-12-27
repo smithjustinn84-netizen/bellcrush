@@ -3,8 +3,11 @@
 package dev.justinsmith.interval.mobility
 
 import androidx.compose.material3.Text
+import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -12,6 +15,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -24,6 +28,7 @@ import dev.justinsmith.interval.timer.builtInFlows
 import dev.justinsmith.interval.timer.ownFlowKey
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.runUiTest
+import dev.justinsmith.interval.ui.scrollToText
 import dev.justinsmith.interval.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -43,13 +48,23 @@ class MobilityScreenTest {
         setThemedContent { MobilityScreen(mobilityState(prepSeconds = 10), page, actions) }
         onNodeWithText("Train").assertExists()
         onNodeWithText("Pillars").assertExists()
-        onNodeWithText("Before training").assertExists()
-        onNodeWithText("After, or on a day off").assertExists()
-        onNode(hasText("Hips and shoulders") and hasText("6 moves · before lifting") and hasText("8:00")).assertExists()
-        onNode(hasText("Core on the mat") and hasText("10 moves · Pilates") and hasText("11:00")).assertExists()
-        onNode(hasText("Full reset") and hasText("10 moves") and hasText("25:00")).assertExists()
         onNodeWithContentDescription("Settings").performClick()
         assertEquals(listOf("settings"), calls)
+        onNodeWithText("Before training").assertExists()
+        scrollToText("After, or on a day off")
+        scrollTo(hasText("Hips and shoulders") and hasText("6 moves · before lifting") and hasText("8:00"))
+        scrollTo(hasText("Core on the mat") and hasText("10 moves · Pilates") and hasText("11:00"))
+        scrollTo(hasText("Full reset") and hasText("10 moves") and hasText("25:00"))
+    }
+
+    @Test
+    fun `the flow for any day leads the page and starts from its plate`() = runUiTest {
+        setThemedContent { MobilityScreen(mobilityState(prepSeconds = 10), page, actions) }
+        onNodeWithText("For any day").assertIsDisplayed()
+        // Once: it is left out of the group it is from.
+        onNodeWithText("Daily five").assertIsDisplayed()
+        onNodeWithText("Start").performClick()
+        assertEquals(listOf("start daily-five"), calls)
     }
 
     @Test
@@ -89,7 +104,8 @@ class MobilityScreenTest {
     @Test
     fun `a move on the mat opens on Lift's figure and comes back to the flow`() = runUiTest {
         setThemedContent { MobilityScreen(mobilityState(prepSeconds = 10), page, actions) }
-        onNode(hasText("Core on the mat") and hasClickAction()).performScrollTo().performClick()
+        scrollTo(hasText("Core on the mat") and hasClickAction())
+        onNode(hasText("Core on the mat") and hasClickAction()).performClick()
         waitForIdle()
         onNodeWithText("Tap one to see how it goes", substring = true).assertExists()
         onNode(hasText("The hundred") and hasClickAction()).performScrollTo().performClick()
@@ -138,15 +154,22 @@ class MobilityScreenTest {
     }
 
     @Test
-    fun `a flow of the user's is listed in its group and its sheet leads to its editor`() = runUiTest {
+    fun `a flow of the user's leads the page and its sheet leads to its editor`() = runUiTest {
         val mine = Flow(ownFlowKey(7), "Floor core", FlowUse.Before, listOf(Move("Plank", 30, "Long line.")), id = 7)
         setThemedContent { MobilityScreen(mobilityState(prepSeconds = 10, builtInFlows + mine), page, actions) }
-        onNode(hasText("Floor core") and hasText("1 move") and hasClickAction()).performScrollTo().performClick()
+        onNodeWithText("Yours").assertExists()
+        onNode(hasText("Floor core") and hasText("1 move", substring = true) and hasClickAction())
+            .performScrollTo()
+            .performClick()
         waitForIdle()
         onNodeWithText("Make it yours").assertDoesNotExist()
         onNode(hasText("Edit") and hasClickAction()).performScrollTo().performClick()
         waitForIdle()
 
         assertEquals(listOf("edit 7"), calls)
+    }
+
+    private fun DesktopComposeUiTest.scrollTo(matcher: SemanticsMatcher) {
+        onAllNodes(hasScrollAction()).onFirst().performScrollToNode(matcher)
     }
 }

@@ -56,9 +56,9 @@ private fun IntervalIconsPreview() {
                 previewIcons.forEach { (label, icon) ->
                     Column(
                         Modifier
-                            .clip(Corners.radius12)
+                            .clip(Corners.control)
                             .background(palette.surface)
-                            .border(Sizes.hairline, palette.line, Corners.radius12)
+                            .border(Sizes.hairline, palette.line, Corners.control)
                             .padding(Spacing.space12),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(Spacing.space8),

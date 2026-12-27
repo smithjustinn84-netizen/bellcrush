@@ -15,7 +15,7 @@ or on your own.
 **Following**
 :   The program you follow, its next day and how far through it you are, with about how long the day takes.
 
-**Beside the mat and the wall**
+**Beside your sport**
 :   Programs built to sit beside a sport: *20 minutes beside BJJ*, *One bell beside BJJ* and others.
 
 **On your own**
@@ -28,7 +28,7 @@ or on your own.
 ## Programs
 
 24 built-in programs in eight families: Beginner, Classic, Dan John (*Armor Building Formula*, *Easy Strength*,
-*10,000 swings*), Grappling, Mixed, Barbell, Dumbbell and Functional fitness. Each day says about how long it takes (*about 20 min*),
+*10,000 swings*), Mixed, Barbell, Dumbbell, Functional fitness and, last, Grappling. Each day says about how long it takes (*about 20 min*),
 from its sets, each lift's pace and your rest between sets.
 
 The barbell's programs show once you have said which bar you have, and the dumbbells' once you own a size; until
@@ -66,13 +66,14 @@ on to Row"), and the sets logged are headed by it.
 
 ## A session
 
-Log each set's load (a visual kettlebell rack for one bell or two, a barbell plate loader, a dumbbell or one in
+Log each set's load (your bells in their own colours, one or two of them, a barbell plate loader, a dumbbell or one in
 each hand, bodyweight plus a load, or a band) and reps; the rest timer starts on its own. With a heart-rate strap paired, a live heart-rate
 card sits under the session's numbers and rests read whether your heart is *high*, *easing* or *ready*. A block
 can be:
 
 **EMOM**
-:   Every minute on the minute, timed and beeped, a small figure doing the lift under the ring.
+:   Every minute on the minute, timed and beeped, the set's bell pressing the minute flat and a small figure
+    doing the lift. **End** is at its foot.
 
 **A hold**
 :   A timed hold or carry, with its own clock.
@@ -81,15 +82,16 @@ can be:
 :   As many rounds of a lift as fit a time cap. Tap each round as it's done; the clock is called aloud. The same
     small figure does the lift beside the rounds.
 
-The next set's card has − and + for its reps as well as its load, so a set that came out shorter or longer than
-planned is logged as it was; the sets after it stay as planned.
+A set stands on the page as its reps under its own bell, in that bell's colour. − and + change the reps, and the card under
+them the load, so a set that came out shorter or longer than planned is logged as it was; the sets after it stay as
+planned. **Log set** presses it flat, and it joins the bars below.
 
 The **×** leaves a session without ending it: its sets are kept, and **Resume session**, on Today or Train, picks
 it up. To throw one away, tap × and then **Discard session**. **Finish** with sets still to do asks first, since the
 day then counts as done.
 
-While you rest, the band over **Log set** says what comes next under its clock: the lift, its load and reps, and
-that figure doing it.
+While you rest the lights go down and the clock rises under the sleeping bell, to read from where you put yours down, with
+the next set named under it.
 
 Timers keep going with the screen off: on Android a notification counts them down on the lock screen, on iOS a
 Live Activity. A session, its timers and the set you were typing survive the app being closed. Records are found

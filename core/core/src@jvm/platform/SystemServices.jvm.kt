@@ -11,7 +11,7 @@ actual fun KeepScreenOn() = Unit
 
 /** Desktop windows have no system bars to restyle. */
 @Composable
-actual fun SystemBarIcons(lightIcons: Boolean) = Unit
+actual fun SystemBarIcons(lightIcons: Boolean, lightStatusIcons: Boolean) = Unit
 
 /** Desktop has no system-wide reduce-motion setting that Compose can read. */
 @Composable

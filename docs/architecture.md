@@ -356,14 +356,14 @@ flowchart TD
     to view current intervals and tap Pause or End directly from the lock screen. It injects the process's
     `ActiveWorkout` (the `WorkoutSession`), shows its `status` and acts on it; nothing is shared through statics.
   - **Live Updates (Android 16+)**: Built with `NotificationCompat.ProgressStyle` and `setRequestPromotedOngoing(true)`.
-    Promotes an active workout to a compact chip with clock countdown in the status bar, and displays a phase-colored
-    progress bar (per interval, per set, or per block within the system's 10-segment cap) on the lock screen and notification shade.
+    Promotes an active workout to a compact chip with clock countdown in the status bar, and displays a
+    progress bar in the bell's paint (per interval, per set, or per block within the system's 10-segment cap) on the lock screen and notification shade.
   - `TimerService` keeps Lift's rest, EMOM, hold or density block counting with the screen off: a Live Update
     naming the run ("Resting", "EMOM · minute 2 of 10", "Holding", "Rounds in a time cap"), a wake lock to each
     run's end, while `SessionTimers` beeps and speaks.
   - **Home-Screen Widget (`WeekWidget`)**: Glance widget in `apps/androidApp/src/widget/` backed by `WeekStandingSource`
-    (combining interval workouts, mobility flows, sport days, and Lift sessions), drawing the progress ring in `PhaseColors`,
-    turning the day at local midnight via `WidgetDayAlarm`, and publishing a rendered sample preview to Android 15+ widget pickers (`WidgetPreview`).
+    (combining interval workouts, mobility flows, sport days, and Lift sessions), drawing the bell on the days trained
+    (a picture for each number a week can hold, `week_*.webp`, since a remote view can't draw it), turning the day at local midnight via `WidgetDayAlarm`, and publishing a rendered sample preview to Android 15+ widget pickers (`WidgetPreview`).
 - **iOS**:
   - Rather than maintaining power-draining background audio sessions, iOS schedules local notifications (`UNUserNotificationCenter`)
     in advance for each upcoming interval or rest expiration. Returning to the app cancels remaining scheduled alerts.
@@ -375,7 +375,8 @@ flowchart TD
     alone; `LiveActivities.swift` starts, changes and ends it, and the widget extension draws it
     (`WorkoutLiveActivity.swift`, over `shared/IntervalActivity.swift`, compiled by both targets). iOS starts one only
     with the app on screen, and a suspended app can't change one, so everything that moves is the system's own
-    timer text and progress: the interval counting down, the whole workout's time left over its phase-coloured bar.
+    timer text and progress: the interval counting down beside the workout's bell (awake at work, asleep at rest), the whole workout's time left
+    over its bar.
     Past the interval's end the activity is stale (its `staleDate`) and asks for the app, the workout's clock still
     right. Without push (no Apple team) nothing better is possible; the per-phase notifications stay, since an
     activity is silent. Leftovers from a run before are ended at launch. The workout's activity has Pause (or
@@ -388,7 +389,7 @@ flowchart TD
     App Group `group.dev.justinsmith.interval` (`WidgetFeed.kt`, iosApp) and has `WidgetCenter` redraw; the widget's
     timeline turns the week at Monday's midnight itself. Its Workout and Lift links (`interval://shortcut/<id>`) go
     through `SceneDelegate` to `openShortcut`, as the quick actions do. On the Lock Screen it comes in the three
-    accessory sizes (the ring as a gauge, the ring beside its words, one line), drawn in the system's tint, with no
+    accessory sizes (the goal as a gauge, the gauge beside its words, one line), drawn in the system's tint, with no
     links: a tap opens the app as it was. Both targets carry the same version (`tools/check_versions.py`).
 - **Plan Reminders (`PlanReminderScheduler`)**:
   - Recomputes the next 14 days with open plans (`plannedReminders` from `TrainingLog.upNext`) on plan/history changes and at midnight.
@@ -422,7 +423,7 @@ flowchart TD
   - The followed program's next day is logged from the same sheet, done as planned (its Strength side, which leads, or a planned program day's row's "Log it"), through `LiftLogging` (`lift-api`, implemented by `SessionRepository`). `doneAsPlanned` (`lift-domain`, pure) makes every planned set at the load a session started then would suggest, a density block as many rounds as it last came to, timed as the day would run, and `SessionStore.logPastSession` writes it as a finished session of that day beside any session in progress, so the program's place, the week and the streak move on (starting no earlier than the program was taken up, `SessionAsPlanned.within`, and never while a session of the program is under way); Undo deletes it. No block steps and nothing goes to the health store. It is offered from the day the program was taken up, or the last day a session of it finished, to today (`LiftLog`), so its days stay in order.
   - A kettlebell preset that switches hands (`asksSnatches`) asks on its summary, or its page in the Log, about how many snatches a set and the bell (`SnatchQuestion`, `interval-ui`; the bells from `LiftActivity.bells`). Lift counts them toward the snatch test (named by the preset), reps in all, pace and grip through `IntervalActivity.workouts`.
   - A plan moves to another day, one day at a time (`PlanStore.movePlanned`, `unmovePlanned` its Undo): a missed one from its row in the Log ("Move"), today's from Today's "Not today", to a day of the week ahead (`moveSheet`, `plan/MovePlan.kt`: the first free day picked, never earlier and never back to the day it first left). A weekly plan's day becomes a one-off that remembers the day it left (`PlanSchedule.Once.movedFromDay`, `PlannedEntity.movedFromDay` since version 17, exported in schema 12), matched back by what it holds (`PlanWorkout.sameAs`) rather than by id, so an import keeps it. `TrainingLog.plansOn` leaves the day it left out, and `TrainingDay.movedAway` holds the move for the day sheet alone, so no count, mark, reminder or Up next sees it there.
-  - `todayAgenda` (`interval-history`) orders what `Today` (`interval-today`) leads with: on an unlogged sport day with no user-planned workout, it leads with a pre-class mobility flow (`flowBefore`) until mobility is completed that day, then the sport day itself, with an unplanned followed-program day stood back beside it. `todayPlan` (`today/TodayPlan.kt`) lays the agenda out as the day's steps with what is done today ticked: one card in order (`DayCard`), the coach's line (`coachText`) on its plate, "Done for today" once no step is left, a rest day when none was asked, and what comes after behind a quiet button. On a taxed day it reads `LiftReadiness` (`lift-api`, implemented by lift-session's `EasierDay`) to say why and to start the program's day eased.
+  - `todayAgenda` (`interval-history`) orders what `Today` (`interval-today`) leads with: on an unlogged sport day with no user-planned workout, it leads with a pre-class mobility flow (`flowBefore`) until mobility is completed that day, then the sport day itself, with an unplanned followed-program day stood back beside it. `todayPlan` (`today/TodayPlan.kt`) lays the agenda out as the day's steps with what is done today ticked: the step to do on a stage of its own (`TodayPoster`) with the coach's line (`coachText`, or the bell's own `bellLine`) under it and the rest in tiles (`DayTiles`), "Done for today" once no step is left, a rest day when none was asked, and what comes after behind a quiet button. On a taxed day it reads `LiftReadiness` (`lift-api`, implemented by lift-session's `EasierDay`) to say why and to start the program's day eased.
   - `WeekSetup` (`apps/app/src/weeksetup/`) combines pure `starterProgram` (`lift-domain`, choosing a fitting `Program.oneBell`, or with a pair of bells owned `Program.pairOfBells`, within `sessionMinutes`; a grappler's first for BJJ, with a pair `BjjKettlebell`) and `buildWeek` (`BuiltWeek.kt`) to populate `PlanStore`, `SettingsStore`, `GearStore`, and `ProgramStore` in one step, offered once on a clean install (`FirstRun.kt`).
 - **Finish Reflection ("How was it?")**:
   - Finished interval workouts and Lift sessions prompt a lightweight reflection row (`HowWasIt` in `core`): a 5-level
@@ -526,29 +527,33 @@ flowchart TD
 The visual identity is defined in `core/core/src/ui/`:
 - **Fixed Tokens** (`Tokens.kt`):
   - `Spacing`: 4dp grid (`space4`, `space8`, `space12`, `space16`, `space20`, `space24`, `space32`).
-  - `Radius` & `Corners`: `radius12` (controls), `radius18` (cards), `radius24` (sheets), `full` (progress caps).
+  - `Corners`: square tiles and fields, a slight corner on controls and sheets.
   - `Sizes`: Consistent dimensions for steppers, chips, timelines, and touch targets.
+- **The living bell** (`bell/`): a kettlebell with a face that stands on the time left and crushes it. One shader draws it
+  (`LivingBellShader.kt`, `BellPainter`), with flat shapes where there are none; the app's own figures (`Figures.kt`)
+  are drawn for the box they are given and give under its weight. `CrushStage` (a running clock), `SetStage` (a set),
+  `GripStage` (what a page is about: lift it by the handle to start), `DropStage` (what it came to) and `LoggedPoster` (a
+  page of the log) all draw through one function of the scene and the time.
+- **The coach's voice** (`BellSays.kt`, `coach.xml`): lines by the moment and the bell's `Temper`, as heavy as it is.
 - **Dynamic Theming** (`Theme.kt`, `PhaseColorsOf.kt`):
   - `IntervalTheme`: Supports Light, Dark, and System default modes.
-  - `PhaseColors`: Semantic colors representing workout states (Get Ready = Amber, Work = Coral/Red, Rest = Mint/Green).
-- **Motion System** (`Motion.kt`, `Entrance.kt`, `Burst.kt`, `CountdownClock.kt`, `StreakBadge.kt`, `FinishHaptic.kt`):
+  - `BellPaint.of(kg)`: the colour a competition bell of that weight is painted, and the only thing a colour means: the
+    bell of the set, or the coach's (`LocalCoach`). A day's stage is the paint with black figures, a night's black with
+    the figures in the paint. Each `Field` works out its own inks, 4.5:1 on its fill.
+- **Motion System** (`Motion.kt`, `Entrance.kt`, `Burst.kt`):
   - Micro-interactions: `pressScale` for button presses, `enterRising` for list item entry, `RollingText` for animated number transitions.
-  - Moments: `stampIn` (a Record tag landing on its set, with a `Burst` of the accent behind the row, two
+  - Moments: the finish (the last bar throws the bell over the top of the page, what the work came to grows out of it, and
+    the bell lands on that, puts the lights out and sleeps: `Crush.kt`'s `dropped`), the opening (`Opening.kt`),
+    `stampIn` (a Record tag landing on its set, with a `Burst` of the accent behind the row, two
     beats under the thumb, and the next lift's figure on the session card raising what it holds or taking a bow,
-    a one-rep `ExerciseDemo` built from where it stood by lift-ui's `Celebration`), `rememberCountdownPulse` (an interval's last seconds: the clock pops and the ring's
-    stroke swells with each beep, a `Haptic.Countdown` tick with them; Lift's rest band the same; before them the
-    ring's dial heats over the interval's last ten seconds, `RingDial`, its band drawn by a shader, `RingShader.kt`;
-    with a strap streaming its ticks and a bezel outside it take the zone's colour, `RingZone`, on the workout's
-    ring and Lift's EMOM and density rings), a `Shockwave` (one hard front out from a record's row, a set that tops
-    a ladder or an EMOM's last set, `SHOCKWAVE_SKSL`, ahead of the record's `Burst`), a `Burst`
-    of the new phase's colour from the clock on each change of interval, `countUp` for both summaries' numbers,
-    `FinishHaptic` as a summary lands (firmer for a record or the week's goal), `StreakBadge` rolling up a week
-    as the streak grows, Today's week dots drawing a day on as it turns done, and the Log's goal ring igniting
-    in the three phase colours with a `popOnce` as it closes on the goal.
+    a one-rep `ExerciseDemo` built from where it stood by lift-ui's `Celebration`), a `Shockwave` (one hard front out
+    from a record's row, or a set that tops a ladder, `SHOCKWAVE_SKSL`, ahead of the record's `Burst`) and `countUp`
+    for a summary's numbers.
   - Touch: a card that leans under the finger with a sheen sliding over it (`Tilt.kt`'s `tilting` and `sheen`,
     `SHEEN_SKSL`; Settings' app icon cards), and a rep's `PhaseTrack` that clicks at each checkpoint as it is dragged.
   - Accessibility: `prefersReducedMotion()` is respected for all looping animations and particle effects; the
     one-shot moments snap or fade under it, and haptics are untouched by it.
 - **Assets & Icons**:
-  - Adaptive app icons and launch marks are generated via `tools/generate_icons.py`, matching the vector geometry of
-    `IntervalMark.kt` in the launch splash screen.
+  - The app icon, the launch screens' bell and the pictures a widget or a notification shows are the app's own bell,
+    drawn by its shader (`AppMark.kt`, `IconArtTest`) and cut to size by `tools/render_icon_3d.py`; the flat mark, for
+    themed and notification icons, is `tools/generate_icons.py`'s, matching the same geometry.

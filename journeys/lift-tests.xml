@@ -6,7 +6,7 @@
     progress.
   </description>
   <actions>
-    <action>On Train's Strength pillar, scroll to On your own, tap "Tests" and verify that six tests are listed, each saying "Not tested yet" or its last result and when</action>
+    <action>On Train's Strength pillar, scroll to On your own, tap "Tests" and verify that six tests are listed, each saying "Not tested yet" or its last result and when, any due again first under "Due again"</action>
     <action>Tap "Snatch test" and verify that the sheet names it, says how it is done, offers the bells owned, says "Pass mark: 100 reps" and that there is no attempt with the bell picked yet</action>
     <action>Tap "Start the test" and verify that the session opens with "Start the clock"; start it, wait out the count-in, and tap "Round done" after each ten snatches until the five minutes are up and "Time" is called with the rounds</action>
     <action>Once the clock has gone, verify that the foot asks "Reps in the round you were on when time was called"; step it to 7 and tap "Add to the count", and verify that the question goes</action>

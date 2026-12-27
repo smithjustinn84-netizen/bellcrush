@@ -25,6 +25,7 @@ data class LiveActivityState(
     val segments: List<Segment> = emptyList(),
     val toggleLabel: String? = null,
     val endLabel: String? = null,
+    val bellKg: Int? = null,
 ) {
     @Serializable
     data class Segment(val length: Int, val color: Int? = null)
@@ -53,4 +54,5 @@ fun LiveActivityContent.state(): LiveActivityState = LiveActivityState(
     segments = segments.map { LiveActivityState.Segment(it.length, it.colorArgb) },
     toggleLabel = toggleLabel,
     endLabel = endLabel,
+    bellKg = bellKg,
 )

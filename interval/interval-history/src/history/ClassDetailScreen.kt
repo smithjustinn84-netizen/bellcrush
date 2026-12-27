@@ -5,9 +5,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,17 +23,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.history.resources.Res
 import dev.justinsmith.interval.history.resources.class_detail_close_cd
 import dev.justinsmith.interval.history.resources.class_detail_delete_menu
 import dev.justinsmith.interval.history.resources.class_detail_delete_text
 import dev.justinsmith.interval.history.resources.class_detail_delete_title
-import dev.justinsmith.interval.history.resources.class_detail_length
 import dev.justinsmith.interval.history.resources.class_detail_no_rounds
 import dev.justinsmith.interval.history.resources.class_detail_rounds
 import dev.justinsmith.interval.history.resources.class_round
@@ -49,26 +51,33 @@ import dev.justinsmith.interval.model.RoundTags
 import dev.justinsmith.interval.model.RoundWent
 import dev.justinsmith.interval.model.Sport
 import dev.justinsmith.interval.plan.sportTitle
+import dev.justinsmith.interval.platform.heartLoad
+import dev.justinsmith.interval.platform.heartRateZone
 import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.ChipButton
 import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.HeartSummary
+import dev.justinsmith.interval.ui.HeartReading
 import dev.justinsmith.interval.ui.IconAction
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalMenu
 import dev.justinsmith.interval.ui.IntervalMenuItem
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.LocalNotices
+import dev.justinsmith.interval.ui.LocalRestingHeartRate
+import dev.justinsmith.interval.ui.Poster
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.ScrollPage
+import dev.justinsmith.interval.ui.ScaledHeartRateChart
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatFigure
-import dev.justinsmith.interval.ui.StatTiles
+import dev.justinsmith.interval.ui.TabGrid
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.ZoneBreakdown
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.interval.ui.bell.LoggedPoster
+import dev.justinsmith.interval.ui.bell.loggedField
 import dev.justinsmith.interval.ui.pressScale
+import dev.justinsmith.interval.ui.seam
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -124,39 +133,34 @@ fun ClassDetailScreen(
     tagging: Int? = null,
 ) {
     val recorded = state.recorded ?: return
-    var menu by rememberSaveable { mutableStateOf(false) }
     var confirming by rememberSaveable { mutableStateOf(false) }
     // The round whose sheet is open, by its number.
     var open by rememberSaveable { mutableStateOf(tagging) }
     val title = sportTitle(recorded.sport)
-    ScrollPage(
+    val coach = LocalCoach.current
+    val ink = loggedField(coach).ink
+    TabGrid(
         title,
         modifier,
-        navigation = { if (!inPane) BackAction(onBack) },
-        actions = {
-            if (inPane) IconAction(IntervalIcons.Close, stringResource(Res.string.class_detail_close_cd), onBack)
-            IntervalMenu(
-                expanded = menu,
-                onExpandedChange = { menu = it },
-                items = {
-                    IntervalMenuItem(
-                        stringResource(Res.string.class_detail_delete_menu),
-                        onClick = { confirming = true },
-                        destructive = true,
+        poster = Poster(loggedField(coach)) { insets ->
+            ClassPoster(recorded, title, coach, insets, beside = inPane) {
+                if (!inPane) BackAction(onBack, Modifier.offset(x = -Spacing.space12), tint = ink)
+                Spacer(Modifier.weight(1f))
+                if (inPane) {
+                    IconAction(
+                        IntervalIcons.Close,
+                        stringResource(Res.string.class_detail_close_cd),
+                        onBack,
+                        tint = ink,
                     )
-                },
-            ) {
-                IconAction(
-                    IntervalIcons.More,
-                    stringResource(Res.string.history_more_options_cd),
-                    onClick = { menu = true },
-                )
+                }
+                ClassMenu(ink) { confirming = true }
             }
         },
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.space16)) {
-            ClassFigures(recorded)
-            ClassRounds(recorded.rounds, recorded.went, onOpen = { open = it })
+        item(key = "heart") { ClassHeart(recorded, Modifier.seam()) }
+        item(key = "rounds") {
+            ClassRounds(recorded.rounds, recorded.went, onOpen = { open = it }, Modifier.seam())
         }
     }
     recorded.rounds.firstOrNull { it.number == open }?.let { round ->
@@ -183,68 +187,113 @@ fun ClassDetailScreen(
     }
 }
 
-/** A length past an hour, "1:02:10", is wider than the rounds' count beside it, and takes the room to match. */
-private const val LENGTH_SHARE = 1.6f
-
-/**
- * When it was, then its length and how many rounds were found; under them its heart rate as a finished workout's reads,
- * drawn with a band a round.
- */
+/** The page's overflow in the poster's [ink]: Delete, which asks first. */
 @Composable
-private fun ColumnScope.ClassFigures(recorded: RecordedClass) {
-    val palette = IntervalTheme.palette
-    Text(
-        stringResource(Res.string.common_joined, dayHeading(recorded.day), recorded.time),
-        style = IntervalTheme.type.label,
-        color = palette.textDim,
-        modifier = Modifier.padding(horizontal = Spacing.space4),
-    )
-    val rounds = recorded.rounds.size
-    StatTiles(
-        listOfNotNull(
-            StatFigure(stringResource(Res.string.class_detail_length), recorded.length, share = LENGTH_SHARE),
-            StatFigure(stringResource(Res.string.class_detail_rounds), rounds.toString()).takeIf { rounds > 0 },
-        ),
-    )
-    SummaryCard {
-        HeartSummary(
-            recorded.averageBpm,
-            recorded.samples,
-            recorded.maxHeartRate,
-            heartCaption(recorded.peakBpm, recovery = null, load = recorded.heartLoad),
-            marks = recorded.marks,
+private fun ClassMenu(ink: Color, onDelete: () -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    IntervalMenu(
+        expanded = open,
+        onExpandedChange = { open = it },
+        items = {
+            IntervalMenuItem(
+                stringResource(Res.string.class_detail_delete_menu),
+                onClick = onDelete,
+                destructive = true,
+            )
+        },
+    ) {
+        IconAction(
+            IntervalIcons.More,
+            stringResource(Res.string.history_more_options_cd),
+            onClick = { open = true },
+            tint = ink,
+        )
+    }
+}
+
+/** The class with the lights down: the coach asleep on how long it was, and under it what it was and when. */
+@Composable
+private fun ClassPoster(
+    recorded: RecordedClass,
+    title: String,
+    coach: BellBody,
+    insets: PaddingValues,
+    beside: Boolean,
+    bar: @Composable RowScope.() -> Unit,
+) {
+    val ink = loggedField(coach).ink
+    LoggedPoster(coach, recorded.length, insets, beside = beside, bar = bar) {
+        Text(
+            title,
+            style = IntervalTheme.type.title,
+            color = ink,
+            modifier = Modifier.semantics { heading() },
+        )
+        JoinedText(
+            stringResource(Res.string.common_joined, dayHeading(recorded.day), recorded.time),
+            style = IntervalTheme.type.label,
+            color = ink,
+            modifier = Modifier.padding(top = Spacing.space8),
         )
     }
 }
 
 /**
- * How the rounds went once one is tagged, then a row a round, or a line saying none was found; a round's row opens its
- * tags ([onOpen], with its number).
+ * Its heart rate as a finished workout's reads: the average with its zone, its dot held still, the heart rate drawn
+ * with a band a round, and the time in each zone; under them the peak and what the class cost the heart.
  */
 @Composable
-private fun ClassRounds(rounds: List<RoundLine>, went: WentCounts, onOpen: (Int) -> Unit) {
+private fun ClassHeart(recorded: RecordedClass, modifier: Modifier = Modifier) {
+    SummaryCard(modifier) {
+        recorded.averageBpm?.let { average ->
+            HeartReading(
+                average,
+                heartRateZone(average, recorded.maxHeartRate, LocalRestingHeartRate.current),
+                onWorkoutGround = false,
+                beating = false,
+            )
+        }
+        ScaledHeartRateChart(recorded.samples, maxBpm = recorded.maxHeartRate, marks = recorded.marks)
+        ZoneBreakdown(recorded.samples, maxBpm = recorded.maxHeartRate)
+        HeartInsights(peak = recorded.peakBpm, recovery = null, load = recorded.heartLoad)
+    }
+}
+
+/** A row a round, or a line saying none was found; a round's row opens its tags ([onOpen], with its number). */
+@Composable
+private fun ClassRounds(
+    rounds: List<RoundLine>,
+    went: WentCounts,
+    onOpen: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val palette = IntervalTheme.palette
-    Column {
-        GroupLabel(if (went.any) roundsWent(rounds.size, went) else stringResource(Res.string.class_detail_rounds))
-        ListCard {
-            if (rounds.isEmpty()) {
-                Text(
-                    stringResource(Res.string.class_detail_no_rounds),
-                    style = IntervalTheme.type.body,
-                    color = palette.textDim,
-                    modifier = Modifier.padding(Spacing.space16),
-                )
-            }
-            rounds.forEachIndexed { index, round ->
-                if (index > 0) RowDivider()
-                RoundRow(round, onOpen = { onOpen(round.number) })
-            }
+    TitledTile(stringResource(Res.string.class_detail_rounds), modifier) {
+        if (went.any) {
+            JoinedText(
+                roundsWent(rounds.size, went),
+                style = IntervalTheme.type.meta,
+                color = palette.textDim,
+                modifier = Modifier.padding(horizontal = Spacing.space16).padding(bottom = Spacing.space8),
+            )
+        }
+        if (rounds.isEmpty()) {
+            Text(
+                stringResource(Res.string.class_detail_no_rounds),
+                style = IntervalTheme.type.body,
+                color = palette.textDim,
+                modifier = Modifier.padding(Spacing.space16),
+            )
+        }
+        rounds.forEachIndexed { index, round ->
+            if (index > 0) RowDivider()
+            RoundRow(round, onOpen = { onOpen(round.number) })
         }
     }
 }
 
 /**
- * A round's length, heart rate and recovery, then its tags; one untagged has Tag at its end instead. Read as one
+ * A round's length, heart rate and recovery, then its tags; one untagged says "Tag" at its end instead. Read as one
  * row, which a tap opens.
  */
 @Composable
@@ -279,7 +328,7 @@ private fun RoundRow(round: RoundLine, onOpen: () -> Unit) {
             )
             val figures = stringResource(Res.string.class_round_figures, round.averageBpm, round.peakBpm)
             val drop = round.drop?.let { stringResource(Res.string.class_round_drop, it, round.dropSeconds) }
-            JoinedText(
+            Text(
                 drop?.let { stringResource(Res.string.common_joined, figures, it) } ?: figures,
                 style = IntervalTheme.type.meta,
                 color = palette.textDim,
@@ -287,9 +336,7 @@ private fun RoundRow(round: RoundLine, onOpen: () -> Unit) {
             if (tags != null) JoinedText(tags, style = IntervalTheme.type.meta, color = palette.text)
         }
         if (tags == null) {
-            val tag = stringResource(Res.string.class_round_tag)
-            // The row is the button read aloud, with the round's number: this is where a sighted eye looks to press.
-            ChipButton(tag, onOpen, Modifier.clearAndSetSemantics { text = AnnotatedString(tag) })
+            Text(stringResource(Res.string.class_round_tag), style = IntervalTheme.type.label, color = palette.accent)
         }
     }
 }

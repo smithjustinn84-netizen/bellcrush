@@ -29,10 +29,11 @@ class WorkoutLifetimeTest {
     fun `leaving the workout's page ends the workout`() = appTest { app ->
         openTimer()
         onNodeWithText("Start workout").performClick()
-        onNodeWithContentDescription("End workout").assertExists()
+        onNodeWithText("Pause").assertExists()
         val session = app.koin.koin.get<WorkoutSession>()
         assertNotNull(session.state.value)
 
+        onNodeWithText("Pause").performClick()
         onNodeWithContentDescription("End workout").performClick()
         onNodeWithText("End workout").performClick()
         onNodeWithText("Start workout").assertExists()
@@ -56,14 +57,14 @@ class WorkoutLifetimeTest {
             }
             openTimer()
             onNodeWithText("Start workout").performClick()
-            onNodeWithContentDescription("End workout").assertExists()
+            onNodeWithText("Pause").assertExists()
             val session = koin.koin.get<WorkoutSession>()
             val started = assertNotNull(session.state.value)
 
             // As Android destroys the activity in the background and builds it again from what it saved.
             restoration.emulateSaveAndRestore()
 
-            onNodeWithContentDescription("End workout").assertExists()
+            onNodeWithText("Pause").assertExists()
             assertEquals(started.id, session.state.value?.id)
             assertEquals(started.startedAt, session.state.value?.startedAt)
             assertEquals(1, background.starts)

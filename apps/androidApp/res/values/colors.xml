@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- PhaseColors.ground: the splash, the window behind the app, and the intro share it. -->
-    <color name="ground">#FF0D1814</color>
-    <!-- The widget's fills (res/drawable/widget_*.xml), PhaseColors' control, upcoming and done. -->
-    <color name="control">#FF15241E</color>
-    <color name="upcoming">#FF1E332B</color>
-    <color name="done">#FFE5A910</color>
+    <color name="ground">#FF101112</color>
+    <!-- The widget's (res/drawable/widget_*.xml): the wall behind the bell, which is the bell's own paint
+         (BellPaint.of(16.0)), its ink (PhaseColors.ink), and that ink thinned for its second button (Field.inset). -->
+    <color name="wall">#FFF5B21A</color>
+    <color name="wall_ink">#FF151617</color>
+    <color name="wall_inset">#24151617</color>
 </resources>

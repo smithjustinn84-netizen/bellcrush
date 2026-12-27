@@ -9,12 +9,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performScrollToNode
+import dev.justinsmith.interval.ui.bell.LocalSolidBells
 import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
@@ -40,21 +42,20 @@ val UI_TEST_TIMEOUT: Duration = 1.minutes
 val JOURNEY_TIMEOUT: Duration = 3.minutes
 
 /**
- * Runs [block] in a desktop window of [window]'s size, or as wide and [height] tall, failing it after [timeout]. With
- * a [scale] the window has that many pixels to a dp, and the content must be given that density itself. It is the v2
- * `runDesktopComposeUiTest` written out, because that wraps the test in a `runTest` of its own with the coroutines
- * default of a minute, which ends any test before a longer `testTimeout` can matter.
+ * Runs [block] in a desktop window of [window]'s size, or of [width] by [height], failing it after [timeout]. It
+ * is the v2 `runDesktopComposeUiTest` written out, because that wraps the test in a `runTest` of its own with the
+ * coroutines default of a minute, which ends any test before a longer `testTimeout` can matter.
  */
 fun runUiTest(
     window: Window = Window.Phone,
     timeout: Duration = UI_TEST_TIMEOUT,
     height: Int = window.height,
-    scale: Int = 1,
+    width: Int = window.width,
     block: suspend DesktopComposeUiTest.() -> Unit,
 ) = runTest(timeout = timeout) {
     val test = DesktopComposeUiTest(
-        width = window.width * scale,
-        height = height * scale,
+        width = width,
+        height = height,
         testTimeout = timeout,
         useStandardTestDispatcherForComposition = true,
     )
@@ -63,8 +64,13 @@ fun runUiTest(
 
 /** Sets [content] inside the app theme, light unless [dark], so tests don't depend on the machine's appearance. */
 fun DesktopComposeUiTest.setThemedContent(dark: Boolean = false, content: @Composable () -> Unit) {
-    setContent { IntervalTheme(darkTheme = dark, content = content) }
+    setContent { FlatBells { IntervalTheme(darkTheme = dark, content = content) } }
 }
+
+/** [content] with its bells drawn flat ([LocalSolidBells]), as every UI test's are. */
+@Composable
+fun FlatBells(content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalSolidBells provides false, content = content)
 
 /** How long a view model on the main thread, ticking in real time, may take to show what the test did. */
 private const val STATE_TIMEOUT_MILLIS = 5_000L
@@ -72,9 +78,15 @@ private const val STATE_TIMEOUT_MILLIS = 5_000L
 /**
  * Waits for [text] to show. The real view models emit on `Dispatchers.Main` (Swing's thread), which the
  * test's idling doesn't track, so whole-app tests wait for what the state brings rather than assert at once.
+ * Where it never does, it fails with what the screen shows instead.
  */
-fun DesktopComposeUiTest.waitForText(text: String) =
-    waitUntil(timeoutMillis = STATE_TIMEOUT_MILLIS) { onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+fun DesktopComposeUiTest.waitForText(text: String, substring: Boolean = false) = try {
+    waitUntil(timeoutMillis = STATE_TIMEOUT_MILLIS) {
+        onAllNodesWithText(text, substring).fetchSemanticsNodes().isNotEmpty()
+    }
+} catch (timeout: ComposeTimeoutException) {
+    throw AssertionError("Expected to see \"$text\". On screen: ${onScreen()}", timeout)
+}
 
 /**
  * Scrolls the page's grid, which composes only what is in view, until [text] is among what it composes.
@@ -99,7 +111,7 @@ class StateRestoration(private val test: DesktopComposeUiTest) {
         test.setContent {
             if (shown) {
                 CompositionLocalProvider(LocalSaveableStateRegistry provides registry) {
-                    IntervalTheme(darkTheme = false, content = content)
+                    FlatBells { IntervalTheme(darkTheme = false, content = content) }
                 }
             }
         }

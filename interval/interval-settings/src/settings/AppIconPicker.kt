@@ -2,8 +2,6 @@ package dev.justinsmith.interval.settings
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -32,31 +29,28 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.platform.AppIcon
 import dev.justinsmith.interval.settings.resources.Res
-import dev.justinsmith.interval.settings.resources.app_icon_kettlebell
 import dev.justinsmith.interval.settings.resources.settings_app_icon
 import dev.justinsmith.interval.settings.resources.settings_app_icon_closes
 import dev.justinsmith.interval.settings.resources.settings_app_icon_hint
 import dev.justinsmith.interval.settings.resources.settings_app_icon_kettlebell
 import dev.justinsmith.interval.settings.resources.settings_app_icon_ring
-import dev.justinsmith.interval.splash.Mark
-import dev.justinsmith.interval.splash.drawIntervalMark
 import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.PhaseColors
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.Squircle
 import dev.justinsmith.interval.ui.Tilt
+import dev.justinsmith.interval.ui.bell.AppMark
 import dev.justinsmith.interval.ui.rememberTilt
 import dev.justinsmith.interval.ui.sheen
+import dev.justinsmith.interval.ui.tile
 import dev.justinsmith.interval.ui.tilting
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -121,7 +115,7 @@ private fun AppIconCard(
     )
     Column(
         modifier
-            .clip(Corners.radius18)
+            .clip(Corners.tile)
             .selectable(selected = selected, role = Role.RadioButton) {
                 haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                 onSelect()
@@ -137,10 +131,9 @@ private fun AppIconCard(
                 .padding(IntervalSizes.appIconRing + IntervalSizes.appIconRingGap)
                 .size(IntervalSizes.appIconCard)
                 .clip(Squircle)
-                .background(iconGround)
                 .sheen(tilt),
         ) {
-            IconArt(icon, Modifier.fillMaxSize())
+            AppMark(Modifier.fillMaxSize(), flat = icon == AppIcon.Ring)
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -156,18 +149,6 @@ private fun AppIconCard(
             }
             Text(stringResource(icon.labelRes), style = IntervalTheme.type.label, color = name)
         }
-    }
-}
-
-/**
- * [icon]'s picture, the part of it a launcher shows: the rendered bell (`tools/generate_icons.py`'s copy of the
- * render's foreground), or the mark, drawn as the intro draws it.
- */
-@Composable
-private fun IconArt(icon: AppIcon, modifier: Modifier = Modifier) {
-    when (icon) {
-        AppIcon.Kettlebell -> Image(painterResource(Res.drawable.app_icon_kettlebell), null, modifier)
-        AppIcon.Ring -> Canvas(modifier) { drawIntervalMark(center, unit = size.minDimension / LAUNCHER_CROP) }
     }
 }
 
@@ -197,15 +178,6 @@ internal val AppIcon.labelRes: StringResource
         AppIcon.Kettlebell -> Res.string.settings_app_icon_kettlebell
         AppIcon.Ring -> Res.string.settings_app_icon_ring
     }
-
-/**
- * The ground both icons stand on, as Android's launcher has it (`ic_launcher_background`): the workout's ground
- * with a glow at its middle, `generate_icons.py`'s `GROUND_GLOW`.
- */
-private val iconGround = Brush.radialGradient(listOf(Color(0xFF1C3129), PhaseColors.ground))
-
-/** Of the mark's 108 canvas, the middle a launcher shows of an adaptive icon. */
-private const val LAUNCHER_CROP = Mark.CANVAS * 2 / 3
 
 /** The picker as Android has it, the pill under it, then the cards leaning each way a finger would press them. */
 @PreviewFormFactors

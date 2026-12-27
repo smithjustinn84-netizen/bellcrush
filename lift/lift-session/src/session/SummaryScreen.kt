@@ -3,16 +3,21 @@ package dev.justinsmith.lift.session
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -25,28 +30,33 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import dev.justinsmith.interval.timer.WeekStanding
 import dev.justinsmith.interval.ui.AccentButton
 import dev.justinsmith.interval.ui.Arrival
-import dev.justinsmith.interval.ui.Burst
-import dev.justinsmith.interval.ui.FinishHaptic
-import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.HowWasIt
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.Motion
+import dev.justinsmith.interval.ui.PosterScroll
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.StatusBarOver
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.bell.WordsBeside
+import dev.justinsmith.interval.ui.bell.afterLights
+import dev.justinsmith.interval.ui.bell.litUntilDark
+import dev.justinsmith.interval.ui.bell.rememberFinishLights
 import dev.justinsmith.interval.ui.effortWord
 import dev.justinsmith.interval.ui.fadeWhenMoreBelow
 import dev.justinsmith.interval.ui.isLandscape
 import dev.justinsmith.interval.ui.isLargeText
 import dev.justinsmith.interval.ui.rememberEntrance
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.MuscleMap
@@ -73,8 +83,8 @@ import dev.justinsmith.lift.ui.weightValue
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A finished session: Done in the done colour, its time, weight moved and reps, and any records it set; for a
- * program day changed in the session, the changes, to keep in the program with [onKeep].
+ * A finished session: what it came to on its load's field ([SummaryPoster]), then its time and reps and any records it
+ * set; for a program day changed in the session, the changes, to keep in the program with [onKeep].
  */
 @Composable
 fun SummaryScreen(
@@ -110,48 +120,20 @@ fun SummaryScreen(
             onDone()
         })
     }
-    FinishHaptic(
-        firm = finished.records.isNotEmpty() || finished.week?.justMet == true,
-        delayMillis = Motion.ENTER_MILLIS,
-    )
-    BoxWithConstraints(modifier.fillMaxSize().background(palette.background), contentAlignment = Alignment.TopCenter) {
-        burstColors(finished)?.let { Burst(it, Modifier.matchParentSize(), delayMillis = Motion.ENTER_MILLIS) }
+    val parts = SummaryParts(choices, onKeep, reflection, leave, onShare = { sharing = true })
+    BoxWithConstraints(modifier.fillMaxSize().background(palette.background)) {
         if (isLandscape) {
-            val sideWidth = minOf(Sizes.setupColumnLandscape, maxWidth * LANDSCAPE_PRIMARY_SHARE)
-            // Sideways: Done, the title and the way out on the left, the numbers and changes scrolling on the right.
-            Row(
-                Modifier.fillMaxSize().safeDrawingPadding().padding(Spacing.space20),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.space20, Alignment.CenterHorizontally),
-            ) {
-                Column(
-                    Modifier.width(sideWidth).fillMaxHeight(),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-                ) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-                        Arrival(entrance, HEADING_STEP) { SummaryHeading(finished, ring = false) }
-                    }
-                    Arrival(entrance, FOOTER_STEP) { SummaryFooter(finished, leave, onShare = { sharing = true }) }
-                }
-                val scroll = rememberScrollState()
-                Column(
-                    Modifier
-                        .weight(1f, fill = false)
-                        .widthIn(max = Sizes.contentWide)
-                        .fillMaxHeight()
-                        .fadeWhenMoreBelow(scroll)
-                        .verticalScroll(scroll),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-                ) {
-                    SummaryBody(finished, entrance, choices, onKeep, reflection)
-                }
-            }
-        } else {
-            UprightSummary(
+            SidewaysSummary(
                 finished,
                 entrance,
-                SummaryParts(choices, onKeep, reflection, leave, onShare = { sharing = true }),
-                Modifier.widthIn(max = if (isWideUpright) Sizes.contentWide else Sizes.content),
+                parts,
+                minOf(
+                    Sizes.setupColumnLandscape,
+                    maxWidth * LANDSCAPE_PRIMARY_SHARE,
+                ),
             )
+        } else {
+            UprightSummary(finished, entrance, parts)
         }
     }
     if (sharing) {
@@ -173,38 +155,85 @@ private class SummaryParts(
 )
 
 /**
- * Upright: one column, as wide as a session's on a tablet. The foot fades while more lies below: a heading cut off
- * above the footer says its card is under it. With large text Share scrolls at the end, and Close alone stays at the
- * foot.
+ * Upright: the poster behind the status bar and under it, edge to edge, everything there is to read; the way out stays
+ * at the foot. With large text Share scrolls at the end, and Close alone stays.
  */
 @Composable
-private fun UprightSummary(
-    finished: Finished,
-    entrance: MutableTransitionState<Boolean>,
-    parts: SummaryParts,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier.fillMaxSize().safeDrawingPadding().padding(Spacing.space20),
-        verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-    ) {
+private fun UprightSummary(finished: Finished, entrance: MutableTransitionState<Boolean>, parts: SummaryParts) {
+    val bars = WindowInsets.safeDrawing
+    val lights = rememberFinishLights()
+    val after = Modifier.afterLights(finished.session.bell, lights)
+    Column(Modifier.fillMaxSize().litUntilDark(finished.session.bell, lights)) {
         val pinned = !isLargeText()
-        val scroll = rememberScrollState()
-        Column(
-            Modifier.weight(1f).fadeWhenMoreBelow(scroll).verticalScroll(scroll),
-            verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+        PosterScroll(
+            finished.field,
+            poster = { SummaryPoster(finished, bars.only(WindowInsetsSides.Top).asPaddingValues(), lights) },
+            Modifier.weight(1f),
         ) {
-            Arrival(entrance, HEADING_STEP) {
-                SummaryHeading(finished, Modifier.padding(vertical = Spacing.space16), ring = pinned)
-            }
-            SummaryBody(finished, entrance, parts.choices, parts.onKeep, parts.reflection)
-            if (!pinned) {
-                Arrival(entrance, FOOTER_STEP) {
-                    ShareButton(parts.onShare, Modifier.fillMaxWidth().padding(top = Spacing.space16))
+            Column(after.windowInsetsPadding(bars.only(WindowInsetsSides.Horizontal))) {
+                SummaryBody(finished, entrance, parts.choices, parts.onKeep, parts.reflection)
+                if (!pinned) {
+                    ShareButton(parts.onShare, Modifier.fillMaxWidth().padding(Spacing.space16))
                 }
             }
         }
-        Arrival(entrance, FOOTER_STEP) { SummaryFooter(finished, parts.onLeave, parts.onShare, share = pinned) }
+        SummaryFooter(
+            finished,
+            parts.onLeave,
+            parts.onShare,
+            after
+                .windowInsetsPadding(bars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                .padding(Spacing.space16),
+            share = pinned,
+        )
+    }
+}
+
+/** Sideways: the poster down the left, [posterWidth] of it, the numbers and changes scrolling on the right. */
+@Composable
+private fun SidewaysSummary(
+    finished: Finished,
+    entrance: MutableTransitionState<Boolean>,
+    parts: SummaryParts,
+    posterWidth: Dp,
+) {
+    val bars = WindowInsets.safeDrawing
+    val bell = finished.session.bell
+    val lights = rememberFinishLights()
+    StatusBarOver(finished.field)
+    Row(Modifier.fillMaxSize().litUntilDark(bell, lights)) {
+        Box(
+            Modifier
+                .width(posterWidth)
+                .fillMaxHeight()
+                .background(finished.field.fill)
+                .litUntilDark(bell, lights)
+                .verticalScroll(rememberScrollState()),
+        ) {
+            WordsBeside {
+                SummaryPoster(
+                    finished,
+                    bars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start).asPaddingValues(),
+                    lights,
+                    beside = true,
+                )
+            }
+        }
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .afterLights(bell, lights)
+                .windowInsetsPadding(
+                    bars.only(WindowInsetsSides.Top + WindowInsetsSides.End + WindowInsetsSides.Bottom),
+                ),
+        ) {
+            val scroll = rememberScrollState()
+            Column(Modifier.weight(1f).fadeWhenMoreBelow(scroll).verticalScroll(scroll)) {
+                SummaryBody(finished, entrance, parts.choices, parts.onKeep, parts.reflection)
+            }
+            SummaryFooter(finished, parts.onLeave, parts.onShare, Modifier.padding(Spacing.space16))
+        }
     }
 }
 
@@ -221,19 +250,26 @@ private fun SummaryBody(
         SessionStats(
             finished.session,
             finished.records,
+            Modifier.padding(top = Sizes.seam),
             highlight = true,
             countUp = true,
             maxBpm = finished.maxHeartRate,
+            // The poster says the weight.
+            moved = false,
         )
     }
     Arrival(entrance, BESTS_STEP) { BestsCard(finished) }
     Arrival(entrance, CHANGES_STEP) { AfterStats(finished, choices, onKeep) }
+    if (finished.week !=
+        null
+    ) {
+        Arrival(entrance, CHANGES_STEP) { SummaryWeek(finished, Modifier.padding(top = Sizes.seam)) }
+    }
     Arrival(entrance, HOW_STEP) { SummaryHowWasIt(finished, reflection) }
     val muscles = remember(finished.session) { MuscleMap.of(finished.session) }
     if (!muscles.isEmpty) {
         Arrival(entrance, MUSCLES_STEP) {
-            Column(Modifier.padding(top = Spacing.space16)) {
-                GroupLabel(stringResource(Res.string.detail_muscles_worked))
+            TitledTile(stringResource(Res.string.detail_muscles_worked), Modifier.padding(top = Sizes.seam)) {
                 MusclesWorkedCard(muscles)
             }
         }
@@ -256,28 +292,12 @@ private fun NextTimeCards(finished: Finished, choices: ChangesChoices, onKeep: (
     ToppedOutCard(finished)
 }
 
-/** The session that brings the week to its goal gets the intro's ripple; a record, a ring of the accent. */
-@Composable
-private fun burstColors(finished: Finished): List<Color>? = when {
-    finished.week?.justMet == true -> listOf(
-        IntervalTheme.workout.prep,
-        IntervalTheme.workout.work,
-        IntervalTheme.workout.rest,
-    )
-
-    finished.records.isNotEmpty() || finished.hasBests -> listOf(IntervalTheme.palette.accent)
-
-    else -> null
-}
-
-/** The summary's parts arrive in this order, each [Motion.STAGGER_MILLIS] steps after the heading. */
-private const val HEADING_STEP = 0
+/** The summary's parts arrive in this order, each [Motion.STAGGER_MILLIS] steps after the poster. */
 private const val STATS_STEP = 2
 private const val BESTS_STEP = 3
 private const val CHANGES_STEP = 4
 private const val HOW_STEP = 5
 private const val MUSCLES_STEP = 6
-private const val FOOTER_STEP = 7
 
 /** What the summary's "How was it?" does: keeps the effort and the note, and hands on their words. */
 class SummaryReflection(
@@ -299,7 +319,7 @@ private fun SummaryHowWasIt(finished: Finished, reflection: SummaryReflection) {
         onNoteChange = reflection.onNoteChange,
         notePlaceholder = stringResource(Res.string.summary_note_placeholder),
         noteMaxLength = PerceivedEffort.NOTE_MAX_LENGTH,
-        modifier = Modifier.padding(top = Spacing.space16),
+        modifier = Modifier.padding(top = Sizes.seam),
     )
 }
 
@@ -326,7 +346,7 @@ private fun GripNotes(finished: Finished) {
             line,
             style = IntervalTheme.type.meta,
             color = IntervalTheme.palette.textDim,
-            modifier = Modifier.padding(vertical = Spacing.space4),
+            modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space8),
         )
     }
 }
@@ -347,9 +367,19 @@ private fun healthNotes(finished: Finished): String? {
  * with the rest (large text). After a program's last day Close says See the recap, which [onDone] then opens.
  */
 @Composable
-private fun SummaryFooter(finished: Finished, onDone: () -> Unit, onShare: () -> Unit, share: Boolean = true) {
+private fun SummaryFooter(
+    finished: Finished,
+    onDone: () -> Unit,
+    onShare: () -> Unit,
+    modifier: Modifier = Modifier,
+    share: Boolean = true,
+) {
     val lastDay = finished.lastDayOf != null
-    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         if (share) ShareButton(onShare, Modifier.weight(1f))
         AccentButton(
             stringResource(if (lastDay) Res.string.summary_see_recap else Res.string.summary_close),

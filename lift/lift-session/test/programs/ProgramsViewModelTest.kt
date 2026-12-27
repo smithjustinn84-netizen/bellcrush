@@ -21,7 +21,7 @@ class ProgramsViewModelTest : MainDispatcherTest() {
     private val ladders = ProgramKey.BuiltIn(ProgramId.PressLadders)
 
     private inline fun programs(block: ProgramsViewModel.() -> Unit) =
-        ProgramsViewModel(repository.programs, repository.sets, repository.gear).run {
+        ProgramsViewModel(repository.programs, repository.sets, repository.gear, repository.sessions).run {
             try {
                 block()
             } finally {

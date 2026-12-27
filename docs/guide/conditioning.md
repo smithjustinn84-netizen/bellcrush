@@ -13,11 +13,11 @@ and says what's on it.
 
 ## The Timer
 
-Set <span class="phase work">work</span>, <span class="phase rest">rest</span> and rounds, and it shows the
+Set **work**, **rest** and rounds, and it shows the
 total and a calorie estimate (with your weight set). Beyond that:
 
 **Sets of rounds**
-:   Rounds grouped into sets with <span class="phase set-rest">rest between sets</span>: `4 × (8 × 20/10)`, a
+:   Rounds grouped into sets with **rest between sets**: `4 × (8 × 20/10)`, a
     minute between.
 
 **Ladders**
@@ -53,8 +53,10 @@ asks about how many snatches a set and the bell, which Lift counts with its own 
 
 ## The workout
 
-The chronograph ring, the phase, the clock, the round and what comes next, with **Back** and **Skip** either side
-of **Pause** and **+10s** at the top. In an interval's last seconds the clock pulses and the ring swells. Cues:
+The bell stands on the seconds left. While you work the wall is lit in its colour and it presses the number flat; while
+you rest the lights go down and the number rises under it. Every round you finish stays at the bottom as a bar, and its
+eyes count the interval down, so you can read it from across the room. **Pause** is the one big button, with **Back** and
+**Skip** either side. **+10s** shows while you rest or are paused, and **End** once you pause. Cues:
 
 - **Tones**: the app's own, short and clean, for a countdown, work, rest and the finish.
 - **Voice**: set numbers, blocks, rest between sets and blocks, the halfway point.
@@ -62,12 +64,12 @@ of **Pause** and **+10s** at the top. In an interval's last seconds the clock pu
 
 It keeps running with the screen off and the app away. On Android 16 it's a Live Update in the status bar with
 Pause and End; on iOS a Live Activity on the Lock Screen and in the Dynamic Island with Pause or Resume and End,
-plus a notification at each change ahead. With a heart-rate sensor in use, the ring's ticks take your zone's colour
-and a card under it shows your live beats, zone bars and — at a tap — your heart rate so far drawn over the zones (see
+plus a notification at each change ahead. With a heart-rate sensor in use, a card under
+the clock shows your live beats, zone bars and — at a tap — your heart rate so far drawn over the zones (see
 [Health & sensors](health-and-sensors.md)).
 
 ## The summary
 
-When it ends: what you did, **How was it?** (Easy, Steady, Hard, Very hard, All out) and a note. A time cap's
+When it ends the last bar throws the bell up, your time grows under it, and it lands on that and goes to sleep. Under it: what you did, **How was it?** (Easy, Steady, Hard, Very hard, All out) and a note. A time cap's
 summary says *14 rounds in 20 min*, or a new best, with the average, fastest and slowest round. Share it, or
 find it later in the Log.

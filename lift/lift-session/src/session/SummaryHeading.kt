@@ -1,138 +1,208 @@
 package dev.justinsmith.lift.session
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import dev.justinsmith.interval.platform.prefersReducedMotion
 import dev.justinsmith.interval.timer.WeekStanding
-import dev.justinsmith.interval.ui.EnterEasing
-import dev.justinsmith.interval.ui.FigureText
+import dev.justinsmith.interval.timer.WeightUnit
+import dev.justinsmith.interval.timer.formatCount
+import dev.justinsmith.interval.ui.Field
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.ProgressRing
+import dev.justinsmith.interval.ui.LocalWeightUnit
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StreakBadge
-import dev.justinsmith.interval.ui.weekLaps
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.BellLine
+import dev.justinsmith.interval.ui.bell.BellRack
+import dev.justinsmith.interval.ui.bell.DropStage
+import dev.justinsmith.interval.ui.bell.FinishLights
+import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.interval.ui.bell.Moment
+import dev.justinsmith.interval.ui.bell.RackBell
+import dev.justinsmith.interval.ui.bell.RackPlace
+import dev.justinsmith.interval.ui.bell.StageCaption
+import dev.justinsmith.interval.ui.bell.StageLight
+import dev.justinsmith.interval.ui.bell.StagePoster
+import dev.justinsmith.interval.ui.bell.StageShare
+import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.lift.domain.LiftSession
+import dev.justinsmith.lift.domain.Load
+import dev.justinsmith.lift.domain.formatTabularWeight
+import dev.justinsmith.lift.domain.tonnage
 import dev.justinsmith.lift.session.resources.Res
+import dev.justinsmith.lift.session.resources.next_sets_done
 import dev.justinsmith.lift.session.resources.summary_done
+import dev.justinsmith.lift.session.resources.summary_moved
 import dev.justinsmith.lift.session.resources.summary_program_finished
-import dev.justinsmith.lift.session.resources.summary_shared
+import dev.justinsmith.lift.session.resources.summary_reps_done
 import dev.justinsmith.lift.session.resources.summary_streak
 import dev.justinsmith.lift.session.resources.summary_week_count
 import dev.justinsmith.lift.session.resources.summary_week_of_goal
 import dev.justinsmith.lift.session.resources.today_goal_met
-import dev.justinsmith.lift.ui.LiftSizes
+import dev.justinsmith.lift.ui.field
 import dev.justinsmith.lift.ui.programName
+import dev.justinsmith.lift.ui.unitLabel
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToLong
+
+/** The heaviest of what [this] was done with, whose colour the finish is in; null for one with no weight in it. */
+internal val LiftSession.topLoad: Load?
+    get() = sets.map { it.load }
+        .filter { it is Load.Bell || it is Load.Bar || it is Load.Dumbbell }
+        .maxByOrNull { it.movedKg }
+
+/** The bell that lands on what a session came to: the heaviest in it, or the coach where none was. */
+internal val LiftSession.bell: BellBody
+    @Composable @ReadOnlyComposable
+    get() = (topLoad as? Load.Bell)?.let { BellBody(it.kg) } ?: LocalCoach.current
+
+/** The number a session is remembered by, as its stage has it: the weight moved, or its reps with none to move. */
+internal fun LiftSession.stageFigure(unit: WeightUnit): String {
+    val moved = tonnage(unit)
+    return if (moved > 0) moved.roundToLong().toString() else reps.toString()
+}
+
+/** What the number a session is remembered by counts: "kg moved", or its reps. */
+@Composable
+internal fun LiftSession.stageUnit(): String = if (tonnage(LocalWeightUnit.current) > 0) {
+    stringResource(Res.string.summary_moved, unitLabel())
+} else {
+    pluralStringResource(Res.plurals.summary_reps_done, reps)
+}
+
+/** What [SummaryPoster] stands on: the dark it ends in, with that bell's colour in it. */
+internal val Finished.field: Field
+    @Composable @ReadOnlyComposable
+    get() = StageLight.night(session.bell).field
 
 /**
- * Done in the done colour, in a ring that sweeps closed where there is room for one ([ring]), as a workout's is; round
- * it, with a goal, the week's own lane, a segment a day of it. Under it the session's title and where the week stands.
+ * What a finished session came to, on the stage it was done on: its sets lie there pressed to a bar each, the weight
+ * moved (its reps, for a session with none to move) grows out of the last of them, and the heaviest bell in it comes
+ * down on that, puts the lights out and goes to sleep ([DropStage]). Under it what the session was and what the bell
+ * has to say of it.
  */
 @Composable
-internal fun SummaryHeading(finished: Finished, modifier: Modifier = Modifier, ring: Boolean = true) {
-    val week = finished.week
-    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (ring) {
-            DoneRing(week, Modifier.padding(bottom = Spacing.space12))
-        } else {
-            Text(
-                stringResource(Res.string.summary_done),
-                style = IntervalTheme.type.display,
-                color = IntervalTheme.workout.done,
-                textAlign = TextAlign.Center,
+internal fun SummaryPoster(
+    finished: Finished,
+    insets: PaddingValues,
+    lights: FinishLights,
+    modifier: Modifier = Modifier,
+    beside: Boolean = false,
+) {
+    val session = finished.session
+    val body = session.bell
+    val field = finished.field
+    val haptics = LocalHapticFeedback.current
+    val firm = finished.records.isNotEmpty() || finished.week?.justMet == true
+    val figure = session.stageFigure(LocalWeightUnit.current)
+    val coach = LocalCoach.current
+    val pile = remember(session, coach) { session.pile(coach, of = session.sets.size) }
+    val said = movedLine(session)
+    StagePoster(
+        body,
+        insets,
+        stage = { head, room ->
+            DropStage(
+                body,
+                figure,
+                head,
+                onLand = {
+                    haptics.performHapticFeedback(
+                        if (firm) HapticFeedbackType.LongPress else HapticFeedbackType.Confirm,
+                    )
+                },
+                room.semantics { contentDescription = said },
+                pile,
+                lights,
             )
-        }
-        Text(
-            finished.session.title,
-            style = IntervalTheme.type.section,
-            color = IntervalTheme.palette.text,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
-        )
-        SummaryStanding(finished, Modifier.padding(top = Spacing.space8))
-    }
-}
-
-/** The ring round Done, closing as the page arrives, in the [week]'s lane; the line under it says the week too. */
-@Composable
-private fun DoneRing(week: WeekStanding?, modifier: Modifier = Modifier) {
-    val done = IntervalTheme.workout.done
-    val reduced = prefersReducedMotion()
-    val sweep = remember { Animatable(if (reduced) 1f else 0f) }
-    LaunchedEffect(reduced) {
-        if (reduced) {
-            sweep.snapTo(1f)
-        } else {
-            sweep.animateTo(1f, tween(Motion.SUMMARY_RING_MILLIS, easing = EnterEasing))
-        }
-    }
-    val laps = remember(week) { weekLaps(week) }
-    Box(modifier.size(LiftSizes.summaryRing), contentAlignment = Alignment.Center) {
-        ProgressRing({ sweep.value }, { done }, Modifier.fillMaxSize(), glide = false, laps = { laps })
-        FigureText(
-            stringResource(Res.string.summary_done),
-            IntervalTheme.type.display,
-            Modifier.padding(horizontal = LiftSizes.summaryRingInset),
-            color = done,
-        )
-    }
-}
-
-/** Where the week stands with the session in it, and the program it finished if it did. */
-@Composable
-private fun SummaryStanding(finished: Finished, modifier: Modifier = Modifier) {
-    Column(
+        },
         modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+        lights = lights.night,
+        share = StageShare.FINISH,
+        beside = beside,
+        clear = Spacing.space8,
     ) {
-        val week = finished.week
-        // With no week to show, that the session counts; the week's line, the session in it, says it already.
-        Text(
-            week?.let { weekText(it) } ?: stringResource(Res.string.summary_shared),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
-            textAlign = TextAlign.Center,
-        )
-        if (week != null && week.streak > 1) {
-            StreakBadge(
-                week.streak,
-                label = { pluralStringResource(Res.plurals.summary_streak, it, it) },
-                grew = week.justMet,
+        // They are the dark's: they come up as the lights go down.
+        Column(Modifier.graphicsLayer { alpha = lights.night() }, Arrangement.spacedBy(Spacing.space12)) {
+            StageCaption(
+                session.title.ifBlank { stringResource(Res.string.summary_done) },
+                field.ink,
+                Modifier.fillMaxWidth(),
+                session.stageUnit(),
             )
-        }
-        finished.lastDayOf?.let { program ->
-            Text(
-                stringResource(Res.string.summary_program_finished, programName(program)),
-                style = IntervalTheme.type.label,
-                color = IntervalTheme.palette.accent,
-                textAlign = TextAlign.Center,
+            val sets = session.sets.size
+            BellLine(
+                body.temper,
+                Moment.Done,
+                turn = finished.week?.count ?: 0,
+                field.ink,
+                of = pluralStringResource(Res.plurals.next_sets_done, sets, sets),
             )
+            finished.lastDayOf?.let { program ->
+                Text(
+                    stringResource(Res.string.summary_program_finished, programName(program)),
+                    style = IntervalTheme.type.label,
+                    color = field.ink,
+                )
+            }
         }
     }
 }
 
-/**
- * "3 of 4 days this week", "Goal met this week", or with no goal set, the count; the streak is a [StreakBadge]
- * under it.
- */
+/** The number the bell came down on, in words: "1,280 kg moved", or its reps. */
+@Composable
+internal fun movedLine(session: LiftSession): String {
+    val moved = session.tonnage(LocalWeightUnit.current)
+    return if (moved > 0) {
+        "${formatTabularWeight(moved)} ${stringResource(Res.string.summary_moved, unitLabel())}"
+    } else {
+        "${formatCount(session.reps)} ${pluralStringResource(Res.plurals.summary_reps_done, session.reps)}"
+    }
+}
+
+/** The week's days as bells, the session's own come down last, over where the week stands with it in. */
+@Composable
+internal fun SummaryWeek(finished: Finished, modifier: Modifier = Modifier) {
+    val week = finished.week ?: return
+    val body = finished.session.bell
+    Column(
+        modifier.fillMaxWidth().tile().padding(Spacing.space16),
+        verticalArrangement = Arrangement.spacedBy(Spacing.space12),
+    ) {
+        BellRack(
+            List(maxOf(week.count, week.goal ?: 0)) { day ->
+                RackBell(body, if (day < week.count) RackPlace.Lifted else RackPlace.Ahead)
+            },
+            ink = IntervalTheme.palette.text,
+            lands = true,
+        )
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(weekText(week), style = IntervalTheme.type.label, color = IntervalTheme.palette.text)
+            if (week.streak > 1) {
+                Text(
+                    pluralStringResource(Res.plurals.summary_streak, week.streak, week.streak),
+                    style = IntervalTheme.type.label,
+                    color = IntervalTheme.palette.textDim,
+                )
+            }
+        }
+    }
+}
+
+/** "3 of 4 days this week", "Goal met this week", or with no goal set, the count. */
 @Composable
 private fun weekText(week: WeekStanding): String {
     val goal = week.goal

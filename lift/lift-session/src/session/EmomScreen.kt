@@ -1,14 +1,16 @@
 package dev.justinsmith.lift.session
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import dev.justinsmith.interval.platform.LiveHeartRateState
 import dev.justinsmith.interval.ui.HeartBeatBadge
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.RingDial
-import dev.justinsmith.interval.ui.RingZone
-import dev.justinsmith.interval.ui.rememberRingZone
+import dev.justinsmith.interval.ui.bell.Moment
+import dev.justinsmith.interval.ui.bell.Press
+import dev.justinsmith.interval.ui.bell.StagePile
+import dev.justinsmith.interval.ui.bell.StageScene
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.EmomClock
 import dev.justinsmith.lift.domain.EmomPhase
@@ -18,6 +20,7 @@ import dev.justinsmith.lift.domain.Side
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.emom_get_ready
 import dev.justinsmith.lift.session.resources.emom_minute
+import dev.justinsmith.lift.session.resources.emom_minutes_done
 import dev.justinsmith.lift.session.resources.emom_rest
 import dev.justinsmith.lift.session.resources.emom_set_done
 import dev.justinsmith.lift.session.resources.emom_stop_text
@@ -26,16 +29,16 @@ import dev.justinsmith.lift.session.resources.emom_work
 import dev.justinsmith.lift.session.resources.summary_done
 import dev.justinsmith.lift.ui.liftName
 import dev.justinsmith.lift.ui.setLine
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * An EMOM, in the workout's look ([TimedBlockScaffold]): the phase colour on the band, the ring (the minute going
- * by), the phase word and Set done. Count-in amber, work red until the set is done, then rest green until the
- * next minute, its set shown as next. Under the heading the minutes are a track of pips ([MinutePips]), those done
- * gold and the one under way breathing; under the ring a ghost does the lift ([BlockFigure]), the one every minute
- * is. A haptic marks each change; the beeps come from the view model. As the last minute's set is done the EMOM
- * is landed: the ring is struck by a shockwave and the beat is the firmer one. [heart] is the live heart rate, at
- * the end of the top row while a sensor is in use.
+ * An EMOM on the workout's stage ([TimedBlockScaffold]): the bell it is done with waits out the count-in, presses the
+ * minute flat until its set is done, then sleeps while what is left of it runs, the next set shown as next. The minutes
+ * behind it are the bars it stands on ([StagePile]), and the lifter does the lift ([BlockFigure]), the one every minute
+ * is. A haptic marks each change; the beeps come from the view model. As the last minute's set is done
+ * the EMOM is landed, and the beat is the firmer one. [heart] is the live heart rate, by the phase while a sensor is in
+ * use.
  */
 @Composable
 fun EmomScreen(
@@ -46,16 +49,12 @@ fun EmomScreen(
     modifier: Modifier = Modifier,
     progress: () -> Float = { state.minuteProgress },
     heart: @Composable () -> Unit = {},
-    zone: RingZone? = null,
 ) {
-    val colors = IntervalTheme.workout
+    val over = state.phase == EmomPhase.Done
+    val seconds = if (state.phase == EmomPhase.GetReady) countInSeconds else minuteSeconds
     val block = TimedBlock(
-        color = when (state.phase) {
-            EmomPhase.GetReady -> colors.prep
-            EmomPhase.Work -> colors.work
-            EmomPhase.Rest -> colors.rest
-            EmomPhase.Done -> colors.done
-        },
+        scene = emomScene(run, state),
+        says = emomSays(state),
         phaseWord = stringResource(
             when (state.phase) {
                 EmomPhase.GetReady -> Res.string.emom_get_ready
@@ -74,39 +73,55 @@ fun EmomScreen(
         stopTitle = stringResource(Res.string.emom_stop_title),
         stopText = stringResource(Res.string.emom_stop_text),
         secondsLeft = state.secondsLeft,
-        clockKey = state.phase to state.minute,
         beat = state.phase to state.minute,
-        dial = emomDial(state),
         working = state.phase == EmomPhase.Work,
-        over = state.phase == EmomPhase.Done,
+        over = over,
         landed = state.phase == EmomPhase.Rest && state.minute == state.minutes,
+        came = pluralStringResource(Res.plurals.emom_minutes_done, state.minutes, state.minutes),
     )
     TimedBlockScaffold(
         block,
-        progress,
+        left = { (1f - progress()) * seconds },
         onFinishSet,
         onStop,
         modifier,
         heart,
-        figure = { at, staged -> BlockFigure(run.exercise, run.double, still = block.over, at, staged) },
-        zone = zone,
-        track = {
-            MinutePips(done = if (block.over) state.minutes else state.minute - 1, state.minutes, block.color, it)
-        },
+        figure = { BlockFigure(run.exercise, run.double, still = over) },
     )
 }
 
-/** The ring as a dial of what it fills over: the count-in, then each minute; none once the EMOM is over. */
-private fun emomDial(state: EmomState): RingDial? = when (state.phase) {
-    EmomPhase.GetReady -> RingDial((EmomClock.COUNT_IN_MILLIS / EmomClock.SECOND_MILLIS).toInt())
-    EmomPhase.Work, EmomPhase.Rest -> RingDial((EmomClock.MINUTE_MILLIS / EmomClock.SECOND_MILLIS).toInt())
-    EmomPhase.Done -> null
+/** What the minute does to the number: its set presses it flat, and the rest of the minute lets it rise. */
+@Composable
+private fun emomScene(run: EmomRun, state: EmomState): StageScene {
+    val body = blockBell(run.load)
+    // What is left as the set is done is how long this rest is.
+    val rest = remember(state.phase, state.minute) { state.secondsLeft }
+    // A minute is behind once its set is: its bar comes off the number as Set done is tapped.
+    val behind = if (state.phase == EmomPhase.Rest || state.phase == EmomPhase.Done) state.minute else state.minute - 1
+    val pile = StagePile(behind, state.minutes, fresh = state.phase == EmomPhase.Rest)
+    return when (state.phase) {
+        EmomPhase.GetReady -> blockScene(body, Press.Waiting, countInSeconds, run.load, pile)
+        EmomPhase.Work -> blockScene(body, Press.Down, minuteSeconds, run.load, pile)
+        EmomPhase.Rest -> blockScene(body, Press.Up, maxOf(rest, state.secondsLeft), run.load, pile)
+        EmomPhase.Done -> blockScene(body, Press.Standing, 1, run.load, pile, state.minutes.toString())
+    }
 }
+
+private fun emomSays(state: EmomState): Pair<Moment, Int> = when (state.phase) {
+    EmomPhase.GetReady -> Moment.Ready to state.minutes
+    EmomPhase.Work -> if (state.minute == state.minutes) Moment.Last to 0 else Moment.Work to state.minute - 1
+    EmomPhase.Rest -> Moment.ShortRest to state.minute - 1
+    EmomPhase.Done -> Moment.Done to 0
+}
+
+/** What a timed block's time runs over: the seconds of its count-in, and of a minute. */
+internal val countInSeconds: Int = (EmomClock.COUNT_IN_MILLIS / EmomClock.SECOND_MILLIS).toInt()
+internal val minuteSeconds: Int = (EmomClock.MINUTE_MILLIS / EmomClock.SECOND_MILLIS).toInt()
 
 @PreviewFormFactors
 @Composable
 private fun EmomScreenPreview() {
-    IntervalTheme(darkTheme = true) {
+    IntervalTheme {
         EmomScreen(
             EmomRun(
                 BuiltInExercise.TwoHandSwing,
@@ -126,7 +141,7 @@ private fun EmomScreenPreview() {
 @PreviewFormFactors
 @Composable
 private fun EmomScreenHeartPreview() {
-    IntervalTheme(darkTheme = true) {
+    IntervalTheme {
         EmomScreen(
             EmomRun(
                 BuiltInExercise.TwoHandSwing,
@@ -140,7 +155,26 @@ private fun EmomScreenHeartPreview() {
             onFinishSet = {},
             onStop = {},
             heart = { HeartBeatBadge(LiveHeartRateState.Reading(bpm = 156)) },
-            zone = rememberRingZone(LiveHeartRateState.Reading(bpm = 156)),
+        )
+    }
+}
+
+@PreviewFormFactors
+@Composable
+private fun EmomScreenRestPreview() {
+    IntervalTheme {
+        EmomScreen(
+            EmomRun(
+                BuiltInExercise.Press,
+                Load.Bell(kg = 16.0),
+                reps = 5,
+                minutes = 10,
+                firstSide = Side.Left,
+                startedAtMillis = 0,
+            ),
+            EmomState(EmomPhase.Rest, minute = 6, minutes = 10, secondsLeft = 12, minuteProgress = 0.8f),
+            onFinishSet = {},
+            onStop = {},
         )
     }
 }

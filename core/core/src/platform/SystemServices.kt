@@ -45,10 +45,11 @@ internal class AwakeHolds {
 /**
  * Sets the system bars' icons to suit what is drawn under them: [lightIcons] for dark content (the
  * dark theme, the workout, the intro), whatever the system appearance. Android and iOS; desktop's
- * title bar follows the system.
+ * title bar follows the system. The status bar's go by [lightStatusIcons] where what is under it is not the theme's
+ * ground, as a poster is not.
  */
 @Composable
-expect fun SystemBarIcons(lightIcons: Boolean)
+expect fun SystemBarIcons(lightIcons: Boolean, lightStatusIcons: Boolean = lightIcons)
 
 /**
  * Whether a back swipe previews the page underneath the Material way, shrinking and rounding the

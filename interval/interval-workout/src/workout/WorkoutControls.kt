@@ -2,7 +2,6 @@ package dev.justinsmith.interval.workout
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -30,11 +30,12 @@ import androidx.compose.ui.text.TextStyle
 import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
 import dev.justinsmith.interval.timer.WorkoutEngine
 import dev.justinsmith.interval.ui.Corners
+import dev.justinsmith.interval.ui.Field
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalTheme
+import dev.justinsmith.interval.ui.NameText
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.WorkoutColors
 import dev.justinsmith.interval.ui.fadeThroughContent
 import dev.justinsmith.interval.ui.isLargeText
 import dev.justinsmith.interval.ui.surfaceButton
@@ -120,7 +121,7 @@ private fun StepButton(
             } else {
                 val arrow = @Composable { Icon(icon, null, tint = ink, modifier = Modifier.size(Sizes.chipIcon)) }
                 if (iconFirst) arrow()
-                Text(text, style = IntervalTheme.type.control, color = ink)
+                Text(text, style = IntervalTheme.type.button, color = ink)
                 if (!iconFirst) arrow()
             }
         }
@@ -142,50 +143,51 @@ internal fun AddTimePill(onAddTime: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 internal fun BottomControls(
     state: WorkoutUiState,
-    primaryFill: () -> Color,
+    field: Field,
     actions: WorkoutActions,
 ) {
     val height = Sizes.control
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         // Back and Skip either side of Pause, the way through the workout under the thumb; a time cap runs as it was
-        // set, so Undo takes Back's place. While running a cap, Round done is the sole phase-coloured primary button;
-        // Pause steps back to a secondary control fill so tired thumbs never confuse the two.
+        // set, so Undo takes Back's place. While running a cap, Round done is the one slab of ink; Pause steps back
+        // to a secondary fill so tired thumbs never confuse the two.
         val side = Modifier.widthIn(min = Sizes.controlSide).heightIn(min = height)
         val inCap = state.cap?.live == true
-        val secondaryFill = IntervalTheme.workout.control
-        val pauseFill = if (inCap && state.running) ({ secondaryFill }) else primaryFill
         if (inCap) UndoRoundButton(actions.onUndoRound, side) else BackButton(actions.onBack, side)
-        PrimaryButton(state, pauseFill, actions.onTogglePause, Modifier.weight(1f).heightIn(min = height))
+        PrimaryButton(
+            state,
+            field,
+            actions.onTogglePause,
+            Modifier.weight(1f).heightIn(min = height),
+            quiet = inCap && state.running,
+        )
         SkipButton(actions.onSkip, side)
     }
 }
 
 /**
- * Pause / Resume, filled with the phase colour ([primaryFill]) under [WorkoutColors.onFill]'s label. Paused, the fill
- * is [WorkoutColors.onGround] instead: a label doesn't read on the paused grey. The label fades through
- * to its other word, and the tap answers like a switch: off to pause, on to resume.
+ * Pause / Resume, the [field]'s slab of ink, or pressed into it where something else is the thing to tap ([quiet]). The
+ * label fades through to its other word, and the tap answers like a switch: off to pause, on to resume.
  */
 @Composable
 internal fun PrimaryButton(
     state: WorkoutUiState,
-    primaryFill: () -> Color,
+    field: Field,
     onTogglePause: () -> Unit,
     modifier: Modifier = Modifier,
+    quiet: Boolean = false,
 ) {
-    val fill = primaryFill()
-    val content = IntervalTheme.workout.onFill(fill)
     BigButton(
         onTogglePause,
         modifier,
-        background = fill,
+        background = if (quiet) field.inset else field.ink,
         haptic = if (state.running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
-        shape = Corners.full,
     ) {
         AnimatedContent(state.running, transitionSpec = { fadeThroughContent() }, label = "pauseResume") { running ->
-            Text(
+            NameText(
                 stringResource(if (running) Res.string.workout_pause else Res.string.workout_resume),
-                style = IntervalTheme.type.value,
-                color = content,
+                IntervalTheme.type.headline,
+                color = if (quiet) field.ink else field.onInk,
             )
         }
     }
@@ -198,10 +200,10 @@ internal fun BigButton(
     modifier: Modifier = Modifier,
     background: Color = IntervalTheme.workout.control,
     content: Color = IntervalTheme.workout.onGround,
-    style: TextStyle = IntervalTheme.type.control,
+    style: TextStyle = IntervalTheme.type.button,
     description: String? = null,
     haptic: HapticFeedbackType? = null,
-    shape: Shape = Corners.radius18,
+    shape: Shape = Corners.control,
 ) {
     BigButton(
         onClick,
@@ -221,20 +223,13 @@ internal fun BigButton(
     modifier: Modifier = Modifier,
     background: Color = IntervalTheme.workout.control,
     haptic: HapticFeedbackType? = null,
-    shape: Shape = Corners.radius18,
+    shape: Shape = Corners.control,
     content: @Composable () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val workout = IntervalTheme.workout
-    val outline = if (background == workout.control) {
-        Modifier.border(Sizes.hairline, workout.upcoming, shape)
-    } else {
-        Modifier
-    }
     Box(
         modifier
             .surfaceButton(interaction, shape, background, onClick, haptic = haptic)
-            .then(outline)
             .padding(horizontal = Spacing.space12, vertical = Spacing.space8),
         contentAlignment = Alignment.Center,
     ) {
@@ -251,19 +246,19 @@ private fun PillButton(
     haptic: HapticFeedbackType? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val workout = IntervalTheme.workout
+    // Solid, so that nothing of the bell's handle behind it shows through.
+    val fill = IntervalTheme.workout.run { control.compositeOver(ground) }
     Box(
         modifier
             .sizeIn(minWidth = Sizes.pillWidth, minHeight = Sizes.pillHeight)
-            .surfaceButton(interaction, Corners.full, workout.control, onClick, haptic = haptic)
-            .border(Sizes.hairline, workout.upcoming, Corners.full)
+            .surfaceButton(interaction, Corners.control, fill, onClick, haptic = haptic)
             .semantics { contentDescription = description }
             .padding(horizontal = Spacing.space16),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text,
-            style = IntervalTheme.type.control,
+            style = IntervalTheme.type.button,
             color = IntervalTheme.workout.onGround,
             modifier = Modifier.clearAndSetSemantics {},
         )

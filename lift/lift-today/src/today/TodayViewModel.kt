@@ -23,10 +23,12 @@ import dev.justinsmith.lift.data.snatchSets
 import dev.justinsmith.lift.domain.BALANCE_DAYS
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.Challenge
+import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.domain.Followed
 import dev.justinsmith.lift.domain.GripLoad
 import dev.justinsmith.lift.domain.LiftSession
+import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.MuscleBalance
 import dev.justinsmith.lift.domain.Program
 import dev.justinsmith.lift.domain.ProgramDay
@@ -111,6 +113,20 @@ data class TodayUiState(
     /** The load to show beside [block]: the plan's, else the one last used for its lift, else where it starts. */
     fun suggestedKg(block: Block): Double =
         block.load?.kg ?: bells[block.exercise to block.double] ?: startingLoadKg(block.exercise)
+
+    /** What [block] is done with, at that weight; null for a lift with none to suggest ahead of the session. */
+    fun load(block: Block): Load? {
+        val equipment = block.exercise.equipment
+        return when (equipment) {
+            Equipment.Kettlebell, Equipment.Barbell, Equipment.Dumbbell ->
+                block.load ?: Load.of(equipment, suggestedKg(block), block.exercise.doubled(block.double))
+
+            else -> null
+        }
+    }
+
+    /** What the program's next day is known by: its first lift's load. */
+    val lead: Load? get() = programDay?.blocks?.firstNotNullOfOrNull(::load)
 }
 
 /**

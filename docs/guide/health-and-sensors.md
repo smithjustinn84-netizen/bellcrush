@@ -25,11 +25,10 @@ On iOS, refusing on Apple Health's sheet sends you to the Health app to change i
 
 Any Bluetooth heart-rate strap or armband pairs in Settings, on Android and on iPhone (where it reads while the
 app is on screen, and connects again when you come back to it). With one paired, a live pulse badge sits beside
-the gear on every tab (tap it for the sensor's sheet, battery and Forget). During a workout your heart rate shows on a card under the ring: a dot beating in your
+the gear on every tab (tap it for the sensor's sheet, battery and Forget). During a workout your heart rate shows on a card under the clock: a dot beating in your
 zone's colour, the beats a minute, the zone by number and name, and the five zones as bars in their colours, the
-one you are in lit. The ring says it too: its ticks take your zone's colour and a bezel of marks grows outside it,
-bolder the higher the zone, while the arc and the clock keep the time. A Lift session shows it as a badge in its
-title bar and on its EMOM and density clocks, whose rings wear the same bezel, and its summary draws the session's heart rate and the time in each zone. The zones are worked out from the max heart
+one you are in lit. A Lift session shows it as a badge in its
+title bar and on its EMOM and density clocks, and its summary draws the session's heart rate and the time in each zone. The zones are worked out from the max heart
 rate set in Settings, the same on both.
 
 Tap the card and the bars turn into your heart rate so far, drawn over the zones with each work interval shaded;

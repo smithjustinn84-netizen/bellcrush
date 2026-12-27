@@ -32,7 +32,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The live heart rate as [HeartZoneScale] reads it out, over the heart rate so far as a trace in place of the
  * scale's bars: [samples] drawn with a zone-banded area fill shader across the zones' thresholds, each of [marks]
- * (a work interval) shaded behind it. It takes the room the scale does, so the two swap under the workout's ring
+ * (a work interval) shaded behind it. It takes the room the scale does, so the two swap under the workout's clock
  * without moving it. Draws nothing unless the sensor is [inUse]. On the workout's ground only.
  */
 @Composable
@@ -61,7 +61,7 @@ fun LiveHeartTrace(
                 StatusRow(connecting = state == LiveHeartRateState.Connecting, lastBpm = samples.lastRead())
             }
         }
-        Box(Modifier.fillMaxWidth().height(Sizes.zoneScaleBand).clip(Corners.radius12)) {
+        Box(Modifier.fillMaxWidth().height(Sizes.zoneScaleBand).clip(Corners.control)) {
             HeartRateChart(
                 samples,
                 maxBpm = maxBpm,
@@ -94,9 +94,9 @@ fun HeartCard(
     Column(
         modifier
             .fillMaxWidth()
-            .clip(Corners.radius18)
+            .clip(Corners.tile)
             .background(palette.surface)
-            .border(Sizes.hairline, palette.line, Corners.radius18)
+            .border(Sizes.hairline, palette.line, Corners.tile)
             .padding(Spacing.space16),
         verticalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
@@ -126,7 +126,7 @@ fun HeartCard(
             }
         }
         if (samples.count { it in HeartRate.BPM_RANGE } >= 2) {
-            Box(Modifier.fillMaxWidth().clip(Corners.radius12)) {
+            Box(Modifier.fillMaxWidth().clip(Corners.control)) {
                 HeartRateChart(
                     samples,
                     maxBpm = maxBpm,

@@ -5,6 +5,14 @@ import kotlin.test.assertEquals
 
 class TimeFormatTest {
     @Test
+    fun `a count groups its thousands`() {
+        assertEquals("0", formatCount(0))
+        assertEquals("840", formatCount(840))
+        assertEquals("7,310", formatCount(7310))
+        assertEquals("1,234,567", formatCount(1234567))
+    }
+
+    @Test
     fun `formats clocks and short durations`() {
         assertEquals("0:05", formatClock(5))
         assertEquals("5:55", formatClock(355))

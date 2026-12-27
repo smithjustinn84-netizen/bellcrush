@@ -3,13 +3,14 @@ package dev.justinsmith.lift.session
 import dev.justinsmith.interval.timer.WeightUnit
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.CustomExercise
-import dev.justinsmith.lift.domain.DEFAULT_BELL_KG
 import dev.justinsmith.lift.domain.SetLog
+import dev.justinsmith.lift.domain.openingBellKg
 import dev.justinsmith.lift.domain.other
 import dev.justinsmith.lift.domain.stepped
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.flow.update
 
 /**
@@ -53,12 +54,11 @@ class SetDraftEditor(private val context: () -> DraftContext) {
 
     /**
      * The draft a session opens on: [restored], the sheet as a killed process left it, else from the [last] set
-     * logged, the other side for a one-sided lift; either way from the lightest of the user's [owned] bells at or
-     * above the default.
+     * logged, the other side for a one-sided lift; either way from the bell to begin with of the
+     * user's [owned] ([openingBellKg]).
      */
     fun start(owned: List<Double>, restored: SetDraft?, last: SetLog?) {
-        val bell = owned.firstOrNull { it >= DEFAULT_BELL_KG } ?: owned.lastOrNull()
-        val fresh = bell?.let { SetDraft(bellKg = it) } ?: SetDraft()
+        val fresh = SetDraft(bellKg = openingBellKg(owned))
         current.value = restored ?: last?.let { fresh.from(it, flipSide = true) } ?: fresh
     }
 

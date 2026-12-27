@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
 import dev.justinsmith.core.resources.ic_equip_jump_rope
 import dev.justinsmith.core.resources.ic_equip_kettlebell
 import dev.justinsmith.interval.timer.Activity
@@ -68,7 +69,7 @@ import dev.justinsmith.core.resources.Res as CoreRes
 fun ActivitySheet(selected: Activity, onSelect: (Activity) -> Unit, onDismiss: () -> Unit) {
     val palette = IntervalTheme.palette
     IntervalSheet(title = stringResource(Res.string.activity_title), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.activity_title), style = IntervalTheme.type.value, color = palette.text)
+        Text(stringResource(Res.string.activity_title), style = IntervalTheme.type.title, color = palette.text)
         Text(stringResource(Res.string.activity_sheet_note), style = IntervalTheme.type.meta, color = palette.textDim)
         ListCard(Modifier.selectableGroup()) {
             Activity.entries.forEachIndexed { index, activity ->
@@ -101,7 +102,12 @@ private fun ActivityRow(activity: Activity, selected: Boolean, onClick: () -> Un
                 onClick()
             }
             .pressScale(interaction)
-            .padding(start = Spacing.space16, end = Spacing.space12, top = Spacing.space8, bottom = Spacing.space8),
+            .padding(
+                start = LocalRowInset.current,
+                end = LocalRowInset.current,
+                top = Spacing.space8,
+                bottom = Spacing.space8,
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {

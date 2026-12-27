@@ -13,9 +13,9 @@ class ExerciseLibraryAcceptanceTest {
     @Test
     fun `an exercise added from an empty search is logged and then keeps its equipment`() = liftScenario {
         openExerciseLibrary()
-        seeMatches("146 exercises", "Kettlebell · 30")
+        seeMatches("146 exercises", "Kettlebell", "30")
         searchFor("PUSHUP")
-        seeMatches("3 exercises", "Bodyweight · 3", "Push-up", "Incline push-up", "Pike push-up")
+        seeMatches("3 exercises", "Bodyweight", "3", "Push-up", "Incline push-up", "Pike push-up")
         tap("Clear")
         see("146 exercises")
 
@@ -35,7 +35,7 @@ class ExerciseLibraryAcceptanceTest {
         choose("Core")
         writeCues("Top knee on the bench")
         saveExercise()
-        seeMatches("1 exercise", "Yours · 1", "Bodyweight · Time a side · Core")
+        seeMatches("1 exercise", "Yours", "Bodyweight · Time a side · Core")
         customExercises("Copenhagen plank")
 
         openExercise("Copenhagen plank")

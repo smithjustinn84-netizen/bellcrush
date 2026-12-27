@@ -342,7 +342,8 @@ class HomeViewModelTest : MainDispatcherTest() {
         val flow = assertIs<UpNextItem.Flow>(morning.steps[0])
         assertIs<UpNextItem.SportDay>(morning.steps[1])
         assertTrue(morning.spare(morning.steps[2]))
-        assertEquals(DayKind.SportDay(Sport.Bjj), morning.kind)
+        // The step to train leads the poster; the class, which is only logged, is a tile under it.
+        assertEquals(flow, morning.featured)
         assertEquals(CoachNote.ForSport(Sport.Bjj, flowFirst = true), morning.note(taxed = null))
         assertTrue(morning.done.isEmpty())
 
@@ -357,7 +358,7 @@ class HomeViewModelTest : MainDispatcherTest() {
         assertTrue(evening.steps.isEmpty())
         assertIs<UpNextItem.Lift>(evening.next)
         assertTrue(evening.waiting)
-        assertEquals(DayKind.Done, evening.kind)
+        assertNull(evening.featured)
         assertEquals(CoachNote.DayDone(goalMet = false), evening.note(taxed = null))
         assertEquals(DoneStep.SportLogged(Sport.Bjj), evening.done.last())
     }
@@ -369,7 +370,6 @@ class HomeViewModelTest : MainDispatcherTest() {
         val plan = viewModel.state.value.plan
         assertTrue(plan.resting)
         assertFalse(plan.waiting)
-        assertEquals(DayKind.Rest, plan.kind)
         assertEquals(CoachNote.RestDay, plan.note(taxed = null))
         assertIs<UpNextItem.Planned>(plan.next)
     }

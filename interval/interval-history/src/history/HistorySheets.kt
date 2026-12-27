@@ -45,7 +45,7 @@ internal fun AddAction(onLog: () -> Unit, onPlan: () -> Unit) {
             )
         },
     ) {
-        IconAction(IntervalIcons.Add, stringResource(Res.string.history_add_cd), { open = true }, bordered = true)
+        IconAction(IntervalIcons.Add, stringResource(Res.string.history_add_cd), { open = true })
     }
 }
 

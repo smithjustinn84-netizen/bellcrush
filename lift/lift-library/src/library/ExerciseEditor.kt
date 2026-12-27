@@ -2,6 +2,8 @@ package dev.justinsmith.lift.library
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -17,7 +19,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.ChoiceRow
 import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
@@ -56,6 +57,7 @@ import dev.justinsmith.lift.library.resources.exercise_save
 import dev.justinsmith.lift.library.resources.library_focus
 import dev.justinsmith.lift.library.resources.library_measured
 import dev.justinsmith.lift.library.resources.notice_exercise_saved
+import dev.justinsmith.lift.ui.ChoiceRow
 import dev.justinsmith.lift.ui.equipmentName
 import dev.justinsmith.lift.ui.focusName
 import dev.justinsmith.lift.ui.iconRes
@@ -262,6 +264,8 @@ internal fun SaveAction(
 @Composable
 private fun ExerciseEditorSheetPreview() {
     IntervalTheme {
+        // A page for it to open over.
+        Spacer(Modifier.fillMaxSize())
         NewExerciseSheet(ExerciseEditorUiState(), onChange = {}, onSave = { _, _ -> true }, onDismiss = {})
     }
 }

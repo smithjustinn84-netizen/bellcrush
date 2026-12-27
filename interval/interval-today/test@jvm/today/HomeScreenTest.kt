@@ -3,13 +3,14 @@
 package dev.justinsmith.interval.today
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
@@ -34,16 +35,18 @@ import dev.justinsmith.interval.timer.SparringSetup
 import dev.justinsmith.interval.timer.builtInPresets
 import dev.justinsmith.interval.timer.flowBefore
 import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.Motion
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.runUiTest
+import dev.justinsmith.interval.ui.scrollToText
 import dev.justinsmith.interval.ui.setThemedContent
 import dev.justinsmith.interval.ui.waitForText
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.ReadinessReason
 import dev.justinsmith.lift.domain.program
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -74,7 +77,7 @@ class HomeScreenTest {
             )
         }
 
-        onNode(hasText("Today") and isHeading()).assertIsDisplayed()
+        onNode(hasContentDescription("Thursday") and isHeading()).assertIsDisplayed()
         onNodeWithText("Nothing planned").assertIsDisplayed()
         onNodeWithText("Set up your week").performClick()
         onNodeWithText("Plan your week").performClick()
@@ -157,8 +160,8 @@ class HomeScreenTest {
         )
         setThemedContent { HomeScreen(state, HomeActions(onStart = { name, _ -> started += name })) }
 
-        // The step to do now says what kind it is.
-        onNodeWithText("Up next · Conditioning").assertIsDisplayed()
+        // The step to do now by its name, as its poster's title.
+        onNode(hasText(hiitPreset.name) and isHeading()).assertIsDisplayed()
         onNodeWithText("1 of 3 done").assertIsDisplayed()
         onNodeWithText("Then tomorrow · Tabata").assertIsDisplayed()
         // The Start says how long the workout runs.
@@ -200,8 +203,8 @@ class HomeScreenTest {
         onNodeWithText("BJJ class").assertIsDisplayed()
         onNodeWithText("Counts toward your week").assertIsDisplayed()
         onNodeWithText("Start").assertDoesNotExist()
-        onNodeWithText("Thursday · class day").assertIsDisplayed()
-        onNodeWithText("Today is for the mat.").assertIsDisplayed()
+        onNode(hasContentDescription("Thursday") and isHeading()).assertIsDisplayed()
+        onNodeWithText("BJJ today. I'll sit this one out.").assertIsDisplayed()
         onNodeWithText("Log it").performClick()
         assertEquals(listOf("Bjj: BJJ class logged"), logged)
     }
@@ -251,7 +254,7 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `on a class day the program's day is a step for spare time after the class`() = runUiTest {
+    fun `on a class day the program's day leads for spare time with the class to log beside it`() = runUiTest {
         val started = mutableListOf<ProgramKey?>()
         val day = program(ProgramId.PressLadders).day(3)
         val state = empty.copy(
@@ -263,15 +266,14 @@ class HomeScreenTest {
         )
         setThemedContent { HomeScreen(state, HomeActions(onStartLift = { started += it })) }
 
-        // The class leads, to be logged; the program's day is the step after it, with no Start of its own.
-        onNodeWithText("Thursday · climbing day").assertIsDisplayed()
-        onNodeWithText("Climbing").assertIsDisplayed()
-        onNodeWithText("Log it").assertIsDisplayed()
+        // The app runs the program's day and only logs the class, so the day leads, said to be for spare time.
+        onNode(hasText("Press ladders 1-2-3") and isHeading()).assertIsDisplayed()
         onNodeWithText("If there is time").assertIsDisplayed()
-        onNodeWithText("Press ladders 1-2-3").assertIsDisplayed()
-        onNodeWithText("about 35 min · Day 3 of", substring = true).assertIsDisplayed()
-        onNodeWithText("Start day 3").assertDoesNotExist()
-        onNodeWithText("Do it now").performClick()
+        onNodeWithText("Start day 3").performClick()
+        // The class stands under it.
+        scrollToText("Log it")
+        onNodeWithText("Climbing").assertExists()
+        onNodeWithText("Counts toward your week").assertExists()
         assertEquals(listOf<ProgramKey?>(day.program.key), started)
     }
 
@@ -381,10 +383,10 @@ class HomeScreenTest {
         )
         setThemedContent { HomeScreen(state, HomeActions(onLogSport = { _, text -> logged += text })) }
 
-        onNodeWithText("Before rolling").assertIsDisplayed()
-        onNodeWithText("9:00").assertIsDisplayed()
-        onNode(hasStateDescription("Done")).assertExists()
         onNodeWithText("Log it").performClick()
+        scrollToText("Before rolling")
+        onNodeWithText("9 min").assertExists()
+        onNode(hasStateDescription("Done")).assertExists()
         assertEquals(listOf("BJJ class logged"), logged)
     }
 
@@ -402,46 +404,54 @@ class HomeScreenTest {
         )
         setThemedContent { HomeScreen(state, HomeActions(onStart = { name, _ -> started += name })) }
 
-        onNodeWithText("Thursday · done").assertIsDisplayed()
-        onNodeWithText("That is the day, and the goal for the week is met.").assertIsDisplayed()
+        onNodeWithText("That's the week's goal too. I'm off to sleep.").assertIsDisplayed()
         onNode(hasText("Done for today") and isHeading()).assertIsDisplayed()
-        onNodeWithText("Press ladders").assertIsDisplayed()
-        onNodeWithText("Logged · Counts toward your week").assertIsDisplayed()
+        scrollToText("Press ladders")
+        onNodeWithText("Counts toward your week", substring = true).assertExists()
         // Tomorrow's is named, with no raised Start: only a quiet way to do it today.
-        onNodeWithText("Up next · Tomorrow").assertIsDisplayed()
+        scrollToText("Then Sat · HIIT 30/30")
+        onNodeWithText("Up next · Tomorrow").assertExists()
         onNodeWithText("Start").assertDoesNotExist()
-        onNodeWithText("Then Sat · HIIT 30/30").assertIsDisplayed()
         onNodeWithText("Do it today").performClick()
         assertEquals(listOf("Tabata"), started)
     }
 
     @Test
-    fun `a day done with nothing more due wears the one plate`() = runUiTest {
+    fun `a day done with nothing more due says so over what was done`() = runUiTest {
         val state = empty.copy(done = listOf(DoneStep.Session("Press ladders", 4_000)), hasPlans = true)
-        setThemedContent { HomeScreen(state, HomeActions()) }
+        var plans = 0
+        setThemedContent { HomeScreen(state, HomeActions(onPlan = { plans++ })) }
 
-        // A session past an hour reads in hours.
-        onNodeWithText("1:06:40", substring = true).assertExists()
+        // 66:40 in whole minutes, counted as the Log counts them.
+        onNodeWithText("66 min").assertExists()
+        // The poster says it, and what was done stands right under it.
         val ticked = onNodeWithText("Press ladders").fetchSemanticsNode().boundsInRoot
-        val due = onNodeWithText("Nothing more due").fetchSemanticsNode().boundsInRoot
-        val plate = with(density) { IntervalSizes.todayArtHeight.toPx() }
-        assertTrue(due.top - ticked.bottom < plate, "A second plate stands between the two cards")
+        val due = onNodeWithText("Done for today").fetchSemanticsNode().boundsInRoot
+        assertTrue(due.bottom < ticked.top)
+        onNodeWithText("Nothing more due").assertDoesNotExist()
+        // With nothing coming after it, the way to the plan is on it.
+        onNodeWithText("Edit plan").performClick()
+        assertEquals(1, plans)
     }
 
     @Test
-    fun `what there is to say of the day heads its card and is said once`() = runUiTest {
-        val today = UpNextItem.Planned(1, THURSDAY, HistoryDay.Today, hiitPreset.name, hiitPreset.config)
-        val state = empty.copy(
-            upNext = listOf(today),
-            done = listOf(DoneStep.SportLogged(Sport.Climbing)),
-            hasPlans = true,
-        )
-        setThemedContent { HomeScreen(state, HomeActions()) }
-
-        onAllNodesWithText("One more today.").assertCountEquals(1)
-        val said = onNode(hasText("One more today.") and isHeading()).fetchSemanticsNode().boundsInRoot
-        val lead = onNodeWithText(hiitPreset.name).fetchSemanticsNode().boundsInRoot
-        assertTrue(said.bottom <= lead.top, "The day's line stands over what it holds")
+    fun `a first workout done with no plan still shows the ways to make one`() = runUiTest {
+        val calls = mutableListOf<String>()
+        setThemedContent {
+            HomeScreen(
+                empty.copy(done = listOf(DoneStep.Session("Press ladders", 1_200))),
+                HomeActions(
+                    onSetup = { calls += "set up" },
+                    onPlan = { calls += "plan" },
+                    onPrograms = { calls += "programs" },
+                ),
+            )
+        }
+        onNodeWithText("Done for today").assertIsDisplayed()
+        onNodeWithText("Set up your week").performClick()
+        onNodeWithText("Plan your week").performClick()
+        onNodeWithText("Follow a program").performClick()
+        assertEquals(listOf("set up", "plan", "programs"), calls)
     }
 
     @Test
@@ -494,10 +504,7 @@ class HomeScreenTest {
         )
         setThemedContent { HomeScreen(state, HomeActions(onStart = { name, _ -> started += name })) }
 
-        onNodeWithText("Thursday · rest day").assertIsDisplayed()
-        onNodeWithText("Rest is part of the week.").assertIsDisplayed()
-        // Said once, over the title: the card names no rest day of its own.
-        onNodeWithText("Rest day").assertDoesNotExist()
+        onNodeWithText("Rest is part of the week. I'm taking mine.").assertIsDisplayed()
         onNode(hasText("Nothing due until tomorrow") and isHeading()).assertIsDisplayed()
         onNodeWithText("If moving feels good").assertIsDisplayed()
         onNodeWithText("Up next · Tomorrow").assertIsDisplayed()
@@ -523,8 +530,7 @@ class HomeScreenTest {
             )
         }
 
-        onNodeWithText("Thursday · strength day").assertIsDisplayed()
-        onNodeWithText("Take today a notch easier.", substring = true).assertIsDisplayed()
+        onNodeWithText("Class has used your grip too. Easier today.").assertIsDisplayed()
         onNodeWithText("Start day 3, easier").performClick()
         onNodeWithText("Easier today").performClick()
         onNodeWithText("Start day 3").performClick()
@@ -541,7 +547,7 @@ class HomeScreenTest {
         )
         setThemedContent { HomeScreen(state, HomeActions()) }
 
-        onNodeWithText("The last session felt very hard. Take today a notch easier.").assertIsDisplayed()
+        onNodeWithText("Last session was hard. Take me easier today.").assertIsDisplayed()
         onNodeWithText("Easier today").assertDoesNotExist()
         onNodeWithText("Start day 3").assertIsDisplayed()
     }
@@ -556,7 +562,7 @@ class HomeScreenTest {
         )
         setThemedContent { HomeScreen(state, HomeActions()) }
 
-        onNodeWithText("A workout in the last two days felt very hard. Take today a notch easier.").assertIsDisplayed()
+        onNodeWithText("That last workout was hard. Go easier today.").assertIsDisplayed()
     }
 
     @Test
@@ -568,7 +574,6 @@ class HomeScreenTest {
         )
         setThemedContent { HomeScreen(state, HomeActions()) }
 
-        onNodeWithText("Thursday · conditioning day").assertIsDisplayed()
         onNodeWithText("Or pick by time").assertDoesNotExist()
         onNodeWithText("Pick by time · 20 min").assertIsDisplayed()
         onNodeWithText("Something else").performScrollTo().performClick()

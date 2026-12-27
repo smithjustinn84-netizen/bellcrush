@@ -1,43 +1,37 @@
 package dev.justinsmith.interval.workout
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -56,26 +50,23 @@ import dev.justinsmith.interval.platform.KeepScreenOn
 import dev.justinsmith.interval.platform.LiveHeartRateState
 import dev.justinsmith.interval.platform.Recovery
 import dev.justinsmith.interval.platform.Sharer
-import dev.justinsmith.interval.platform.inUse
 import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.interval.timer.Phase
 import dev.justinsmith.interval.timer.Preset
+import dev.justinsmith.interval.timer.WeekStanding
 import dev.justinsmith.interval.timer.WorkoutEngine
-import dev.justinsmith.interval.ui.Corners
+import dev.justinsmith.interval.ui.Field
 import dev.justinsmith.interval.ui.IntervalSheet
-import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LaneAnchor
-import dev.justinsmith.interval.ui.Motion
 import dev.justinsmith.interval.ui.MoveDetail
+import dev.justinsmith.interval.ui.OnField
 import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.WorkoutColors
-import dev.justinsmith.interval.ui.WorkoutLanes
-import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.laneRing
+import dev.justinsmith.interval.ui.StatusBarOver
+import dev.justinsmith.interval.ui.bell.WordsBeside
+import dev.justinsmith.interval.ui.bell.rememberNight
+import dev.justinsmith.interval.ui.bell.stageLight
 import dev.justinsmith.interval.ui.of
-import dev.justinsmith.interval.ui.rememberLaneAnchor
 import dev.justinsmith.interval.ui.windowIsLandscape
 import dev.justinsmith.interval.workout.resources.Res
 import dev.justinsmith.interval.workout.resources.workout_pause
@@ -84,6 +75,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import kotlin.math.floor
 
 /**
  * Resolves the screen's ViewModel, scoped to its back-stack entry, and binds it to [WorkoutScreen]. [id] is
@@ -94,7 +86,7 @@ fun WorkoutRoute(id: Long, onExit: () -> Unit, modifier: Modifier = Modifier, fl
     val sharer = koinInject<Sharer>()
     val viewModel = koinViewModel<WorkoutViewModel> { parametersOf(id, flow) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    // Apart from the state: it moves every tick, and only the ring reads it, where it is drawn.
+    // Apart from the state: it moves every tick, and only the ground reads it, where it is drawn.
     val progress = viewModel.progress.collectAsStateWithLifecycle()
     if (state.running && state.keepScreenOn) KeepScreenOn()
     if (!state.isDone) AskToShowNotifications()
@@ -133,13 +125,12 @@ fun WorkoutRoute(id: Long, onExit: () -> Unit, modifier: Modifier = Modifier, fl
 }
 
 /**
- * The full-screen timer, with no tab bar, on the workout's ground. The phase colour is the progress
- * ring, the band along the top edge, the phase word and the primary control, so it reads from across
- * a room; tapping anywhere in the middle pauses or resumes. Wider-than-tall windows move the
- * controls into side rails at thumb reach, which leaves the middle for a much bigger clock.
+ * The full-screen timer, with no tab bar: the bell on the time that is left. Work is its paint from wall to wall and
+ * everything between is the dark, so the phase reads from across a room; tapping the stage pauses or resumes. A
+ * wider-than-tall window has the words and the controls beside the stage.
  *
- * End, or the system back gesture, pauses and asks first; backing out resumes it, or leaves it paused if it was
- * paused already. A workout that ends, early or not, turns into its summary.
+ * End, which shows once paused, or the system back gesture, pauses and asks first; backing out resumes it, or leaves
+ * it paused if it was paused already. A workout that ends, early or not, turns into its summary.
  *
  * With a keyboard (desktop, a Chromebook, a tablet's keyboard cover): Space or Enter pauses and
  * resumes, the arrow keys go back and skip, and Escape ends, the same as the End button. In a time cap, Enter is a
@@ -183,13 +174,8 @@ fun WorkoutScreen(
         isBackEnabled = !state.isDone,
         onBackCompleted = requestEnd,
     )
-    val accentState = phaseColor(state, primary = false)
-    val fillState = phaseColor(state, primary = true)
-    val accent = remember(accentState) { { accentState.value } }
-    val primaryFill = remember(fillState) { { fillState.value } }
     val focus = remember { FocusRequester() }
     var rootFocused by remember { mutableStateOf(false) }
-    val anchor = rememberLaneAnchor()
     // Key events only reach Compose through a focused node; take focus back after the dialog closes or summary arrives.
     LaunchedEffect(confirmingEnd, state.isDone) { if (!confirmingEnd) focus.requestFocus() }
     // Built afresh each time, since requestEnd reads this composition's state.
@@ -206,6 +192,7 @@ fun WorkoutScreen(
             onToggleHeart = onToggleHeart,
         ),
     )
+    val floor = remember { StageFloor() }
     // Sideways by the window: the workout fills it, so nothing need measure to know.
     val landscape = windowIsLandscape()
     Box(
@@ -217,15 +204,10 @@ fun WorkoutScreen(
             .focusable()
             .workoutKeys(enabled = !confirmingEnd, state, rootFocused, actions, onExit),
     ) {
-        // Still while paused or over: nothing moves under a pause, and the summary has no ring to draw round.
-        WorkoutLanes(anchor, accent, Modifier.matchParentSize(), paused = !state.running)
-        PhaseBand(accent, landscape)
         if (state.isDone) {
-            SummaryLayout(state, landscape, onRestart, onSavePreset, onExit, onShare, reflection, onSharePicture)
-        } else if (landscape) {
-            LandscapeWorkout(state, progress, accent, primaryFill, anchor, actions)
+            SummaryLayout(state, landscape, onRestart, onSavePreset, onExit, onShare, reflection, onSharePicture, floor)
         } else {
-            PortraitWorkout(state, progress, accent, primaryFill, anchor, actions)
+            RunningWorkout(state, progress, landscape, actions, floor)
         }
     }
     if (confirmingEnd && !state.isDone) {
@@ -245,6 +227,31 @@ fun WorkoutScreen(
     if (readingMove && !state.isDone) MoveReading(state, onClose = { readingMove = false })
 }
 
+/**
+ * The workout as it runs: on the stage, with the user's bell standing on the time, and under its floor what the bell
+ * says, or a flow's move and the figure doing it.
+ */
+@Composable
+private fun RunningWorkout(
+    state: WorkoutUiState,
+    progress: () -> Float,
+    landscape: Boolean,
+    actions: WorkoutActions,
+    floor: StageFloor,
+) {
+    val field = state.field
+    StatusBarOver(field)
+    val night = rememberNight(state.scene)
+    Spacer(Modifier.fillMaxSize().stageLight(state.bell, night))
+    OnField(field) {
+        if (landscape) {
+            WordsBeside { SidewaysStage(state, field, progress, night, actions, floor) }
+        } else {
+            StagedWorkout(state, field, progress, night, actions, floor)
+        }
+    }
+}
+
 /** The page of the flow's move held or coming, a sheet over the running workout; nothing once the flow is over. */
 @Composable
 private fun MoveReading(state: WorkoutUiState, onClose: () -> Unit) {
@@ -255,24 +262,8 @@ private fun MoveReading(state: WorkoutUiState, onClose: () -> Unit) {
     }
 }
 
-/**
- * The phase colour, crossfading as the phase changes: grey while paused, blue once done. For the
- * [primary] control's fill, paused is [WorkoutColors.onGround] instead, since no label reads on the grey.
- */
-@Composable
-private fun phaseColor(state: WorkoutUiState, primary: Boolean): State<Color> {
-    val colors = IntervalTheme.workout
-    val target = when {
-        state.isDone -> colors.done
-        state.paused -> if (primary) colors.onGround else colors.paused
-        else -> colors.of(state.phase)
-    }
-    return animateColorAsState(
-        target,
-        tween(Motion.PHASE_CROSSFADE_MILLIS),
-        label = if (primary) "primary" else "phase",
-    )
-}
+/** What the workout runs on: the bell's own colour with the lights up, night with them down ([StageLight]). */
+internal val WorkoutUiState.field: Field get() = scene.light.field
 
 /**
  * Space or Enter pauses and resumes, the arrow keys go back and skip (only while the root workout surface
@@ -303,145 +294,112 @@ private fun Modifier.workoutKeys(
     true
 }
 
+/**
+ * Upright: the stage from the top of the screen down to its floor, nothing over it; under the floor what the bell says
+ * and where the workout stands, and Back, Pause and Skip at the thumb.
+ */
 @Composable
-private fun PortraitWorkout(
+private fun StagedWorkout(
     state: WorkoutUiState,
+    field: Field,
     progress: () -> Float,
-    accent: () -> Color,
-    primaryFill: () -> Color,
-    anchor: LaneAnchor,
+    night: () -> Float,
     actions: WorkoutActions,
+    floor: StageFloor,
 ) {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .safeDrawingPadding()
-            .padding(top = Sizes.phaseBand + Spacing.space8, start = Spacing.space16, end = Spacing.space16)
-            .padding(vertical = Spacing.space16),
-    ) {
-        TopBar(state, actions)
-        state.flow?.let { flow ->
-            flow.step?.let { FlowHeading(it, accent, Modifier.fillMaxWidth().padding(top = Spacing.space16)) }
-            if (flow.figures) FlowFigure(flow, state.paused, actions.onOpenMove, Modifier.padding(top = Spacing.space8))
-        }
-        BoxWithConstraints(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .tapToPause(state, actions.onTogglePause),
-            contentAlignment = Alignment.Center,
-        ) {
-            // With a sensor in use the ring gives up the room its zone scale takes, on a window too short for both.
-            val under = IntervalSizes.tapHint
-            val room = if (state.liveHeartRate.inUse) under + IntervalSizes.zoneScaleRoom else under
-            val diameter = minOf(maxWidth, maxHeight - room, Sizes.ringMax)
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                RingReadout(state, progress, accent, diameter, Modifier.laneRing(anchor))
-                TapHint(state, Modifier.padding(top = Spacing.space12))
-                WorkoutHeart(state, actions.onToggleHeart, Modifier.padding(top = Spacing.space12))
-            }
-        }
-        // The rounds are the dial's laps (RingReadout); a cap has none, and its tally and Round done take the room.
-        val cap = state.cap
-        if (cap == null) {
-            Spacer(Modifier.height(Spacing.space20))
-        } else {
-            CapTally(cap, Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.space8))
-            RoundDoneButton(
+    val safe = WindowInsets.safeDrawing.asPaddingValues()
+    val sides = Modifier.padding(horizontal = Spacing.space16)
+    val asides: @Composable RowScope.() -> Unit = { Asides(state, actions) }
+    Column(Modifier.fillMaxSize().padding(bottom = safe.calculateBottomPadding() + Spacing.space12)) {
+        Column(Modifier.weight(1f).tapToPause(state, actions.onTogglePause)) {
+            WorkoutStage(
                 state,
-                primaryFill,
-                actions.onFinishRound,
-                Modifier.fillMaxWidth().padding(top = Spacing.space16, bottom = Spacing.space8),
+                progress,
+                night,
+                head = safe.calculateTopPadding() + Spacing.space8,
+                Modifier.weight(1f).fillMaxWidth(),
+                actions,
+                floor,
             )
+            val words = sides.padding(vertical = Spacing.space12).fillMaxWidth()
+            state.flow?.let { FlowWords(state, it, actions.onOpenMove, asides, words) }
+                ?: StageWords(state, asides, words)
         }
-        BottomControls(
-            state = state,
-            primaryFill = primaryFill,
-            actions = actions,
-        )
+        Column(sides, verticalArrangement = Arrangement.spacedBy(Spacing.space12)) {
+            WorkoutHeart(state, actions.onToggleHeart)
+            state.cap?.let {
+                CapTally(it)
+                RoundDoneButton(state, field, actions.onFinishRound, Modifier.fillMaxWidth())
+            }
+            BottomControls(state, field, actions)
+        }
     }
 }
 
-/** Sideways: End and Back on the left rail, +10s at the top of the right and Skip over Pause, the ring between. */
+/**
+ * What is seldom wanted and never by accident: End, once the workout is paused, and ten seconds more, then and
+ * whenever there is no work to do. Neither is ever over the stage.
+ */
 @Composable
-private fun LandscapeWorkout(
+private fun Asides(state: WorkoutUiState, actions: WorkoutActions) {
+    if (state.paused) EndPill(actions.onEnd)
+    val waits = state.paused || state.phase != Phase.Work
+    if (state.takesTime && waits) {
+        AddTimePill(actions.onAddTime)
+    }
+}
+
+/** A time cap runs as it was set, so it has no time to add. */
+internal val WorkoutUiState.takesTime: Boolean get() = cap?.live != true
+
+/** Sideways: the stage takes the height there is, and the words and every control stand beside it. */
+@Composable
+private fun SidewaysStage(
     state: WorkoutUiState,
+    field: Field,
     progress: () -> Float,
-    accent: () -> Color,
-    primaryFill: () -> Color,
-    anchor: LaneAnchor,
+    night: () -> Float,
     actions: WorkoutActions,
+    floor: StageFloor,
 ) {
-    Row(
-        Modifier
-            .fillMaxSize()
-            .safeDrawingPadding()
-            .padding(start = Sizes.phaseBand + Spacing.space8, end = Spacing.space20)
-            .padding(vertical = Spacing.space16),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.space16),
-    ) {
-        Column(
-            Modifier.width(IntervalSizes.rail).fillMaxHeight(),
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            EndPill(actions.onEnd, Modifier.fillMaxWidth())
-            if (state.cap?.live == true) {
-                UndoRoundButton(actions.onUndoRound, Modifier.fillMaxWidth().heightIn(min = Sizes.control))
-            } else {
-                BackButton(actions.onBack, Modifier.fillMaxWidth().heightIn(min = Sizes.control))
-            }
-        }
-        BoxWithConstraints(
+    val safe = WindowInsets.safeDrawing.asPaddingValues()
+    Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+        WorkoutStage(
+            state,
+            progress,
+            night,
+            head = Spacing.space8,
             Modifier
                 .weight(1f)
                 .fillMaxHeight()
+                .padding(bottom = safe.calculateBottomPadding() + Spacing.space16)
                 .tapToPause(state, actions.onTogglePause),
-            contentAlignment = Alignment.Center,
-        ) {
-            val diameter = minOf(maxHeight, maxWidth / 2, Sizes.ringMax)
-            LandscapeReadout(
-                state,
-                progress,
-                accent,
-                diameter,
-                Modifier.fillMaxWidth(),
-                ringModifier = Modifier.laneRing(anchor),
-                onOpenMove = actions.onOpenMove,
-                onToggleHeart = actions.onToggleHeart,
-            )
-        }
+            actions,
+            floor,
+        )
         Column(
-            Modifier.width(IntervalSizes.rail).fillMaxHeight(),
+            Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .padding(top = safe.calculateTopPadding(), bottom = safe.calculateBottomPadding())
+                .padding(Spacing.space12),
             verticalArrangement = Arrangement.spacedBy(Spacing.space8),
         ) {
-            val inCap = state.cap?.live == true
-            if (!inCap) AddTimePill(actions.onAddTime, Modifier.fillMaxWidth())
-            Spacer(Modifier.weight(1f))
-            if (inCap) RoundDoneButton(state, primaryFill, actions.onFinishRound, Modifier.fillMaxWidth())
-            SkipButton(actions.onSkip, Modifier.fillMaxWidth().heightIn(min = Sizes.control))
-            PrimaryButton(
-                state,
-                primaryFill,
-                actions.onTogglePause,
-                Modifier.fillMaxWidth().heightIn(min = Sizes.control),
-            )
+            val asides: @Composable RowScope.() -> Unit = { Asides(state, actions) }
+            val words = Modifier.weight(1f).fillMaxWidth().tapToPause(state, actions.onTogglePause)
+            state.flow?.let { FlowWords(state, it, actions.onOpenMove, asides, words, filling = true) }
+                ?: StageWords(state, asides, words)
+            WorkoutHeart(state, actions.onToggleHeart)
+            state.cap?.let {
+                CapTally(it)
+                RoundDoneButton(state, field, actions.onFinishRound, Modifier.fillMaxWidth())
+            }
+            BottomControls(state, field, actions)
         }
     }
 }
 
-/** The band of phase colour along the top edge, or the start edge sideways, just inside the system bars. */
-@Composable
-private fun BoxScope.PhaseBand(accent: () -> Color, landscape: Boolean) {
-    val inset = Modifier.safeDrawingPadding()
-    val band = if (landscape) {
-        Modifier.align(Alignment.CenterStart).then(inset).fillMaxHeight().width(Sizes.phaseBand)
-    } else {
-        Modifier.align(Alignment.TopCenter).then(inset).fillMaxWidth().height(Sizes.phaseBand)
-    }
-    Box(band.clip(Corners.full).drawBehind { drawRect(accent()) })
-}
-
-/** The readout area pauses or resumes on tap, with no ripple: the background change and toggle haptic answer. */
+/** The stage and its words pause or resume on tap, with no ripple: the lights and the toggle haptic answer. */
 @Composable
 private fun Modifier.tapToPause(state: WorkoutUiState, onTogglePause: () -> Unit): Modifier {
     val haptics = LocalHapticFeedback.current
@@ -457,32 +415,6 @@ private fun Modifier.tapToPause(state: WorkoutUiState, onTogglePause: () -> Unit
             onTogglePause()
         },
     )
-}
-
-/**
- * End and +10s with where the workout stands between them, or with large text under them, the whole width: squeezed
- * between the two it takes three lines and more ("Round 1 of / 8 · 5:33 / left").
- */
-@Composable
-private fun TopBar(state: WorkoutUiState, actions: WorkoutActions) {
-    val under = isLargeText()
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            EndPill(actions.onEnd)
-            if (!under) RoundStatus(state, Modifier.weight(1f).padding(horizontal = Spacing.space8))
-            // A time cap runs as it was set, so it has no time to add; the room is kept so the line stays centred.
-            if (state.cap?.live == true) {
-                Spacer(Modifier.width(Sizes.pillWidth))
-            } else {
-                AddTimePill(actions.onAddTime)
-            }
-        }
-        if (under) RoundStatus(state, Modifier.fillMaxWidth())
-    }
 }
 
 @Composable
@@ -523,7 +455,7 @@ private fun WorkoutScreenHeartRatePreview() {
     )
 }
 
-/** How far into its first work interval the preview shows the workout, so its ring is part filled. */
+/** How far into its first work interval the preview shows the workout, so its number is part crushed. */
 private const val PREVIEW_INTO_WORK_MILLIS = 12_000L
 
 @PreviewFormFactors
@@ -531,7 +463,10 @@ private const val PREVIEW_INTO_WORK_MILLIS = 12_000L
 private fun WorkoutScreenSummaryPreview() {
     val done = generateSequence(WorkoutEngine.start(IntervalConfig()).state) { WorkoutEngine.advance(it).state }
         .first { it.isDone }
-    WorkoutPreview(done.toUiState(running = false, elapsedSeconds = done.config.totalSeconds))
+    WorkoutPreview(
+        done.toUiState(running = false, elapsedSeconds = done.config.totalSeconds)
+            .copy(bellKg = 24.0, week = WeekStanding(count = 3, goal = 4, streak = 2)),
+    )
 }
 
 @PreviewFormFactors

@@ -5,14 +5,10 @@ package dev.justinsmith.interval.history
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toPixelMap
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
@@ -33,15 +29,16 @@ import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.builtInFlows
 import dev.justinsmith.interval.timer.builtInPresets
 import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.IntervalPalette
-import dev.justinsmith.interval.ui.IntervalSizes
-import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.Motion
 import dev.justinsmith.interval.ui.Window
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.BellDay
+import dev.justinsmith.interval.ui.bell.DayStands
 import dev.justinsmith.interval.ui.runUiTest
 import dev.justinsmith.interval.ui.setThemedContent
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.program
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -193,7 +190,7 @@ class HistoryScreenTest {
                 }
             },
         )
-        setThemedContent { WeekStrip(state.week, onDay = {}) }
+        setThemedContent { WeekOfBells(state.week, onDay = {}) }
 
         onNodeWithContentDescription("Monday, done, BJJ logged").assertExists()
         onNodeWithContentDescription("Tuesday, BJJ not logged").assertExists()
@@ -207,7 +204,7 @@ class HistoryScreenTest {
     }
 
     @Test
-    fun `a week with nothing done yet shows no time and the month keys only what it draws`() = runUiTest {
+    fun `a week with nothing done yet shows no time and the month counts the days trained`() = runUiTest {
         var state by mutableStateOf(
             oneWorkout.copy(sections = emptyList(), summary = RangeSummary(0, 0, null, 0, 0), hasPlans = true),
         )
@@ -222,27 +219,19 @@ class HistoryScreenTest {
         onNodeWithText("4 min").assertExists()
         onAllNodesWithText("4:00").assertCountEquals(1)
 
-        state = oneWorkout.copy(range = TrainingRange.Month)
+        val cells = week(
+            DayState.Done,
+            DayState.Missed,
+            DayState.Rest,
+            DayState.Planned,
+            DayState.Rest,
+            DayState.Rest,
+            DayState.Rest,
+        )
+        state = oneWorkout.copy(range = TrainingRange.Month, month = MonthView("October 2026", cells, current = true))
         // The month counts what the week does: days trained, not workouts.
         onNodeWithText("Days trained").assertExists()
         onNodeWithText("Workouts").assertDoesNotExist()
-        // A done day is keyed by the kind it was, not as "Done".
-        onNodeWithText("Done", useUnmergedTree = true).assertDoesNotExist()
-        onNodeWithText("Planned", useUnmergedTree = true).assertExists()
-        onNodeWithText("Missed", useUnmergedTree = true).assertExists()
-        onNodeWithText("Interval", useUnmergedTree = true).assertDoesNotExist()
-        onNodeWithText("Lift", useUnmergedTree = true).assertDoesNotExist()
-    }
-
-    @Test
-    fun `the month's key names the kinds its done days were and the marks it always draws`() = runUiTest {
-        setThemedContent { Legend(week(DayState.Done, DayState.Missed, DayState.Planned)) }
-        listOf("Conditioning", "Planned", "Missed").forEach {
-            onNodeWithText(it, useUnmergedTree = true).assertExists()
-        }
-        listOf("Strength", "Mobility", "Sport days").forEach {
-            onNodeWithText(it, useUnmergedTree = true).assertDoesNotExist()
-        }
     }
 
     @Test
@@ -258,7 +247,7 @@ class HistoryScreenTest {
                 DayState.Planned,
             ),
         )
-        setThemedContent { WeekStrip(state.week, onDay = { events += "day $it" }) }
+        setThemedContent { WeekOfBells(state.week, onDay = { events += "day $it" }) }
         onNodeWithContentDescription("Monday, done").assertExists()
         onNodeWithContentDescription("Tuesday, missed").assertExists()
         onNodeWithContentDescription("Wednesday, no workout").assertExists()
@@ -269,47 +258,38 @@ class HistoryScreenTest {
     }
 
     @Test
-    fun `the week strip marks each kind's share of a day in its colour`() = runUiTest {
-        var minutesRoom = 0
-        var palette: IntervalPalette? = null
-        val days = week(*Array(7) { DayState.Rest })
-        // A flow alone, a day of all three kinds, a session that took no time, a climb logged alone.
-        val strip = days.mapIndexed { index, day ->
+    fun `a day of the week is the bell it was done with on a bar of its time`() {
+        val coach = BellBody(16.0)
+        val next = BellBody(20.0)
+        val rest = week(*Array(7) { DayState.Rest })
+        // Strength with a 24, intervals half as long, strength with no bell, a climb logged alone, a day missed.
+        val days = rest.mapIndexed { index, day ->
             when (index) {
-                0 -> day.copy(state = DayState.Done, seconds = 360, mobilitySeconds = 360)
-                1 -> day.copy(state = DayState.Done, seconds = 360, liftSeconds = 120, mobilitySeconds = 120)
-                2 -> day.copy(state = DayState.Done, seconds = 0)
-                3 -> day.copy(state = DayState.Done, seconds = 0, sport = Sport.Climbing, sportLogged = true)
+                0 -> day.copy(state = DayState.Done, seconds = 1200, liftSeconds = 1200, bellKg = 24.0)
+                1 -> day.copy(state = DayState.Done, seconds = 600)
+                2 -> day.copy(state = DayState.Done, seconds = 300, liftSeconds = 300)
+                3 -> day.copy(state = DayState.Planned, today = true, bellKg = next.kilograms)
+                4 -> day.copy(state = DayState.Done, seconds = 0, sport = Sport.Climbing, sportLogged = true)
+                5 -> day.copy(state = DayState.Missed)
                 else -> day
             }
         }
-        setThemedContent {
-            palette = IntervalTheme.palette
-            minutesRoom = with(LocalDensity.current) { IntervalTheme.type.caption.lineHeight.roundToPx() }
-            WeekStrip(strip, onDay = {})
-        }
-        val colors = checkNotNull(palette)
-        val kinds = listOf(colors.accent, colors.workMark, colors.restMark, colors.sportMark, colors.textDim)
-        val barHeight = with(density) { IntervalSizes.weekBar.roundToPx() } + minutesRoom
-
-        // The kinds a day's bar shows, top to bottom, down its middle; the minutes over it are said in the dim ink.
-        fun barOf(description: String): List<Color> {
-            val image = onNodeWithContentDescription(description).captureToImage().toPixelMap()
-            return (0 until minOf(barHeight, image.height))
-                .map { y -> image[image.width / 2, y] }
-                .filter { it in kinds }
-                .fold(emptyList<Color>()) { seen, color -> if (seen.lastOrNull() == color) seen else seen + color }
-                .let { seen -> if (seen.size > 1 && seen.first() == colors.textDim) seen.drop(1) else seen }
-        }
-
-        assertEquals(listOf(colors.restMark), barOf("Monday, done"))
-        assertEquals(listOf(colors.restMark, colors.workMark, colors.accent), barOf("Tuesday, done"))
-        assertEquals(listOf(colors.accent), barOf("Wednesday, done"))
-        assertEquals(listOf(colors.sportMark), barOf("Today, done, Climbing logged"))
+        assertEquals(
+            listOf(
+                BellDay(BellBody(24.0), DayStands.Done, share = 1f),
+                BellDay(coach, DayStands.Done, share = 0.5f),
+                BellDay(coach, DayStands.Done, share = 0.25f),
+                BellDay(next, DayStands.Today),
+                BellDay(null, DayStands.Done),
+                BellDay(null, DayStands.Missed),
+                BellDay(null, DayStands.Bare),
+            ),
+            days.asBellDays(coach),
+        )
     }
 
     @Test
-    fun `with a goal the ring and streak show and without one it can be set`() = runUiTest {
+    fun `with a goal the count and streak show and without one it can be set`() = runUiTest {
         var state by mutableStateOf(oneWorkout.copy(weekCount = 3, goal = 4, streak = Streak(5, 7)))
         setThemedContent { HistoryScreen(state, actions) }
         onNodeWithContentDescription("3 of 4 days trained this week").assertExists()
@@ -318,12 +298,12 @@ class HistoryScreenTest {
 
         state = state.copy(weekCount = 4)
         onNodeWithText("Goal met").assertExists()
-        // The ring closes on the goal, ignites and pops; the figure still reads.
+        // The count rolls to the goal; the figure still reads.
         mainClock.advanceTimeBy(Motion.ENTER_MILLIS + Motion.CONTENT_MILLIS.toLong())
         onNodeWithContentDescription("4 of 4 days trained this week").assertExists()
 
         state = oneWorkout
-        onNodeWithText("1 day trained").assertExists()
+        onNodeWithContentDescription("1 day trained this week").assertExists()
         onNodeWithText("Set a weekly goal").performClick()
         assertEquals(listOf("plan"), events)
     }
@@ -333,7 +313,7 @@ class HistoryScreenTest {
         // Two days: a session on Lift and three interval workouts, and a class.
         val state = oneWorkout.copy(weekCount = 2, weekLifts = 1, weekIntervals = 3, weekSports = 1)
         setThemedContent { HistoryScreen(state, actions) }
-        onNodeWithText("2 days trained").assertExists()
+        onNodeWithContentDescription("2 days trained this week").assertExists()
         onNodeWithText("1 strength · 3 conditioning · 1 sport day").assertExists()
     }
 
@@ -400,11 +380,10 @@ class HistoryScreenTest {
         onNodeWithText("Fri").assertExists()
         onNodeWithText("Sat").assertExists()
         onNodeWithText("Sun").assertExists()
-        // One short line each, its kind first, with its length as the figure on a later row; the look says the rest.
+        // One line each, led by its kind, with its length as the figure on a later row.
         onAllNodes(hasText("Strength · Day 1 of", substring = true)).assertCountEquals(2)
-        onNodeWithText("Conditioning").assertExists()
-        onNodeWithText("Conditioning · 30s on · 30s off · ×10").assertDoesNotExist()
-        onNodeWithText("Sport day").assertExists()
+        onNodeWithText("Conditioning · 30s on · 30s off · ×10").assertExists()
+        onNodeWithText("Sport day · Counts toward your week").assertExists()
         onNodeWithText(formatClock(hiit.config.totalSeconds)).assertExists()
         onNodeWithText("15 min").assertExists()
         // Start on today's row alone; a later row opens the look, where Start is.
@@ -541,7 +520,7 @@ class HistoryScreenTest {
         val upNext = listOf(UpNextItem.Lift(20_742, HistoryDay.Today, programDay = null, planId = 1))
         setThemedContent { HistoryScreen(oneWorkout.copy(upNext = upNext, hasPlans = true), actions) }
         onNodeWithText("Strength session").assertExists()
-        onNodeWithText("Any strength session").assertExists()
+        onNodeWithText("Strength · Any strength session").assertExists()
         onNodeWithText("Start").performClick()
         assertEquals(listOf("lift null"), events)
     }

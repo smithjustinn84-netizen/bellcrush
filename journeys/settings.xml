@@ -38,11 +38,11 @@
     <action>Go back with the system's Back</action>
     <action>Verify that the Timer is shown</action>
     <action>Tap the Timer's "Settings" button, scroll to "Appearance" and verify that under "App icon" the two icons show as cards, "Kettlebell" ringed and ticked, the icon a fresh install wears, and that a pill under them says "Interval closes to change its icon"</action>
-    <action>Press and hold the "Ring" card, drag the finger round it and verify that the card leans under the finger with a sheen sliding across it, then lift off outside it and verify that it settles flat and "Kettlebell" is still selected</action>
-    <action>Tap "Ring" and verify that a dialog asks "Change the app icon?" and says the app closes to change it; tap "Cancel" and verify that "Kettlebell" is still selected</action>
-    <action>Tap "Ring" again, then "Change", and verify that the app closes to the launcher within a few seconds</action>
-    <action>Open the app drawer and verify that Interval's icon is the flat ring of three arcs, not the kettlebell; tap it and verify that the app opens on Today</action>
-    <action>Tap a "Workout" or "Lift" button on the app's home-screen widget, if one is placed, and verify that the app opens; go back to Today without starting anything</action>
-    <action>Open Settings, scroll to "Appearance" and verify that "Ring" is selected; tap "Kettlebell", then "Change", and verify that the app closes and the drawer shows the kettlebell again</action>
+    <action>Press and hold the "Flat" card, drag the finger round it and verify that the card leans under the finger with a sheen sliding across it, then lift off outside it and verify that it settles flat and "Kettlebell" is still selected</action>
+    <action>Tap "Flat" and verify that a dialog asks "Change the app icon?" and says the app closes to change it; tap "Cancel" and verify that "Kettlebell" is still selected</action>
+    <action>Tap "Flat" again, then "Change", and verify that the app closes to the launcher within a few seconds</action>
+    <action>Open the app drawer and verify that Interval's icon is the flat one, a flat yellow kettlebell with two eyes on black, not the lit bell on yellow; tap it and verify that the app opens on Today</action>
+    <action>Tap a "Workout" or "Strength" button on the app's home-screen widget, if one is placed, and verify that the app opens; go back to Today without starting anything</action>
+    <action>Open Settings, scroll to "Appearance" and verify that "Flat" is selected; tap "Kettlebell", then "Change", and verify that the app closes and the drawer shows the lit bell again</action>
   </actions>
 </journey>

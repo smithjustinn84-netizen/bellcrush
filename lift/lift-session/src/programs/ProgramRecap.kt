@@ -7,25 +7,26 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.QuietTextButton
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TitledTile
 import dev.justinsmith.interval.ui.isLargeText
 import dev.justinsmith.lift.domain.EaseReason
 import dev.justinsmith.lift.domain.Followed
 import dev.justinsmith.lift.domain.Gear
 import dev.justinsmith.lift.domain.LiftChange
 import dev.justinsmith.lift.domain.LiftSession
+import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.NextCycle
 import dev.justinsmith.lift.domain.Program
 import dev.justinsmith.lift.domain.ProgramId
@@ -52,11 +53,10 @@ import dev.justinsmith.lift.session.resources.recap_move_on
 import dev.justinsmith.lift.session.resources.recap_move_on_why
 import dev.justinsmith.lift.session.resources.recap_next_cycle
 import dev.justinsmith.lift.session.resources.recap_sets_done
-import dev.justinsmith.lift.ui.demo.ExerciseThumb
-import dev.justinsmith.lift.ui.demo.rep
 import dev.justinsmith.lift.ui.liftName
 import dev.justinsmith.lift.ui.programName
 import dev.justinsmith.lift.ui.setLine
+import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -69,45 +69,33 @@ import org.jetbrains.compose.resources.stringResource
 internal fun NextCycleCard(recap: ProgramRecap, actions: ProgramProgressActions, modifier: Modifier = Modifier) {
     val palette = IntervalTheme.palette
     val next = recap.next
-    Column(modifier) {
-        GroupLabel(stringResource(Res.string.recap_next_cycle))
-        ListCard {
-            Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.space16),
-                ) {
-                    // The words alone with large text, which say as much as the ring.
-                    if (!isLargeText()) CompletionDial(recap)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
-                        Text(
-                            stringResource(
-                                when (next) {
-                                    is NextCycle.GoAgain -> if (next.fromLast) {
-                                        Res.string.recap_go_again_heavier
-                                    } else {
-                                        Res.string.recap_go_again
-                                    }
+    TitledTile(stringResource(Res.string.recap_next_cycle), modifier) {
+        Column(
+            Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
+            verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+        ) {
+            Text(
+                stringResource(
+                    when (next) {
+                        is NextCycle.GoAgain ->
+                            if (next.fromLast) Res.string.recap_go_again_heavier else Res.string.recap_go_again
 
-                                    is NextCycle.EaseOff -> Res.string.recap_ease_off
+                        is NextCycle.EaseOff -> Res.string.recap_ease_off
 
-                                    is NextCycle.MoveOn -> Res.string.recap_move_on
-                                },
-                            ),
-                            style = IntervalTheme.type.value,
-                            color = palette.text,
-                            modifier = Modifier.semantics { heading() },
-                        )
-                        Text(
-                            stringResource(Res.string.recap_sets_done, recap.setsDone, recap.setsPlanned),
-                            style = IntervalTheme.type.meta,
-                            color = palette.textDim,
-                        )
-                    }
-                }
-                Text(nextCycleWhy(next), style = IntervalTheme.type.body, color = palette.text)
-                NextCycleButtons(next, actions)
-            }
+                        is NextCycle.MoveOn -> Res.string.recap_move_on
+                    },
+                ),
+                style = IntervalTheme.type.section,
+                color = palette.text,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(
+                stringResource(Res.string.recap_sets_done, recap.setsDone, recap.setsPlanned),
+                style = IntervalTheme.type.body,
+                color = palette.text,
+            )
+            Text(nextCycleWhy(next), style = IntervalTheme.type.meta, color = palette.textDim)
+            NextCycleButtons(next, actions)
         }
     }
 }
@@ -170,49 +158,42 @@ private fun NextCycleButtons(next: NextCycle, actions: ProgramProgressActions) {
     }
 }
 
-/** Each lift done more than once in the run, its best set at the start beside its best at the end. */
+/**
+ * Each lift done more than once in the run, its best set at the start and at the end in words, with what each was done
+ * with, the bell it began on and the one it finished on, and how far that is at the row's end.
+ */
 @Composable
 internal fun LiftChanges(lifts: List<LiftChange>, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        GroupLabel(stringResource(Res.string.recap_lifts))
-        ListCard {
-            lifts.forEachIndexed { i, lift ->
-                if (i > 0) RowDivider()
-                LiftChangeRow(lift)
+    TitledTile(stringResource(Res.string.recap_lifts), modifier) {
+        lifts.forEachIndexed { i, lift ->
+            if (i > 0) RowDivider()
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = Spacing.space16, vertical = Spacing.space12),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
+                    Text(
+                        liftName(lift.exercise, lift.double),
+                        style = IntervalTheme.type.label,
+                        color = IntervalTheme.palette.text,
+                    )
+                    Text(
+                        stringResource(Res.string.recap_lift_change, setLine(lift.first), setLine(lift.last)),
+                        style = IntervalTheme.type.meta,
+                        color = IntervalTheme.palette.textDim,
+                    )
+                    if (isLargeText()) LiftGainText(lift)
+                }
+                LiftChangeLoads(lift)
+                if (!isLargeText()) LiftGainText(lift)
             }
         }
     }
 }
 
-/** A lift's figure, what it went from and to, and how far that is at the row's end; under it with large text. */
-@Composable
-private fun LiftChangeRow(lift: LiftChange) {
-    val large = isLargeText()
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = Spacing.space16, vertical = Spacing.space12),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
-    ) {
-        if (!large) {
-            val figure = lift.exercise.rep
-            if (figure == null) RecapLiftTile(lift.exercise, lift.double) else ExerciseThumb(figure)
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
-            Text(
-                liftName(lift.exercise, lift.double),
-                style = IntervalTheme.type.label,
-                color = IntervalTheme.palette.text,
-            )
-            Text(
-                stringResource(Res.string.recap_lift_change, setLine(lift.first), setLine(lift.last)),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
-            )
-            if (large) LiftGainText(lift)
-        }
-        if (!large) LiftGainText(lift)
-    }
-}
+/** The bell the previews train with. */
+private const val PREVIEW_BELL = 24.0
 
 /** A beginner's program done in full, its bell a size heavier each week: the recap moves on. */
 @PreviewFormFactors
@@ -221,11 +202,12 @@ private fun ProgramRecapPreview() {
     val program = program(ProgramId.FirstHundredSwings)
     val sessions = (1..program.totalDays).map { previewDay(program, it) }.asReversed()
     val progress = programProgress(Followed(program, 0), sessions)
-    IntervalTheme(darkTheme = true) {
+    IntervalTheme {
         ProgramProgressScreen(
             ProgramProgressUiState(
                 progress,
                 recap = programRecap(progress, Gear(bells = PREVIEW_BELLS), PREVIEW_REST_SECONDS),
+                load = Load.Bell(PREVIEW_BELL),
             ),
             ProgramProgressActions(),
         )

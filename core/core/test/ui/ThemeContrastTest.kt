@@ -1,14 +1,15 @@
 package dev.justinsmith.interval.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.toArgb
 import dev.justinsmith.interval.platform.HeartRateZone
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.StageLight
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
@@ -16,7 +17,10 @@ import kotlin.test.assertTrue
  * Every text pair on both screens passes; there are no documented exceptions left.
  */
 class ThemeContrastTest {
-    private val palettes = mapOf("light" to lightPalette, "dark" to darkPalette)
+    /** Both themes, in the paint of every bell the coach may be. */
+    private val palettes = listOf("light" to lightPalette, "dark" to darkPalette).flatMap { (theme, palette) ->
+        standardBellSizes.map { "$theme $it kg" to palette.paintedAs(BellBody(it)) }
+    }
 
     private fun contrast(foreground: Color, background: Color): Double {
         val fg = foreground.compositeOver(background).luminance() + 0.05
@@ -50,8 +54,7 @@ class ThemeContrastTest {
     fun `labels read on accent`() {
         palettes.forEach { (theme, p) ->
             assertContrast(4.5, p.onAccent, p.accent, "$theme onAccent on accent")
-            assertContrast(4.5, p.onFill(p.accentFill), p.accentFill, "$theme label on accentFill")
-            listOf(p.workMark, p.restMark, p.sportMark).forEach {
+            listOf(p.workMark, p.restMark, p.mobilityMark, p.sportMark).forEach {
                 assertContrast(4.5, p.onFill(it), it, "$theme label on $it")
             }
             assertContrast(4.5, p.onDanger, p.danger, "$theme onDanger on danger")
@@ -63,7 +66,8 @@ class ThemeContrastTest {
         palettes.forEach { (theme, p) ->
             assertContrast(4.5, p.accent, p.surface, "$theme accent caption on surface")
             assertContrast(4.5, p.workMark, p.surface, "$theme workMark caption on surface")
-            assertContrast(4.5, p.restMark, p.surface, "$theme restMark caption on surface")
+            // Mobility's sage only ever marks, a stripe or a bar beside words in the page's ink: 3:1, as a mark needs.
+            assertContrast(3.0, p.mobilityMark, p.surface, "$theme mobilityMark on surface")
             assertContrast(4.5, p.sportMark, p.surface, "$theme sportMark caption on surface")
         }
     }
@@ -96,27 +100,38 @@ class ThemeContrastTest {
 
     @Test
     fun `workout text reads where the system says it does`() {
-        mapOf("light" to lightWorkoutColors, "dark" to darkWorkoutColors).forEach { (theme, w) ->
+        listOf("light" to lightWorkoutColors, "dark" to darkWorkoutColors).flatMap { (theme, colors) ->
+            standardBellSizes.map { "$theme $it kg" to colors.paintedAs(BellBody(it)) }
+        }.forEach { (theme, w) ->
             listOf(w.ground, w.control).forEach { ground ->
                 assertContrast(4.5, w.onGround, ground, "$theme onGround on $ground")
                 assertContrast(4.5, w.onGroundDim, ground, "$theme onGroundDim on $ground")
             }
-            // The phase word and the ring sit on the ground; onFill labels the primary control filled with them.
+            // The phase word sits on the ground; onFill labels the primary control filled with them.
             listOf(w.prep, w.work, w.rest, w.setRest, w.done).forEach { phase ->
                 assertContrast(4.5, phase, w.ground, "$theme $phase on ground")
                 assertContrast(4.5, w.onFill(phase), phase, "$theme label on $phase")
             }
             // Paused, the primary control fills with onGround, since no label reads on the paused grey.
             assertContrast(4.5, w.onFill(w.onGround), w.onGround, "$theme label on onGround")
-            assertContrast(3.0, w.paused, w.ground, "$theme paused ring on ground")
+            assertContrast(3.0, w.paused, w.ground, "$theme paused on ground")
         }
     }
 
     @Test
-    fun `dark workout labels stay ink`() {
-        val w = darkWorkoutColors
-        listOf(w.prep, w.work, w.rest, w.setRest, w.done, w.onGround).forEach {
-            assertEquals(PhaseColors.ink, w.onFill(it))
+    fun `words read on every field and every bell`() {
+        val phases = with(Fields) { listOf(mobility, sport, iron, done) }
+        val bells = standardBellSizes.flatMap {
+            listOf(BellPaint.of(it).field, StageLight.day(BellBody(it)).field, StageLight.night(BellBody(it)).field)
+        }
+        (phases + bells).distinct().forEach { field ->
+            assertContrast(4.5, field.ink, field.fill, "ink on ${field.fill}")
+            assertContrast(4.5, field.dim.compositeOver(field.fill), field.fill, "dim on ${field.fill}")
+            assertContrast(4.5, field.onInk, field.ink, "a slab's label on ${field.fill}")
+            assertContrast(4.5, field.ink, field.inset.compositeOver(field.fill), "ink on the inset of ${field.fill}")
+        }
+        standardBellSizes.map(BellPaint::of).forEach {
+            assertContrast(3.0, it.number, it.body, "the number on ${it.body}")
         }
     }
 
@@ -125,7 +140,6 @@ class ThemeContrastTest {
         palettes.forEach { (theme, p) ->
             assertContrast(3.0, p.workMark, p.tint(p.workMark), "$theme work on its tint")
             assertContrast(3.0, p.restMark, p.tint(p.restMark), "$theme rest on its tint")
-            assertContrast(3.0, p.onPrepTint, p.tint(p.prepMark), "$theme onPrepTint on the prep tint")
             assertContrast(4.5, p.text, p.tint(p.workMark), "$theme text on the work tint")
         }
     }
@@ -136,10 +150,9 @@ class ThemeContrastTest {
             assertContrast(4.5, Color.White, lightPalette.heartZones.of(zone), "light white on $zone")
         }
     }
-
-    @Test
-    fun `accent tint matches the design system`() {
-        assertEquals(Color(0xFFFAEDD5).toArgb(), lightPalette.accentTint.toArgb())
-        assertEquals(Color(0xFF272A1E).toArgb(), darkPalette.accentTint.toArgb())
-    }
 }
+
+/** The sizes a competition bell comes in, and one it does not. */
+private val standardBellSizes = listOf(
+    4.0, 6.0, 8.0, 12.0, 15.9, 16.0, 18.0, 20.0, 24.0, 28.0, 32.0, 36.0, 40.0, 44.0, 48.0,
+)

@@ -2,10 +2,9 @@ package dev.justinsmith.interval.today
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,13 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import dev.justinsmith.interval.history.StartPill
 import dev.justinsmith.interval.timer.SparringSetup
 import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.today.resources.Res
-import dev.justinsmith.interval.today.resources.home_sparring
-import dev.justinsmith.interval.today.resources.home_sparring_caption
-import dev.justinsmith.interval.today.resources.home_sparring_set
 import dev.justinsmith.interval.today.resources.sparring_fewer
 import dev.justinsmith.interval.today.resources.sparring_more
 import dev.justinsmith.interval.today.resources.sparring_note
@@ -34,33 +29,15 @@ import dev.justinsmith.interval.today.resources.sparring_title
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.ListCard
+import dev.justinsmith.interval.ui.LocalRowInset
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.StartButton
-import dev.justinsmith.interval.ui.configDescription
-import dev.justinsmith.interval.ui.joined
+import dev.justinsmith.interval.ui.isLargeText
 import dev.justinsmith.lift.ui.Stepper
+import kotlinx.coroutines.flow.onStart
 import org.jetbrains.compose.resources.stringResource
-
-/**
- * The sparring timer on a BJJ day's card, under a hairline: the rounds as they were last set, behind a quiet button
- * that opens its sheet, as the row itself does.
- */
-@Composable
-internal fun SparringRow(setup: SparringSetup, onOpen: () -> Unit) {
-    Column {
-        HorizontalDivider(color = IntervalTheme.palette.line)
-        QuietRow(
-            caption = stringResource(Res.string.home_sparring_caption),
-            name = stringResource(Res.string.home_sparring),
-            detail = joined(listOf(configDescription(setup.config), formatClock(setup.totalSeconds))),
-            modifier = Modifier.padding(vertical = Spacing.space12),
-            onClick = onOpen,
-            onClickLabel = stringResource(Res.string.home_sparring_set),
-        ) { StartPill(primary = false, onClick = onOpen, label = stringResource(Res.string.home_sparring_set)) }
-    }
-}
 
 /**
  * The sparring timer's sheet, from a BJJ day's card: how long a round is, the rest between and how many, opening on
@@ -149,10 +126,13 @@ private fun SparringField(
     step: Int,
     onValue: (Int) -> Unit,
 ) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = Spacing.space16, vertical = Spacing.space8),
-        verticalAlignment = Alignment.CenterVertically,
+    // Large text gives the value a line of its own: beside the name "5:00" would be cut to "5…".
+    val under = isLargeText()
+    FlowRow(
+        Modifier.fillMaxWidth().padding(horizontal = LocalRowInset.current, vertical = Spacing.space8),
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
+        itemVerticalAlignment = Alignment.CenterVertically,
+        maxItemsInEachRow = if (under) 1 else 2,
     ) {
         Text(
             label,

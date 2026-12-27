@@ -7,13 +7,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -23,7 +21,6 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
@@ -45,6 +42,7 @@ import dev.justinsmith.interval.ui.SnatchAsk
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.runUiTest
 import dev.justinsmith.interval.ui.setThemedContent
+import kotlinx.coroutines.test.advanceTimeBy
 import org.jetbrains.skia.Image
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -59,10 +57,6 @@ private val states: List<WorkoutState> = generateSequence(WorkoutEngine.start(In
 private val firstWork = states.first { it.phase == Phase.Work }
 private val firstRest = states.first { it.phase == Phase.Rest }
 private val done = states.last()
-
-/** How far a pixel's blue stands over its red and its green to count as blue: zone 1's, on the workout's ground. */
-private const val BLUE_OVER_RED = 0.12f
-private const val BLUE_OVER_GREEN = 0.04f
 
 class WorkoutScreenTest {
     private val calls = mutableListOf<String>()
@@ -113,39 +107,6 @@ class WorkoutScreenTest {
         state = state.copy(liveHeartRate = LiveHeartRateState.Disconnected)
         onNodeWithText("No signal").assertExists()
         onNodeWithText("Last 120 bpm").assertExists()
-    }
-
-    @Test
-    fun `a heart read by the sensor rings the dial in its zone's colour`() = runUiTest {
-        var state by mutableStateOf(firstWork.toUiState(running = true))
-        setThemedContent { Screen(state) }
-        assertEquals(0, blueOverTheClock(state.clock), "nothing of the workout's own is blue")
-
-        // Zone 1's blue: the bezel round the band, where no other colour of a work interval is.
-        state = state.copy(liveHeartRate = LiveHeartRateState.Reading(bpm = 100), maxHeartRate = 190)
-        waitForIdle()
-        assertTrue(blueOverTheClock(state.clock) > 0, "the bezel is drawn in the zone's colour")
-
-        state = state.copy(liveHeartRate = LiveHeartRateState.Disconnected)
-        waitForIdle()
-        assertEquals(0, blueOverTheClock(state.clock), "a sensor lost leaves no bezel")
-    }
-
-    /**
-     * How many pixels from the top of the screen to the foot of the [clock] are blue: the ring's upper half and all
-     * over it, clear of the zone scale under the ring, which has every zone's colour on it.
-     */
-    private fun ComposeUiTest.blueOverTheClock(clock: String): Int {
-        val foot = onNodeWithText(clock).fetchSemanticsNode().boundsInRoot.bottom.toInt()
-        val pixels = onRoot().captureToImage().toPixelMap()
-        var blue = 0
-        for (y in 0 until minOf(foot, pixels.height)) {
-            for (x in 0 until pixels.width) {
-                val color = pixels[x, y]
-                if (color.blue > color.red + BLUE_OVER_RED && color.blue > color.green + BLUE_OVER_GREEN) blue++
-            }
-        }
-        return blue
     }
 
     @Test
@@ -249,12 +210,11 @@ class WorkoutScreenTest {
         )
         setThemedContent { Screen(rich) }
         onNodeWithText("Share").performClick()
-        onNodeWithText("HR").assertIsDisplayed()
+        onNodeWithText("Heart").assertIsDisplayed()
         onNodeWithText("Week").assertIsDisplayed()
-        // The figure stands where the heart rate does, and is offered once that is off.
-        onNodeWithText("Figure").assertDoesNotExist()
-        onNodeWithText("HR").performClick()
-        onNodeWithText("Figure").assertIsDisplayed()
+        onNodeWithText("Black").assertIsDisplayed()
+        // The way through the figure's poses shows once the figure does.
+        onNodeWithText("Figure").performClick()
         onNodeWithText("Pose").assertIsDisplayed()
         onNodeWithText("Share picture").assertIsDisplayed()
         onNodeWithText("Share as text").assertIsDisplayed()
@@ -270,9 +230,12 @@ class WorkoutScreenTest {
         )
         setThemedContent { Screen(rich) }
         onNodeWithText("Share").performClick()
-        onNodeWithText("HR").performClick()
+        onNodeWithText("Pose").assertDoesNotExist()
+        onNodeWithText("Figure").performClick()
         onNodeWithText("Pose").performClick()
+        onNodeWithText("Heart").performClick()
         onNodeWithText("Week").performClick()
+        onNodeWithText("Black").performClick()
         onNodeWithText("Figure").performClick()
         onNodeWithText("Pose").assertDoesNotExist()
         onNodeWithText("Share picture").performClick()
@@ -288,12 +251,28 @@ class WorkoutScreenTest {
         onNodeWithText("Pause").performClick()
         onNodeWithContentDescription("Skip to next interval").performClick()
         onNodeWithContentDescription("Back to previous interval").performClick()
-        onNodeWithContentDescription("Add ten seconds").performClick()
-        assertEquals(listOf("toggle pause", "skip", "back", "add time"), calls)
+        assertEquals(listOf("toggle pause", "skip", "back"), calls)
     }
 
     @Test
-    fun `a change of phase brings the new word in over its ring`() = runUiTest {
+    fun `nothing seldom wanted is under a hand that works and it is there once the work stops`() = runUiTest {
+        var state by mutableStateOf(firstWork.toUiState(running = true))
+        setThemedContent { Screen(state) }
+        onNodeWithContentDescription("End workout").assertDoesNotExist()
+        onNodeWithContentDescription("Add ten seconds").assertDoesNotExist()
+
+        state = firstRest.toUiState(running = true)
+        onNodeWithContentDescription("Add ten seconds").performClick()
+        onNodeWithContentDescription("End workout").assertDoesNotExist()
+
+        state = firstWork.toUiState(running = false)
+        onNodeWithContentDescription("Add ten seconds").performClick()
+        onNodeWithContentDescription("End workout").assertExists()
+        assertEquals(listOf("add time", "add time"), calls)
+    }
+
+    @Test
+    fun `a change of phase brings the new word in`() = runUiTest {
         var state by mutableStateOf(firstWork.toUiState(running = true))
         setThemedContent { Screen(state) }
         onNodeWithText("Work").assertExists()
@@ -307,7 +286,6 @@ class WorkoutScreenTest {
     fun `paused, it says so and offers to resume`() = runUiTest {
         setThemedContent { Screen(firstWork.toUiState(running = false)) }
         onNodeWithText("Paused").assertExists()
-        onNodeWithText("Tap anywhere to resume").assertExists()
         onNodeWithText("Resume").performClick()
         assertEquals(listOf("toggle pause"), calls)
     }
@@ -315,7 +293,7 @@ class WorkoutScreenTest {
     @Test
     fun `ending before a round is done saves nothing`() = runUiTest {
         setThemedContent { Screen(firstWork.toUiState(running = true)) }
-        onNodeWithContentDescription("End workout").performClick()
+        onNode(isFocused()).performKeyInput { pressKey(Key.Escape) }
         onNodeWithText("No round is finished yet, so nothing is saved.").assertExists()
         onNodeWithText("End workout").performClick()
         waitForIdle()
@@ -349,8 +327,8 @@ class WorkoutScreenTest {
                 onExit = { calls += "exit" },
             )
         }
-        onNodeWithContentDescription("End workout").performClick()
-        assertFalse(running, "End pauses while it asks")
+        onNode(isFocused()).performKeyInput { pressKey(Key.Escape) }
+        assertFalse(running, "Leaving pauses while it asks")
         onNode(hasText("Resume") and hasAnyAncestor(isDialog())).performClick()
         onNodeWithText("End workout?").assertDoesNotExist()
         assertTrue(running, "Resume carries on")
@@ -406,18 +384,35 @@ class WorkoutScreenTest {
         onNodeWithText("Rest").assertExists()
         onNodeWithText("Next: round 2 of 8").assertExists()
         state = states.last { it.phase == Phase.Work }.toUiState(running = true)
-        onNodeWithText("Last round — finish strong").assertExists()
+        onNodeWithText("Next: done").assertExists()
+    }
+
+    @Test
+    fun `with large text what is next stands whole over the heart rate`() = runUiTest {
+        val reading = LiveHeartRateState.Reading(bpm = 158)
+        setThemedContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
+                Screen(firstWork.toUiState(running = true).copy(liveHeartRate = reading, maxHeartRate = 190))
+            }
+        }
+        // The clock gives way, not the words: they were cut by the heart rate's panel.
+        val next = onNodeWithText("Next: rest 0:15", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val heart = onNodeWithContentDescription("158 beats per minute, Zone 4, Threshold").getUnclippedBoundsInRoot()
+        assertTrue(next.bottom <= heart.top, "next $next, heart $heart")
     }
 
     @Test
     fun `a finished workout shows its summary`() = runUiTest {
-        setThemedContent { Screen(done.toUiState(running = false)) }
+        setThemedContent { Screen(done.toUiState(running = false, elapsedSeconds = 355)) }
         onNodeWithText("Saved to your log").assertExists()
-        onNodeWithText("8/8").assertExists()
+        // What the bell says of it, over the total it stands on.
+        onNodeWithText("8 rounds", substring = true).assertExists()
+        onNodeWithContentDescription("Time 5:55").assertExists()
         onNodeWithText("Custom · 30s on · 15s off · ×8").assertExists()
         onNodeWithText("Repeat").performClick()
         onNodeWithText("Close").performClick()
-        onNodeWithText("Save as preset").performClick()
+        onNodeWithText("Save as preset").performScrollTo().performClick()
         // The editor's name field, over the summary's note.
         onAllNodes(hasSetTextAction()).onLast().performTextInput("Classic")
         onNodeWithText("Save").performClick()
@@ -435,9 +430,10 @@ class WorkoutScreenTest {
         }
         waitForIdle()
         // Where each is laid out, not the part of it on show: a field scrolled under the actions is clipped to nothing.
-        val note = onNode(hasSetTextAction()).fetchSemanticsNode().let { it.positionInRoot.y + it.size.height }
+        // The note can wait for a scroll; how it felt is one tap, and is asked while it is fresh.
+        val effort = onNodeWithText("Hard").fetchSemanticsNode().let { it.positionInRoot.y + it.size.height }
         val repeat = onNodeWithText("Repeat").fetchSemanticsNode().positionInRoot.y
-        assertTrue(note <= repeat, "the note field ends at $note px, under Repeat at $repeat px")
+        assertTrue(effort <= repeat, "how it felt ends at $effort px, under Repeat at $repeat px")
     }
 
     @Test
@@ -467,9 +463,6 @@ class WorkoutScreenTest {
         onNodeWithText("3 of 4 days this week").assertExists()
         state = done.toUiState(running = false, week = WeekStanding(4, goal = 4, streak = 2))
         onNodeWithText("Goal met this week").assertExists()
-        // The streak grew with this workout: its badge arrives a week short and rolls up.
-        onNodeWithText("1-week streak").assertExists()
-        mainClock.advanceTimeBy(Motion.ENTER_MILLIS + Motion.CONTENT_MILLIS + Motion.EXIT_MILLIS.toLong())
         onNodeWithText("2-week streak").assertExists()
         state = done.toUiState(running = false, week = WeekStanding(3, goal = null, streak = 0))
         onNodeWithText("3 days trained this week").assertExists()
@@ -479,14 +472,14 @@ class WorkoutScreenTest {
     fun `a workout ended early says how far it got`() = runUiTest {
         setThemedContent { Screen(firstRest.toUiState(running = false, ended = true, elapsedSeconds = 50)) }
         onNodeWithText("Ended").assertExists()
-        onNodeWithText("0:50").assertExists()
-        onNodeWithText("1/8").assertExists()
+        onNodeWithText("1 of 8 rounds").assertExists()
+        onNodeWithContentDescription("Time 0:50").assertExists()
     }
 
     @Test
     fun `sideways, the controls move to the rails`() = runUiTest(Window.PhoneSideways) {
         setThemedContent { Screen(firstWork.toUiState(running = true)) }
-        onNodeWithContentDescription("End workout").assertExists()
+        onNodeWithContentDescription("Back to previous interval").assertExists()
         onNodeWithContentDescription("Skip to next interval").assertExists()
         onNodeWithText("Pause").performClick()
         assertEquals(listOf("toggle pause"), calls)

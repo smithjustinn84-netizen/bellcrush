@@ -48,6 +48,7 @@ fun workoutActivity(
         segments = activitySegments(outline, colors),
         toggleLabel = words.toggleLabel,
         endLabel = words.endLabel,
+        bellKg = colors.bellKg,
     )
     // Over, there is nothing to pause or end: the summary waits in the app.
     if (!status.paused && changes.isEmpty()) return still.copy(toggleLabel = null, endLabel = null)

@@ -5,7 +5,8 @@ import WidgetKit
 // The workout and Lift's timers on the Lock Screen and in the Dynamic Island, Android's Live Updates on iOS. The
 // app, suspended off screen, can't change an activity, so everything that moves is the system's own timer text and
 // progress: the interval counting down, and under it the whole workout's time left over its bar, which stays right
-// after the interval has ended. Past that end (the activity's stale date) the phase is no longer known, so its line
+// after the interval has ended. The bell that coaches it stands on that bar, asleep while the workout is paused. Past
+// that end (the activity's stale date) the phase is no longer known, so its line
 // says to open the app; the workout's clock and bar carry on.
 
 typealias ActivityState = IntervalActivityAttributes.ContentState
@@ -22,25 +23,27 @@ struct WorkoutLiveActivity: Widget {
             return DynamicIsland {
                 // The title takes the room the clock leaves: the leading region goes first.
                 DynamicIslandExpandedRegion(.leading, priority: 1) {
-                    ActivityTitle(state: state, stale: stale)
-                        .padding(.leading, 4)
+                    HStack(spacing: 8) {
+                        Bell(state: state).frame(width: 44, height: 44)
+                        ActivityTitle(state: state, stale: stale)
+                    }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     IntervalClock(state: state, stale: stale)
-                        .font(.system(size: 32, weight: .semibold, design: .rounded))
+                        .font(.system(size: 36, weight: .bold).width(.compressed))
                         .padding(.trailing, 4)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(spacing: 10) {
-                        RunLine(state: state)
+                        // Expanded, the island is never over 160 points: on a line of its own the time would push
+                        // the buttons out of it.
+                        RunBar(state: state)
                         WorkoutButtons(state: state)
                     }
-                    .padding(.horizontal, 4)
+                    .padding(.horizontal, 8)
                 }
             } compactLeading: {
-                Circle()
-                    .fill(state.tint)
-                    .frame(width: 10, height: 10)
+                Bell(state: state).frame(width: 24, height: 24)
             } compactTrailing: {
                 CompactClock(state: state, stale: stale)
                     .foregroundStyle(state.tint)
@@ -50,6 +53,15 @@ struct WorkoutLiveActivity: Widget {
             }
             .keylineTint(state.tint)
         }
+    }
+}
+
+/// The bell the workout is done under, or the app's own where it doesn't say; asleep while nothing runs.
+struct Bell: View {
+    let state: ActivityState
+
+    var body: some View {
+        Drawn(name: "bell_\(state.bellKg ?? 16)\(state.paused ? "_asleep" : "")").accessibilityHidden(true)
     }
 }
 
@@ -63,13 +75,18 @@ struct ActivityLockScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center) {
-                ActivityTitle(state: state, stale: stale)
-                Spacer(minLength: 8)
-                IntervalClock(state: state, stale: stale)
-                    .font(.system(size: 40, weight: .semibold, design: .rounded))
+            // The bell's foot is on the bar: no space between them.
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .bottom, spacing: 12) {
+                    Bell(state: state).frame(width: 68, height: 68)
+                    ActivityTitle(state: state, stale: stale).padding(.bottom, 10)
+                    Spacer(minLength: 0)
+                    IntervalClock(state: state, stale: stale)
+                        .font(.system(size: 52, weight: .black).width(.compressed))
+                        .padding(.bottom, 2)
+                }
+                RunLine(state: state)
             }
-            RunLine(state: state)
             WorkoutButtons(state: state)
         }
         .padding(16)
@@ -88,9 +105,12 @@ struct ActivityTitle: View {
                     .font(.headline)
                     .foregroundStyle(Palette.onGround)
             } else {
-                Text(state.title)
-                    .font(.headline)
-                    .foregroundStyle(state.tint)
+                // As wide a cut as there is room for: beside the island's camera there is little.
+                ViewThatFits(in: .horizontal) {
+                    title(.expanded)
+                    title(.standard)
+                    title(.compressed)
+                }
                 if let detail = state.detail {
                     Text(detail)
                         .font(.subheadline)
@@ -100,6 +120,12 @@ struct ActivityTitle: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.75)
+    }
+
+    private func title(_ width: Font.Width) -> some View {
+        Text(state.title)
+            .font(.system(.headline, weight: .heavy).width(width))
+            .foregroundStyle(state.tint)
     }
 }
 
@@ -144,24 +170,46 @@ struct CompactClock: View {
     }
 }
 
-/// The bar of the whole run, and the workout's time left beside its name.
+/// The bar of the whole run with the workout's time left at its end, on one line.
+struct RunBar: View {
+    let state: ActivityState
+
+    var body: some View {
+        HStack(spacing: 8) {
+            SegmentBar(state: state).frame(height: 10)
+            if state.runLabel != nil, !state.paused, let run = state.run {
+                RunClock(run: run).font(.footnote).frame(maxWidth: 44, alignment: .trailing)
+            }
+        }
+    }
+}
+
+/// The whole workout's time left.
+struct RunClock: View {
+    let run: ClosedRange<Date>
+
+    var body: some View {
+        Text(timerInterval: run, countsDown: true)
+            .monospacedDigit()
+            .multilineTextAlignment(.trailing)
+            .foregroundStyle(Palette.onGround)
+    }
+}
+
+/// The bar of the whole run, and under it the workout's time left beside its name.
 struct RunLine: View {
     let state: ActivityState
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             SegmentBar(state: state)
-                .frame(height: 6)
+                .frame(height: 10)
             if let label = state.runLabel, !state.paused, let run = state.run {
                 HStack {
                     Text(label)
                         .foregroundStyle(Palette.onGroundDim)
                     Spacer()
-                    Text(timerInterval: run, countsDown: true)
-                        .monospacedDigit()
-                        .multilineTextAlignment(.trailing)
-                        .foregroundStyle(Palette.onGround)
-                        .frame(maxWidth: 80, alignment: .trailing)
+                    RunClock(run: run).frame(maxWidth: 80, alignment: .trailing)
                 }
                 .font(.footnote)
             }
@@ -179,7 +227,7 @@ struct SegmentBar: View {
             segments.opacity(0.3)
             segments.mask(alignment: .leading) { progress }
         }
-        .clipShape(Capsule())
+        .clipped()
     }
 
     private var segments: some View {
@@ -189,10 +237,10 @@ struct SegmentBar: View {
             let width = max(0, geometry.size.width - gaps)
             HStack(spacing: 2) {
                 if state.segments.isEmpty {
-                    Rectangle().fill(state.tint)
+                    Capsule().fill(state.tint)
                 }
                 ForEach(Array(state.segments.enumerated()), id: \.offset) { _, segment in
-                    Rectangle()
+                    Capsule()
                         .fill(segment.color.map(Color.init(argb:)) ?? state.tint)
                         .frame(width: width * CGFloat(segment.length) / CGFloat(total))
                 }
@@ -209,7 +257,7 @@ struct SegmentBar: View {
             }
             .progressViewStyle(.linear)
             .tint(.white)
-            .scaleEffect(x: 1, y: 3, anchor: .center)
+            .scaleEffect(x: 1, y: 5, anchor: .center)
         } else {
             GeometryReader { geometry in
                 Rectangle().frame(width: geometry.size.width * min(1, max(0, state.progress)))
@@ -228,19 +276,20 @@ struct WorkoutButtons: View {
             HStack(spacing: 8) {
                 Button(intent: ToggleWorkoutPauseIntent()) {
                     Text(toggle)
+                        .foregroundStyle(state.paused ? Palette.ink : Palette.onGround)
                         .frame(maxWidth: .infinity)
                 }
                 .tint(state.paused ? Palette.done : Palette.upcoming)
                 Button(intent: EndWorkoutIntent()) {
                     Text(end)
+                        .foregroundStyle(Palette.onGround)
                         .frame(maxWidth: .infinity)
                 }
                 .tint(Palette.upcoming)
             }
             .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
+            .buttonBorderShape(.roundedRectangle(radius: 8))
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Palette.onGround)
         }
     }
 }

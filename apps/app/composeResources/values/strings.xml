@@ -27,7 +27,7 @@
     <string name="about_version">Version %1$s</string>
     <!-- In place of the version when the build carries none, as a desktop run from source doesn't -->
     <string name="about_version_unknown">Development build</string>
-    <string name="about_tagline">Strength, conditioning and mobility, in one week.</string>
+    <string name="about_tagline">Kettlebells and intervals, planned around your week.</string>
     <string name="about_made_by">Made by Justin Smith</string>
     <string name="about_privacy">Privacy</string>
     <!-- %1$s is the health store's name, core's `healthStoreName`: Health Connect, Apple Health. -->
@@ -65,8 +65,9 @@
 
 
     <!-- The welcome: what a new install opens on, before Set up. An opening page, then one for each tab. -->
-    <string name="welcome_tagline">Strength, conditioning and mobility, in one week.</string>
-    <string name="welcome_about">Kettlebell programs, an interval timer and mobility flows, planned around whatever else you train.</string>
+    <string name="welcome_tagline">Kettlebells and intervals, planned around your week.</string>
+    <string name="welcome_bell">I'm your kettlebell. I stand on the clock until it's flat.</string>
+    <string name="welcome_ahead">Three pages, then four questions.</string>
     <string name="welcome_start">Get started</string>
     <string name="welcome_skip_to_set_up">Skip to Set up</string>
     <string name="welcome_skip">Skip</string>
@@ -74,30 +75,13 @@
     <string name="welcome_set_up">Set up my week</string>
     <!-- How far through the tabs' pages, for screen readers: "Page 2 of 3" -->
     <string name="welcome_page_cd">Page %1$d of %2$d</string>
-    <string name="welcome_today_title">Today picks for you</string>
-    <string name="welcome_today_lead">It leads with what is next in the week.</string>
-    <string name="welcome_today_time">Short on time? Pick the minutes and take what fits.</string>
-    <string name="welcome_train_title">Three ways to train</string>
-    <string name="welcome_train_lead">Train holds all of it, a pillar each.</string>
-    <string name="welcome_train_strength">Kettlebell programs, a day at a time. Log each set and the next is suggested.</string>
-    <string name="welcome_train_conditioning">Interval presets and the Timer, every change called aloud.</string>
-    <string name="welcome_train_mobility">Flows followed move by move, each shown by a figure.</string>
-    <string name="welcome_log_title">Everything counts toward the week</string>
-    <string name="welcome_log_lead">A workout, a session, a flow, and a class or a climb logged with a tap.</string>
-    <string name="welcome_log_legend_done">Done</string>
-    <string name="welcome_log_legend_today">Today</string>
-    <string name="welcome_log_legend_planned">Planned</string>
-    <string name="welcome_log_keeps">Log keeps each one, by week and by month.</string>
-    <string name="welcome_log_private">Wear a sensor or a watch and your heart rate is kept too. All of it stays on this device.</string>
+    <string name="welcome_today_title">Lift me and we start.</string>
+    <string name="welcome_today_lead">Today has what is next in your week. Hold the bell, pull up, and it begins.</string>
+    <string name="welcome_train_title">Light is work. Dark is rest.</string>
+    <string name="welcome_train_lead">Kettlebell programs, intervals and mobility flows, every change called aloud.</string>
+    <string name="welcome_log_title">You train. I keep count.</string>
+    <string name="welcome_log_lead">Sessions, workouts, classes and climbs all go toward your week. They stay on this device.</string>
     <!-- The pages' examples: a day of a program up next on Today, the minutes it picks by, and a week on Log -->
-    <string name="welcome_example_up_next">Up next</string>
-    <string name="welcome_example_program">Kettlebell foundations</string>
-    <string name="welcome_example_detail">Strength · Day 1 · about 15 min</string>
-    <string name="welcome_example_start">Start</string>
-    <string name="welcome_example_minutes">%1$d min</string>
-    <string name="welcome_example_week">This week</string>
-    <string name="welcome_example_week_count">3 of 5 done</string>
-    <string name="welcome_example_sport">BJJ</string>
 
     <!-- Set up: a few answers that build the week -->
     <string name="setup_title">Set up</string>
@@ -157,8 +141,7 @@
     <string name="sensor_sheet_no_bluetooth">Not connected. Bluetooth is off, or the app may not use it.</string>
     <string name="sensor_sheet_recording">Recording a class, so nothing shows live. Sync it from Today when the class is over.</string>
     <string name="sensor_sheet_battery">Battery %1$d%</string>
-    <string name="sensor_sheet_battery_low">Battery %1$d%, charge it</string>
-    <string name="sensor_sheet_look_again">Look again</string>
+    <string name="sensor_sheet_battery_low">Battery low, %1$d%: charge it before a class</string>
     <string name="sensor_sheet_settings">Sensor settings</string>
     <string name="sensor_sheet_settings_hint">Pair another, or forget this one</string>
     <string name="sheet_date">Date</string>

@@ -6,12 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -42,17 +42,22 @@ import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.timer.valueOf
 import dev.justinsmith.interval.timer.withBlockAdded
 import dev.justinsmith.interval.ui.ActivitySheet
+import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
 import dev.justinsmith.interval.ui.LadderField
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SetupLanes
 import dev.justinsmith.interval.ui.SheetField
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.ValueSheet
+import dev.justinsmith.interval.ui.bell.BellSpot
+import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.interval.ui.bell.tallBy
+import dev.justinsmith.interval.ui.bell.wideBy
 import dev.justinsmith.interval.ui.isLandscape
+import dev.justinsmith.interval.ui.isLargeText
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -84,9 +89,9 @@ fun TimerRoute(
 /**
  * The Timer: the session total, then Work, Rest and Rounds as three tall rows, each with its own − and +
  * (hold to run), the sets, the warm-up and the cool-down as a row of chips under them, and Start within thumb
- * reach, all over the lanes. Tapping a value opens its edit sheet for the quick picks, and for what changes it:
+ * reach. Tapping a value opens its edit sheet for the quick picks, and for what changes it:
  * the ladder on the work's, the rest between sets on the sets'. A page pushed from the presets, it has a Back
- * ([onBack]) and keeps inside the safe area itself, the lanes filling the window behind.
+ * ([onBack]) and keeps inside the safe area itself.
  */
 @Composable
 fun TimerScreen(
@@ -113,14 +118,13 @@ fun TimerScreen(
     val onEditBlocks = { draft = PresetDraft.timer(state.config) }
     BoxWithConstraints(modifier.fillMaxSize().background(IntervalTheme.palette.background)) {
         if (isLandscape) {
-            // Sideways: the total and Start on the left, the three rows on the right, the lanes under both.
-            SetupLanes(Modifier.matchParentSize())
+            // Sideways: the total and Start on the left, the three rows on the right.
             Row(Modifier.fillMaxSize().safeDrawingPadding(), horizontalArrangement = Arrangement.Center) {
                 Column(Modifier.width(Sizes.setupColumnLandscape).fillMaxHeight()) {
                     TimerTitleBar(state.canSavePreset, onSave, onOpenSettings, onBack)
-                    Total(state, onEditActivity, Modifier.padding(horizontal = Spacing.space20))
-                    Spacer(Modifier.weight(1f))
-                    StartRow(onStart, Modifier.padding(Spacing.space16))
+                    Total(state, onEditActivity, Modifier.padding(horizontal = Spacing.space16))
+                    CoachOnStart(Modifier.weight(1f).fillMaxWidth())
+                    StartRow(onStart, Modifier.padding(horizontal = Spacing.space16).padding(bottom = Spacing.space16))
                 }
                 Column(
                     Modifier
@@ -137,8 +141,7 @@ fun TimerScreen(
                 }
             }
         } else {
-            // Upright: one column, as wide as a tablet's, over lanes that fill the window.
-            SetupLanes(Modifier.matchParentSize())
+            // Upright: one column, as wide as a tablet's.
             // Larger text needs more height for the same rows: below it they would be squeezed, so they scroll.
             val fontScale = LocalDensity.current.fontScale
             val expandRows =
@@ -150,7 +153,7 @@ fun TimerScreen(
                     TimerBody(state, expandRows, onStep, onEdit, onEditActivity, onEditBlocks, Modifier.weight(1f))
                     StartRow(
                         onStart,
-                        Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
+                        Modifier.padding(Spacing.space16),
                     )
                 }
             }
@@ -251,14 +254,42 @@ private fun TimerBody(
 ) {
     val scroll = if (expandRows) Modifier else Modifier.verticalScroll(rememberScrollState())
     Column(modifier.then(scroll)) {
-        Total(state, onEditActivity, Modifier.padding(horizontal = Spacing.space20))
+        TotalUnderCoach(state, onEditActivity)
         val rowModifier = if (expandRows) Modifier.weight(1f) else Modifier
-        Column(rowModifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12)) {
+        Column(rowModifier) {
             if (state.config.isSequence) {
                 SequenceRows(state.config, onEditBlocks, onEdit, fillHeight = expandRows)
             } else {
                 StepperRows(state.config, onStep, onEdit, fillHeight = expandRows)
             }
+        }
+    }
+}
+
+/** Sideways, the coach standing on Start, as big as the room under the total; nothing where there is little. */
+@Composable
+private fun CoachOnStart(modifier: Modifier = Modifier) {
+    BoxWithConstraints(modifier, contentAlignment = Alignment.BottomCenter) {
+        val coach = LocalCoach.current
+        val least = IntervalSizes.timerCoach
+        // As tall as the room: how tall the least one stands says how much bigger that is.
+        val hand = minOf(least * (maxHeight / coach.tallBy(least)), IntervalSizes.timerCoachMost)
+        if (hand >= least) {
+            BellSpot(coach, true, hand, Modifier.size(coach.wideBy(hand), coach.tallBy(hand)))
+        }
+    }
+}
+
+/** The total, and beside it the coach, standing on what comes under it: the work, which is as tall as it is long. */
+@Composable
+private fun TotalUnderCoach(state: TimerUiState, onEditActivity: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.space16), verticalAlignment = Alignment.Bottom) {
+        Total(state, onEditActivity, Modifier.weight(1f).padding(bottom = Spacing.space12))
+        // Large text takes the room; the coach says nothing the page doesn't.
+        if (!isLargeText()) {
+            val coach = LocalCoach.current
+            val hand = IntervalSizes.timerCoach
+            BellSpot(coach, true, hand, Modifier.size(coach.wideBy(hand), coach.tallBy(hand)))
         }
     }
 }

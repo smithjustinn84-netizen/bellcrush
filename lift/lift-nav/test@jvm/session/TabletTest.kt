@@ -6,6 +6,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.performClick
 import dev.justinsmith.interval.ui.waitForText
@@ -38,12 +39,13 @@ class TabletTest {
         waitForText("16 kg × 10")
         val time = onNodeWithText("Time").assertIsDisplayed().getUnclippedBoundsInRoot()
         val moved = onNodeWithText("Moved").assertIsDisplayed().getUnclippedBoundsInRoot()
-        val set = onNodeWithText("16 kg × 10").assertIsDisplayed().getUnclippedBoundsInRoot()
-        // Straight after a set, its rest counts down at the foot, just over Log set.
+        // Straight after a set, its rest counts down on the stage, over the numbers.
         val rest = onNodeWithText("Rest").assertIsDisplayed().getUnclippedBoundsInRoot()
         val log = onNodeWithText("Log set").assertIsDisplayed().getUnclippedBoundsInRoot()
-        // The numbers in one row, the sets under them and the rest and Log set at the foot, not a column of each.
+        // One column: the rest, the numbers in a row and Log set at the foot, the sets logged between them.
         assertTrue(moved.top == time.top && moved.left > time.right)
-        assertTrue(set.top > time.bottom && rest.top > set.bottom && log.top >= rest.bottom)
+        assertTrue(time.top >= rest.bottom && log.top >= time.bottom)
+        val set = onNodeWithText("16 kg × 10").performScrollTo().assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(set.bottom <= log.top)
     }
 }

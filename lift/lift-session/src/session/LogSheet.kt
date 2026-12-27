@@ -1,7 +1,5 @@
 package dev.justinsmith.lift.session
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -10,67 +8,46 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.structuralEqualityPolicy
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.ChipButton
-import dev.justinsmith.interval.ui.ChoiceRow
 import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.ModalBackHandler
-import dev.justinsmith.interval.ui.Motion
-import dev.justinsmith.interval.ui.RollingText
 import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.SegmentedPicker
 import dev.justinsmith.interval.ui.SheetColumns
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.longestWordWidth
 import dev.justinsmith.interval.ui.sheetIsSideways
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Exercise
-import dev.justinsmith.lift.domain.HoldPhase
-import dev.justinsmith.lift.domain.HoldState
 import dev.justinsmith.lift.domain.Side
+import dev.justinsmith.lift.domain.band
+import dev.justinsmith.lift.domain.bands
 import dev.justinsmith.lift.domain.weighedKg
 import dev.justinsmith.lift.library.ExerciseDetailContent
 import dev.justinsmith.lift.library.ExerciseDetailUiState
 import dev.justinsmith.lift.session.resources.Res
-import dev.justinsmith.lift.session.resources.common_joined
 import dev.justinsmith.lift.session.resources.emom_fewer_minutes
-import dev.justinsmith.lift.session.resources.emom_get_ready
 import dev.justinsmith.lift.session.resources.emom_minutes
 import dev.justinsmith.lift.session.resources.emom_more_minutes
 import dev.justinsmith.lift.session.resources.emom_start
 import dev.justinsmith.lift.session.resources.exercise_editor_new
-import dev.justinsmith.lift.session.resources.hold_hold
-import dev.justinsmith.lift.session.resources.hold_other_side
-import dev.justinsmith.lift.session.resources.hold_stop
-import dev.justinsmith.lift.session.resources.hold_stop_note
-import dev.justinsmith.lift.session.resources.hold_time_it
 import dev.justinsmith.lift.session.resources.log_back_to_set
 import dev.justinsmith.lift.session.resources.log_change
 import dev.justinsmith.lift.session.resources.log_edit_save
 import dev.justinsmith.lift.session.resources.log_edit_title
-import dev.justinsmith.lift.session.resources.log_exercise
 import dev.justinsmith.lift.session.resources.log_fewer_reps
 import dev.justinsmith.lift.session.resources.log_first_side
 import dev.justinsmith.lift.session.resources.log_held
@@ -85,12 +62,16 @@ import dev.justinsmith.lift.session.resources.log_side
 import dev.justinsmith.lift.session.resources.log_title
 import dev.justinsmith.lift.session.resources.next_how_to
 import dev.justinsmith.lift.session.resources.session_log
-import dev.justinsmith.lift.session.resources.summary_done
+import dev.justinsmith.lift.ui.ChoiceRow
 import dev.justinsmith.lift.ui.LoadPicker
+import dev.justinsmith.lift.ui.SetStepper
+import dev.justinsmith.lift.ui.Stepper
+import dev.justinsmith.lift.ui.cues
 import dev.justinsmith.lift.ui.exerciseFacts
 import dev.justinsmith.lift.ui.exerciseName
 import dev.justinsmith.lift.ui.sideName
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.seconds
 
 /** What the Log sheet adds: one set now, or an EMOM of the set every minute. */
 private enum class LogKind { Set, Emom }
@@ -139,6 +120,11 @@ internal fun LogSetSheet(
         logSheetTitle(draft.exercise, reading, adding != null, editing),
         onDismiss = onClose,
         list = list,
+        foot = if (!sideways && state.showsSet(adding, reading)) {
+            { hide -> SheetAction(kind, editing, actions, hide) }
+        } else {
+            null
+        },
     ) { hide ->
         val hold = state.hold
         // Computed: the sheet's root then hears the clocks only as a hold's second turns, not on every tick.
@@ -156,26 +142,67 @@ internal fun LogSetSheet(
             NewExercise(name, onSave = { adding = null })
             return@IntervalSheet
         }
-        // What the set is first, then how much of it and the action, side by side on a phone on its side.
-        val what: @Composable ColumnScope.() -> Unit = {
-            if (!draft.held && !editing) LogKindPicker(kind, onSelect = { kindName = it.name })
-            // A set logged keeps its exercise: what it was done with is what it was.
-            ExerciseCard(
-                draft.exercise,
-                onChange = if (editing) null else ({ picking = true }),
-                onHowTo = {
-                    actions.onOpenExercise(draft.exercise.key)
-                    reading = true
-                },
-            )
-            DraftLoad(state, actions)
-        }
-        val howMuch: @Composable ColumnScope.() -> Unit = { HowMuch(state, kind, actions, hide) }
+        // The set and what it is done with first, then the rest of it and the action: side by side on a phone on its
+        // side.
         SheetColumns(
             sideways,
-            first = what,
-            second = howMuch,
+            first = {
+                DraftStage(draft, actions.onDraft, emom = kind == LogKind.Emom)
+                if (!draft.held && !editing) LogKindPicker(kind, onSelect = { kindName = it.name })
+                // A set logged keeps its exercise: what it was done with is what it was.
+                ExerciseCard(
+                    draft.exercise,
+                    onChange = if (editing) null else ({ picking = true }),
+                    onHowTo = {
+                        actions.onOpenExercise(draft.exercise.key)
+                        reading = true
+                    },
+                )
+                DraftLoad(state, actions)
+            },
+            second = {
+                HowMuch(state, kind, actions)
+                if (sideways) SheetAction(kind, editing, actions, hide)
+            },
             modifier = Modifier.padding(vertical = Spacing.space8),
+        )
+    }
+}
+
+/**
+ * Whether the Log sheet is on the set itself, not on what takes its place: a hold running, an exercise being added or
+ * one's page. Its action is then pinned, in view however long the sheet is.
+ */
+private fun SessionUiState.showsSet(adding: String?, reading: Boolean): Boolean =
+    hold == null && adding == null && !(reading && detail != null)
+
+/**
+ * The set as it stands so far: its bell (or the coach) on its reps (each minute's, for an [emom]), or for a hold on how
+ * long, in steps of five seconds.
+ */
+@Composable
+internal fun DraftStage(draft: SetDraft, onDraft: ((SetDraft) -> SetDraft) -> Unit, emom: Boolean = false) {
+    if (draft.held) {
+        SetStepper(
+            stringResource(Res.string.log_held),
+            formatClock(draft.seconds),
+            draft.load,
+            fewer = stringResource(Res.string.log_less_time),
+            more = stringResource(Res.string.log_more_time),
+            canLower = draft.seconds > SetDraft.SECONDS_STEP,
+            canRaise = draft.seconds < SetDraft.MAX_SECONDS,
+            onStep = { step -> onDraft { it.copy(seconds = it.seconds + step * SetDraft.SECONDS_STEP) } },
+        )
+    } else {
+        SetStepper(
+            stringResource(if (emom) Res.string.log_reps_each_minute else Res.string.log_reps),
+            draft.reps.toString(),
+            draft.load,
+            fewer = stringResource(Res.string.log_fewer_reps),
+            more = stringResource(Res.string.log_more_reps),
+            canLower = draft.reps > 1,
+            canRaise = draft.reps < SetDraft.MAX_REPS,
+            onStep = { step -> onDraft { it.copy(reps = it.reps + step) } },
         )
     }
 }
@@ -185,7 +212,7 @@ internal fun LogSetSheet(
  * by name, a hold is running or the exercise's page is up ([reading]), each of which takes the sheet instead.
  */
 private fun choosesInList(state: SessionUiState, picking: Boolean, adding: String?, reading: Boolean): Boolean =
-    picking && adding == null && state.hold == null && !(reading && state.detail != null)
+    picking && state.showsSet(adding, reading)
 
 /** The Log sheet's title: the exercise while its page is up, else what the sheet is doing. */
 @Composable
@@ -235,16 +262,15 @@ private fun LogKindPicker(kind: LogKind, onSelect: (LogKind) -> Unit, modifier: 
     )
 }
 
-/** How much of the set: its reps or time, an EMOM's minutes, the side of a one-sided lift; then the action. */
+/** What else there is to a set: a hold's timing, an EMOM's minutes, the side of a one-sided lift. */
 @Composable
-private fun ColumnScope.HowMuch(state: SessionUiState, kind: LogKind, actions: SessionActions, hide: () -> Unit) {
+private fun ColumnScope.HowMuch(state: SessionUiState, kind: LogKind, actions: SessionActions) {
     val draft = state.draft
     val editing = state.editing != null
-    MeasurePicker(draft, emom = kind == LogKind.Emom, state.otherSide, actions, timing = !editing)
+    if (draft.held && !editing) TimeHold(state.otherSide, actions)
     if (kind == LogKind.Emom) EmomMinutes(draft, actions)
     if (draft.exercise.sided(draft.doubled)) SidePicker(draft, first = kind == LogKind.Emom, actions)
     if (kind == LogKind.Set) WarmUpSwitch(draft.warmUp) { actions.onDraft { it.copy(warmUp = !it.warmUp) } }
-    SheetAction(kind, editing, actions, hide)
 }
 
 /** The side of a one-sided exercise: the set's, or an EMOM's [first]. */
@@ -273,7 +299,7 @@ private fun SheetAction(kind: LogKind, editing: Boolean, actions: SessionActions
             }
             hide()
         },
-        modifier = Modifier.fillMaxWidth().padding(top = Spacing.space16, bottom = Spacing.space8),
+        modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.space8),
     )
 }
 
@@ -284,91 +310,25 @@ private fun SheetAction(kind: LogKind, editing: Boolean, actions: SessionActions
 @Composable
 internal fun ExerciseCard(exercise: Exercise, onChange: (() -> Unit)?, onHowTo: (() -> Unit)? = null) {
     val palette = IntervalTheme.palette
-    ListCard {
-        val name = exerciseName(exercise)
-        Column(Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.space12)) {
+        Column {
             Text(
-                stringResource(Res.string.log_exercise),
-                style = IntervalTheme.type.caption,
-                color = palette.textDim,
-            )
-            // How to and Change on the name's own line, as on the next set's card; under it where a word would break.
-            BesideOrUnder(
-                main = {
-                    Text(
-                        name,
-                        style = IntervalTheme.type.section,
-                        color = palette.text,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                },
-                trailing = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-                    ) {
-                        onHowTo?.let { ChipButton(stringResource(Res.string.next_how_to), it) }
-                        onChange?.let { ChipButton(stringResource(Res.string.log_change), it) }
-                    }
-                },
-                gap = Spacing.space4,
-                mainMinWidth = longestWordWidth(name, IntervalTheme.type.section),
+                exerciseName(exercise),
+                style = IntervalTheme.type.title,
+                color = palette.text,
+                modifier = Modifier.semantics { heading() },
             )
             Text(exerciseFacts(exercise), style = IntervalTheme.type.meta, color = palette.textDim)
             (exercise as? CustomExercise)?.cues?.takeIf { it.isNotBlank() }?.let { cues ->
                 Text(cues, style = IntervalTheme.type.meta, color = palette.text)
             }
         }
-    }
-}
-
-/**
- * How much of it: the reps (each minute, for an EMOM), or for a hold how long, in steps of five seconds, with
- * Time it to count it down; after a one-sided hold's first side is timed, the [otherSide] for the same length.
- */
-@Composable
-private fun MeasurePicker(
-    draft: SetDraft,
-    emom: Boolean,
-    otherSide: Side?,
-    actions: SessionActions,
-    timing: Boolean = true,
-) {
-    if (draft.held) {
-        // One column: the length, then Time it under it (beside the steppers it squeezed the clock onto two
-        // lines on a phone), then the other side when there is one.
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-            CountRow(
-                stringResource(Res.string.log_held),
-                formatClock(draft.seconds),
-                fewer = stringResource(Res.string.log_less_time),
-                more = stringResource(Res.string.log_more_time),
-                canLower = draft.seconds > SetDraft.SECONDS_STEP,
-                canRaise = draft.seconds < SetDraft.MAX_SECONDS,
-                onStep = { step ->
-                    actions.onDraft { it.copy(seconds = it.seconds + step * SetDraft.SECONDS_STEP) }
-                },
-            )
-            if (timing) {
-                SecondaryButton(stringResource(Res.string.hold_time_it), actions.onTimeHold, Modifier.fillMaxWidth())
-            }
-            otherSide?.takeIf { timing }?.let { side ->
-                AccentButton(
-                    stringResource(Res.string.hold_other_side, sideName(side)),
-                    actions.onTimeHold,
-                    Modifier.fillMaxWidth(),
-                )
+        if (onHowTo != null || onChange != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
+                onHowTo?.let { SecondaryButton(stringResource(Res.string.next_how_to), it, Modifier.weight(1f)) }
+                onChange?.let { SecondaryButton(stringResource(Res.string.log_change), it, Modifier.weight(1f)) }
             }
         }
-    } else {
-        CountStepper(
-            stringResource(if (!emom) Res.string.log_reps else Res.string.log_reps_each_minute),
-            draft.reps,
-            fewer = stringResource(Res.string.log_fewer_reps),
-            more = stringResource(Res.string.log_more_reps),
-            max = SetDraft.MAX_REPS,
-            onStep = { step -> actions.onDraft { it.copy(reps = it.reps + step) } },
-        )
     }
 }
 
@@ -392,87 +352,21 @@ private fun DraftLoad(state: SessionUiState, actions: SessionActions) {
     )
 }
 
+/** A count from 1 to [max], large, with − and + that repeat while held. */
+@Composable
+private fun CountStepper(value: Int, fewer: String, more: String, max: Int, onStep: (Int) -> Unit) {
+    Stepper(value.toString(), fewer, more, canLower = value > 1, canRaise = value < max, onStep = onStep)
+}
+
 /** How many minutes an EMOM started from the sheet runs. */
 @Composable
 private fun EmomMinutes(draft: SetDraft, actions: SessionActions) {
+    GroupLabel(stringResource(Res.string.emom_minutes))
     CountStepper(
-        stringResource(Res.string.emom_minutes),
         draft.minutes,
         fewer = stringResource(Res.string.emom_fewer_minutes),
         more = stringResource(Res.string.emom_more_minutes),
         max = SetDraft.MAX_MINUTES,
         onStep = { step -> actions.onDraft { it.copy(minutes = it.minutes + step) } },
     )
-}
-
-/** Once a timed hold is logged the sheet's work is done, as after Log set, unless it offers the other side. */
-@Composable
-private fun CloseWhenTimed(timing: Boolean, offering: Boolean, hide: () -> Unit) {
-    var wasTiming by remember { mutableStateOf(timing) }
-    val close by rememberUpdatedState(hide)
-    LaunchedEffect(timing) {
-        if (wasTiming && !timing && !offering) close()
-        wasTiming = timing
-    }
-}
-
-/**
- * A hold counting down, in the workout's colours: amber through the count-in, red while held. The clock
- * rolls each second; a haptic marks each phase, the beeps come from the view model. Stop logs what was held.
- */
-@Composable
-private fun HoldCountdown(run: HoldRun, state: HoldState, onStop: () -> Unit) {
-    val colors = IntervalTheme.workout
-    val phaseColor = when (state.phase) {
-        HoldPhase.GetReady -> colors.prep
-        HoldPhase.Hold -> colors.work
-        HoldPhase.Done -> colors.done
-    }
-    val color by animateColorAsState(phaseColor, tween(Motion.PHASE_CROSSFADE_MILLIS))
-    val haptics = LocalHapticFeedback.current
-    LaunchedEffect(state.phase) { haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = Spacing.space16),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-    ) {
-        Text(
-            stringResource(
-                when (state.phase) {
-                    HoldPhase.GetReady -> Res.string.emom_get_ready
-                    HoldPhase.Hold -> Res.string.hold_hold
-                    HoldPhase.Done -> Res.string.summary_done
-                },
-            ),
-            style = IntervalTheme.type.stat,
-            color = color,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        RollingText(
-            formatClock(state.secondsLeft),
-            rising = false,
-            style = IntervalTheme.type.display,
-            color = IntervalTheme.palette.text,
-        )
-        val set = run.set
-        Text(
-            if (set.exercise.sided(set.doubled)) {
-                stringResource(Res.string.common_joined, exerciseName(set.exercise), sideName(set.side))
-            } else {
-                exerciseName(set.exercise)
-            },
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.textDim,
-        )
-        SecondaryButton(
-            stringResource(Res.string.hold_stop),
-            onStop,
-            Modifier.fillMaxWidth().padding(top = Spacing.space16),
-        )
-        Text(
-            stringResource(Res.string.hold_stop_note),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
-        )
-    }
 }

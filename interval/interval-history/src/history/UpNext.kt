@@ -1,5 +1,6 @@
 package dev.justinsmith.interval.history
 
+import androidx.compose.runtime.key
 import dev.justinsmith.interval.model.HistoryEntry
 import dev.justinsmith.interval.model.LoggedSport
 import dev.justinsmith.interval.model.PlanWorkout
@@ -13,13 +14,19 @@ import dev.justinsmith.interval.timer.flowBefore
 import dev.justinsmith.interval.timer.weekStartOf
 import dev.justinsmith.lift.data.LiftActivity
 import dev.justinsmith.lift.domain.LiftSession
+import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramDay
 import dev.justinsmith.lift.domain.ProgramKey
 import dev.justinsmith.lift.domain.RestClock
 import dev.justinsmith.lift.domain.estimatedMinutes
+import dev.justinsmith.lift.domain.leadLoad
+import dev.justinsmith.lift.domain.program
+import dev.justinsmith.lift.domain.setsOldestFirst
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlin.time.Duration.Companion.seconds
 
 // What History and Today both build from the log: what is up next, Lift's side of it, and a day of the week strip.
 
@@ -34,7 +41,12 @@ data class Lifting(
     val restSeconds: Int = RestClock.DEFAULT_SECONDS,
     /** The program of the session in progress, if one is and it is a program's. */
     val activeProgram: ProgramKey? = null,
-)
+    /** The bells owned, in kilograms: what a lift not done yet starts at. */
+    val bells: List<Double> = emptyList(),
+) {
+    /** What [day] is known by: its first lift's weight, as it was last lifted. */
+    fun loadOf(day: ProgramDay): Load? = day.leadLoad(sessions.setsOldestFirst(), bells)
+}
 
 /** Everything done, as History reads it: the interval workouts, the sport days logged and Lift's side. */
 internal data class Logged(
@@ -49,11 +61,11 @@ internal data class Logged(
 
 /**
  * Lift's side as it changes. Distinct, so a set logged on Lift (which changes `active`) rebuilds nothing: only a
- * session finished, the program's day or whether one is under way at all count.
+ * session finished, the program's day, whether one is under way at all or a bell bought count.
  */
 fun LiftActivity.lifting(): Flow<Lifting> =
-    combine(sessions, programDay, active, restSeconds) { sessions, day, active, rest ->
-        Lifting(sessions, day, active != null, rest, active?.program)
+    combine(sessions, programDay, active, restSeconds, bells) { sessions, day, active, rest, bells ->
+        Lifting(sessions, day, active != null, rest, active?.program, bells)
     }.distinctUntilChanged()
 
 /**
@@ -147,11 +159,22 @@ internal fun programDayOn(daysPerWeek: Int, sessionDays: List<Long>, today: Long
 
 /**
  * The week strip, or the calendar, with the followed program's day on it where no plan puts one: a day it falls on
- * with nothing else planned or done reads as planned, as Today's card has it.
+ * with nothing else planned or done reads as planned, as Today's card has it. A day still to do has the bell its
+ * day of the program is known by, as [lifting] has it.
  */
-fun List<DayCell>.withProgramDay(upNext: List<UpNextItem>): List<DayCell> {
-    val day = upNext.firstOrNull { it is UpNextItem.Lift && it.planId == null }?.epochDay ?: return this
-    return map { if (it.epochDay == day && it.state == DayState.Rest) it.copy(state = DayState.Planned) else it }
+fun List<DayCell>.withProgramDay(upNext: List<UpNextItem>, lifting: Lifting): List<DayCell> {
+    val lifts = upNext.filterIsInstance<UpNextItem.Lift>()
+    val falls = lifts.firstOrNull { it.planId == null }?.epochDay
+    return map { cell ->
+        val placed = if (cell.epochDay == falls && cell.state == DayState.Rest) {
+            cell.copy(state = DayState.Planned, planned = WorkoutKind.Strength)
+        } else {
+            cell
+        }
+        val day = lifts.firstOrNull { it.epochDay == cell.epochDay }?.programDay
+        val load = day?.takeIf { placed.state == DayState.Planned }?.let(lifting::loadOf)
+        if (load is Load.Bell) placed.copy(bellKg = load.kg) else placed
+    }
 }
 
 /** [day] as the week strip or the calendar draws it. */
@@ -169,4 +192,7 @@ fun TimestampFormatter.dayCell(day: TrainingDay, inMonth: Boolean = true) = DayC
     sport = day.sport,
     sportLogged = day.sports.isNotEmpty(),
     sportPassed = day.sports.isEmpty() && day.plans.any { it.state == PlanState.Passed },
+    planned = day.plans.filter { it.state == PlanState.Open }.map { it.plan.workout.kind }
+        .firstOrNull { it != WorkoutKind.Sport },
+    bellKg = day.bellKg,
 )

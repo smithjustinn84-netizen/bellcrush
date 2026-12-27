@@ -17,8 +17,8 @@
     <action>Return to the workout and tap "Skip" until the screen shows "Work" and "Round 8 of 8"</action>
     <action>Verify that the screen shows "Next: cool-down"</action>
     <action>Tap "Skip" and verify that the screen shows "Cool-down"</action>
-    <action>Tap "End", then "End workout" in the dialog</action>
-    <action>Verify that the summary says "Saved to your log" and shows 8/8 rounds</action>
-    <action>Tap "Done", open "All presets" and verify that the Timer row reads "1m warm-up · 30s on · 15s off · ×8 · 2m cool-down" with a "Save as preset" row under it</action>
+    <action>Tap "Pause", "End", then "End workout" in the dialog</action>
+    <action>Verify that the summary says "Done", "8 rounds" and "Saved to your log": a cool-down ended early still finishes the workout</action>
+    <action>Tap "Close", then "Back" on the Timer, and verify that the "Timer" card at the top of Conditioning reads "1m warm-up · 30s on · 15s off · ×8 · 2m cool-down" with a "Save as preset" row at its foot</action>
   </actions>
 </journey>

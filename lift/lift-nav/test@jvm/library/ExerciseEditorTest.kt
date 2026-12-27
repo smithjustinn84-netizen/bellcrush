@@ -8,8 +8,11 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -24,6 +27,7 @@ import dev.justinsmith.interval.ui.waitForText
 import dev.justinsmith.lift.data.CustomExerciseEntity
 import dev.justinsmith.lift.data.SessionEntity
 import dev.justinsmith.lift.data.SetEntity
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import dev.justinsmith.lift.ui.liftAppTest
 import kotlinx.coroutines.flow.update
@@ -52,7 +56,9 @@ class ExerciseEditorTest {
         onNodeWithText("Core").performScrollTo().performClick()
         onNodeWithText("Save exercise").performClick()
         // The sheet gone, the library lists it among the user's own.
-        waitForText("Yours · 1")
+        waitUntil(timeoutMillis = 5_000) {
+            onAllNodes(hasText("Yours") and isHeading()).fetchSemanticsNodes().isNotEmpty()
+        }
         onNodeWithText("Copenhagen plank").assertExists()
         val row = app.storage.exercises.rows.value.single()
         assertEquals(
@@ -72,7 +78,7 @@ class ExerciseEditorTest {
         onNodeWithText("Save exercise").performClick()
         // Back on the library, the search kept, it now finds the exercise just added.
         waitForText("1 exercise")
-        onNodeWithText("Yours · 1").assertExists()
+        onNode(hasText("Yours") and isHeading()).assertExists()
         assertEquals("Turkish sit-up", app.storage.exercises.rows.value.single().name)
     }
 
@@ -105,7 +111,7 @@ class ExerciseEditorTest {
         onNodeWithText("Save exercise").performScrollTo().performClick()
         // Back on the Log sheet, the new exercise picked.
         waitForText("Bodyweight · Time a side · Full body")
-        onAllNodesWithText("Log set").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Log set").onLast().performClick()
         waitForText("0:30 · Left")
         assertEquals(
             "custom:" + app.storage.exercises.rows.value.single().uid,
@@ -129,7 +135,7 @@ class ExerciseEditorTest {
         waitForText("Equipment")
         onNodeWithText("Sets of it are logged, so its equipment and measure stay as they are.").assertExists()
         // Only the library's chip, behind the sheet: the sheet offers no equipment to pick.
-        onAllNodesWithText("Kettlebell").assertCountEquals(1)
+        onAllNodes(hasText("Kettlebell") and hasClickAction()).assertCountEquals(1)
         val name = onNode(hasSetTextAction() and hasContentDescription("Name"))
         name.performTextClearance()
         name.performTextInput("Side plank on a bench")

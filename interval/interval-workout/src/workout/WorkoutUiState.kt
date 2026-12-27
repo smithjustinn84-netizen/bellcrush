@@ -23,6 +23,8 @@ import dev.justinsmith.interval.timer.stepAt
 import dev.justinsmith.interval.ui.ExerciseRep
 import dev.justinsmith.interval.ui.SnatchAsk
 import dev.justinsmith.interval.ui.rep
+import dev.justinsmith.lift.domain.DEFAULT_BELL_KG
+import kotlin.time.Duration.Companion.seconds
 
 /** What the line under the clock says comes next. */
 sealed interface NextUp {
@@ -61,7 +63,7 @@ sealed interface NextUp {
  * A flow as it stands on the workout screen: its [name], how many [of] its moves there are and how many are
  * [done], both sides of one with sides; the [step] held or, in a change-over, about to start (null once it is
  * over); and, while one is held, the step [next] after it, null in the last. [figures] says whether any of its
- * moves has Lift's figure to show, so the screen keeps the figure's room for the whole run and the ring stands still
+ * moves has Lift's figure to show, so the screen keeps the figure's room for the whole run and the clock stands still
  * between a move with one and a move without.
  */
 data class FlowNow(
@@ -71,7 +73,7 @@ data class FlowNow(
     val step: FlowStep?,
     val next: FlowStep?,
     val figures: Boolean = false,
-    /** The flow's leading Lift figure, for its summary's share card; null when none has one. */
+    /** The flow's leading Lift figure, for its summary share card watermark; null when none has one. */
     val primaryRep: ExerciseRep? = null,
 )
 
@@ -111,7 +113,7 @@ data class WorkoutUiState(
     val clock: String,
     /** Whole seconds left in the interval, as the clock shows them; the last few get a countdown. */
     val secondsLeft: Int,
-    /** The interval's whole length in seconds, added time and all: what a turn of the ring stands for. */
+    /** The interval's whole length in seconds, added time and all: what the bell crushes. */
     val intervalSeconds: Int,
     /** What follows this interval, or null once the workout is done. */
     val next: NextUp?,
@@ -151,11 +153,11 @@ data class WorkoutUiState(
     val maxHeartRate: Int = DEFAULT_MAX_BPM,
     /** 5-second BPM samples recorded live during this workout, for the summary chart. */
     val heartRateSamples: List<Int>? = null,
-    /** The samples so far while it runs, for the trace under the ring; empty before the first. */
+    /** The samples so far while it runs, for the trace under the clock; empty before the first. */
     val liveSamples: List<Int> = emptyList(),
     /** Each work interval so far as a share of [liveSamples]' length, shaded behind the trace. */
     val liveMarks: List<ClosedFloatingPointRange<Float>> = emptyList(),
-    /** Whether the heart rate under the ring is drawn as its trace so far rather than the zones' scale. */
+    /** Whether the heart rate under the clock is drawn as its trace so far rather than the zones' scale. */
     val heartTrace: Boolean = false,
     /** How far the heart came down in the rests, for the summary; null with none long enough or no samples. */
     val recovery: Recovery? = null,
@@ -177,8 +179,12 @@ data class WorkoutUiState(
     val cap: CapNow? = null,
     /** Every time cap of the workout, with the rounds done in each; empty for a workout with none. */
     val caps: List<CapResult> = emptyList(),
+    /** The bell that coaches it, in kilograms: the one its user would pick up first of those they own. */
+    val bellKg: Double = DEFAULT_BELL_KG,
     /** Finished as sparring, it logged the day's BJJ class, which the summary says with its Undo. */
     val classLogged: Boolean = false,
+    /** Whether it is in the log, once it is over: a save lands a moment after the summary comes up, or fails. */
+    val saved: Boolean = true,
 ) {
     /** The rounds done in every time cap. */
     val capRounds: Int get() = caps.sumOf { it.score.rounds }

@@ -2,9 +2,11 @@ package dev.justinsmith.lift.gear
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -19,26 +21,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.justinsmith.core.resources.ic_equip_bands
-import dev.justinsmith.core.resources.ic_equip_dumbbell
-import dev.justinsmith.core.resources.ic_equip_kettlebell
 import dev.justinsmith.interval.ui.AccentButton
 import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.Choice
-import dev.justinsmith.interval.ui.ChoiceRow
 import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LinkRow
-import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.LocalWeightUnit
 import dev.justinsmith.interval.ui.NameField
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.SecondaryButton
+import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.TabGrid
+import dev.justinsmith.interval.ui.TitledTile
 import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BandColour
 import dev.justinsmith.lift.domain.BuiltInExercise
@@ -50,7 +49,6 @@ import dev.justinsmith.lift.domain.bars
 import dev.justinsmith.lift.domain.dumbbellSizes
 import dev.justinsmith.lift.domain.offeredBands
 import dev.justinsmith.lift.domain.personalRecords
-import dev.justinsmith.lift.domain.standardBells
 import dev.justinsmith.lift.today.resources.Res
 import dev.justinsmith.lift.today.resources.band_add
 import dev.justinsmith.lift.today.resources.band_archive
@@ -73,20 +71,21 @@ import dev.justinsmith.lift.today.resources.bar_owned
 import dev.justinsmith.lift.today.resources.bar_owned_hint
 import dev.justinsmith.lift.today.resources.bells_owned
 import dev.justinsmith.lift.today.resources.bells_owned_hint
-import dev.justinsmith.lift.today.resources.bells_owned_none
 import dev.justinsmith.lift.today.resources.bells_records
 import dev.justinsmith.lift.today.resources.bells_records_empty
 import dev.justinsmith.lift.today.resources.bells_title
 import dev.justinsmith.lift.today.resources.dumbbells_owned
 import dev.justinsmith.lift.today.resources.dumbbells_owned_hint
-import dev.justinsmith.lift.ui.KettlebellRack
+import dev.justinsmith.lift.ui.BellPicker
+import dev.justinsmith.lift.ui.Choice
+import dev.justinsmith.lift.ui.ChoiceRow
 import dev.justinsmith.lift.ui.RecordRow
 import dev.justinsmith.lift.ui.bandColourName
 import dev.justinsmith.lift.ui.bandName
 import dev.justinsmith.lift.ui.weightValue
+import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import dev.justinsmith.core.resources.Res as CoreRes
 
 /** What the page does with a band: changes it, moves it, removes or restores it. */
 class BandActions(
@@ -116,7 +115,7 @@ fun GearRoute(onBack: () -> Unit) {
 /**
  * What the user has, opened from Lift: every standard bell size, the owned ones selected; their bar; the sizes
  * dumbbells come in, the owned ones selected; their bands, lightest first, each opening to rename, recolour, move
- * or archive, and a new one to add; then the records. Each sits in a card under its label, as a column's cell: on a
+ * or archive, and a new one to add; then the records. Each is a tile of its own, as a column's cell: on a
  * wider window the bar sits beside the bells, and the rest fill whichever column is shorter.
  */
 @Composable
@@ -129,8 +128,7 @@ fun GearScreen(
     onBar: (Double?) -> Unit = {},
     onDumbbell: (Double) -> Unit = {},
 ) {
-    val palette = IntervalTheme.palette
-    val card = Modifier.padding(horizontal = Spacing.space16)
+    val card = Modifier.fillMaxWidth().seam()
     // The band being changed, by id; NEW_BAND for one being added.
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     TabGrid(stringResource(Res.string.bells_title), modifier, navigation = { BackAction(onBack) }) {
@@ -147,22 +145,13 @@ fun GearScreen(
             BandsSection(state.bands, onOpen = { editing = it.id }, onAdd = { editing = NEW_BAND }, modifier = card)
         }
         item(key = "records") {
-            Column(card) {
-                GroupLabel(stringResource(Res.string.bells_records))
-                ListCard {
-                    if (state.records.isEmpty()) {
-                        Text(
-                            stringResource(Res.string.bells_records_empty),
-                            style = IntervalTheme.type.body,
-                            color = palette.textDim,
-                            modifier = Modifier.padding(Spacing.space16),
-                        )
-                    }
-                    state.records.forEachIndexed { i, record ->
-                        if (i > 0) RowDivider()
-                        RecordRow(record)
-                    }
+            val none = stringResource(Res.string.bells_records_empty).takeIf { state.records.isEmpty() }
+            TitledTile(stringResource(Res.string.bells_records), card, note = none) {
+                state.records.forEachIndexed { i, record ->
+                    if (i > 0) RowDivider()
+                    RecordRow(record)
                 }
+                if (none != null) Spacer(Modifier.height(Spacing.space8))
             }
         }
     }
@@ -185,41 +174,14 @@ fun GearScreen(
     }
 }
 
-/** What a group's sizes are for, over them: read before the first tap rather than found under the last. */
-@Composable
-private fun Hint(text: String) {
-    Text(
-        text,
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
-        modifier = Modifier.padding(start = Spacing.space4, bottom = Spacing.space12),
-    )
-}
-
-/** Every standard bell size in even rows of [BELL_COLUMNS], the owned ones selected. */
+/** Every bell there is to own, as a rack of them ([BellPicker]). */
 @Composable
 private fun BellsSection(owned: Set<Double>, onToggle: (Double) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        GroupLabel(stringResource(Res.string.bells_owned), icon = CoreRes.drawable.ic_equip_kettlebell)
-        Hint(stringResource(Res.string.bells_owned_hint))
-        ListCard {
-            KettlebellRack(owned, empty = stringResource(Res.string.bells_owned_none))
-            Column(
-                Modifier.padding(Spacing.space16),
-                verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-            ) {
-                SizeRows(standardBells) { kg, cell ->
-                    Choice(
-                        weightValue(kg, Equipment.Kettlebell),
-                        kg in owned,
-                        onClick = { onToggle(kg) },
-                        modifier = cell,
-                        role = Role.Checkbox,
-                    )
-                }
-            }
-        }
-    }
+    TitledTile(
+        stringResource(Res.string.bells_owned),
+        modifier,
+        note = stringResource(Res.string.bells_owned_hint),
+    ) { BellPicker(owned, onToggle, Modifier.padding(top = Spacing.space4)) }
 }
 
 /**
@@ -230,23 +192,23 @@ private fun BellsSection(owned: Set<Double>, onToggle: (Double) -> Unit, modifie
 private fun DumbbellsSection(owned: Set<Double>, onToggle: (Double) -> Unit, modifier: Modifier = Modifier) {
     val unit = LocalWeightUnit.current
     val sizes = remember(unit, owned) { (dumbbellSizes(unit) + owned).distinct().sorted() }
-    Column(modifier) {
-        GroupLabel(stringResource(Res.string.dumbbells_owned), icon = CoreRes.drawable.ic_equip_dumbbell)
-        Hint(stringResource(Res.string.dumbbells_owned_hint))
-        ListCard {
-            Column(
-                Modifier.padding(Spacing.space16),
-                verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-            ) {
-                SizeRows(sizes) { kg, cell ->
-                    Choice(
-                        weightValue(kg, Equipment.Dumbbell),
-                        kg in owned,
-                        onClick = { onToggle(kg) },
-                        modifier = cell,
-                        role = Role.Checkbox,
-                    )
-                }
+    TitledTile(
+        stringResource(Res.string.dumbbells_owned),
+        modifier,
+        note = stringResource(Res.string.dumbbells_owned_hint),
+    ) {
+        Column(
+            Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
+            verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+        ) {
+            SizeRows(sizes) { kg, cell ->
+                Choice(
+                    weightValue(kg, Equipment.Dumbbell),
+                    kg in owned,
+                    onClick = { onToggle(kg) },
+                    modifier = cell,
+                    role = Role.Checkbox,
+                )
             }
         }
     }
@@ -270,23 +232,21 @@ private fun <T> SizeRows(sizes: List<T>, choice: @Composable (size: T, cell: Mod
 /** The user's bar by what it weighs empty, or None: a tap on another picks it ([onBar]). */
 @Composable
 private fun BarSection(bar: Double?, onBar: (Double?) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        GroupLabel(stringResource(Res.string.bar_owned))
-        Hint(stringResource(Res.string.bar_owned_hint))
+    TitledTile(stringResource(Res.string.bar_owned), modifier, note = stringResource(Res.string.bar_owned_hint)) {
         val none = stringResource(Res.string.bar_none)
-        ListCard {
-            Column(
-                Modifier.padding(Spacing.space16).selectableGroup(),
-                verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-            ) {
-                SizeRows(listOf(null) + bars) { kg, cell ->
-                    Choice(
-                        kg?.let { weightValue(it, Equipment.Barbell) } ?: none,
-                        kg == bar,
-                        onClick = { onBar(kg) },
-                        modifier = cell,
-                    )
-                }
+        Column(
+            Modifier
+                .padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16)
+                .selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+        ) {
+            SizeRows(listOf(null) + bars) { kg, cell ->
+                Choice(
+                    kg?.let { weightValue(it, Equipment.Barbell) } ?: none,
+                    kg == bar,
+                    onClick = { onBar(kg) },
+                    modifier = cell,
+                )
             }
         }
     }
@@ -295,30 +255,27 @@ private fun BarSection(bar: Double?, onBar: (Double?) -> Unit, modifier: Modifie
 /** The bands offered, lightest first, Add band, then any archived: a tap opens one ([onOpen]). */
 @Composable
 private fun BandsSection(bands: List<Band>, onOpen: (Band) -> Unit, onAdd: () -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        GroupLabel(stringResource(Res.string.bands_owned), icon = CoreRes.drawable.ic_equip_bands)
-        Hint(stringResource(Res.string.bands_owned_hint))
-        BandList(offeredBands(bands), onOpen)
-        SecondaryButton(
-            stringResource(Res.string.band_add),
-            onAdd,
-            Modifier.fillMaxWidth().padding(top = Spacing.space8),
-        )
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Sizes.seam)) {
+        TitledTile(stringResource(Res.string.bands_owned), note = stringResource(Res.string.bands_owned_hint)) {
+            BandList(offeredBands(bands), onOpen)
+            SecondaryButton(
+                stringResource(Res.string.band_add),
+                onAdd,
+                Modifier.fillMaxWidth().padding(Spacing.space16),
+            )
+        }
         val archived = bands.filter { it.archived }
         if (archived.isNotEmpty()) {
-            GroupLabel(stringResource(Res.string.bands_archived))
-            BandList(archived, onOpen)
+            TitledTile(stringResource(Res.string.bands_archived)) { BandList(archived, onOpen) }
         }
     }
 }
 
 @Composable
-private fun BandList(bands: List<Band>, onOpen: (Band) -> Unit) {
-    ListCard {
-        bands.forEachIndexed { i, band ->
-            if (i > 0) RowDivider()
-            LinkRow(bandName(band), bandColourName(band.colour), { onOpen(band) })
-        }
+private fun ColumnScope.BandList(bands: List<Band>, onOpen: (Band) -> Unit) {
+    bands.forEachIndexed { i, band ->
+        if (i > 0) RowDivider()
+        LinkRow(bandName(band), bandColourName(band.colour), { onOpen(band) })
     }
 }
 
@@ -424,7 +381,7 @@ private fun BandRemoveAction(band: Band, used: Boolean, actions: BandActions, hi
 /** What [editing] holds while a band is being added. */
 private const val NEW_BAND = ""
 
-/** Bell sizes on a row, so every pill in the card shares the width evenly. */
+/** Sizes on a row, so every choice in the tile shares the width evenly. */
 private const val BELL_COLUMNS = 4
 private const val PREVIEW_DUMBBELL = 10.0
 
@@ -450,7 +407,7 @@ private fun GearScreenPreview() {
     }
 }
 
-/** Before a size is picked: the rack's floor says what to do, and keeps the room the bells will take. */
+/** Before a size is picked: every bell bare. */
 @PreviewFormFactors
 @Composable
 private fun GearScreenEmptyPreview() {

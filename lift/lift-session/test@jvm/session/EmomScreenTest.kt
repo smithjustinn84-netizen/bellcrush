@@ -33,6 +33,7 @@ import dev.justinsmith.lift.domain.Focus
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.Measure
 import dev.justinsmith.lift.domain.Side
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -60,7 +61,7 @@ class EmomScreenTest {
 
         state = EmomState(EmomPhase.Rest, 3, 10, 20, 0.66f)
         onNodeWithText("Rest").assertExists()
-        onNodeWithText("Next: 24 kg × 10").assertExists()
+        onNodeWithText("Next: Two-hand swing · 24 kg × 10").assertExists()
         onNodeWithText("Set done").assertIsNotEnabled()
 
         state = EmomState(EmomPhase.Done, 10, 10, 0, 1f)
@@ -79,7 +80,7 @@ class EmomScreenTest {
     }
 
     @Test
-    fun `a ghost does the lift under the ring through work and rest`() = runUiTest {
+    fun `a ghost does the lift through work and rest`() = runUiTest {
         var state by mutableStateOf(EmomState(EmomPhase.GetReady, 1, 10, 7, 0.3f))
         setThemedContent(dark = true) { EmomScreen(swings, state, onFinishSet = {}, onStop = {}) }
         onNodeWithContentDescription("A figure doing Two-hand swing").assertIsDisplayed()
@@ -158,7 +159,7 @@ class EmomScreenTest {
         waitForIdle()
         assertEquals(HapticFeedbackType.LongPress, haptics.performed.last())
         assertEquals(4, haptics.performed.size)
-        // The ring's shockwave runs out and leaves the page as it was.
+        // The shockwave runs out and leaves the page as it was.
         mainClock.advanceTimeBy(1_000)
         onNodeWithText("Rest").assertExists()
         onNodeWithText("Minute 10 of 10").assertExists()

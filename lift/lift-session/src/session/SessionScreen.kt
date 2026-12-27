@@ -1,11 +1,18 @@
 package dev.justinsmith.lift.session
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -13,14 +20,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.structuralEqualityPolicy
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.platform.AskToShowNotifications
 import dev.justinsmith.interval.platform.KeepScreenOn
 import dev.justinsmith.interval.platform.LiveHeartRateState
 import dev.justinsmith.interval.ui.Celebration
+import dev.justinsmith.interval.ui.Field
+import dev.justinsmith.interval.ui.HeartBeatBadge
 import dev.justinsmith.interval.ui.IconAction
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalTheme
@@ -30,9 +42,13 @@ import dev.justinsmith.interval.ui.LocalNotices
 import dev.justinsmith.interval.ui.Motion
 import dev.justinsmith.interval.ui.NoticeAction
 import dev.justinsmith.interval.ui.Notices
+import dev.justinsmith.interval.ui.OnField
 import dev.justinsmith.interval.ui.PreviewFormFactors
+import dev.justinsmith.interval.ui.Radius
+import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.TitleBar
+import dev.justinsmith.interval.ui.isLargeText
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BlockKind
 import dev.justinsmith.lift.domain.BuiltInExercise
@@ -57,6 +73,7 @@ import dev.justinsmith.lift.session.resources.session_add_cd
 import dev.justinsmith.lift.session.resources.session_leave_cd
 import dev.justinsmith.lift.session.resources.session_title
 import dev.justinsmith.lift.session.resources.session_undo
+import dev.justinsmith.lift.ui.field
 import dev.justinsmith.lift.ui.setLine
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -137,7 +154,6 @@ fun SessionScreen(
     var leaving by rememberSaveable { mutableStateOf(false) }
     // Finish with sets of the program's day still to do.
     var finishingEarly by rememberSaveable { mutableStateOf(false) }
-    var planning by rememberSaveable { mutableStateOf(false) }
     // The exercise's page open over the session, from Up next or the Next set card.
     var reading by rememberSaveable { mutableStateOf(false) }
     // The library open over a free session, to pick the next set's lift.
@@ -149,10 +165,7 @@ fun SessionScreen(
     KeepScreenOn()
     // The rest's notification off screen needs the platform's leave, asked as the first rest starts.
     if (state.asksToShowNotifications) AskToShowNotifications()
-    // The next set's card on show: the rest then has no need to say the set again.
-    var nextInView by remember { mutableStateOf(true) }
     val notices = LocalNotices.current
-    val undo = stringResource(Res.string.session_undo)
     // The record set whose moment is on, for the next lift's figure to mark; null between moments.
     var celebrating by remember { mutableStateOf<Long?>(null) }
     AnnounceRecord(state, notices, onCelebrate = { celebrating = it })
@@ -160,49 +173,57 @@ fun SessionScreen(
         actions.onOpenLog()
         logging = true
     }
-    val sets = SetActions(
-        // The set just removed is offered back for a few seconds.
-        onRemove = { set, removedText ->
-            actions.onRemoveSet(set.id)
-            notices.show(removedText, NoticeAction(undo) { actions.onRestoreSet(set) })
-        },
-        onEdit = {
-            actions.onEditSet(it.id)
-            logging = true
+    val sets = setActions(actions, notices, onEdit = { logging = true })
+    val opening = actions.copy(
+        onOpenExercise = {
+            actions.onOpenExercise(it)
+            reading = true
         },
     )
+    val timeHold = state.timingHold(actions, onSheet = { logging = true })
+    val rest = remember(clocks) { RestReading(clocks) }
+    val resting = rest.now != null
     val parts = SessionParts(
-        bar = { SessionBar(onLeave = { leaving = true }, onAdd = openSheet) },
-        tiles = { form -> SessionTiles(state, clocks, form) },
-        plan = {
-            SessionPlanContent(
+        // Not the set being changed on the sheet: the draft is that one until it is saved or left.
+        board = heldWhile(
+            state.editing != null,
+            if (state.free) draftBoard(state, opening) else upNextBoard(state, opening),
+        ),
+        rest = rest.now?.let {
+            SessionRest(it, rest.heart, { 1f - rest.gone() }, actions.onStepRest, actions.onSkipRest)
+        },
+        logged = state.session?.sets.orEmpty().size,
+        onPutDown = (timeHold ?: state.logging(actions)).takeUnless { resting },
+        bar = { on, numbers ->
+            SessionBar(state, clocks, on, numbers, resting, onLeave = { leaving = true }, onAdd = openSheet)
+        },
+        tiles = { form -> SessionTiles(state, clocks, form, resting) },
+        // A record has two beats of its own, which nothing else may be felt in.
+        beats = state.latestRecord.let { it == null || it.id != state.session?.sets?.lastOrNull()?.id },
+        beside = {
+            SessionHeart(clocks)
+            SetTiles(
                 state = state,
-                actions = actions,
-                sets = sets,
-                onRead = { reading = true },
+                actions = opening,
                 onPick = { picking = true },
                 onPickDay = { pickingDay = true },
                 onChange = { changing = it },
-                onPlan = { planning = true },
-                onLog = { logging = true },
-                onNextInView = { nextInView = it },
                 celebrating = celebrating,
             )
+        },
+        plan = {
+            if (!state.free && state.plan.isNotEmpty()) TodaysPlan(state, onOpen = { changing = it })
+            LoggedSets(state.session?.sets.orEmpty(), state.recordSetIds, sets, state.ladderTopIds, state.supersetMarks)
         },
         foot = {
             SessionFoot(
                 state,
-                clocks,
                 actions,
                 onFinish = {
-                    when {
-                        state.session?.sets.isNullOrEmpty() -> leaving = true
-                        state.setsToGo != null -> finishingEarly = true
-                        else -> actions.onFinish()
-                    }
+                    state.finishing({ leaving = true }, early = { finishingEarly = true }, done = actions.onFinish)
                 },
                 onOpenSheet = openSheet,
-                nextInView = nextInView,
+                onTimeHold = timeHold,
             )
         },
     )
@@ -211,87 +232,200 @@ fun SessionScreen(
     if (reading) ExercisePageSheet(state, actions, onDismiss = { reading = false })
     if (picking) ExercisePickerSheet(state, actions, onDismiss = { picking = false })
     if (pickingDay) ProgramDaySheet(state, onPick = actions.onPickDay, onDismiss = { pickingDay = false })
-    PlanSheets(state, actions, planning, changing, onPlanning = { planning = it }, onChanging = { changing = it })
+    PlanChanges(state, actions, changing, onChanging = { changing = it })
     SessionAsks(state, actions, leaving, finishingEarly) {
         leaving = false
         finishingEarly = false
     }
 }
 
-/** × to leave, and + for the Log sheet. */
+/**
+ * The rest as the page shows it. What it says ([now]) changes once a second, and only while one runs; how much of it
+ * is [gone] moves every tick, and is read where the ground behind it is drawn.
+ */
+@Stable
+private class RestReading(clocks: () -> SessionClocks) {
+    val now by computedStateOf(structuralEqualityPolicy()) { clocks().rest?.copy(progress = 0f) }
+    val heart by computedStateOf(structuralEqualityPolicy()) { clocks().restHeart }
+    val gone: () -> Float = heldShare { clocks().rest?.progress }
+}
+
+/** What a logged set does: comes off, offered back for a few seconds, or opens on the Log sheet to change. */
 @Composable
-private fun SessionBar(onLeave: () -> Unit, onAdd: () -> Unit) {
-    TitleBar(
-        stringResource(Res.string.session_title),
-        navigation = { IconAction(IntervalIcons.Close, stringResource(Res.string.session_leave_cd), onLeave) },
-        actions = { IconAction(IntervalIcons.Add, stringResource(Res.string.session_add_cd), onAdd) },
+private fun setActions(actions: SessionActions, notices: Notices, onEdit: () -> Unit): SetActions {
+    val undo = stringResource(Res.string.session_undo)
+    return SetActions(
+        onRemove = { set, removedText ->
+            actions.onRemoveSet(set.id)
+            notices.show(removedText, NoticeAction(undo) { actions.onRestoreSet(set) })
+        },
+        onEdit = {
+            actions.onEditSet(it.id)
+            onEdit()
+        },
     )
 }
 
+/**
+ * × to leave and + for the Log sheet, on the stage's [field], either side of the session's [numbers] where the bar has
+ * the room for them; with large text it has the title instead. The live heart rate stands beside + while a sensor is in
+ * use, but for a rest, which says it itself with what it means for the next set. Each is on a slab of the field, since
+ * the bell throws its shadow behind them.
+ */
 @Composable
-private fun ColumnScope.SessionPlanContent(
+private fun SessionBar(
+    state: SessionUiState,
+    clocks: () -> SessionClocks,
+    field: Field,
+    numbers: Boolean,
+    resting: Boolean,
+    onLeave: () -> Unit,
+    onAdd: () -> Unit,
+) {
+    val (live, max) = rememberLiveHeart(clocks)
+    val title = stringResource(Res.string.session_title)
+    val leave = @Composable {
+        IconAction(
+            IntervalIcons.Close,
+            stringResource(Res.string.session_leave_cd),
+            onLeave,
+            tint = field.ink,
+            ground = field.slab,
+        )
+    }
+    val actions = @Composable {
+        if (!resting) {
+            OnField(field) {
+                HeartBeatBadge(
+                    live,
+                    Modifier
+                        .background(field.slab, RoundedCornerShape(Radius.control))
+                        .padding(horizontal = Spacing.space8, vertical = Spacing.space4),
+                    maxBpm = max,
+                )
+            }
+        }
+        IconAction(
+            IntervalIcons.Add,
+            stringResource(Res.string.session_add_cd),
+            onAdd,
+            tint = field.ink,
+            ground = field.slab,
+        )
+    }
+    if (numbers && isLargeText()) {
+        TitleBar(title, navigation = leave, actions = { actions() }, ink = field.ink)
+        return
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = Sizes.titleBar)
+            .padding(horizontal = Spacing.space4)
+            .semantics { paneTitle = title },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        leave()
+        if (numbers) {
+            SessionNumbers(
+                state,
+                clocks,
+                field,
+                Modifier.weight(1f).padding(horizontal = Spacing.space8),
+                resting = resting,
+                beating = live is LiveHeartRateState.Reading,
+            )
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
+        actions()
+    }
+}
+
+/** What Finish does: with no set logged it only leaves, with some still to do it asks, else it is [done]. */
+private fun SessionUiState.finishing(leave: () -> Unit, early: () -> Unit, done: () -> Unit) = when {
+    session?.sets.isNullOrEmpty() -> leave()
+    setsToGo != null -> early()
+    else -> done()
+}
+
+/** What goes with the set on the board: how it is done, what is offered in its place, a day of a program to do. */
+@Composable
+private fun ColumnScope.SetTiles(
     state: SessionUiState,
     actions: SessionActions,
-    sets: SetActions,
-    onRead: () -> Unit,
     onPick: () -> Unit,
     onPickDay: () -> Unit,
     onChange: (Int) -> Unit,
-    onPlan: () -> Unit,
-    onLog: () -> Unit,
-    onNextInView: (Boolean) -> Unit,
     celebrating: Long?,
 ) {
-    val opening = actions.copy(
-        onOpenExercise = {
-            actions.onOpenExercise(it)
-            onRead()
-        },
-    )
-    // Half of the card says the set: its figure, its name and its load.
-    val seen = Modifier.onVisibilityChanged(minFractionVisible = 0.5f, callback = onNextInView)
-    // Not while a set logged is being changed: the draft is that set until it is saved or left.
-    val composing = state.free && state.editing == null
-    if (composing) {
-        DraftSetCard(
-            state,
-            opening,
+    if (state.free && state.editing == null) {
+        DraftTiles(
+            state.draft,
+            actions,
             onChange = onPick,
-            onTimeIt = {
-                actions.onTimeHold()
-                onLog()
-            },
-            modifier = seen,
             celebrating = celebrating,
         )
+        // A day of any program, to do as this session instead of composing each set: offered until the first is logged.
+        if (state.session?.sets.isNullOrEmpty()) {
+            ListCard {
+                LinkRow(
+                    stringResource(Res.string.next_program_day),
+                    stringResource(Res.string.next_program_day_hint),
+                    onClick = onPickDay,
+                )
+            }
+        }
     } else if (!state.free) {
         state.easier?.let { EasierCard(it, actions.onUseEasier) }
-        UpNextCard(
+        UpNextTiles(
             state,
-            opening,
+            actions,
             onChange = onChange,
-            onPlan = onPlan,
-            modifier = seen,
-            onTimeIt = {
-                actions.onTimePlannedHold()
-                onLog()
-            },
             celebrating = celebrating,
         )
     }
-    LoggedSets(state.session?.sets.orEmpty(), state.recordSetIds, sets, state.ladderTopIds, state.supersetMarks)
-    if (composing) {
-        // A day of any program, to do as this session instead of composing each set: last, so it never comes between
-        // the set to do and the sets done.
-        ListCard(Modifier.padding(top = Spacing.space8)) {
-            LinkRow(
-                stringResource(Res.string.next_program_day),
-                stringResource(Res.string.next_program_day_hint),
-                onClick = onPickDay,
-            )
+}
+
+/**
+ * What starts the clock of a hold on the stage, [onSheet] being where it is timed; null where it is no hold, or there
+ * is none to do.
+ */
+private fun SessionUiState.timingHold(actions: SessionActions, onSheet: () -> Unit): (() -> Unit)? {
+    val next = upNext
+    val start = when {
+        dayDone || partRoundOf != null || editing != null -> null
+        next != null -> actions.onTimePlannedHold.takeIf { next.set.held }
+        else -> actions.onTimeHold.takeIf { draft.held }
+    }
+    return start?.let {
+        {
+            it()
+            onSheet()
         }
     }
 }
+
+/** What logs the set on the stage as it stands; null where it opens a clock instead, or the day is done. */
+private fun SessionUiState.logging(actions: SessionActions): (() -> Unit)? {
+    val next = upNext
+    return when {
+        dayDone || partRoundOf != null || editing != null -> null
+        next == null -> actions.onLog
+        next.countSteps -> actions.onLogNext
+        else -> null
+    }
+}
+
+/** [now], but while [held] what it was before. */
+@Composable
+private fun <T> heldWhile(held: Boolean, now: T): T {
+    val kept = remember { Kept(now) }
+    if (!held) kept.value = now
+    return kept.value
+}
+
+private class Kept<T>(var value: T)
 
 /**
  * The page of the exercise up next, over the session: no Edit, as its sets and today's plan hold it as it is,

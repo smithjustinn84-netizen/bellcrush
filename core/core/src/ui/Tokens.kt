@@ -4,7 +4,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
 // Fixed design tokens: the same in light and dark. Names mirror the Interval design system
-// (`space-16` → Spacing.space16, `radius-18` → Radius.radius18, `size-stepper` → Sizes.stepper).
+// (`space-16` → Spacing.space16, `radius-18` → Radius.tile, `size-stepper` → Sizes.stepper).
 
 /** Gaps and padding: the design system's `space-*` tokens, on a 4dp grid. */
 object Spacing {
@@ -17,34 +17,32 @@ object Spacing {
     val space32 = 32.dp
 }
 
-/** Corner radii: the design system's `radius-*` tokens. Small for controls, large for cards. */
+/**
+ * Corner radii. The app is cut square, as a scoreboard is: a corner is eased only as far as a cut edge is.
+ * Round is kept for what is round, a bell, a dot, a toggle.
+ */
 object Radius {
-    /** Steppers, pills, value pills, workout pills, the options inside the theme picker. */
-    val radius12 = 12.dp
+    /** A tile, and a card of rows. */
+    val tile = 2.dp
 
-    /** Cards, preset cards, the theme picker, workout controls, Start workout. */
-    val radius18 = 18.dp
+    /** Anything pressed: a button, a stepper, a choice, a field. */
+    val control = 4.dp
 
-    /** A sheet's rounded corners, and the app's corners while a back swipe previews the page under it. */
-    val radius24 = 24.dp
+    /** A sheet's or a dialog's corners, and the app's while a back swipe previews the page under it. */
+    val sheet = 12.dp
 }
 
-/** The [Radius] tokens as shapes, plus `radius-full`. */
+/** The [Radius] tokens as shapes, plus round. */
 object Corners {
-    val radius12 = RoundedCornerShape(Radius.radius12)
-    val radius18 = RoundedCornerShape(Radius.radius18)
-
-    /** Progress ring caps, timelines, dots. */
+    val tile = RoundedCornerShape(Radius.tile)
+    val control = RoundedCornerShape(Radius.control)
     val full = RoundedCornerShape(50)
 
-    /** The one track under a segmented picker's several rows, whose own segments are pills. */
-    val segments = RoundedCornerShape(Radius.radius24)
+    /** A bottom sheet: eased on top only. */
+    val sheet = RoundedCornerShape(topStart = Radius.sheet, topEnd = Radius.sheet)
 
-    /** A bottom sheet: rounded on top only. */
-    val sheet = RoundedCornerShape(topStart = Radius.radius24, topEnd = Radius.radius24)
-
-    /** A side sheet: rounded on the edge facing the app, which flips with the layout direction. */
-    val sideSheet = RoundedCornerShape(topStart = Radius.radius24, bottomStart = Radius.radius24)
+    /** A side sheet: eased on the edge facing the app, which flips with the layout direction. */
+    val sideSheet = RoundedCornerShape(topStart = Radius.sheet, bottomStart = Radius.sheet)
 }
 
 /** Fixed dimensions: the design system's `size-*` tokens, mostly touch targets. */
@@ -64,12 +62,28 @@ object Sizes {
     /** Narrowest window that gets a navigation rail instead of a bottom bar, as Material's medium width. */
     val railMinWidth = 600.dp
 
-    /** The line between the content and the bottom navigation bar. */
     val hairline = 1.dp
 
-    /** The glow round a raised accent button ([accentGlow]): how far it spreads, and how far it falls. */
-    val raisedGlow = 14.dp
-    val raisedGlowFall = 4.dp
+    /** The bottom bar's tabs, above the system's own bar. */
+    val tabRow = 62.dp
+
+    /** The gap between two tiles, where the ground shows. */
+    val seam = 3.dp
+
+    /** The week's bells in a row, as tall as the tallest of them. */
+    val bellRack = 56.dp
+
+    /**
+     * In a window shorter than this and wider than tall, a phone on its side, a poster's art stands beside its words.
+     */
+    val posterBeside = 480.dp
+    val titleBar = 64.dp
+
+    /** A square of a field with its art, at the start of a tile. */
+    val swatch = 84.dp
+
+    /** A count that is rolled up as a page arrives. */
+    val roundCount = 76.dp
 
     /**
      * Width of the fixed column on a screen laid out sideways: the Timer's total and Start, a session's clock
@@ -81,24 +95,20 @@ object Sizes {
     val control = 76.dp
     val controlSide = 84.dp
 
-    /** A − / + stepper button. */
+    /** A − / + stepper button, and the glyph drawn on it. */
     val stepper = 54.dp
+    val stepGlyph = 18.dp
+    val stepGlyphStroke = 5.dp
 
     /** A pill-shaped button: its narrowest, and its height (a touch target's). */
     val pillWidth = 72.dp
-
-    /** A small number set by − and + after it, held at this width so it never moves them. */
-    val goalWidth = 28.dp
     val pillHeight = 48.dp
-
-    /** The narrowest a [Choice] of one digit gets: a thumb's target that still sets seven weights a row on a phone. */
-    val choiceWidth = 44.dp
 
     /** A progress bar's height: a program's days done, a kind's share of the week. */
     val progressBar = 6.dp
 
     /** A [LapBar]: its height, and the gap between two laps. */
-    val lapBar = 8.dp
+    val lapBar = 10.dp
     val lapGap = 2.dp
 
     /** The timeline waveform on a preset chip or card, and the gap between its segments. */
@@ -107,19 +117,6 @@ object Sizes {
 
     /** A day with no workout in the week chart. */
     val weekBarEmpty = 6.dp
-
-    /** A day in the week chart with no time to draw: planned, missed or of a sport, a block no taller than this. */
-    val weekBarMark = 20.dp
-
-    /** The widest a bar of a chart of a few grows, and the length of dashed line in its [DashedKey]. */
-    val barMaxWidth = 40.dp
-    val dashedKey = 20.dp
-
-    /** A day circle on Today's week strip, its dashed planned ring, and the quiet dot for a rest day. */
-    val weekDayDot = 36.dp
-    val dayDash = 3.dp
-    val dayDashGap = 3.dp
-    val restDot = 4.dp
 
     /** The status dot at the start of Today's coach banner. */
     val coachDot = 8.dp
@@ -130,22 +127,23 @@ object Sizes {
     /** The tallest bar of All time's weekly chart. */
     val weeksChart = 96.dp
 
+    /** How tall the bell that asks stands on a dialog, handle and all. */
+    val dialogBell = 132.dp
+
     /**
      * A summary shared as a picture (`ShareCard`): laid out at this size in a density of its own, so it is
-     * 1080 by 1350 pixels wherever it is drawn, with its telemetry header strip, corner registration marks,
-     * standing badge ring, heart-rate chart module, movement figure, and interactive layer pills.
+     * 1080 by 1350 pixels wherever it is drawn, the bell on what was done, over what it was.
      */
     val shareCardWidth = 360.dp
     val shareCardHeight = 450.dp
-    val shareHeaderRule = 3.dp
-    val shareCornerTick = 10.dp
-    val shareWeekRing = 56.dp
-    val shareWeekRingStroke = 5.5.dp
-    val shareWeekRingOuterGap = 3.dp
-    val shareHeartChart = 68.dp
-    val shareZoneStrip = 3.dp
-    val shareStatDividerHeight = 36.dp
-    val shareFigureWidth = 168.dp
+    val shareFigure = 84.dp
+    val shareHeartChart = 48.dp
+    val shareFigureWidth = 200.dp
+    val shareFigureSunk = 12.dp
+
+    /** The app's mark at the card's foot, and its week of bells. */
+    val shareMark = 32.dp
+    val shareWeek = 104.dp
     val shareToggleHeight = 32.dp
 
     /** The workout/session heart-rate line chart height and stroke, and each zone bar's height. */
@@ -158,8 +156,8 @@ object Sizes {
     val zoneTimeWidth = 36.dp
 
     /**
-     * The live zone scale under the workout's ring: the widest it grows, a zone's bar and the lit one's, the
-     * band the bars stand in (the trace in their place takes the same, so the ring never moves), the readout's
+     * The live zone scale under the workout's clock: the widest it grows, a zone's bar and the lit one's, the
+     * band the bars stand in (the trace in their place takes the same, so the clock never moves), the readout's
      * row and the dot of the zone's colour at its start.
      */
     val zoneScale = 300.dp
@@ -203,24 +201,16 @@ object Sizes {
     /** A text field, such as a preset's name. */
     val field = 52.dp
 
-    /** The workout's progress ring: its stroke, its widest on a big window, and its dashed outer track lane. */
-    val ring = 22.dp
-    val ringMax = 420.dp
-    val ringOuterGap = 6.dp
-    val ringDash = 4.dp
-    val ringDashGap = 6.dp
-
-    /** The outer lane drawn as laps, a segment a round ([RingLaps]): its stroke, and the gap between two. */
-    val ringLap = 6.dp
-    val ringLapGap = 6.dp
-
     /**
      * The figure showing how an exercise goes, which both sides draw: on its page, tall enough to read a swing's
-     * arc on a phone; as a band across a card or over the workout's ring, where the arc still reads; a still
+     * arc on a phone; as a band across a card or over the workout's clock, where the arc still reads; a still
      * of it at the end of a list row; and its ghost beside a running timer, a square a standing figure fills.
      */
     val figurePage = 250.dp
     val figureBand = 140.dp
+
+    /** That band in a window with room for it. */
+    val figureBandWide = 240.dp
     val figureThumbWidth = 64.dp
     val figureThumbHeight = 48.dp
     val figureGhost = 64.dp
@@ -248,40 +238,6 @@ object Sizes {
 
     /** How tall the fade at the foot of a summary's scrolling column is while more of it lies below. */
     val summaryFade = 48.dp
-
-    /**
-     * The sweeping track bend behind the Setup tabs: its apex height below the top edge, its minimum inner radius,
-     * the spacing between lanes, the crisp chalk line stroke, dashed cadence segments, and staggered-start ticks.
-     */
-    val laneApex = 44.dp
-    val laneFirst = 540.dp
-    val laneStep = 34.dp
-    val laneStroke = 1.dp
-    val laneDash = 4.dp
-    val laneDashGap = 6.dp
-    val laneTick = 6.dp
-
-    /** The quiet corner track echo balancing the foot of Setup tabs on taller viewports. */
-    val laneEchoOut = 176.dp
-    val laneEchoBelow = 156.dp
-    val laneEchoFirst = 260.dp
-
-    /** The workout's lanes circle the ring: the gap from the ring's edge to the first, and the step between. */
-    val workoutLaneGap = 24.dp
-    val workoutLaneStep = 36.dp
-
-    /** A comet: its stroke, how long its tail trails, and how far past the column's edge it starts and ends. */
-    val cometStroke = 2.5.dp
-    val cometTail = 130.dp
-    val cometMargin = 80.dp
-
-    /** The quiet Setup pace glint and the dim second comet on the workout's outer lane. */
-    val setupCometStroke = 2.dp
-    val chaseStroke = 1.5.dp
-    val chaseTail = 100.dp
-
-    /** The band of phase colour along the workout screen's top edge (its start edge in landscape). */
-    val phaseBand = 10.dp
 
     /** An outline: a calendar day, a selected choice, a text field. */
     val border = 1.5.dp
@@ -317,9 +273,6 @@ object Sizes {
     val shockwaveStroke = 3.dp
     val rowShockwaveStroke = 2.dp
 
-    /** The tinted ring round an [EmptyState]'s icon. */
-    val emptyIconRing = 56.dp
-
     /** The empty-state icon drawn inside it, a size up from [icon]. */
     val emptyIcon = 28.dp
 
@@ -334,10 +287,6 @@ object Sizes {
 
     /** A side sheet's width: about a phone's, the width the sheets' content is laid out for. */
     val sideSheet = 420.dp
-
-    /** Track & Chalk editorial plate chrome: top tapered accent ribbon and upper corner registration ticks. */
-    val studioPlateAccentStrip = 2.dp
-    val studioPlateCornerTick = 8.dp
 }
 
 /** The design system's `opacity-*` tokens. */
@@ -354,11 +303,10 @@ object Opacity {
     /** A − or + glyph at the end of its range. */
     const val DISABLED_GLYPH = 0.5f
 
-    /** The accent-coloured shadow under Start workout. */
-    const val START_SHADOW = 0.35f
-
     /** The `ink` dim behind a dialog or sheet. */
     const val SCRIM = 0.55f
+
+    const val UPCOMING = 0.22f
 
     /** A calendar day outside the month on show. */
     const val OUTSIDE_MONTH = 0.4f
@@ -366,14 +314,8 @@ object Opacity {
     /** The lighter share of a bar: on the Lift tab's balance, the sets that only assisted a muscle. */
     const val LIGHT_SHARE = 0.4f
 
-    /** Fine printed registration marks and grid lines on a `ShareCard`. */
-    const val SHARE_GRID = 0.22f
-
     /** A [sheen]'s band of light at its brightest: seen, and never a glare over what it lies on. */
     const val SHEEN = 0.34f
-
-    /** Translucent dark pine telemetry module surface on a `ShareCard`, letting its backdrop show beneath. */
-    const val SHARE_TELEMETRY_PANEL = 0.78f
 }
 
 /**
@@ -407,9 +349,6 @@ object Motion {
     /** The workout rises into place from this share of the window's height below it, and drops back as far. */
     const val WORKOUT_RISE_SHARE = 0.24f
 
-    /** A new phase word rises from this share of its height below its place. */
-    const val PHASE_WORD_RISE_SHARE = 0.5f
-
     /** Switching tabs: the old tab fades out quickly, then the new one fades in, grown from [FADE_THROUGH_SCALE]. */
     const val FADE_THROUGH_SCALE = 0.96f
 
@@ -440,28 +379,11 @@ object Motion {
     /** A demonstration's athlete coming round to its place as its page opens. */
     const val TURN_MILLIS = 900
 
-    /** The clock's pop when a new interval starts, from [CLOCK_POP_SCALE] back to 1. */
-    const val CLOCK_POP_MILLIS = 300
-    const val CLOCK_POP_SCALE = 1.06f
+    /** A trend's bars grow from their foot over this long. */
+    const val BARS_GROW_MILLIS = 160
 
-    /** The smaller pop on each of an interval's last seconds, in step with the countdown beeps. */
-    const val COUNTDOWN_POP_SCALE = 1.03f
-
-    /**
-     * The ring glides to each tick over this long, so it turns rather than steps; the ViewModel ticks
-     * every 100ms. A change past [RING_SNAP_SHARE] of the ring is a new interval, which snaps.
-     */
-    const val RING_GLIDE_MILLIS = 160
-    const val RING_SNAP_SHARE = 0.3f
-
-    /** An EMOM's ring glides tick to tick too; its ViewModel ticks every 250ms. */
-    const val EMOM_RING_GLIDE_MILLIS = 250
-
-    /** The summary's ring draws itself closed over this long. */
-    const val SUMMARY_RING_MILLIS = 900
-
-    /** A sheen crossing a ring that has just closed ([sheenSweep]): one unhurried pass of light. */
-    const val SHEEN_SWEEP_MILLIS = 800
+    /** A summary's figures count up over this long. */
+    const val COUNT_UP_MILLIS = 900
 
     /** A [Burst] of rings opens from the centre to past the corners in this long, as the intro's does. */
     const val BURST_MILLIS = 540
@@ -476,51 +398,15 @@ object Motion {
     const val DETENT_POP_SCALE = 1.9f
     const val DETENT_RING_SCALE = 4.5f
 
-    /**
-     * Start's launch: one ring of the accent sets out from the button as the workout rises, and is spent in the
-     * time the rise takes ([PAGE_MILLIS]), so the workout's ring reads as what the button sent up.
-     */
-    const val LAUNCH_MILLIS = PAGE_MILLIS
-
-    /** The resume hint breathes while paused: a cycle this long, down to this alpha. */
-    const val BREATH_MILLIS = 1600
-    const val BREATH_MIN_ALPHA = 0.5f
-
     /** A tag stamping in (Record): it lands from this scale, on a spring with this much give. */
     const val STAMP_SCALE = 1.4f
     const val STAMP_DAMPING = 0.5f
 
-    /** The ring thickens to this on each of an interval's last seconds, with the clock's pop. */
-    const val COUNTDOWN_RING_SCALE = 1.35f
-
-    /**
-     * An interval's last seconds heat its dial: from this many left, or of a shorter interval this share, the
-     * arc brightens and beats, softly every [URGENT_BEAT_SECONDS] and then on each of the countdown's
-     * [COUNTDOWN_SECONDS], the beeps' and the clock's pops'.
-     */
-    const val URGENT_SECONDS = 10
-    const val URGENT_SHARE = 1f / 3f
-    const val URGENT_BEAT_SECONDS = 2f
-    const val COUNTDOWN_SECONDS = 3
-
     /** A record's two beats under the thumb are this far apart. */
     const val RECORD_BEAT_GAP_MILLIS = 140L
 
-    /** The streak's flame flares to this as the streak grows. */
-    const val FLAME_POP_SCALE = 1.25f
-
     /** The live heart icon swells to this on each beat. */
     const val HEART_PULSE_SCALE = 1.22f
-
-    /** The goal ring pops to this as it closes on the week's goal. */
-    const val RING_CLOSE_POP_SCALE = 1.06f
-
-    /** A Setup comet covers this much lane a second. */
-    const val COMET_SPEED_DP_PER_SECOND = 150
-
-    /** The workout's comets lap the ring in this long: the phase-coloured one, and the dim one further out. */
-    const val LEAD_COMET_TURN_MILLIS = 12_000f
-    const val CHASE_COMET_TURN_MILLIS = 22_000f
 
     /** The Setup comets stop where they are after this long without a touch or key, and run on at the next. */
     const val IDLE_MILLIS = 20_000L

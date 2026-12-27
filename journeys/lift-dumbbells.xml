@@ -16,12 +16,12 @@
     <action>Tap "Dumbbell full body", then "Follow this program"</action>
     <action>Verify that Lift shows "Day 1 of 24 · week 1", "Dumbbell goblet squat" "3 × 8 (8–12)" with "9 kg", "Dumbbell floor press" with "2 × 9 kg", "Dumbbell row", and "Start day 1"</action>
     <action>Tap "Start day 1"</action>
-    <action>Verify that the session shows "Up next · 1 of 15 sets", "Dumbbell goblet squat" and "9 kg", a figure squatting with a dumbbell stood on end at the chest, and "Log set" at the bottom</action>
+    <action>Verify that the session shows "Up next · 1 of 15 sets", "Dumbbell goblet squat" with "× 8" and "9 kg", under it a figure squatting with a dumbbell stood on end at the chest, and "Log set" at the bottom</action>
     <action>Tap "Log set"</action>
     <action>Verify that the session lists "Dumbbell goblet squat" with a set "9 kg × 8" and "Moved" at "72 kg"</action>
-    <action>Tap "Add set or EMOM" in the title bar, then "Change" on the exercise card, and type "dumbbell bench" into "Search exercises"</action>
+    <action>Tap "Add set or EMOM" in the title bar, then "Change" under the exercise's name, and type "dumbbell bench" into "Search exercises"</action>
     <action>Tap "Dumbbell bench press"</action>
-    <action>Verify that the exercise card reads "Dumbbell bench press" over "Dumbbell · Reps · Upper body", "Dumbbell" offers "5", "9" and "12.5" with "9" selected, and there is no "Two dumbbells" switch</action>
+    <action>Verify that the sheet reads "Dumbbell bench press" over "Dumbbell · Reps · Upper body", "Dumbbell" offers "5", "9" and "12.5" with "9" selected, and there is no "Two dumbbells" switch</action>
     <action>Tap "12.5"</action>
     <action>Tap "Log set" at the bottom of the sheet</action>
     <action>Verify that the session shows "Dumbbell bench press" with a set "2 × 12.5 kg × 8", and "Moved" reads "272 kg"</action>

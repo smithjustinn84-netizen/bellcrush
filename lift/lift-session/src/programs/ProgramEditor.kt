@@ -1,8 +1,7 @@
 package dev.justinsmith.lift.programs
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,21 +20,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import dev.justinsmith.interval.platform.days
 import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.AddRow
 import dev.justinsmith.interval.ui.BackAction
 import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.GroupLabel
+import dev.justinsmith.interval.ui.ControlTile
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
+import dev.justinsmith.interval.ui.LinkRow
 import dev.justinsmith.interval.ui.LocalNotices
 import dev.justinsmith.interval.ui.NameField
 import dev.justinsmith.interval.ui.NoticeAction
@@ -46,6 +44,8 @@ import dev.justinsmith.interval.ui.ScrollPage
 import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.SheetColumns
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.interval.ui.sheetIsSideways
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
@@ -55,6 +55,7 @@ import dev.justinsmith.lift.domain.ProgramDraft
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.SupersetOffer
 import dev.justinsmith.lift.domain.SupersetRest
+import dev.justinsmith.lift.domain.bands
 import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.domain.supersetOffer
 import dev.justinsmith.lift.domain.withExercise
@@ -231,23 +232,22 @@ private fun ProgramEditorBody(
         title,
         modifier,
         navigation = { BackAction(actions.onBack) },
-        foot = { EditorFoot(currentDraft.canSave, typedName, actions.onSave) },
     ) {
-        GroupLabel(stringResource(Res.string.editor_name))
-        NameField(
-            state = name,
-            placeholder = stringResource(Res.string.editor_name_placeholder),
-            label = stringResource(Res.string.editor_name_label),
-            maxLength = ProgramDraft.MAX_NAME_LENGTH,
-            capitalization = KeyboardCapitalization.Words,
-        )
-        state.carriesOnFrom?.let { day ->
-            Text(
-                stringResource(Res.string.editor_carries_on, day),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.palette.textDim,
-                modifier = Modifier.padding(horizontal = Spacing.space4),
+        ControlTile(stringResource(Res.string.editor_name), Modifier.seam()) {
+            NameField(
+                state = name,
+                placeholder = stringResource(Res.string.editor_name_placeholder),
+                label = stringResource(Res.string.editor_name_label),
+                maxLength = ProgramDraft.MAX_NAME_LENGTH,
+                capitalization = KeyboardCapitalization.Words,
             )
+            state.carriesOnFrom?.let { day ->
+                Text(
+                    stringResource(Res.string.editor_carries_on, day),
+                    style = IntervalTheme.type.meta,
+                    color = IntervalTheme.palette.textDim,
+                )
+            }
         }
         ScheduleCard(draft, actions.onChange)
         draft.days.forEachIndexed { day, blocks ->
@@ -277,42 +277,57 @@ private fun ProgramEditorBody(
             SecondaryButton(
                 stringResource(Res.string.editor_add_day),
                 { actions.onChange { it.addDay() } },
-                Modifier.fillMaxWidth().padding(top = Spacing.space16),
+                Modifier.fillMaxWidth().padding(horizontal = Spacing.space16).padding(top = Spacing.space16),
             )
         }
-        if (state.saved) {
+        EditorFooter(
+            saved = state.saved,
+            canSave = currentDraft.canSave,
+            programName = typedName,
+            onSave = actions.onSave,
+            onDelete = actions.onDelete,
+        )
+    }
+}
+
+@Composable
+private fun EditorFooter(
+    saved: Boolean,
+    canSave: Boolean,
+    programName: String,
+    onSave: (String) -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val notices = LocalNotices.current
+    val savedText = stringResource(Res.string.notice_program_saved, programName.trim())
+    Column(modifier.fillMaxWidth().padding(horizontal = Spacing.space16)) {
+        AccentButton(
+            stringResource(Res.string.editor_save),
+            {
+                notices.show(savedText)
+                onSave(programName)
+            },
+            Modifier.fillMaxWidth().padding(top = Spacing.space8),
+            enabled = canSave,
+        )
+        if (!canSave) {
+            Text(
+                stringResource(Res.string.editor_save_hint),
+                style = IntervalTheme.type.meta,
+                color = IntervalTheme.palette.textDim,
+                modifier = Modifier.padding(vertical = Spacing.space4),
+            )
+        }
+        if (saved) {
             QuietTextButton(
                 stringResource(Res.string.editor_delete),
-                actions.onDelete,
-                Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.space12),
+                onDelete,
+                Modifier.padding(top = Spacing.space12),
                 destructive = true,
             )
         }
     }
-}
-
-/** Save, in view under the program however long it is, with what is still missing over it while it can't. */
-@Composable
-private fun ColumnScope.EditorFoot(canSave: Boolean, programName: String, onSave: (String) -> Unit) {
-    val notices = LocalNotices.current
-    val savedText = stringResource(Res.string.notice_program_saved, programName.trim())
-    if (!canSave) {
-        Text(
-            stringResource(Res.string.editor_save_hint),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.palette.textDim,
-            modifier = Modifier.padding(horizontal = Spacing.space4),
-        )
-    }
-    AccentButton(
-        stringResource(Res.string.editor_save),
-        {
-            notices.show(savedText)
-            onSave(programName)
-        },
-        Modifier.fillMaxWidth(),
-        enabled = canSave,
-    )
 }
 
 /** Block [index] of day [day], open in its sheet while there is one. */
@@ -350,8 +365,11 @@ private fun EditingBlock(
 /** How often and how long: days a week and weeks, then how the days follow. */
 @Composable
 private fun ScheduleCard(draft: ProgramDraft, onChange: ((ProgramDraft) -> ProgramDraft) -> Unit) {
-    GroupLabel(stringResource(Res.string.editor_schedule))
-    ListCard {
+    TitledTile(
+        stringResource(Res.string.editor_schedule),
+        Modifier.seam(),
+        note = stringResource(Res.string.editor_days_hint),
+    ) {
         StepperRow(
             stringResource(Res.string.editor_days_per_week),
             draft.daysPerWeek,
@@ -368,12 +386,6 @@ private fun ScheduleCard(draft: ProgramDraft, onChange: ((ProgramDraft) -> Progr
             modifier = Modifier.padding(Spacing.space16),
         )
     }
-    Text(
-        stringResource(Res.string.editor_days_hint),
-        style = IntervalTheme.type.meta,
-        color = IntervalTheme.palette.textDim,
-        modifier = Modifier.padding(start = Spacing.space4, top = Spacing.space12),
-    )
 }
 
 /** Day [day] (from 0) of the program: its blocks, each opening on a tap and dragged by its handle, and Add block. */
@@ -389,19 +401,21 @@ private fun DayCard(
     onRemove: () -> Unit,
 ) {
     val removeDayCd = stringResource(Res.string.editor_remove_day_cd, day + 1)
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        GroupLabel(stringResource(Res.string.editor_day, day + 1), Modifier.weight(1f))
-        if (canRemove) {
-            QuietTextButton(
-                stringResource(Res.string.editor_remove_day),
-                onRemove,
-                Modifier.semantics { contentDescription = removeDayCd },
-            )
-        }
-    }
-    ListCard {
+    TitledTile(
+        stringResource(Res.string.editor_day, day + 1),
+        Modifier.seam(),
+        trailing = {
+            if (canRemove) {
+                QuietTextButton(
+                    stringResource(Res.string.editor_remove_day),
+                    onRemove,
+                    Modifier.semantics { contentDescription = removeDayCd },
+                )
+            }
+        },
+    ) {
         DayBlockRows(blocks, bands, onOpen, onMove)
-        AddRow(stringResource(Res.string.editor_add_block), onAdd)
+        LinkRow(stringResource(Res.string.editor_add_block), null, onClick = onAdd)
     }
 }
 
@@ -442,19 +456,10 @@ private fun BlockSheet(
             onDismiss()
         },
         list = list,
-        foot = { hide -> AccentButton(stringResource(Res.string.block_done), hide, Modifier.fillMaxWidth()) },
     ) { hide ->
         SheetColumns(
             sideways,
-            first = {
-                Text(
-                    stringResource(Res.string.block_title),
-                    style = IntervalTheme.type.title,
-                    color = IntervalTheme.palette.text,
-                    modifier = Modifier.semantics { heading() },
-                )
-                BlockLoad(block, choices, onChange, onPickExercise = { picking = true })
-            },
+            first = { BlockLoad(block, choices, onChange, onPickExercise = { picking = true }) },
             second = {
                 BlockCounts(block, onChange)
                 superset?.let { offer ->
@@ -465,6 +470,11 @@ private fun BlockSheet(
                         { onSwitch(offer.first, it) },
                     )
                 }
+                AccentButton(
+                    stringResource(Res.string.block_done),
+                    onClick = hide,
+                    modifier = Modifier.fillMaxWidth().padding(top = Spacing.space16),
+                )
                 QuietTextButton(
                     stringResource(Res.string.block_remove),
                     {
@@ -499,24 +509,5 @@ private fun ProgramEditorScreenSupersetPreview() {
         .joinWithNext(0, 0)
     IntervalTheme {
         ProgramEditorScreen(ProgramEditorUiState(draft = draft, initialDraft = draft), ProgramEditorActions())
-    }
-}
-
-@PreviewFormFactors
-@Composable
-private fun BlockSheetPreview() {
-    IntervalTheme {
-        BlockSheet(
-            Block(BuiltInExercise.Press, rounds = 3, reps = 5),
-            ProgramEditorUiState().choices,
-            onFilters = {},
-            onChange = {},
-            superset = null,
-            onPair = { _, _ -> },
-            onJoin = {},
-            onSwitch = { _, _ -> },
-            onRemove = {},
-            onDismiss = {},
-        )
     }
 }

@@ -11,21 +11,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
 import dev.justinsmith.interval.timer.SECONDS_PER_MINUTE
 import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.interval.ui.BesideOrUnder
 import dev.justinsmith.interval.ui.Corners
+import dev.justinsmith.interval.ui.CountUp
+import dev.justinsmith.interval.ui.Field
 import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.Opacity
-import dev.justinsmith.interval.ui.RollingText
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.isLargeText
 import dev.justinsmith.interval.ui.surfaceButton
 import dev.justinsmith.interval.workout.resources.Res
 import dev.justinsmith.interval.workout.resources.workout_cap_best
@@ -46,36 +45,40 @@ import org.jetbrains.compose.resources.stringResource
 // has none of.
 
 /**
- * The rounds done in the cap, "14 rounds", rolling up as one is done; "Best: 15" under them once one was counted
- * before; then how long the round under way has run and the average round, "This round 1:12 · 1:25 a round".
+ * The rounds done in the cap, "14 rounds", its number as tall as a round's is and rolling up as one is done
+ * ([CountUp]); beside it the best counted before, "Best: 15", and how long the round under way has run and the average
+ * round, "This round 1:12 · 1:25 a round". One under the other where [stacked].
  */
 @Composable
-internal fun CapTally(cap: CapNow, modifier: Modifier = Modifier, centered: Boolean = true) {
-    val align = if (centered) TextAlign.Center else TextAlign.Start
-    Column(
-        modifier,
-        horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(Spacing.space4),
-    ) {
-        RollingText(
-            pluralStringResource(Res.plurals.workout_cap_rounds, cap.rounds, cap.rounds),
-            rising = true,
-            style = IntervalTheme.type.stat,
-            color = IntervalTheme.workout.onGround,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        cap.best?.let { best ->
-            Text(
-                stringResource(Res.string.workout_cap_best, best),
-                style = IntervalTheme.type.meta,
-                color = IntervalTheme.workout.onGroundDim,
-                textAlign = align,
-            )
-        }
-        capPaceText(cap)?.let { pace ->
-            Text(pace, style = IntervalTheme.type.label, color = IntervalTheme.workout.onGroundDim, textAlign = align)
-        }
-    }
+internal fun CapTally(cap: CapNow, modifier: Modifier = Modifier, stacked: Boolean = false) {
+    BesideOrUnder(
+        main = {
+            CountUp(cap.rounds, pluralStringResource(Res.plurals.workout_cap_rounds, cap.rounds, cap.rounds))
+        },
+        trailing = {
+            val align = if (stacked) Alignment.Start else Alignment.End
+            Column(horizontalAlignment = align, verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
+                cap.best?.let { best ->
+                    Text(
+                        stringResource(Res.string.workout_cap_best, best),
+                        style = IntervalTheme.type.section,
+                        color = IntervalTheme.workout.onGround,
+                    )
+                }
+                capPaceText(cap)?.let { pace ->
+                    Text(
+                        pace,
+                        style = IntervalTheme.type.meta,
+                        color = IntervalTheme.workout.onGroundDim,
+                        textAlign = if (stacked) TextAlign.Start else TextAlign.End,
+                    )
+                }
+            }
+        },
+        gap = Spacing.space4,
+        modifier = modifier,
+        under = stacked || isLargeText(),
+    )
 }
 
 /** "This round 1:12 · 1:25 a round", or the round's time alone before the first is done; null outside the work. */
@@ -91,26 +94,25 @@ private fun capPaceText(cap: CapNow): String? {
 }
 
 /**
- * The cap's one big target, filled with the phase colour ([primaryFill]): a round is done. Live only in the cap's
+ * The cap's one big target, the [field]'s slab of ink: a round is done. Live only in the cap's
  * work while the timer runs; it answers with a confirming tap under the thumb.
  */
 @Composable
 internal fun RoundDoneButton(
     state: WorkoutUiState,
-    primaryFill: () -> Color,
+    field: Field,
     onFinishRound: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val live = state.cap?.live == true && state.running
-    val fill = primaryFill()
     val interaction = remember { MutableInteractionSource() }
     Box(
         modifier
             .heightIn(min = IntervalSizes.roundDone)
             .surfaceButton(
                 interaction,
-                Corners.full,
-                if (live) fill else fill.copy(alpha = Opacity.DISABLED),
+                Corners.control,
+                if (live) field.ink else field.ink.copy(alpha = Opacity.DISABLED),
                 onFinishRound,
                 enabled = live,
                 haptic = HapticFeedbackType.Confirm,
@@ -120,8 +122,8 @@ internal fun RoundDoneButton(
     ) {
         Text(
             stringResource(Res.string.workout_round_done),
-            style = IntervalTheme.type.value,
-            color = IntervalTheme.workout.onFill(fill),
+            style = IntervalTheme.type.headline,
+            color = field.onInk,
         )
     }
 }
@@ -140,12 +142,11 @@ internal fun UndoRoundButton(onUndo: () -> Unit, modifier: Modifier = Modifier) 
 
 /**
  * A workout of time caps: each cap's rounds in its minutes, "14 rounds in 20 min" ("New best: 15 rounds in 20 min"
- * when it beats every one before), with its pace under it, "1:25 a round · fastest 1:10 · slowest 1:41"; then the
- * workout's name and shape.
+ * when it beats every one before), with its pace under it, "1:25 a round · fastest 1:10 · slowest 1:41".
  */
 @Composable
 internal fun CapSummaryLines(state: WorkoutUiState, modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
         state.caps.forEach { result ->
             val score = result.score
             val minutes = score.capSeconds / SECONDS_PER_MINUTE
@@ -161,8 +162,6 @@ internal fun CapSummaryLines(state: WorkoutUiState, modifier: Modifier = Modifie
                 },
                 style = IntervalTheme.type.section,
                 color = IntervalTheme.workout.onGround,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = Spacing.space8),
             )
             val pace = score.paceMillis
             val fastest = score.fastestMillis
@@ -177,15 +176,8 @@ internal fun CapSummaryLines(state: WorkoutUiState, modifier: Modifier = Modifie
                     ),
                     style = IntervalTheme.type.meta,
                     color = IntervalTheme.workout.onGround,
-                    textAlign = TextAlign.Center,
                 )
             }
         }
-        Text(
-            shapeText(state),
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.workout.onGroundDim,
-            textAlign = TextAlign.Center,
-        )
     }
 }

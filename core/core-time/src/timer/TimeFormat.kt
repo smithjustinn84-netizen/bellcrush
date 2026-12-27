@@ -20,6 +20,12 @@ fun formatElapsed(seconds: Int): String {
     return "$hours:${formatClock(rest).padStart(CLOCK_WITH_MINUTES, '0')}"
 }
 
+/** A count with its thousands grouped: "840", "7,310". */
+fun formatCount(count: Int): String =
+    count.toString().reversed().chunked(THOUSANDS_GROUP).joinToString(",").reversed()
+
+private const val THOUSANDS_GROUP = 3
+
 /** How wide "05:09" is. */
 private const val CLOCK_WITH_MINUTES = 5
 

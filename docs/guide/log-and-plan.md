@@ -11,15 +11,15 @@ The **Log** tab (History, in the code) is everything done and everything planned
 
 - **This week**: each kind of training (strength, conditioning, mobility, sport days) done against its plan,
   and what is coming up as a schedule.
-- **The month**: a calendar of done, planned and missed days, marked as on Today and coloured by what you did. Tap a
-  day for its sheet.
+- **The month**: a calendar of done, planned and missed days. Tap a day for its sheet.
 - **Totals, 12-week heatmap, weekly goals and streaks**, all time.
 - **Trends**, from the foot of All time: the last 12 weeks of time trained, weight lifted and heart load, each
   week against your usual one; how far your heart falls a minute into its rests, workout by workout, and which
   way that is going; the records you set, newest first; and each test's results with the same bell.
 - **Each workout, session and recorded class**: its page, with its rounds or sets, how hard it was, your note,
   and a dedicated heart-rate card (average, peak, zone-banded chart, time in each zone, 60-second recovery and
-  heart load when recorded on a sensor or read from Health Connect / Apple Health).
+  heart load when recorded on a sensor or read from Health Connect / Apple Health). Sets that were alike are one row;
+  tap it for each.
 
 ## Sport days
 
@@ -52,6 +52,9 @@ Tap the **+** at the top of the Log, then **Plan a workout**, or **Edit plan** f
 Add to the plan by weekday, on a date, or in words: `tabata mon wed fri`,
 `8 × 20/10 then 5 × 1:00/0:30 mon`. Interval workouts, Lift program days and sport days can all be planned.
 [Set up](getting-started.md#set-up) builds a whole week at once.
+
+Following a program that asks for more days than your week holds? Plan opens on it: *3 of its 5 days have no place in
+your week*. **Place 3 days** opens the plan's sheet on strength, so all that is left is to pick the weekdays.
 
 ## Reminders
 

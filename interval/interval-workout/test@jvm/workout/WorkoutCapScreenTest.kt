@@ -143,7 +143,7 @@ class WorkoutCapScreenTest {
 
     @Test
     fun `ending a cap early says the rounds kept`() = runUiTest {
-        setThemedContent { Screen(capState(rounds = 3)) }
+        setThemedContent { Screen(capState(rounds = 3, running = false)) }
         onNodeWithContentDescription("End workout").performClick()
         onNodeWithText("3 rounds done. They are saved to your log.").assertExists()
     }

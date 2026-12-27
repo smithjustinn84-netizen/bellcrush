@@ -31,10 +31,11 @@ what no sprint holds yet, and why: [docs/backlog.md](docs/backlog.md); the 2026-
                                     # in Release (~12 min a link, 19 at once), which CI never runs
 ./kotlin run -m desktopApp --compose-hot-reload   # Desktop window that reloads on every save
 ./kotlin test -m app -p jvm --include-classes '*PreviewRenderTest' --jvm-args='-Dpreviews=HistoryScreen'
-                                    # Draws the `@Preview`s whose name has that in it (several with commas; `all`) to
+                                    # Draws the `@Preview`s whose name has that in it (`all`: every one; several with a
+                                    # comma between) to
                                     # build/previews/*.png. Also -Dpreviews.window=Tablet|all, -Dpreviews.dark=true,
                                     # -Dpreviews.fontScale=2 (the system's large text), -Dpreviews.height=2600 (a page
-                                    # below its fold), -Dpreviews.scale=2 (twice the pixels)
+                                    # below its fold), -Dpreviews.scale=3 (sharper)
 tools/run_android.sh [serial]       # Build the debug APK, install it (data kept) and open the app: the one phone
                                     # on USB, else the one device attached; a serial or ANDROID_SERIAL names another
 tools/perf_frames.sh [-s serial] [-t seconds] [-l label]   # Frames drawn, janky share and percentiles over a
@@ -45,15 +46,17 @@ python3 tools/check_versions.py         # Verify Android and iOS version parity 
 python3 tools/check_ios_shards.py       # Every module with common tests is on one line of ios-test-shards.txt (run in CI)
 python3 tools/check_module_rules.py     # Every module dependency keeps the layering below, and docs/architecture.md's
                                         # diagram draws the modules as they are (run in CI); --write-diagram redraws it
-uv run --with pillow tools/generate_icons.py  # Regenerate app icons and launch screens from the vector mark
-uv run --with pillow tools/render_icon_3d.py  # Render iOS's app icon and Android's foreground in Blender; --draft is quick
-uv run --with pillow tools/render_gear_3d.py  # Render Programs' gear plates, the welcome's picture and Your equipment's bell; --draft
+uv run --with pillow tools/render_icon_3d.py   # The app icon, the launch screens' bell and the widgets' and notifications'
+                                        # pictures of it, drawn by the app's own shader (`IconArtTest`) and cut to size
+python3 tools/generate_icons.py         # The same bell flat, as vectors: themed, notification and desktop icons
+uv run --with fonttools tools/cut_fonts.py <RobotoFlex.ttf>   # The two display faces, cut from Roboto Flex
 python3 tools/athlete3d/build.py        # The 3D athlete of every exercise, from its cage (cage.py) to core's
                                         # AthleteMesh.kt; about 2 s, in headless Blender
 uv run --with pillow tools/compose_store_frames.py   # The store mockups: Blender's device renders
-                                        # (tools/render_store_frames.py, to build/store_frames/) set on the studio
-                                        # ground under a headline, to docs/assets/store/
-uv run --with pillow tools/render_hero_loop.py       # The docs landing page's loop (docs/assets/hero.mp4) over docs/hero.png
+                                        # (tools/render_store_frames.py, to build/store_frames/) set on a bell's
+                                        # colour beside a headline, to docs/assets/store/
+uv run --with pillow tools/render_hero_loop.py       # The docs landing page's loop (docs/assets/hero.mp4) over docs/hero.png, and
+                                        # the banners, drawn by the app's own stage (`HeroLoopTest`); about 4 min
 uv run --with-requirements tools/docs-requirements.txt mkdocs serve   # The docs site (mkdocs.yml, docs/) at
                                         # localhost:8000/interval/; `mkdocs build --strict` as Pages' CI does
 ./kotlin show modules | settings | dependencies | tasks
@@ -128,7 +131,7 @@ interval/
   interval-mobility  Train's Mobility pillar: flows, a flow's sheet, the flow editor
   interval-settings  Settings, the weight sheet, export, import, clearing the log
   interval-history   History ("Log" on screen), Trends, Plan, `PlanReminderScheduler`
-  interval-today     Today (`HomeRoute`/`HomeViewModel`), `TodayPlan`, the day card and its art, the sensor card
+  interval-today     Today (`HomeRoute`/`HomeViewModel`), `TodayPlan`, its poster and tiles, the sensor card
 lift/
   lift-domain        Lift's pure domain: exercises, programs, sets, sessions, `Load`, `Gear`, the timers' clocks,
                      progression, coaching (docs/kettlebell-coaching.md), supersets, density, tests; no dependencies
@@ -193,7 +196,7 @@ changing it.**
   own Koin module (`<feature>/src/di/`): `viewModelOf(::X)` where every parameter is bound, else
   `viewModel { (id: Long) -> X(id, get(), …) }`. `VerifyAppModulesTest` checks the whole graph: a new route
   parameter goes in its `injectedParameters`.
-- **Page layouts**: a pushed page that scrolls is a `ScrollPage`, a tab of cards a `TabGrid`; a pushed page pads
+- **Page layouts**: a pushed page that scrolls is a `ScrollPage`, a tab of tiles a `TabGrid`; a pushed page pads
   `safeDrawing`, a tab pads nothing (the navigation bar is an overlay). Presets are saved or edited only through
   `PresetEditorHost`. Long list sheets pass `IntervalSheet` a `SheetList`; dot-joined wrapping text is `JoinedText`;
   Share opens core's `ShareCardSheet`.
@@ -215,6 +218,11 @@ changing it.**
   say it (a key two modules say is in both). ViewModels and domain code expose typed data; screens word it with
   `stringResource`/`pluralStringResource`. Spoken cues are worded by `SpeechQueue`; tones are `ToneSynth`'s.
   Preset names are stored data. Never load a resource from a common `test/`.
+- **The bell is the coach, and everything has weight**: a living kettlebell (core's `ui/bell/`) stands on the time left
+  and crushes it flat; what is done stays under it as bars. **Colour is only ever which bell it is** (`BellPaint.of(kg)`:
+  the set's own, else `LocalCoach`'s), never a kind, a phase or decoration. Light is work, dark is rest or done;
+  upright is ahead, flat is done; one bell awake a page. A stage or drawn figure (`StagePoster`, `PressedFigures`) says
+  nothing to a screen reader: give it words. What the bell says is in core's `coach.xml` (`bellLine`), rules at its top.
 - **Theme**: `IntervalTheme` (`core/core/src/ui/Theme.kt`); fixed tokens (`Spacing`, `Radius`, `Sizes`, `Opacity`,
   `Motion`) in `Tokens.kt`, a side's own in `IntervalSizes`/`LiftSizes`/`AppSizes`. **Never write a raw dp,
   duration or scale in a screen** (the one exception: the intro's sizes in `splash/Splash.kt`).
@@ -227,9 +235,9 @@ changing it.**
 - **The athlete**: every exercise is shown by one low-poly 3D figure, drawn by core's `ui/athlete/` with a depth test
   of its own and no 3D engine. A rep is still flat poses in `lift-ui`'s `demo/`, with what they can't say in its
   `RepDepth`; the mesh is made by `tools/athlete3d/` (edit `cage.py`, not `AthleteMesh.kt`).
-- **Icons and launch**: generated by `tools/generate_icons.py` (edit the script, not its outputs); iOS's icon is
-  rendered by `tools/render_icon_3d.py`. The intro's `IntervalMark.kt` keeps its numbers in step with the launch
-  screens.
+- **Icons and launch**: the yellow 16 of `AppMark.kt`, drawn by the app and cut to every size by
+  `tools/render_icon_3d.py`; flat, by `tools/generate_icons.py` (edit the source, never an output). The intro
+  (`splash/Splash.kt`, core's `OpeningStage`) opens on the launch screens' very bell.
 - **Platform code**: `expect`/`actual` in `src/` + `src@<platform>/`. Prefer an interface injected via Koin over
   `expect class`. The desktop needs no actual beyond a no-op for platform features.
 

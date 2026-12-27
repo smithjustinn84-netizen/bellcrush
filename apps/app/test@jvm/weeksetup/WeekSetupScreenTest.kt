@@ -16,6 +16,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -83,12 +84,12 @@ class WeekSetupScreenTest {
             )
         }
 
-        onNode(hasText("BJJ") and isSelectable()).assertIsSelected()
+        onNode(hasText("BJJ") and isSelectable()).performScrollTo().assertIsSelected()
         onNode(hasText("Climbing") and isSelectable()).performClick()
-        onNodeWithContentDescription("Monday").assertIsOn()
+        onNodeWithContentDescription("Monday").performScrollTo().assertIsOn()
         onNodeWithContentDescription("Tuesday").assertIsOff().performClick()
-        onNodeWithContentDescription("16 kg").assertIsOn()
-        onNodeWithContentDescription("24 kg").assertIsOff().performClick()
+        onNode(hasText("16 kg") and isToggleable()).performScrollTo().assertIsOn()
+        onNode(hasText("24 kg") and isToggleable()).assertIsOff().performClick()
         onNode(hasText("30 min") and isSelectable()).performScrollTo().performClick()
         onNodeWithText("Pick another program").performScrollTo().performClick()
         onNode(hasText("Build my week") and hasClickAction()).assertIsEnabled().performClick()

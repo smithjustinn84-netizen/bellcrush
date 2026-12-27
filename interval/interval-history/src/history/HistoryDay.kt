@@ -1,6 +1,12 @@
 package dev.justinsmith.interval.history
 
+import androidx.compose.runtime.Composable
+import dev.justinsmith.interval.history.resources.Res
+import dev.justinsmith.interval.history.resources.history_today
+import dev.justinsmith.interval.history.resources.history_tomorrow
+import dev.justinsmith.interval.history.resources.history_yesterday
 import dev.justinsmith.interval.platform.TimestampFormatter
+import org.jetbrains.compose.resources.stringResource
 
 /** The heading over one day: "Today", "Yesterday", "Tomorrow", or its date. */
 sealed interface HistoryDay {
@@ -20,4 +26,13 @@ fun TimestampFormatter.heading(day: Long, today: Long): HistoryDay = when (day) 
     today - 1 -> HistoryDay.Yesterday
     today + 1 -> HistoryDay.Tomorrow
     else -> HistoryDay.On(dateOfDay(day))
+}
+
+/** A day's heading: "Today", "Yesterday", "Tomorrow", or the date. */
+@Composable
+fun dayHeading(day: HistoryDay): String = when (day) {
+    HistoryDay.Today -> stringResource(Res.string.history_today)
+    HistoryDay.Yesterday -> stringResource(Res.string.history_yesterday)
+    HistoryDay.Tomorrow -> stringResource(Res.string.history_tomorrow)
+    is HistoryDay.On -> day.date
 }

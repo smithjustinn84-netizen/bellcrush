@@ -115,4 +115,13 @@ class TimeCapTest {
         val step = WorkoutEngine.tick(WorkoutEngine.start(plain).state, 599_000)
         assertTrue(step.cues.none { it is Cue.Left })
     }
+
+    @Test
+    fun `a time cap alone is offered as its minutes and anything longer as all of it`() {
+        assertEquals(600, cap.offeredSeconds)
+        val rounds = cap.copy(capped = false, workSeconds = 40, restSeconds = 20, rounds = 6)
+        assertEquals(rounds.totalSeconds, rounds.offeredSeconds)
+        val after = cap.copy(then = listOf(Block(workSeconds = 40, restSeconds = 20, rounds = 6)))
+        assertEquals(after.totalSeconds, after.offeredSeconds)
+    }
 }

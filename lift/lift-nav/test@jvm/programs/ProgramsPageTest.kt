@@ -46,7 +46,7 @@ class ProgramsPageTest {
         // Nothing followed yet, so nothing is replaced and nothing asked.
         onNodeWithText("Replaces", substring = true).assertDoesNotExist()
         onNodeWithText("Follow this program").performClick()
-        waitForText("Day 1 of 8 · week 1")
+        waitForText("Day 1 of 8 · week 1", substring = true)
         assertEquals(ProgramId.GobletSquatRow.name, app.storage.following.row.value?.programId)
     }
 
@@ -76,7 +76,7 @@ class ProgramsPageTest {
 
     @Test
     fun `switching part way through a program asks first`() = liftAppTest(dayTwoOfGobletSquatRow()) { app ->
-        waitForText("Day 2 of 8 · week 1")
+        waitForText("Day 2 of 8 · week 1", substring = true)
         scrollToText("All programs")
         onNodeWithText("All programs").performClick()
         scrollToText("Easy Strength")
@@ -93,13 +93,13 @@ class ProgramsPageTest {
         onNodeWithText("Follow this program").performClick()
         waitForText("Switch")
         onNodeWithText("Switch").performClick()
-        waitForText("Day 1 of 40 · week 1")
+        waitForText("Day 1 of 40 · week 1", substring = true)
         assertEquals(ProgramId.EasyStrength.name, app.storage.following.row.value?.programId)
     }
 
     @Test
     fun `the program followed shows as Following on its sheet`() = liftAppTest(dayTwoOfGobletSquatRow()) {
-        waitForText("Following")
+        waitForText("Start day 2")
         scrollToText("All programs")
         onNodeWithText("All programs").performClick()
         scrollToText("Goblet squat and row")
@@ -115,7 +115,7 @@ class ProgramsPageTest {
         waitForText("Getting started")
         val top = { text: String -> onNodeWithText(text).fetchSemanticsNode().boundsInRoot.top }
         assertTrue(top("Goblet squat and row") < top("Getting started"))
-        onNodeWithText("Day 2 of 8 · week 1").assertIsDisplayed()
+        onNodeWithText("Day 2 of 8 · week 1", substring = true).assertIsDisplayed()
     }
 
     @Test
@@ -167,7 +167,7 @@ class ProgramsPageTest {
         onNodeWithText("Shoulder armor").performClick()
         waitForText("For shoulders that take frames and locks")
         onNodeWithText("Follow this program").performClick()
-        waitForText("Day 1 of 18 · week 1")
+        waitForText("Day 1 of 18 · week 1", substring = true)
         assertEquals(ProgramId.ShoulderArmor.name, app.storage.following.row.value?.programId)
     }
 
@@ -181,7 +181,7 @@ class ProgramsPageTest {
         onNodeWithText("Kettlebell foundations").performClick()
         waitForText("Follow this program")
         onNodeWithText("Follow this program").performClick()
-        waitForText("Day 1 of 12 · week 1")
+        waitForText("Day 1 of 12 · week 1", substring = true)
         assertEquals(ProgramId.KettlebellFoundations.name, app.storage.following.row.value?.programId)
     }
 
@@ -219,16 +219,15 @@ class ProgramsPageTest {
 
     @Test
     fun `the program followed opens its days done from its sheet`() = liftAppTest(dayTwoOfGobletSquatRow()) {
-        waitForText("Following")
+        waitForText("Start day 2")
         scrollToText("All programs")
         onNodeWithText("All programs").performClick()
         scrollToText("Goblet squat and row")
         onNodeWithText("Goblet squat and row").performClick()
         waitForText("Days done and left")
         onNodeWithText("Days done and left").performClick()
-        waitForText("Days left")
-        onNodeWithText("Up next · Day 2").assertExists()
-        onNodeWithText("Day 1").assertExists()
+        waitForText("Day 2 of 8", substring = true)
+        onNodeWithContentDescription("Day 1: done").assertExists()
     }
 
     @Test

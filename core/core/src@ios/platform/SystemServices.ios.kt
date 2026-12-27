@@ -59,9 +59,9 @@ actual fun AskToShowNotifications() {
 }
 
 @Composable
-actual fun SystemBarIcons(lightIcons: Boolean) {
+actual fun SystemBarIcons(lightIcons: Boolean, lightStatusIcons: Boolean) {
     val host = LocalUIViewController.current.parentViewController as? StatusBarHost
-    SideEffect { host?.lightIcons = lightIcons }
+    SideEffect { host?.lightIcons = lightStatusIcons }
 }
 
 /**

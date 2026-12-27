@@ -151,7 +151,7 @@ val ConfigField.moreRes: StringResource
 @Composable
 @ReadOnlyComposable
 fun ConfigField.stripe(): Color = when (this) {
-    ConfigField.Prep -> IntervalTheme.palette.prepMark
+    ConfigField.Prep -> IntervalTheme.palette.restMark
 
     ConfigField.Work -> IntervalTheme.palette.workMark
 
@@ -160,7 +160,7 @@ fun ConfigField.stripe(): Color = when (this) {
     ConfigField.Rounds -> IntervalTheme.palette.accent
 
     // Easier stretches either side of the rounds: the warm-up in get ready's colour, the cool-down in rest's.
-    ConfigField.WarmUp -> IntervalTheme.palette.prepMark
+    ConfigField.WarmUp -> IntervalTheme.palette.restMark
 
     ConfigField.CoolDown -> IntervalTheme.palette.restMark
 
@@ -178,6 +178,22 @@ fun ConfigField.stripe(): Color = when (this) {
     ConfigField.Cap -> IntervalTheme.palette.workMark
 }
 
+/**
+ * The field this value's tile is laid in, as the workout then runs: work in the light, everything between it in the
+ * dark, and near white for what only counts.
+ */
+val ConfigField.field: Field
+    @Composable @ReadOnlyComposable
+    get() = when (this) {
+        ConfigField.Work, ConfigField.WorkStep, ConfigField.Cap -> Fields.work
+
+        ConfigField.Rounds, ConfigField.Sets -> Fields.done
+
+        ConfigField.Prep, ConfigField.WarmUp, ConfigField.Rest, ConfigField.CoolDown,
+        ConfigField.SetRest, ConfigField.BlockRest,
+        -> Fields.rest
+    }
+
 /** The pale wash of the field's colour behind its value. */
 @Composable
 @ReadOnlyComposable
@@ -187,7 +203,7 @@ fun ConfigField.tint(): Color = IntervalTheme.palette.tint(stripe())
 @Composable
 @ReadOnlyComposable
 fun ConfigField.valueColor(): Color =
-    if (this == ConfigField.Prep || this == ConfigField.WarmUp) IntervalTheme.palette.onPrepTint else stripe()
+    if (this == ConfigField.Prep || this == ConfigField.WarmUp) IntervalTheme.palette.restMark else stripe()
 
 /** A warm-up, cool-down, rest between sets or ladder step of none is off: "Off". */
 fun ConfigField.isOff(value: Int): Boolean =
@@ -206,7 +222,7 @@ fun ConfigField.displayText(value: Int): String =
 
 /**
  * The − ([more] false) or + of a field's stepper: it steps [onStep] by one and is disabled at that end
- * of the field's range.
+ * of the field's range. It is pressed into the tile where it stands [on] one.
  */
 @Composable
 fun FieldStepButton(
@@ -215,6 +231,7 @@ fun FieldStepButton(
     more: Boolean,
     onStep: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    on: Field? = null,
 ) {
     RepeatButton(
         if (more) "+" else "−",
@@ -222,5 +239,6 @@ fun FieldStepButton(
         enabled = if (more) value < field.range.last else value > field.range.first,
         onStep = { onStep(if (more) 1 else -1) },
         modifier = modifier,
+        field = on,
     )
 }

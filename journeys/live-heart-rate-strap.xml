@@ -13,7 +13,7 @@
     <action>With the strap worn, tap "Pair a sensor" and allow "Nearby devices" when Android asks</action>
     <action>Verify that the row reads "Looking for it…", then the strap's name over "Paired. Its heart rate shows live in workouts and sessions." (or its battery, where it says one) with "Forget" beside it</action>
     <action>Go back to "Today" and verify that beside the gear a dot beats in a pill with the heart rate and "BPM" within a few seconds, and that no card offers "Record class", even after adding "BJJ" for today from "Plan your week"</action>
-    <action>Hold still for a minute, so the heart rate barely moves, then start a workout from "Train", "Conditioning"; verify that the heart-rate card under the ring reads the heart rate and, tapped, draws a trace with no gaps down to the floor</action>
+    <action>Hold still for a minute, so the heart rate barely moves, then start a workout from "Train", "Conditioning"; verify that the heart-rate card under the clock reads the heart rate and, tapped, draws a trace with no gaps down to the floor</action>
     <action>Take the strap off and verify that within a minute the reading says "No signal"; put it back on and verify that the number returns</action>
     <action>Walk out of Bluetooth's reach for a minute and come back: verify that the number returns within half a minute of coming back</action>
     <action>End the workout and verify that its summary shows the heart rate's average and peak</action>

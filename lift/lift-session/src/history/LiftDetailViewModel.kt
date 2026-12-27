@@ -1,5 +1,6 @@
 package dev.justinsmith.lift.history
 
+import androidx.compose.runtime.key
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
@@ -23,6 +24,7 @@ import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.domain.dayOf
 import dev.justinsmith.lift.domain.newRecords
 import dev.justinsmith.lift.domain.offeredBands
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.domain.shippedPrograms
 import dev.justinsmith.lift.domain.standardBells
 import dev.justinsmith.lift.domain.supersetMarks

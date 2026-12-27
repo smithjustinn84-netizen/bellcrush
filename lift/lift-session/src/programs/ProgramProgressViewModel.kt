@@ -1,5 +1,6 @@
 package dev.justinsmith.lift.programs
 
+import androidx.compose.runtime.key
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.justinsmith.interval.platform.TimestampFormatter
@@ -11,14 +12,19 @@ import dev.justinsmith.lift.domain.DayDone
 import dev.justinsmith.lift.domain.Followed
 import dev.justinsmith.lift.domain.Gear
 import dev.justinsmith.lift.domain.LiftSession
+import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.Program
 import dev.justinsmith.lift.domain.ProgramProgress
 import dev.justinsmith.lift.domain.ProgramRecap
+import dev.justinsmith.lift.domain.leadLoad
+import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.domain.programProgress
 import dev.justinsmith.lift.domain.programRecap
+import dev.justinsmith.lift.domain.setsOldestFirst
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 /**
@@ -35,6 +41,8 @@ data class ProgramProgressUiState(
     val progress: ProgramProgress? = null,
     val rows: List<DoneRow> = emptyList(),
     val recap: ProgramRecap? = null,
+    /** What the day it is at is known by, as Today shows it, or once it is over the day it ended on. */
+    val load: Load? = null,
     /** A session is open already: Start goes back to it. */
     val inProgress: Boolean = false,
 )
@@ -100,6 +108,13 @@ class ProgramProgressViewModel(
         val rows = progress.done.map { day ->
             DoneRow(day, day.session?.let { timestamps.date(it.startedAtEpochMillis) }.orEmpty())
         }
-        return ProgramProgressUiState(progress, rows, programRecap(progress, gear, restSeconds), active != null)
+        val day = progress.next ?: progress.program.day(progress.lastDay)
+        return ProgramProgressUiState(
+            progress,
+            rows,
+            programRecap(progress, gear, restSeconds),
+            day.leadLoad(sessions.setsOldestFirst(), gear.bells, gear.bar),
+            inProgress = active != null,
+        )
     }
 }

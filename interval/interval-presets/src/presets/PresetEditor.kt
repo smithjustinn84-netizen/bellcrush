@@ -1,11 +1,10 @@
 package dev.justinsmith.interval.presets
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,7 +22,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -75,7 +73,6 @@ import dev.justinsmith.interval.timer.withValue
 import dev.justinsmith.interval.timer.withoutBlock
 import dev.justinsmith.interval.ui.AccentButton
 import dev.justinsmith.interval.ui.ActivitySheet
-import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.DragHandle
 import dev.justinsmith.interval.ui.FieldRow
 import dev.justinsmith.interval.ui.IconAction
@@ -83,12 +80,12 @@ import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LinkRow
+import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.LocalNotices
 import dev.justinsmith.interval.ui.NameField
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.QuietTextButton
 import dev.justinsmith.interval.ui.RowDivider
-import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.ToggleRow
@@ -142,10 +139,11 @@ data class PresetDraft(
  * Names and shapes a preset in a sheet: the name with its count, a card of rows for each block (Work, Rest and
  * Rounds, the ladder and the sets; one for a workout of one block), Add a block, then the rest between blocks, the
  * warm-up, cool-down and activity, each row opening its edit sheet; and in view under them the total it comes to with
- * the user's get-ready countdown, and Save. A sequence's blocks each say their number, are dragged by their handle to
- * another place, or go. A blank name saves as the shape's own ("40/20 ×6"), which the empty field shows. Before Save
- * it says what the repository will do with a name another of [presets] has ("Saves as Tabata 2") and which one already
- * has this shape. Each change to the shape goes back through [onChangeShape], so the [draft] lives with its caller. In
+ * the user's get-ready countdown, and Save. Work, Rest and Rounds step where they stand too. A sequence's blocks each
+ * say their number, are dragged by their handle to another place, or go. A blank name saves as the shape's own
+ * ("40/20 ×6"), which the empty field shows. Before Save it says what the repository will do with a name another of
+ * [presets] has ("Saves as Tabata 2") and which one already has this shape. Each change to the shape goes back through
+ * [onChangeShape], so the [draft] lives with its caller. In
  * [EditorMode.Timer] there is no name: Done hands the shape to [onSave], and Save as preset goes to [onSaveAsPreset].
  */
 @Composable
@@ -185,9 +183,7 @@ internal fun PresetEditor(
     IntervalSheet(
         title = title,
         onDismiss = onDismiss,
-        foot = { hide ->
-            EditorFoot(total, timer, onSave = { save(hide) }, onSaveAsPreset = onSaveAsPreset)
-        },
+        foot = { hide -> EditorFoot(total, timer, onSave = { save(hide) }, onSaveAsPreset = onSaveAsPreset) },
     ) { hide ->
         EditorHeader(title, onCancel = hide)
         if (!timer) {
@@ -293,15 +289,12 @@ private fun EditorBlocks(
     val order = rememberReorderState(gap = Spacing.space8)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
         config.blocks.forEachIndexed { index, block ->
-            Column(
+            ListCard(
                 Modifier
                     .reorderItem(order, index)
-                    .fillMaxWidth()
-                    .clip(Corners.radius18)
-                    .background(IntervalTheme.palette.surface)
-                    .border(Sizes.hairline, IntervalTheme.palette.line, Corners.radius18)
                     // Each block's rows read after its number, so "Edit work" says which block's.
                     .semantics { isTraversalGroup = true },
+                fill = IntervalTheme.palette.surfaceVariant,
             ) {
                 if (config.isSequence) {
                     BlockHeader(
@@ -339,10 +332,10 @@ private fun EditorBlocks(
             }
         }
         if (config.blocks.size < IntervalConfig.MAX_BLOCKS) {
-            SecondaryButton(
+            QuietTextButton(
                 stringResource(Res.string.preset_editor_add_block),
                 onClick = { onChangeShape { it.withBlockAdded() } },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             )
         }
     }
@@ -384,13 +377,7 @@ private fun EditorWorkoutCard(
     hands: Boolean? = null,
     onHands: (Boolean) -> Unit = {},
 ) {
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(Corners.radius18)
-            .background(IntervalTheme.palette.surface)
-            .border(Sizes.hairline, IntervalTheme.palette.line, Corners.radius18),
-    ) {
+    ListCard(modifier, fill = IntervalTheme.palette.surfaceVariant) {
         val fields = listOfNotNull(ConfigField.BlockRest.takeIf { config.isSequence }) + ConfigField.bookends
         fields.forEachIndexed { index, field ->
             if (index > 0) RowDivider()
@@ -425,7 +412,7 @@ private fun EditorHeader(title: String, onCancel: () -> Unit, modifier: Modifier
         QuietTextButton(stringResource(Res.string.common_cancel), onClick = onCancel)
         Text(
             title,
-            style = IntervalTheme.type.value,
+            style = IntervalTheme.type.section,
             color = IntervalTheme.palette.text,
             textAlign = TextAlign.Center,
             modifier = Modifier.weight(1f),
@@ -471,6 +458,23 @@ private fun EditorFoot(total: String, timer: Boolean, onSave: () -> Unit, onSave
             modifier = Modifier.fillMaxWidth(),
         )
         if (timer) QuietTextButton(stringResource(Res.string.preset_editor_save_as_preset), onClick = onSaveAsPreset)
+    }
+}
+
+@PreviewFormFactors
+@Composable
+private fun PresetEditorPreview() {
+    IntervalTheme {
+        // A page for it to open over.
+        Spacer(Modifier.fillMaxSize())
+        PresetEditor(
+            PresetDraft.saveCurrent(builtInPresets.first().config.copy(workSeconds = 40, restSeconds = 20, rounds = 6)),
+            prepSeconds = 10,
+            presets = builtInPresets,
+            onChangeShape = {},
+            onSave = {},
+            onDismiss = {},
+        )
     }
 }
 
@@ -608,18 +612,3 @@ private const val THEN = "then"
 private const val BLOCK_REST = "block_rest"
 private const val BLOCK_VALUES = 7
 private const val CAPPED = "capped"
-
-@PreviewFormFactors
-@Composable
-private fun PresetEditorPreview() {
-    IntervalTheme {
-        PresetEditor(
-            PresetDraft.saveCurrent(builtInPresets.first().config.copy(workSeconds = 40, restSeconds = 20, rounds = 6)),
-            prepSeconds = 10,
-            presets = builtInPresets,
-            onChangeShape = {},
-            onSave = {},
-            onDismiss = {},
-        )
-    }
-}

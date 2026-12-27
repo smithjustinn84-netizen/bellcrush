@@ -2,15 +2,13 @@ package dev.justinsmith.interval.widget
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.TextUnit
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
@@ -30,6 +28,7 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -56,31 +55,24 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 /**
- * The home-screen widget: the week's ring as History draws it (this week's workouts of both kinds over the goal
- * set on Plan, or the count alone with no goal), the streak under it, and Workout and Lift, which start one as
- * the launcher's shortcuts do (through [ShortcutActivity], so a workout already running is kept). Its words are
- * the host's resources, its colours the workout page's ([PhaseColors]) on every theme: a widget sits on the
- * wallpaper, as the workout sits on its dark ground. The standing comes from the container's
- * [WeekStandingSource], which `IntervalApplication` started before any receiver ran; it draws once the stores are
- * read, Glance's loading layout showing until then. One layout per size: a row for a short widget, the ring
- * over the buttons for a tall one, the words beside the ring for a wide one. The picker's preview (Android 15
- * and up, published by [WidgetPreview]) is the same content over a sample week.
+ * The home-screen widget: the bell standing on how many days were trained this week, out of the goal set on Plan (the
+ * figure alone with no goal), the streak under it, and Workout and Strength, which start one as the launcher's
+ * shortcuts do (through [ShortcutActivity], so a workout already running is kept). Its words are the host's
+ * resources, its colours the workout page's ([PhaseColors]) on every theme: a widget sits on the wallpaper, as the
+ * workout sits on its dark ground. The standing comes from the container's [WeekStandingSource], which
+ * `IntervalApplication` started before any receiver ran; it draws once the stores are read, Glance's loading layout
+ * showing until then. One layout per size: a row for a short widget, the week over the buttons for a tall one, beside
+ * them for a wide one. The picker's preview (Android 15 and up, published by [WidgetPreview]) is the same content
+ * over a sample week.
  */
 class WeekWidget :
     GlanceAppWidget(),
     KoinComponent {
     private val source: WeekStandingSource by inject()
 
-    /** One layout per size, the preview's too: by default a preview is drawn at the smallest size alone. */
-    private val sizes = SizeMode.Responsive(
-        setOf(
-            DpSize(WidgetSizes.wideFrom / 2, WidgetSizes.tallFrom / 2),
-            DpSize(WidgetSizes.wideFrom / 2, WidgetSizes.tallFrom),
-            DpSize(WidgetSizes.wideFrom, WidgetSizes.tallFrom),
-        ),
-    )
-    override val sizeMode: SizeMode = sizes
-    override val previewSizeMode: PreviewSizeMode = sizes
+    /** The bell is as tall as the widget lets it be, so it is drawn for the very size it has. */
+    override val sizeMode: SizeMode = SizeMode.Exact
+    override val previewSizeMode: PreviewSizeMode = SizeMode.Responsive(setOf(WidgetSizes.preview))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         show(context, source.standing.filterNotNull().first())
@@ -92,12 +84,9 @@ class WeekWidget :
     }
 
     private suspend fun show(context: Context, standing: WeekStanding) {
-        // Drawn once, before the content: Glance composes it for every size, and the sizes share each bitmap.
-        val ring = weekRing(context, standing, WidgetSizes.ring, WidgetSizes.ringStroke)
-        val ringCompact = weekRing(context, standing, WidgetSizes.ringCompact, WidgetSizes.ringStrokeCompact)
         val workout = shortcut(context, Shortcut.StartWorkout)
         val lift = shortcut(context, Shortcut.LiftSession)
-        provideContent { WeekWidgetContent(standing, ring, ringCompact, workout, lift) }
+        provideContent { WeekWidgetContent(standing, workout, lift) }
     }
 
     /** What the launcher's shortcut sends; the data keeps the two actions' pending intents apart. */
@@ -116,71 +105,95 @@ class WeekWidget :
 }
 
 @Composable
-private fun WeekWidgetContent(
-    standing: WeekStanding,
-    ring: Bitmap,
-    ringCompact: Bitmap,
-    workout: Action,
-    lift: Action,
-) {
+private fun WeekWidgetContent(standing: WeekStanding, workout: Action, lift: Action) {
     val size = LocalSize.current
-    Box(
-        GlanceModifier.fillMaxSize().background(ImageProvider(R.drawable.widget_card)).padding(Spacing.space12),
-        contentAlignment = Alignment.Center,
-    ) {
+    Box(GlanceModifier.fillMaxSize().background(ImageProvider(R.drawable.widget_card))) {
         when {
-            size.height < WidgetSizes.tallFrom -> CompactRow(standing, ringCompact, workout, lift)
-            size.width < WidgetSizes.wideFrom -> TallColumn(standing, ring, workout, lift)
-            else -> WideRow(standing, ring, workout, lift)
+            size.height < WidgetSizes.tallFrom -> CompactRow(standing, workout, lift)
+            size.width < WidgetSizes.wideFrom -> TallColumn(standing, workout, lift)
+            else -> WideRow(standing, workout, lift)
         }
     }
 }
 
+/** One row: the week, its words where they fit, and the two starts as the shortcuts' glyphs. */
 @Composable
-private fun CompactRow(standing: WeekStanding, ring: Bitmap, workout: Action, lift: Action) {
-    Row(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-        Ring(standing, ring, WidgetSizes.ringCompact, WidgetSizes.figureCompact)
-        Spacer(GlanceModifier.defaultWeight())
-        // Too narrow for words: the shortcuts' glyphs, each a round button.
-        IconButton(WorkoutLook, R.drawable.widget_glyph_workout, workout)
-        Spacer(GlanceModifier.width(Spacing.space8))
-        IconButton(LiftLook, R.drawable.widget_glyph_lift, lift)
-    }
-}
-
-@Composable
-private fun TallColumn(standing: WeekStanding, ring: Bitmap, workout: Action, lift: Action) {
-    Column(GlanceModifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Ring(standing, ring, WidgetSizes.ring, WidgetSizes.figure)
-        Spacer(GlanceModifier.height(Spacing.space8))
-        Words(standing, TextAlign.Center)
-        Spacer(GlanceModifier.defaultWeight())
-        Row(GlanceModifier.fillMaxWidth()) {
-            StartButton(WorkoutLook, workout, GlanceModifier.defaultWeight())
+private fun CompactRow(standing: WeekStanding, workout: Action, lift: Action) {
+    val size = LocalSize.current
+    Box(GlanceModifier.fillMaxSize()) {
+        WeekPicture(standing, size.height)
+        Row(
+            GlanceModifier.fillMaxSize().padding(end = Spacing.space12),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Spacer(GlanceModifier.width(size.height * WidgetSizes.STAGE + Spacing.space4))
+            Box(GlanceModifier.defaultWeight()) {
+                if (size.width >= WidgetSizes.wideFrom) Words(standing)
+            }
+            IconButton(WorkoutLook, R.drawable.widget_glyph_workout, workout)
             Spacer(GlanceModifier.width(Spacing.space8))
-            StartButton(LiftLook, lift, GlanceModifier.defaultWeight())
+            IconButton(LiftLook, R.drawable.widget_glyph_lift, lift)
         }
     }
 }
 
+/** The week over its words, and the starts across the foot. */
 @Composable
-private fun WideRow(standing: WeekStanding, ring: Bitmap, workout: Action, lift: Action) {
-    Row(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-        Ring(standing, ring, WidgetSizes.ring, WidgetSizes.figure)
-        Spacer(GlanceModifier.width(Spacing.space16))
-        Words(standing, TextAlign.Start, GlanceModifier.defaultWeight())
-        Spacer(GlanceModifier.width(Spacing.space16))
-        Column(GlanceModifier.width(WidgetSizes.buttonWide)) {
-            StartButton(WorkoutLook, workout, GlanceModifier.fillMaxWidth())
+private fun TallColumn(standing: WeekStanding, workout: Action, lift: Action) {
+    val under = WidgetSizes.words + WidgetSizes.button + Spacing.space12 + Spacing.space8 + Spacing.space4
+    val size = LocalSize.current
+    Column(GlanceModifier.fillMaxSize()) {
+        Box(GlanceModifier.fillMaxWidth().defaultWeight()) {
+            WeekPicture(standing, minOf(size.height - under, size.width / WidgetSizes.STAGE))
+        }
+        Column(
+            GlanceModifier.fillMaxWidth().padding(
+                start = Spacing.space12,
+                top = Spacing.space4,
+                end = Spacing.space12,
+                bottom = Spacing.space12,
+            ),
+        ) {
+            Box(GlanceModifier.height(WidgetSizes.words), contentAlignment = Alignment.CenterStart) {
+                Words(standing, streak = false)
+            }
             Spacer(GlanceModifier.height(Spacing.space8))
-            StartButton(LiftLook, lift, GlanceModifier.fillMaxWidth())
+            Row(GlanceModifier.fillMaxWidth()) {
+                StartButton(WorkoutLook, workout, GlanceModifier.defaultWeight())
+                Spacer(GlanceModifier.width(Spacing.space8))
+                StartButton(LiftLook, lift, GlanceModifier.defaultWeight())
+            }
         }
     }
 }
 
-/** The ring with its figure over it: "3/4", or the count alone with no goal. */
+/** The week from the top of the widget to its foot, its shadow run out behind the words and the starts. */
 @Composable
-private fun Ring(standing: WeekStanding, bitmap: Bitmap, diameter: Dp, figure: TextUnit) {
+private fun WideRow(standing: WeekStanding, workout: Action, lift: Action) {
+    val size = LocalSize.current
+    val beside = size.width - WidgetSizes.buttonWide - Spacing.space12 - Spacing.space8
+    Box(GlanceModifier.fillMaxSize(), contentAlignment = Alignment.BottomStart) {
+        WeekPicture(standing, minOf(size.height, beside / WidgetSizes.STAGE))
+        Row(GlanceModifier.fillMaxSize().padding(Spacing.space12)) {
+            Spacer(GlanceModifier.defaultWeight())
+            Column(GlanceModifier.width(WidgetSizes.buttonWide).fillMaxHeight()) {
+                Words(standing)
+                Spacer(GlanceModifier.defaultWeight())
+                StartButton(WorkoutLook, workout, GlanceModifier.fillMaxWidth())
+                Spacer(GlanceModifier.height(Spacing.space8))
+                StartButton(LiftLook, lift, GlanceModifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+/**
+ * The bell standing on the days trained, [tall] on the widget's left, read as "3 of 5 days trained". A remote view
+ * can't draw it, so each number a week can come to is a picture (`tools/render_icon_3d.py`), wider than the bell needs
+ * for the shadow it throws, which runs on as far as the widget does.
+ */
+@Composable
+private fun WeekPicture(standing: WeekStanding, tall: Dp) {
     val resources = LocalContext.current.resources
     val goal = standing.goal
     val description = if (goal != null) {
@@ -188,27 +201,27 @@ private fun Ring(standing: WeekStanding, bitmap: Bitmap, diameter: Dp, figure: T
     } else {
         resources.getQuantityString(R.plurals.widget_count, standing.count, standing.count)
     }
-    val words = goal?.let { resources.getString(R.string.widget_goal_ring, standing.count, it) } ?: "${standing.count}"
-    Box(
-        GlanceModifier.size(diameter).semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
-        Image(ImageProvider(bitmap), contentDescription = null, modifier = GlanceModifier.size(diameter))
-        Text(
-            words,
-            style = TextStyle(
-                color = ColorProvider(PhaseColors.onGround),
-                fontSize = figure,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-            ),
-        )
-    }
+    Image(
+        ImageProvider(WEEKS[standing.count.coerceIn(WEEKS.indices)]),
+        contentDescription = description,
+        modifier = GlanceModifier.size(tall * WidgetSizes.PICTURE, tall),
+    )
 }
 
-/** Where the week stands in words, and the streak when there is one, lined up as [align] says. */
+private val WEEKS = listOf(
+    R.drawable.week_0,
+    R.drawable.week_1,
+    R.drawable.week_2,
+    R.drawable.week_3,
+    R.drawable.week_4,
+    R.drawable.week_5,
+    R.drawable.week_6,
+    R.drawable.week_7,
+)
+
+/** Where the week stands in words, and the [streak] when there is one. */
 @Composable
-private fun Words(standing: WeekStanding, align: TextAlign, modifier: GlanceModifier = GlanceModifier) {
+private fun Words(standing: WeekStanding, streak: Boolean = true) {
     val resources = LocalContext.current.resources
     val goal = standing.goal
     val caption = when {
@@ -216,21 +229,17 @@ private fun Words(standing: WeekStanding, align: TextAlign, modifier: GlanceModi
         standing.goalMet -> resources.getString(R.string.widget_goal_met)
         else -> (goal - standing.count).let { resources.getQuantityString(R.plurals.widget_goal_left, it, it) }
     }
-    val horizontal = if (align == TextAlign.Center) Alignment.CenterHorizontally else Alignment.Start
-    Column(modifier, horizontalAlignment = horizontal) {
+    Column {
         Text(
             caption,
-            style = TextStyle(
-                ColorProvider(PhaseColors.onGround),
-                WidgetSizes.caption,
-                FontWeight.Medium,
-                textAlign = align,
-            ),
+            style = TextStyle(ColorProvider(PhaseColors.ink), WidgetSizes.caption, FontWeight.Bold),
+            maxLines = 2,
         )
-        if (standing.streak > 0) {
+        if (streak && standing.streak > 0) {
             Text(
                 resources.getQuantityString(R.plurals.widget_streak, standing.streak, standing.streak),
-                style = TextStyle(ColorProvider(PhaseColors.onGroundDim), WidgetSizes.caption, textAlign = align),
+                style = TextStyle(ColorProvider(PhaseColors.ink), WidgetSizes.streak, FontWeight.Medium),
+                maxLines = 1,
             )
         }
     }
@@ -244,18 +253,18 @@ private class StartLook(
     val ink: Color,
 )
 
-/** Workout is the primary, on the done fill; Lift beside it on the upcoming fill. */
+/** A workout pressed as solid as the number, and a strength session beside it in its shade. */
 private val WorkoutLook = StartLook(
     R.string.shortcut_start_workout,
     R.string.shortcut_start_workout_long,
     R.drawable.widget_button_primary,
-    PhaseColors.ink,
+    PhaseColors.onGround,
 )
 private val LiftLook = StartLook(
     R.string.shortcut_lift_session,
     R.string.shortcut_lift_session_long,
     R.drawable.widget_button_secondary,
-    PhaseColors.onGround,
+    PhaseColors.ink,
 )
 
 @Composable

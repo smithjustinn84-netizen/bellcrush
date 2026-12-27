@@ -20,8 +20,7 @@ import kotlin.math.hypot
 
 /**
  * A moment marked: rings of [colors], the first outermost, ride an edge that opens from the centre to
- * past the corners over [durationMillis] ([Motion.BURST_MILLIS] unless the moment has a time of its own, as
- * Start's launch keeps the workout's rise), thinning and fading as they go, as the intro's ripple does onto
+ * past the corners over [durationMillis], thinning and fading as they go, as the intro's ripple does onto
  * the app. Once, [delayMillis] after it is composed, behind whatever it marks; nothing at all under reduced
  * motion. The rings start [stroke] wide: a screen's at [Sizes.burstStroke], a row's at [Sizes.rowBurstStroke].
  *

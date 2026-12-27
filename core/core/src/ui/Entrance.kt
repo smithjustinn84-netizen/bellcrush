@@ -47,8 +47,8 @@ fun Arrival(
 }
 
 /**
- * [value] counted up from nothing as its page arrives, over the time a summary's ring takes to close
- * ([Motion.SUMMARY_RING_MILLIS]); at once when not [enabled] (the same numbers on a page in History,
+ * [value] counted up from nothing as its page arrives, over [Motion.COUNT_UP_MILLIS]
+ * ([Motion.COUNT_UP_MILLIS]); at once when not [enabled] (the same numbers on a page in History,
  * where nothing arrives) and under reduced motion, where a running number would be the one thing that moved.
  */
 @Composable
@@ -58,7 +58,7 @@ fun countUp(value: Int, enabled: Boolean = true): Int {
     LaunchedEffect(Unit) { started = true }
     val shown by animateIntAsState(
         if (started || reduced || !enabled) value else 0,
-        tween(Motion.SUMMARY_RING_MILLIS, easing = EnterEasing),
+        tween(Motion.COUNT_UP_MILLIS, easing = EnterEasing),
         label = "countUp",
     )
     return shown

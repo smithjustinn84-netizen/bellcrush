@@ -9,6 +9,7 @@ import dev.justinsmith.lift.platform.Beeper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * A hold being timed: the set as the sheet had it, when it started (on the [RunClock]'s monotonic time, and on

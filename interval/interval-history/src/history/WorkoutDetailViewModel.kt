@@ -64,6 +64,8 @@ data class FinishedWorkout(
     val total: String,
     /** The time spent working, as a clock. */
     val work: String,
+    /** How many of its rounds were done, those of its time caps among them. */
+    val rounds: Int,
     val calories: Int?,
     val endedEarly: Boolean,
     /** Whether it did one of that day's plans. */
@@ -89,7 +91,7 @@ data class FinishedWorkout(
     val caps: List<CapScore> = emptyList(),
     /** Where the workout's week stood with it in, for its share card's standing badge. */
     val week: WeekStanding? = null,
-    /** The primary movement's figure for its share card; null when none applies. */
+    /** Primary movement silhouette for its share card watermark; null when none applies. */
     val movement: ExerciseRep? = null,
 ) {
     /** What it is planned or repeated as: its preset's name, or its shape's. */
@@ -242,6 +244,7 @@ class WorkoutDetailViewModel(
                 time = timestamps.time(entry.finishedAtEpochMillis),
                 total = formatClock(entry.elapsedSeconds),
                 work = formatClock(entry.workDoneSeconds),
+                rounds = entry.roundsDone,
                 calories = entry.calories(app.body),
                 endedEarly = entry.endedEarly,
                 planned = log.day(day).plans.any { it.workoutId == id },

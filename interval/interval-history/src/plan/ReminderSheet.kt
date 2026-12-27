@@ -60,7 +60,7 @@ internal fun ReminderSheet(reminder: ReminderUi, onSet: (Int?) -> Unit, onDismis
     val palette = IntervalTheme.palette
     val canTurnOff = rememberSaveable { reminder.on }
     IntervalSheet(title = stringResource(Res.string.plan_reminder), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.plan_reminder), style = IntervalTheme.type.value, color = palette.text)
+        Text(stringResource(Res.string.plan_reminder), style = IntervalTheme.type.title, color = palette.text)
         val step = AppSettings.REMINDER_STEP
         // The stat size, not the display's: "12:00 PM" is twice the width of a bare number.
         SheetStepper(
@@ -132,7 +132,7 @@ private const val PICKS_PER_ROW = 4
 @Composable
 private fun TimePick(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val palette = IntervalTheme.palette
-    val shape = Corners.radius12
+    val shape = Corners.control
     val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
     val fill by animateColorAsState(if (selected) palette.accentTint else palette.surface, spec, label = "fill")
     val line by animateColorAsState(if (selected) palette.accent else palette.line, spec, label = "line")
@@ -150,6 +150,6 @@ private fun TimePick(text: String, selected: Boolean, onClick: () -> Unit, modif
             .semantics { this.selected = selected },
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = IntervalTheme.type.control, color = palette.text)
+        Text(text, style = IntervalTheme.type.label, color = palette.text)
     }
 }

@@ -1,6 +1,8 @@
 package dev.justinsmith.lift.acceptance
 
 import dev.justinsmith.lift.domain.ProgramId
+import dev.justinsmith.lift.domain.sets
+import kotlinx.coroutines.flow.map
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -58,14 +60,14 @@ class LiftProgramDayAcceptanceTest {
         followProgram("Goblet squat and row")
         startProgramDay(1)
         seeUpNext("1 of 9 sets")
-        see("× 10")
+        see("10 reps")
         fewerReps(2)
-        see("× 8")
+        see("8 reps")
         logNextSet()
         seeUpNext("2 of 9 sets")
         seeSet("16 kg × 8")
         // The set after it is back to what the plan asks for.
-        see("× 10")
+        see("10 reps")
         logNextSet()
         seeSet("16 kg × 10")
         assertEquals(listOf(8, 10), app.storage.sessions.sets.value.map { it.reps })
@@ -78,7 +80,7 @@ class LiftProgramDayAcceptanceTest {
         logNextSet()
         seeSet("16 kg × 10")
         closeSession()
-        see("Your sets are saved. Resume from Today or Train.")
+        see("Its sets are kept. Resume session, on Today or Train, picks it up.")
         tap("Leave")
         tap("Resume session")
         seeUpNext("2 of 9 sets")

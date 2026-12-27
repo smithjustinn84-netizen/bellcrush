@@ -12,11 +12,11 @@ import org.jetbrains.compose.resources.StringResource
 
 /**
  * A licence the app ships software under, and the resource holding the text every credit under it shares,
- * when there is one. The MIT and BSD texts open with their holder's copyright, so each such credit names
+ * when there is one. The Open Font, MIT and BSD texts open with their holder's copyright, so each such credit names
  * its own file instead.
  */
 enum class License(val nameRes: StringResource, val file: String?) {
-    OpenFont(Res.string.license_ofl, "files/barlow-OFL.txt"),
+    OpenFont(Res.string.license_ofl, file = null),
     Apache(Res.string.license_apache, "files/apache-2.0.txt"),
     Mit(Res.string.license_mit, file = null),
     Bsd3(Res.string.license_bsd3, file = null),
@@ -49,7 +49,8 @@ private val WHITESPACE = Regex("""\s+""")
 
 /** The typefaces, shipped as font files. */
 val fontCredits: List<Credit> = listOf(
-    Credit("Barlow", "The Barlow Project Authors", License.OpenFont),
+    Credit("Archivo", "The Archivo Project Authors", License.OpenFont, "files/archivo-OFL.txt"),
+    Credit("Roboto Flex", "The Roboto Flex Project Authors", License.OpenFont, "files/roboto-flex-OFL.txt"),
 )
 
 /**

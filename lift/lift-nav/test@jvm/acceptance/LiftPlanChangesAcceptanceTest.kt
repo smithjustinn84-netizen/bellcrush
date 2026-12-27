@@ -1,5 +1,6 @@
 package dev.justinsmith.lift.acceptance
 
+import dev.justinsmith.interval.platform.days
 import dev.justinsmith.lift.data.BellEntity
 import dev.justinsmith.lift.data.CustomProgramEntity
 import dev.justinsmith.lift.data.FollowingEntity
@@ -40,7 +41,7 @@ class LiftPlanChangesAcceptanceTest {
         seeSet("24 kg × 11")
         seeMoved("264 kg")
 
-        openTodaysPlan()
+        // The day's plan, under the set up next.
         see("Changed")
         see("1 of 3 done")
         skipBlock("Row")
@@ -86,8 +87,7 @@ class LiftPlanChangesAcceptanceTest {
             followProgram("20 minutes beside BJJ")
             tap("Start day 1")
             see("Start EMOM")
-            openTodaysPlan()
-            tap("Armor Building Complex")
+            openPlanned("Armor Building Complex")
             tap("As many as you can")
             see("On the minute")
             see("Minutes")

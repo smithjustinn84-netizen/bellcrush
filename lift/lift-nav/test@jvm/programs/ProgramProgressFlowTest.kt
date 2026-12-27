@@ -45,10 +45,10 @@ class ProgramProgressFlowTest {
         app.clock.set(9 * DAY_MILLIS)
         waitForText("Finished")
         onNodeWithText("Finished").performClick()
-        waitForText("Days done")
+        waitForText("Next cycle")
         scrollToText("Follow again")
         onNodeWithText("Follow again").performClick()
-        waitForText("Start day 1")
+        waitForText("Day 1 of 8", substring = true)
         assertEquals(9 * DAY_MILLIS, app.storage.following.row.value?.startedAtEpochMillis)
         assertEquals(8, app.storage.sessions.sessions.value.size)
     }

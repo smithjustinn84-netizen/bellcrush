@@ -16,23 +16,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
 import dev.justinsmith.interval.platform.prefersReducedMotion
 
 /**
- * A bar filled to [share] (0 to 1) in [color] over a quiet track, growing to each new share, its fill lit from the
- * top. With [growIn] it starts empty and springs out to its share as it arrives (at once under reduced motion):
- * for bars that come in with their card, as the week's do in the Log. It says nothing to a screen reader: the
- * words beside it carry the figures.
+ * A bar filled to [share] (0 to 1) in [color] over a quiet track, growing to each new share. With [growIn] it starts
+ * empty and springs out to its share as it arrives (at once under reduced motion): for bars that come in with their
+ * card, as the week's do in the Log. It says nothing to a screen reader: the words beside it carry the figures.
  */
 @Composable
 fun ProgressBar(share: Float, color: Color, modifier: Modifier = Modifier, growIn: Boolean = false) {
@@ -45,24 +39,10 @@ fun ProgressBar(share: Float, color: Color, modifier: Modifier = Modifier, growI
         modifier
             .fillMaxWidth()
             .height(Sizes.progressBar)
-            .clip(Corners.full)
             .background(IntervalTheme.palette.surfaceVariant)
-            .drawWithCache {
-                val radius = CornerRadius(size.height / 2f)
-                val lit = Brush.verticalGradient(
-                    0f to lerp(color, Color.White, BAR_HIGHLIGHT),
-                    BAR_LIT_STOP to color,
-                    1f to lerp(color, Color.Black, BAR_SHADE),
-                )
-                onDrawBehind {
-                    // A spring may carry it a hair past its share: never past the track.
-                    val filled = shown.coerceIn(0f, 1f)
-                    if (filled >
-                        0f
-                    ) {
-                        drawRoundRect(lit, size = size.copy(width = size.width * filled), cornerRadius = radius)
-                    }
-                }
+            .drawBehind {
+                // A spring may carry it a hair past its share: never past the track.
+                drawRect(color, size = size.copy(width = size.width * shown.coerceIn(0f, 1f)))
             },
     )
 }
@@ -72,24 +52,25 @@ private fun growSpring(): AnimationSpec<Float> = spring(dampingRatio = GROW_DAMP
 
 private const val GROW_DAMPING = 0.8f
 
-/** A bar's light: how far its top edge is lifted toward white, where its own colour begins, and its foot's shade. */
-internal const val BAR_HIGHLIGHT = 0.24f
-internal const val BAR_LIT_STOP = 0.5f
-internal const val BAR_SHADE = 0.12f
-
 /**
- * A run of [count] laps, a short bar each, the first [done] filled in [color], the one under way after them
- * ([current]) outlined in it, the rest dim: a program's days as a track rather than a bar. Past [MAX_LAPS] a lap
+ * A run of [count] laps, a stripe each, the first [done] filled in [color], the one under way after them
+ * ([current]) as its outline, the rest [upcoming]: a program's days as strips rather than a bar. Past [MAX_LAPS] a lap
  * would be too thin to see, so it draws a [ProgressBar] of the same share instead. Decorative: its caller says
  * where it stands in words.
  */
 @Composable
-fun LapBar(count: Int, done: Int, color: Color, modifier: Modifier = Modifier, current: Boolean = true) {
+fun LapBar(
+    count: Int,
+    done: Int,
+    color: Color,
+    modifier: Modifier = Modifier,
+    current: Boolean = true,
+    upcoming: Color = IntervalTheme.palette.surfaceVariant,
+) {
     if (count > MAX_LAPS || count <= 0) {
         ProgressBar(if (count <= 0) 0f else done.toFloat() / count, color, modifier)
         return
     }
-    val upcoming = IntervalTheme.palette.surfaceVariant
     Spacer(
         modifier
             .fillMaxWidth()
@@ -97,26 +78,24 @@ fun LapBar(count: Int, done: Int, color: Color, modifier: Modifier = Modifier, c
             .drawBehind {
                 val gap = Sizes.lapGap.toPx()
                 val each = (size.width - gap * (count - 1)) / count
-                val radius = CornerRadius(Sizes.lapGap.toPx())
                 val outline = Stroke(Sizes.hairline.toPx() * 2)
                 repeat(count) { index ->
                     val left = index * (each + gap)
                     val lap = Size(each, size.height)
                     when {
-                        index < done -> drawRoundRect(color, Offset(left, 0f), lap, radius)
+                        index < done -> drawRect(color, Offset(left, 0f), lap)
 
                         index == done && current -> {
                             val inset = outline.width / 2
-                            drawRoundRect(
+                            drawRect(
                                 color,
                                 Offset(left + inset, inset),
                                 Size(each - outline.width, size.height - outline.width),
-                                radius,
                                 style = outline,
                             )
                         }
 
-                        else -> drawRoundRect(upcoming, Offset(left, 0f), lap, radius)
+                        else -> drawRect(upcoming, Offset(left, 0f), lap)
                     }
                 }
             },

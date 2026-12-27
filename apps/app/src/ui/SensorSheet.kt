@@ -3,8 +3,7 @@ package dev.justinsmith.interval.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.platform.ClassSensor
@@ -28,7 +26,6 @@ import dev.justinsmith.interval.platform.heartRateZone
 import dev.justinsmith.interval.resources.Res
 import dev.justinsmith.interval.resources.sensor_sheet_battery
 import dev.justinsmith.interval.resources.sensor_sheet_battery_low
-import dev.justinsmith.interval.resources.sensor_sheet_look_again
 import dev.justinsmith.interval.resources.sensor_sheet_looking
 import dev.justinsmith.interval.resources.sensor_sheet_no_bluetooth
 import dev.justinsmith.interval.resources.sensor_sheet_no_contact
@@ -79,11 +76,7 @@ internal fun WithSensorPulse(maxHeartRate: Int?, onOpenSettings: () -> Unit, con
         )
     }
     CompositionLocalProvider(LocalSensorPulse provides pulse, content = content)
-    val lookAgain = {
-        live.stop(holder)
-        live.start(holder)
-    }
-    if (open && pulse != null) SensorSheet(pulse, battery, lookAgain, onOpenSettings, onDismiss = { open = false })
+    if (open && pulse != null) SensorSheet(pulse, battery, onOpenSettings, onDismiss = { open = false })
 }
 
 private val Int?.isLow: Boolean get() = this != null && this < LOW_SENSOR_BATTERY
@@ -91,17 +84,10 @@ private val Int?.isLow: Boolean get() = this != null && this < LOW_SENSOR_BATTER
 /**
  * The paired sensor in full, from a tap on its pulse in a title bar: its name, the heart rate with its zone
  * by number and name (or, with none read, why not and what to do about it), the [battery] as the sensor last
- * said it, all in one card; the way to look for one that dropped again ([onLookAgain]); and the way to where it is
- * paired and forgotten. [onOpenSettings] is heard once the sheet is away.
+ * said it, and the way to where it is paired and forgotten. [onOpenSettings] is heard once the sheet is away.
  */
 @Composable
-internal fun SensorSheet(
-    pulse: SensorPulse,
-    battery: Int?,
-    onLookAgain: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onDismiss: () -> Unit,
-) {
+internal fun SensorSheet(pulse: SensorPulse, battery: Int?, onOpenSettings: () -> Unit, onDismiss: () -> Unit) {
     var toSettings by remember { mutableStateOf(false) }
     IntervalSheet(
         title = stringResource(Res.string.sensor_sheet_title),
@@ -110,7 +96,7 @@ internal fun SensorSheet(
             if (toSettings) onOpenSettings()
         },
     ) { hide ->
-        SensorSheetContent(pulse, battery, onLookAgain) {
+        SensorSheetContent(pulse, battery) {
             toSettings = true
             hide()
         }
@@ -118,83 +104,45 @@ internal fun SensorSheet(
 }
 
 @Composable
-private fun SensorSheetContent(
-    pulse: SensorPulse,
-    battery: Int?,
-    onLookAgain: () -> Unit,
-    onOpenSettings: () -> Unit,
-) {
+private fun ColumnScope.SensorSheetContent(pulse: SensorPulse, battery: Int?, onOpenSettings: () -> Unit) {
     val palette = IntervalTheme.palette
+    Text(pulse.name, style = IntervalTheme.type.title, color = palette.text)
     val bpm = pulse.bpm
-    ListCard {
-        Column(Modifier.padding(Spacing.space16), verticalArrangement = Arrangement.spacedBy(Spacing.space12)) {
-            BesideOrUnder(
-                main = { SensorName(pulse.name) },
-                trailing = { battery?.let { BatteryText(it) } },
-                gap = Spacing.space12,
-            )
-            if (bpm != null && !pulse.recording) {
-                val zone = heartRateZone(bpm, pulse.maxBpm, LocalRestingHeartRate.current)
-                HeartReading(bpm, zone, onWorkoutGround = false)
-                HeartZoneBars(zone, onWorkoutGround = false)
-            } else {
-                Text(
-                    stringResource(
-                        when {
-                            pulse.recording -> Res.string.sensor_sheet_recording
-                            pulse.state is LiveHeartRateState.Reading -> Res.string.sensor_sheet_no_contact
-                            pulse.state.isSearching -> Res.string.sensor_sheet_looking
-                            else -> Res.string.sensor_sheet_no_bluetooth
-                        },
-                    ),
-                    style = IntervalTheme.type.body,
-                    color = palette.text,
-                )
-                if (!pulse.recording && pulse.state == LiveHeartRateState.Disconnected) {
-                    SecondaryButton(
-                        stringResource(Res.string.sensor_sheet_look_again),
-                        onLookAgain,
-                        Modifier.fillMaxWidth(),
-                    )
-                }
-            }
+    if (bpm != null && !pulse.recording) {
+        val zone = heartRateZone(bpm, pulse.maxBpm, LocalRestingHeartRate.current)
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
+            HeartReading(bpm, zone, onWorkoutGround = false)
+            HeartZoneBars(zone, onWorkoutGround = false)
         }
-        RowDivider()
+    } else {
+        Text(
+            stringResource(
+                when {
+                    pulse.recording -> Res.string.sensor_sheet_recording
+                    pulse.state is LiveHeartRateState.Reading -> Res.string.sensor_sheet_no_contact
+                    pulse.state.isSearching -> Res.string.sensor_sheet_looking
+                    else -> Res.string.sensor_sheet_no_bluetooth
+                },
+            ),
+            style = IntervalTheme.type.label,
+            color = palette.text,
+        )
+    }
+    if (battery != null) {
+        val low = battery < LOW_SENSOR_BATTERY
+        Text(
+            stringResource(if (low) Res.string.sensor_sheet_battery_low else Res.string.sensor_sheet_battery, battery),
+            style = IntervalTheme.type.meta,
+            color = if (low) palette.danger else palette.textDim,
+        )
+    }
+    ListCard {
         LinkRow(
             stringResource(Res.string.sensor_sheet_settings),
             stringResource(Res.string.sensor_sheet_settings_hint),
             onClick = onOpenSettings,
         )
     }
-}
-
-/** The sensor's [name] as its maker has it, its model large and the serial that ends it small, read as one. */
-@Composable
-private fun SensorName(name: String) {
-    val palette = IntervalTheme.palette
-    val serial = name.substringAfterLast(' ', "").takeIf { it.length >= SERIAL_LENGTH && it.any(Char::isDigit) }
-    Column(Modifier.semantics(mergeDescendants = true) {}) {
-        Text(
-            serial?.let { name.removeSuffix(it).trim() } ?: name,
-            style = IntervalTheme.type.value,
-            color = palette.text,
-        )
-        serial?.let { Text(it, style = IntervalTheme.type.caption, color = palette.textDim) }
-    }
-}
-
-/** How long a name's last word has to be to be a serial ("1A2B3C4D") and not a model ("H10"). */
-private const val SERIAL_LENGTH = 6
-
-/** What is left in the sensor's battery, in the colour of a warning once it is low enough to charge before a class. */
-@Composable
-private fun BatteryText(battery: Int) {
-    val low = battery < LOW_SENSOR_BATTERY
-    Text(
-        stringResource(if (low) Res.string.sensor_sheet_battery_low else Res.string.sensor_sheet_battery, battery),
-        style = IntervalTheme.type.meta,
-        color = if (low) IntervalTheme.palette.danger else IntervalTheme.palette.textDim,
-    )
 }
 
 /** Being looked for: the stream is up and has no connection yet, or lost the one it had. */
@@ -206,21 +154,15 @@ private val LiveHeartRateState.isSearching: Boolean
 private fun SensorSheetPreview() {
     IntervalTheme {
         Column(
-            Modifier.fillMaxSize().background(IntervalTheme.palette.surface).padding(Spacing.space24),
+            Modifier.background(IntervalTheme.palette.surface).padding(Spacing.space24),
             verticalArrangement = Arrangement.spacedBy(Spacing.space16),
         ) {
             SensorSheetContent(
                 SensorPulse(LiveHeartRateState.Reading(bpm = 142), "Polar Sense 1A2B3C4D"),
                 battery = 64,
-                onLookAgain = {},
-                onOpenSettings = {},
-            )
-            SensorSheetContent(
-                SensorPulse(LiveHeartRateState.Disconnected, "Polar H10 5E6F7A8B"),
-                battery = 12,
-                onLookAgain = {},
-                onOpenSettings = {},
-            )
+            ) {
+            }
+            SensorSheetContent(SensorPulse(LiveHeartRateState.Disconnected, "Polar H10 5E6F7A8B"), battery = 12) {}
         }
     }
 }

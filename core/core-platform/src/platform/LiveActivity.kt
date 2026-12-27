@@ -34,6 +34,8 @@ data class LiveActivityContent(
      */
     val toggleLabel: String? = null,
     val endLabel: String? = null,
+    /** The size, in kilograms, of the bell whose picture stands on the bar; null is the app's own. */
+    val bellKg: Int? = null,
 )
 
 /** From [startMillis] to [endMillis] on the wall clock. */

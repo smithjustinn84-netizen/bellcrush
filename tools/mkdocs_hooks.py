@@ -4,15 +4,28 @@ The developer docs are the files in docs/ as they are, and they link to things t
 the repository's root (../CHANGELOG.md, ../project.yaml), the sprint plans, the backlog and the archive. A relative
 link whose target is not a page or file on the site is pointed at the file on GitHub instead, so the docs read
 the same in the repository and on the site, and `mkdocs build --strict` finds no broken link.
+
+The site's headings are set in the app's own wide letters (assets/extra.css), published from the app's font as it is, so
+there is one of it in the repository.
 """
 
 import posixpath
 import re
+from pathlib import Path
+
+from mkdocs.structure.files import File
+
+WIDE = Path(__file__).resolve().parent.parent / "core/core/composeResources/font/interval_wide.ttf"
 
 REPO_BLOB = "https://github.com/smithjustinn84-netizen/interval/blob/main/"
 
 # [text](target) or [text](target#anchor), not images' own (those are always on the site), not absolute URLs.
 LINK = re.compile(r"(?<!!)\[(?P<text>[^\]]*)\]\((?P<target>[^)\s#]+)(?P<anchor>#[^)\s]*)?\)")
+
+
+def on_files(files, config, **kwargs):
+    files.append(File.generated(config, "assets/fonts/interval_wide.ttf", abs_src_path=str(WIDE)))
+    return files
 
 
 def on_page_markdown(markdown, page, config, files, **kwargs):

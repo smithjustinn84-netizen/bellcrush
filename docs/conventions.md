@@ -44,7 +44,8 @@ parameter is bound, else `viewModel { (id: Long) -> X(id, get(), …) }` (leave 
 ## Page layouts
 
 **Page layouts**: a pushed page that scrolls is a `ScrollPage` (Back is `BackAction`), a tab of cards a
-`TabGrid`. Any screen that saves or edits a preset opens it through `PresetEditorHost`
+`TabGrid`. A page whose action must stay in view passes it as `ScrollPage`'s `foot` (the flow editor's Save) or
+`TabGrid`'s `bottomBar` (a program's Start day). Any screen that saves or edits a preset opens it through `PresetEditorHost`
 (`PresetDraft.saveCurrent(config)` for the settings on the Timer; `PresetDraft.timer(config)` shapes the Timer's
 own workout, a sequence's blocks and all, and Done puts it back on the Timer without saving a preset).
 A sheet that shows nothing but a long list while it does passes `IntervalSheet` a `SheetList` (core's
@@ -68,12 +69,6 @@ its previews show it through `FittedShareCard`. A still of a figure in a list is
 The navigation bar or rail is an overlay (`NavigationAreaBar`, `core/core/src/ui/NavigationArea.kt`) that slides
 away as a page is pushed over a tab; a tab's scene reserves its room through `NavigationArea.tabScenes()`, so a
 tab screen pads nothing itself and a pushed page pads `safeDrawing`.
-
-A number under its caption is a `StatTile`, in a row of them `StatTiles`; a chart's bars are `Bars`, which writes a
-figure in its bar where a line crosses above it. **A quiet action beside words is a `ChipButton`**, not bare text, so it
-looks like something to press; `QuietTextButton` is for a sheet's way out (Cancel, Delete). A choice of one among
-values wears `Choice.kt`'s look, the last row of a card that adds another is an `AddRow`, and a figure said twice on a
-page is said once: the larger one stays.
 
 ## ViewModels
 
@@ -156,30 +151,22 @@ week strip and the calendar mark planned (`withProgramDay`);
 on a day with a sport still to log, the program's unplanned day stands beside the lead
 rather than taking it, and with no workout the user planned themself the lead is the
 flow to do before the sport (`UpNextItem.Flow`, which `upNext` adds until mobility is done that day and History
-leaves out), then the sport. Today lays that out as a coach would (`today/TodayPlan.kt`, pure: `todayPlan` of the
-agenda and what is done today, `DoneStep`s from the log's day): over the title the day and its kind (`DayCaption`,
-`TabGrid`'s `eyebrow`), the week as a block a day
-(`WeekDots`, today's ticked only once its steps are done; each state its own shape, the same on the Log's month and in
-its key (`DayMarks.kt`): done filled in its kind's colour and shape (`doneColor`, `doneShape`; `kindShape`, a circle for
-strength, a square for conditioning, a leaf for mobility, a shield for a sport, on the twelve weeks' tiles too, so no
-kind is told by its colour alone), a dashed ring (`plannedDay`), a ring struck through (`missedDay`), and a rest day no
-mark at all; the gold (`accentFill`) is today's on that week, under its date, and a button's, while on the month and the
-twelve weeks today is a solid ring in the text's ink (`todayRing`), since in dark theme strength's accent is that gold; the goal as a ring of a segment a day beside "This week", `WeekMiniGoalRing`),
-then the day in order on one card (`today/DayCard.kt`, a row a step with a hairline between, under a plate of the
-day's kind that says the one thing worth saying of it, `coachText` of `TodayPlan.note`: a taxed day and why, a
-sport's day, done, a rest day; on a plain training day where today takes the week while the goal is short, else how
-much the day holds. The plate is `DayHeroBand` of `DayKind.art`, a `DayArt` each for strength, conditioning, mobility, BJJ, climbing,
-running, another sport, rest, done and nothing planned, which `DoneCard`, `RestCard` and the empty cards wear too:
-in dark it dissolves into the card, in light it is a framed pine plate over a hairline, and under large text the
-photograph is left out, its words staying, so Start stays in view. On the card, what is
-done ticked, the first step numbered "01" over the tab's one raised Start, which says how long it runs, or Log it,
-the steps after it behind quiet buttons of one width, the program's day stood back behind a class under "If there
-is time"). The day goes by a colour, its kind's tone (`DayKind.tone`, pure: the accent for strength, a sport's day
-and a day done, the work mark for conditioning, the rest mark for mobility and rest; `toneColor`), which its
-Start and the number of the step to do now are drawn in. With no step left the day says so (`DoneCard`),
-a day with none and nothing done is a rest day (`RestCard`, until when, offering `restDayFlow`; "rest day" said
-only over the title, the coach's line under the card's own heading), and what comes after stands
-back with "Do it today" (`NextCard`): never a raised Start for another day. Once a class is logged the program's
+leaves out), then the sport. Today lays that out as a coach would (`today/TodayPlan.kt`, pure: `todayPlan` of
+the agenda and what is done today, `DoneStep`s from the log's day). It opens on a stage (core's `StagePoster`,
+`today/TodayPoster.kt`): the bell of the one step to do now, awake on the number that step is remembered by, over its
+name, the bell's line and the tab's one raised Start. The line is what there is to say of the day (`coachText` of
+`TodayPlan.note`: a taxed day and why, a class, a day that takes the week while the goal is short, done, a rest day);
+a plain day has none (`note` null) and the bell its own (`bellLine`, Text below). Lifting the bell by its handle starts
+the step, as Start does (`GripStage`). That step is `TodayPlan.featured`: the first there is to train, since that is
+what the app runs; a day of a sport, which it only logs, leads a day that holds nothing else. With no step left the
+lights are down and the bell is asleep on the day's minutes, over a bar for each thing done; a day with none and
+nothing done is a rest day, and a week with nothing planned leads to Set up. Under it the week, a bell on a bar for
+each day trained, as tall as its time (`WeekOfBells`, over core's `BellDays`), a day still to do under the bell its
+program's day is known by (`DayCell.bellKg`, `Lifting.loadOf`), and the day in tiles
+(`today/DayTiles.kt`): the steps after the first behind quiet buttons of one width, the program's day stood back
+behind a class ("If there is time"), what is done, ticked, and what comes after with "Do it today", never a
+raised Start for another day. Once a class is
+logged the program's
 unplanned day stands back still (`TodayPlan.waiting`), so the day is done. On a taxed day Today says why and
 offers the program's day eased ("Easier today", on unless switched off; "Start day 3, easier"): it reads Lift's
 own reading through `LiftReadiness` (`lift-api`; lift-session's `EasierDay` is it, bound in `liftSessionModule`),
@@ -189,7 +176,8 @@ its plan on the same writer. The picks by time fold to a row ("Something else") 
 in DataStore Preferences (`SettingsPreferences.kt`); history and custom presets in Room
 (`AppDatabase.kt`, bundled SQLite, generated by KSP for every platform). Settings are held in memory and
 written through in the background, so change them with `updateX { transform }`. A write that fails is logged and
-published on the repository's `writeErrors`, which `AppContent` shows as a "Couldn't save" notice. `AppContent` draws
+published on the repository's `writeErrors`, which `AppContent` shows as a "Couldn't save" notice; a
+finished workout's summary says it is saved only once it is in the log, and that it couldn't be otherwise. `AppContent` draws
 nothing until `repository.ready`. The DataStore is a `single` on a scope of its own (`PreferencesScope`): one
 per file is DataStore's rule, which a container per process keeps. A schema change bumps the `@Database` version, adds a migration, and
 commits the new `interval/interval-data/schemas/` (or `lift/lift-data/schemas/`) JSON: one bump a change, since
@@ -228,37 +216,92 @@ from a common `test/`: common tests also run as Android local tests.
 
 ## Theme
 
-**Theme**: `IntervalTheme` in `core/core/src/ui/Theme.kt` (`PhaseColors.of(phase)` in `interval/interval-ui/src/ui/PhaseColorsOf.kt`). Fixed tokens (`Spacing`, `Radius`, `Sizes`, `Opacity`,
+**Theme**: `IntervalTheme` in `core/core/src/ui/Theme.kt`. Fixed tokens (`Spacing`, `Radius`, `Sizes`, `Opacity`,
 `Motion`) in `Tokens.kt`, where `Sizes` holds what both sides draw; a size only one side uses is in its
 `IntervalSizes` (interval-ui) or `LiftSizes` (lift-ui), the app shell's in `AppSizes`. Never write a raw dp,
-duration or scale in a screen. The one exception is the
-intro's sizes in `splash/Splash.kt`, which follow the platform launch screens.
+duration or scale in a screen. What is inside a drawing (the bell, its figures, a stage) is measured in shares of it
+and named beside it.
+
+**The idea.** A kettlebell with a face, and everything in the app has weight. It stands on the time that is left and
+crushes it flat as you work; as you rest the number rises under it. What you have done stays under it as bars. It is
+the coach: it says what there is to say, it is what you pick, lift and switch, and it sleeps when you are done.
+
+**What a colour means: which bell it is, and nothing else.** `BellPaint.of(kg)` (core's `BellPaint.kt`) is the colour
+a competition bell of that weight is painted. A page about a set wears that set's bell; every other page wears the
+coach's (`LocalCoach`: the bell its user opens with, a 16 in yellow until they say). The kinds of work are told
+apart by shape and word, never by colour, so nothing is ever coloured for decoration. The app's own mark is always
+the yellow 16 (`MarkBell`).
+
+**Light is work and dark is rest, or done.** A stage by day is the bell's paint from wall to wall with black figures; at
+night it is black with the figures in the paint (`StageLight.day`, `StageLight.night`, `rememberNight`). What is still
+ahead stands upright, what is done lies flat. A bell is awake on what is next, one a page, and asleep on what is over.
+
+**The stage** (`core/core/src/ui/bell/`). `CrushStage` is the running clock, `SetStage` a set to do, `GripStage` a
+page's subject before anyone has begun, `DropStage` what a piece of work came to, `LoggedPoster` a page of the log's;
+all of them draw through one `StageDrawing`, a pure function of the scene and the time (`crush`, `dropped`,
+`standing`), so any moment can be drawn on its own in a preview or a test. `StagePoster` heads a page with one, its
+words under it, or beside it where the window is on its side (`WordsBeside`); `StageShare` says how much of the window
+it takes. `StagePile` is what it stands on, a bar a round or a set. On a stage too short for its width, a phone on its
+side or a set with its words under it, the bell is made smaller until its handle shows (`IN_SIGHT`). A stage says
+nothing to a screen reader, so whoever puts one up says its number (`semantics`) unless the words beside it do.
+
+A finish starts lit from wall to wall and the lights go out as the bell lands. That is the whole window, not only the
+stage's half of it: the page behind is `litUntilDark` and what stands beside or under the stage is `afterLights`, both
+from the one `rememberFinishLights`.
+
+**The bell** (`BellBody`, `BellPose`, `BellPainter`). It is drawn by one shader (`LIVING_BELL_SKSL`), a ray marched to
+an iron ball and a steel handle with two dials for eyes; where there are no shaders, and in a UI test
+(`LocalSolidBells`), by the same shapes flat. A hand never changes, so every bell has the same handle and the ball grows
+under it. Its eyes are dials: they count what is left of the interval, are whole at rest and shut in sleep. Its
+weight is its temper (`Temper`): a light one is eager and bounces, a heavy one hardly moves. It has no mouth. Small ones
+are `BellPortrait`, `BellRack` (a row of days), `BellDays` (a week's bars), `BellSpot` (a place on a shelf) and
+`BellThumb` (every switch is one: awake is on).
+
+**The figures** (`Figures.kt`, `PressedFigures`). The app draws its own numbers, ten blocks cut from straight sides with
+turned corners (`Outline`), for the box they are given: they fill any width at any height and are never stretched, and
+they give where a bell stands on them. Use them where a number is the picture, never in a line of text, and give
+whatever holds them the words.
+
+**Fields and tiles** (`Field.kt`, `Tile.kt`). A `Field` is one flat colour and everything that can be said on
+it: its `ink`, `dim`, `inset` and `onInk`, each worked out from the fill to read at 4.5:1, so what stands on one
+looks the same by day and by night. `OnField` hands its inks to core's widgets. A control the bell's shadow can fall
+behind stands on the field's `slab`, `inset` made opaque (`IconAction`'s `ground`). Under its stage a page is
+built of full-width tiles set `Sizes.seam` apart (`Modifier.seam()`), square, with no shadow or border: `TitledTile`,
+`ControlTile`, `SwatchTile` (a `Swatch` of colour or art at its start). `TabGrid` puts a page's poster behind the status
+bar, its icons turned to read on it (`StatusBarOver`).
+
+**Type** is three faces: Interval Wide for names, headings and what the bell says, Interval Tall for numbers in a line,
+and Archivo for sentences. The first two are cut from Roboto Flex by `uv run --with fonttools tools/cut_fonts.py`, and
+Tall holds digits and what goes with them, so words never take a number's style (`clock`, `numeral`, `display`,
+`restClock`, `stat`, `value`, `control`). A heading of two lines is broken so they come out alike (`evenLines`,
+`NameText`), and at the system's large text what stood side by side stands one over the other (`BesideOrUnder`).
+A word is never broken over two lines: whatever is set large, or stands in a place that can be narrow (a headline beside
+a stage, a button among three, a figure in a row), is a `NameText`, which is made smaller first; `Slab` and `RollingText`
+are already. A 360 dp phone and a phone on its side are where it shows.
 
 ## Motion
 
-**Motion**: durations are `Motion.*` tokens, easings and springs live in `core/core/src/ui/Motion.kt` with the
-shared moves: `pressScale` on anything tappable (`surfaceButton` adds the clip, fill and tap),
+**Motion**: things have weight. A bell falls as things fall, faster to the last; a light one bounces and a heavy one
+stops dead, by its `heft`. Durations are `Motion.*` tokens, easings and springs live in `core/core/src/ui/Motion.kt`
+with the shared moves: `pressScale` on anything tappable (`surfaceButton` adds the clip, fill and tap),
 `rememberEntrance` + `enterRising` for content that arrives, `RollingText` for a value that changes
-in place, `animateColorAsState` for a control following its state. The moments get their own (`Moments.kt`): `stampIn`
-for a tag landing (Record, with the next lift's figure raising its bell or bowing on the session card:
-`ExerciseFigure`'s `celebrating`, keyed by `AnnounceRecord` for the gesture's length), `popOnce` for a snap and
-spring back on a change (the goal ring closing, the
-streak's flame); then `countUp` (Entrance.kt) for a summary's numbers, `rememberCountdownPulse`
-(`CountdownClock.kt`) for an interval's last seconds, which the clock pops to and `ProgressRing`'s
-`pulse` swells and flashes to, `Burst` for rings out from a moment (a phase change from the clock, a record's
-row, the week's goal met; Start's launch, one ring of the accent out from the button over `Motion.LAUNCH_MILLIS`,
-the workout's rise, in `StartButton`), `Shockwave` (`Shockwave.kt`) for a moment struck: one hard front out from a
-point and spent in `Motion.SHOCKWAVE_MILLIS`, shorter than a `Burst`, which it leads when the burst is given
-`shock` (a record's row); alone on the row of a set that tops a ladder (`ladderTops`, lift-domain) and out from the
-clock to the ring as an EMOM's last set is done (`TimedBlock.landed`), and from the bell a record's figure raises
-(`Celebration.shockAt`), `StreakBadge` for the streak (rolling up with `grew`), `FinishHaptic` for a
-summary's landing under the thumb. Page transitions are `pageTransition`/`pagePopTransition` (`Navigation.kt`);
-iOS keeps its native slide (`platformPageTransitions`). Looping, decorative motion (lanes, comets,
-the paused hint's breathing) checks `prefersReducedMotion()`; one-shot animations need not, Android
-scales them with the system setting. Haptics go through `LocalHapticFeedback` (steppers tick,
-picks and toggles confirm, a record lands with two beats, a rest's last seconds tick, a drag along a rep's
-`PhaseTrack` ticks, `TextHandleMove`, as it clicks onto each of `ExerciseRep.checkpoints`, where two stretches
-meet), never a platform call;
+in place, `landingSpring` for a thing that comes down, `animateColorAsState` for a control following its state.
+
+The app has one great moment, and it is the end of the work: the last bar throws the bell out over the top of the page,
+what it all came to grows out of it, and the bell comes down on that, puts the lights out and goes to sleep. The bars
+stand where the workout left them (`StageFloor`), so the page changes under one unbroken move. Everything else is small
+beside it: `stampIn` (`Moments.kt`) for a tag landing (Record, with the next lift's figure raising its bell or bowing:
+`ExerciseFigure`'s `celebrating`, keyed by `AnnounceRecord` for the gesture's length), `countUp` (`CountUp.kt`) for a
+summary's numbers, a `Shockwave` (one hard front out from a point, spent in `Motion.SHOCKWAVE_MILLIS`) for a set that
+tops a ladder (`ladderTops`, lift-domain) or a record's row, ahead of its `Burst`. Page transitions are
+`pageTransition`/`pagePopTransition` (`Navigation.kt`); iOS keeps its native slide (`platformPageTransitions`).
+
+A stage asks for a frame only while something on it moves (`livelyAt`, `idle`). Looping, decorative motion checks
+`prefersReducedMotion()`, under which a bell simply stands where it would have come to; one-shot animations need not,
+Android scales them with the system setting. Haptics go through `LocalHapticFeedback` (steppers tick,
+picks and toggles confirm, a bell put down is felt, a record lands with two beats, a rest's last seconds tick, a drag
+along a rep's `PhaseTrack` ticks, `TextHandleMove`, as it clicks onto each of `ExerciseRep.checkpoints`, where two
+stretches meet), never a platform call;
 the interval workout's buzzes are cues (`Haptic.Countdown/Work/Rest/Finished` through `CuePlayer`), under
 the Vibrate switch, so they play with the screen off and never double a UI haptic. Tests record either:
 `RecordingHaptics` + `WithHaptics` (core-ui-testing) and `RecordingCuePlayer`.
@@ -270,31 +313,10 @@ compiles one from what each platform draws with (Skia's `RuntimeEffect` in `src@
 from 13) and gives null where there is none: whatever draws with one keeps a plain way to draw. A source is SkSL
 and AGSL's common subset (no derivatives, colours as plain `float4` uniforms with their alpha apart), its uniforms
 set in the draw phase. `ShaderSourcesTest` (core's `test@jvm`) holds that each compiles: a new shader goes in it,
-since one that doesn't falls back without a word. The ring's band is one (`RingShader.kt`: the arc graded to a
-needle at its head, the dial's ticks, the heat and beat of an interval's last seconds), and the clock's ink
-(`CLOCK_SKSL`, painted into the digits as a mask), and a `Shockwave`'s front and wake (`SHOCKWAVE_SKSL`, a ring and
-its echo where there are no shaders). A ring is a dial when handed a `RingDial` (`RingDial.kt`: the
-interval's seconds and whether the ring drains or fills), which gives its ticks (`dialTicks`), the heat of its
-last seconds (`Motion.URGENT_SECONDS`) and their beat, all pure functions of the ring's own progress. Handed a
-`RingZone` (`RingZone.kt`, `rememberRingZone` of the live heart rate) the ring has a bezel too: the ticks on the
-track etched in the zone's colour and each carried on outside the band from a hairline round it, bolder and longer
-the higher the zone, the arc left the time's alone; the workout's ring takes it (`WorkoutReadout.kt`), and Lift's
-EMOM and density pages' (`TimedBlockScaffold`'s `zone`, from `SessionRoute`'s `rememberTimerZone`). A card's sheen is one more (`SHEEN_SKSL`, `Tilt.kt`: `Modifier.tilting` leans a card under the
-finger and `sheen` slides a band of light over it, flat under reduced motion), Settings' icon cards'.
-
-## Studio plates and rendered gear
-
-A photograph over a card (core's `StudioPlate.kt`) is there to carry words: `StudioTitlePlate` sets the card's
-heading, and an `eyebrow` and `detail` where there is more, in `PhaseColors.onGround` over the plate's dark left side,
-the subject on its right. With large text the photograph goes and the words stay, in the palette's ink. Today's cards,
-Train's followed program (`ProgramPlate`), Timer and daily flow, and Programs' families and Following wear one; `StudioHeroPlate`, the photograph alone,
-is for a caller that lays its own content over it.
-
-The gear on Programs' plates, the welcome's picture (`welcome_art`) and the bell of the rack in Your equipment are
-rendered in Blender by
-`uv run --with pillow tools/render_gear_3d.py` (`--draft` is quick; name a scene to render it alone); edit the script,
-not its outputs. Three of the plates (`programs_art_grappling`, `_mixed` and `_functional` in lift-session) were
-generated in Recraft and graded onto the same ground (#0D1814), so no script here makes them again.
+since one that doesn't falls back without a word. The bell is one (`LIVING_BELL_SKSL`), a `Shockwave`'s front and wake
+another (`SHOCKWAVE_SKSL`, a ring and its echo where there are no shaders), a card's sheen a third (`SHEEN_SKSL`,
+`Tilt.kt`: `Modifier.tilting` leans a card under the finger and `sheen` slides a band of light over it, flat under
+reduced motion), Settings' icon cards'.
 
 ## The athlete
 
@@ -305,11 +327,12 @@ triangles at most), works out how much light reaches each pane, and writes `core
 `build/athlete3d/athlete.blend`, to look at in Blender. Edit the cage, not its outputs. Its colours are
 `Palette.kt`'s, a `Stuff` each in the same order as the cage's `STUFF`.
 
-A **rep is still flat poses** (`lift/lift-ui/src/demo/`): angles seen from the side, the front or above. What such a pose
-can't say goes in its `RepDepth` (how wide the hands or feet are, a grip from under, how far round to look from). Change
-that, never the renderer, for one exercise. Hands and feet are put on what they are over by `AthletePose`, so a pose a
-little off the floor is set down on it; one far off is wrong, and stays wrong. `GroundedTest` (lift-ui) says so: through the
-whole of a rep something of him is on the floor and nothing is in it, but for the few exercises it names.
+A **rep is still flat poses** (`lift/lift-ui/src/demo/`): angles seen from the side, the front or above. What
+such a pose can't say goes in its `RepDepth` (how wide the hands or feet are, a grip from under, how far round
+to look from). Change that, never the renderer, for one exercise. Hands and feet are put on what they are over
+by `AthletePose`, so a pose a little off the floor is set down on it; one far off is wrong, and stays wrong.
+`GroundedTest` (lift-ui) says so: through the whole of a rep something of him is on the floor and nothing is in
+it, but for the few exercises it names.
 
 **What holds him together**: panes are flat and lit one shade each; ink runs round what is seen and where two things
 meet, and never along a crease. A drawn thing is `Solid`s added to an `Easel`, which draws them once with one depth
@@ -319,19 +342,20 @@ desktop through Skia (`Print`).
 
 ## Icons and launch
 
-**Icons and launch**: every app icon and the iOS launch image are generated by
-`uv run --with pillow tools/generate_icons.py`; edit the script, not its outputs. iOS's app icon alone is
-rendered: `tools/render_icon_3d.py` models a kettlebell with the mark's ring on its face in Blender (the mark's
-arcs, hand and hub, `PhaseColors`' colours) and composes the light, dark and tinted icons, and the foreground of
-Android's adaptive icon (`mipmap-*/ic_launcher_foreground_3d.png`, inside the safe circle; its 1024 px master in
-`tools/icon3d/`). Android's background, monochrome layer and splash mark stay the flat mark's.
-The flat mark is the app's other icon, picked in Settings' Appearance group ("App icon": Kettlebell or Ring,
-each a card as the Home Screen shows it, `AppIconPicker.kt`: a `Squircle` that tilts with a sheen, the bell from
-`generate_icons.py`'s copy of the render's foreground, `app_icon_kettlebell.png`, the mark drawn in code, and
-where picking closes the app a pill under them saying so)
-through `AppIconSwitcher` (`core-platform`, bound in `corePlatformModule`; its `icon` null, as on the desktop,
-shows no row; nothing of the choice is stored, the platform keeps it). iOS's is an alternate icon set,
-`AppIconRing.appiconset` (`generate_icons.py`'s, listed in the Xcode project's
+**Icons and launch**: the app icon is the app's own yellow 16, awake on time pressed flat, drawn by the shader every bell
+in the app is (`AppMark.kt`). `uv run --with pillow tools/render_icon_3d.py` has `IconArtTest` draw it in layers and cuts
+them to size: iOS's light, dark and tinted icons, the foreground of Android's adaptive icon
+(`mipmap-*/ic_launcher_foreground_3d.png`, inside the safe circle), the bell both launch screens open on
+(`splash_bell.webp`, `LaunchMark.imageset`), and the pictures a widget or a notification can't draw for itself: the bell
+on each number of days a week can hold (`week_*.webp`) and every size of bell, awake and asleep (`bell_*.webp`). `python3
+tools/generate_icons.py` draws the same bell with no light on it, as vectors: Android's themed and notification icons,
+the desktop's, and the app's other icon. To change the icon change `AppMark.kt`, never an output. That other icon is
+picked in Settings' Appearance group ("App icon": Kettlebell or Flat, each a card as the Home Screen shows it,
+`AppIconPicker.kt`: a `Squircle` that tilts with a sheen, `AppMark` with the light on it or flat, and where picking
+closes the app a pill under them saying so; in code it is still `AppIcon.Ring`, the name its alias and icon set are
+installed under) through `AppIconSwitcher` (`core-platform`, bound in `corePlatformModule`; its `icon` null, as on the
+desktop, shows no row; nothing of the choice is stored, the platform keeps it). iOS's is an alternate icon set,
+`AppIconRing.appiconset` (`render_icon_3d.py`'s, listed in the Xcode project's
 `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`), set with `setAlternateIconName`, which iOS says in an alert of its
 own. Android's is which launcher `<activity-alias>` is enabled: `.MainActivity` (the kettlebell, enabled as
 installed, the name the activity had so a pinned icon survives the update) and `.MainActivityRing`
@@ -345,9 +369,12 @@ optimized or restricted, read again each time Settings comes back on show, and t
 the system's settings. The app never asks for the exemption itself (no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`). Under
 it a "Notifications" row shows only while the system keeps them off (`NotificationCheck`, bound the same way, its
 `allowed()` waited for as iOS answers in a callback; on iOS only a refusal is off, on Android anything not granted),
-read again on each return, and opens the system's page for the app's notifications. The animated intro
-(`interval/interval-ui/src/splash/`) draws the same mark in code (`IntervalMark.kt`, keep its numbers in step) and
-opens on exactly Android's splash and iOS's launch screen, so the hand-off is seamless.
+read again on each return, and opens the system's page for the app's notifications.
+
+The animated intro (`interval/interval-ui/src/splash/`) opens on exactly Android's splash and iOS's launch
+screen, the bell at the size and place they draw it (core's `OpeningStage`, which `render_icon_3d.py` draws them by), so
+the hand-off is seamless; then the app's name shoots up under the bell, throws it and is pressed flat as it comes
+down.
 
 ## Platform code
 
@@ -456,7 +483,7 @@ interval side resolves it through `interval-ui`'s `Move.builtIn`/`Move.demo` (ov
 take of the other side) and shows it by Lift's figure, a still at the end of its row (`FlowMoves`, `MoveThumb`), its
 page in place of the flow's on the sheet and Today's look before Start (`MoveDetail`: the words, then lift-ui's
 `Demonstration`, the card the exercise page shows), and the figure running in a band between the move's name
-and the ring (`MoveFigureBand`, `FlowFigure` in `WorkoutFlow.kt`; its room kept for the whole run when any move
+and the clock (`MoveFigureBand`, `FlowFigure` in `WorkoutFlow.kt`; its room kept for the whole run when any move
 has one, `FlowNow.figures`; held while paused; a tap opens the page as a sheet). A stretch, which no built-in is
 yet, shows its words alone. A flow's words are
 data, like a built-in preset's name, so they can be spoken: `playCue` takes the `FlowStep` and says "Next:
@@ -610,11 +637,13 @@ zone's number; `peakAbove`, a peak over the set max, which the Log page offers a
 (`WorkoutDetailViewModel.useMaxHeartRate`). The rests come from the run's own course on the summary
 (`WorkoutRun.rests`, a pause between two works part of the rest) and from `HistoryEntry.rests()` in the Log, which
 answers only for a workout run straight through (no pause, skip, added time or early end), since nothing else
-says where a stored one's rests fell. Mid-workout the zone scale under the ring turns to the trace so far at a
+says where a stored one's rests fell. Mid-workout the zone scale under the clock turns to the trace so far at a
 tap (`WorkoutHeart`, `LiveHeartTrace`, work intervals shaded by `WorkoutRun.liveMarks`); Lift shows the heart on
 a card under its tiles (`HeartCard`), a badge on the EMOM and density pages, and the rest band says how it
 stands (`RestHeart`: high, easing, ready at zone 2 or under, which advises and never moves the clock). A class's
-page draws the same `HeartRateChart` (its `marks` the rounds) and `ZoneBreakdown`. Lift's readiness takes what
+page draws the same `HeartRateChart` (its `marks` the rounds) and `ZoneBreakdown`. Whatever is finished draws
+`ScaledHeartRateChart`, the same with the zones' bounds down its side and its times under it; a chart by date has its
+first and last under it as `ChartEnds` (core's `Bars.kt`). Lift's readiness takes what
 each day cost the heart (`HeartLoad`, `heavyHeartDay`: today or yesterday half again a usual training day's of
 the four weeks before, `ReadinessReason.HeartLoad`, after what was said of a day): the interval side's through
 `IntervalWorkout.heartLoad` and `SportDay.heartLoad` (`heartLoads`, lift-api; the app's adapter works them

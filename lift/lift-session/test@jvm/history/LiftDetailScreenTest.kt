@@ -133,4 +133,32 @@ class LiftDetailScreenTest {
         onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("A1 · Two-hand swing"))
         onNodeWithText("A1 · Two-hand swing").assertExists()
     }
+
+    @Test
+    fun `sets alike are one row that opens onto each`() = runUiTest {
+        val saved = mutableListOf<SetLog>()
+        val sets = List(4) { i -> twoSets.first().copy(id = i + 1L, loggedAtEpochMillis = i * 60_000L) } +
+            twoSets.last().copy(id = 5L)
+        setThemedContent {
+            LiftDetailScreen(
+                state = LiftDetailUiState(baseSession.copy(sets = sets), "Saturday, Nov 14", "7:42 AM"),
+                onDelete = {},
+                onBack = {},
+                onUpdateSet = { saved += it },
+            )
+        }
+
+        onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("4 sets"))
+        onNodeWithText("Set 3").assertDoesNotExist()
+        onNode(hasClickAction() and hasText("4 sets")).performClick()
+        waitForIdle()
+        onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("Set 3"))
+        onNodeWithText("Set 3").performClick()
+        waitForIdle()
+        onNodeWithContentDescription("More reps").performClick()
+        onNodeWithText("Save set").performClick()
+        waitForIdle()
+
+        assertEquals(listOf(3L to 11), saved.map { it.id to it.reps })
+    }
 }

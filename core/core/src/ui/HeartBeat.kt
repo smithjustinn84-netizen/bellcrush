@@ -99,7 +99,7 @@ private fun StatusPill(text: String, onWorkoutGround: Boolean, modifier: Modifie
     val fg = if (onWorkoutGround) IntervalTheme.workout.onGroundDim else IntervalTheme.palette.textDim
     Row(
         modifier
-            .clip(Corners.full)
+            .clip(Corners.control)
             .background(bg)
             .padding(horizontal = Spacing.space12, vertical = Spacing.space4),
         verticalAlignment = Alignment.CenterVertically,
@@ -127,7 +127,7 @@ private fun ReadingPill(bpm: Int, maxBpm: Int, onWorkoutGround: Boolean, modifie
     Row(
         modifier
             .clearAndSetSemantics { contentDescription = description }
-            .clip(Corners.full)
+            .clip(Corners.control)
             .background(bg)
             .padding(horizontal = Spacing.space12, vertical = Spacing.space4),
         verticalAlignment = Alignment.CenterVertically,

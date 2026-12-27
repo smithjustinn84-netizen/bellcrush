@@ -398,15 +398,3 @@ private fun ExerciseDetailBellPathPreview() {
         }
     }
 }
-
-@PreviewFormFactors
-@Composable
-private fun ExerciseDetailSheetPreview() {
-    IntervalTheme {
-        ExerciseDetailSheet(
-            ExerciseDetailUiState(BuiltInExercise.GobletSquat),
-            onOpenSession = null,
-            onDismiss = {},
-        )
-    }
-}

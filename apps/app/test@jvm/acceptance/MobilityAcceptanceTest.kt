@@ -6,7 +6,7 @@ import kotlin.time.Duration.Companion.seconds
 /**
  * `journeys/mobility.xml`: Train's Mobility pillar lists the flows; one opens on what is in it, and runs on the
  * workout screen move by move. A move that is one of Lift's exercises is shown by Lift's figure, on its page from
- * the sheet and over the ring as it runs. A finished flow is kept as mobility: it counts toward the week and History
+ * the sheet and over the clock as it runs. A finished flow is kept as mobility: it counts toward the week and History
  * names it.
  */
 class MobilityAcceptanceTest {

@@ -116,11 +116,11 @@ fun HeartRateChart(
  * line that marks it, and the time from its start to its end under it.
  */
 @Composable
-internal fun ScaledHeartRateChart(
+fun ScaledHeartRateChart(
     samples: List<Int>,
     maxBpm: Int,
-    marks: List<ClosedFloatingPointRange<Float>>,
     modifier: Modifier = Modifier,
+    marks: List<ClosedFloatingPointRange<Float>> = emptyList(),
 ) {
     val palette = IntervalTheme.palette
     val style = IntervalTheme.type.caption.copy(color = palette.textDim)

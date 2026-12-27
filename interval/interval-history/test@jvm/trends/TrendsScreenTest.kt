@@ -6,10 +6,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
 import dev.justinsmith.interval.history.WentCounts
 import dev.justinsmith.interval.model.Partner
 import dev.justinsmith.interval.model.Position
@@ -20,6 +24,7 @@ import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.PersonalRecord
 import dev.justinsmith.lift.domain.TestId
+import kotlinx.coroutines.flow.map
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -45,7 +50,7 @@ private val full = TrendsUiState(
         tests = listOf(TestTrend(TestId.SnatchTest, Load.Bell(24.0), listOf(80, 100))),
     ),
     unit = WeightUnit.Kg,
-    since = "Aug 31",
+    dates = weeks.indices.map { "Week $it" },
     records = listOf(RecordLine("Nov 19", RecordMoment(3, "s", record))),
     loading = false,
 )
@@ -57,21 +62,44 @@ class TrendsScreenTest {
             TrendsScreen(TrendsUiState(Trends(weeks = weeks.map { it.copy(minutes = 0) }), loading = false), {})
         }
         onNodeWithText("Trends are drawn from what you log. Train for a week or two and they fill in.").assertExists()
-        onNodeWithText("Time a week").assertDoesNotExist()
+        onNodeWithContentDescription("Time a week over", substring = true).assertDoesNotExist()
     }
 
     @Test
-    fun `each card with something to draw is shown and the rest left out`() = runUiTest {
+    fun `the board says how the week stands and what has nothing to draw is left out`() = runUiTest {
         setThemedContent { TrendsScreen(full, {}) }
-        onNodeWithText("Time a week").assertExists()
         onNode(hasText("30 min") and hasText("this week so far") and hasText("usual week 1h 0m")).assertExists()
-        onNodeWithText("Lifted a week").assertDoesNotExist()
-        onNodeWithText("Heart load a week").assertDoesNotExist()
+        onNodeWithContentDescription("Time a week over", substring = true).assertExists()
+        // Time alone was logged, so there is nothing to switch to.
+        onNodeWithText("Weight").assertDoesNotExist()
+        onNodeWithText("Heart").assertDoesNotExist()
         onNodeWithText("22 → 27 bpm").assertExists()
         onNodeWithText("1 record in 12 weeks").assertExists()
         onNodeWithText("Heaviest 24 kg × 12").assertExists()
-        onNodeWithText("Snatch test").assertExists()
+        onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Snatch test"))
         onNodeWithText("80 reps → 100 reps").assertExists()
+    }
+
+    @Test
+    fun `the weight lifted is split by bell and a tap on a bar picks its week`() = runUiTest {
+        val lifted = weeks.map { week ->
+            val bells = if (week.current) {
+                listOf(
+                    BellMoved(24.0, 500.0),
+                )
+            } else {
+                listOf(BellMoved(16.0, 400.0), BellMoved(24.0, 600.0))
+            }
+            week.copy(lifted = bells.sumOf { it.lifted }, moved = bells)
+        }
+        setThemedContent { TrendsScreen(full.copy(trends = full.trends.copy(weeks = lifted)), {}) }
+        onNodeWithText("Weight").performClick()
+        onNode(hasText("24 kg") and hasText("500 kg")).assertExists()
+        onNodeWithText("16 kg").assertDoesNotExist()
+
+        onNodeWithContentDescription("Lifted a week over", substring = true).performTouchInput { click(centerLeft) }
+        onNodeWithText("week of Week 0").assertExists()
+        onNode(hasText("16 kg") and hasText("400 kg")).assertExists()
     }
 
     @Test
@@ -80,7 +108,8 @@ class TrendsScreenTest {
         val rounds = weeks.mapIndexed { i, week -> week.copy(rounds = if (week.current) 4 else 2 + (i + 1) % 2) }
         var state by mutableStateOf(full.copy(trends = full.trends.copy(weeks = rounds)))
         setThemedContent { TrendsScreen(state, {}) }
-        onNodeWithText("Rounds a week").assertExists()
+        onNodeWithText("Rounds").performClick()
+        onNodeWithContentDescription("Rounds a week over", substring = true).assertExists()
         onNode(hasText("4") and hasText("usual week 3")).assertExists()
         onNodeWithText("Against better").assertDoesNotExist()
         onNodeWithText("Stuck most in").assertDoesNotExist()

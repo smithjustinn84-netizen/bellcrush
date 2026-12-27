@@ -23,7 +23,7 @@ class SportDaysAcceptanceTest {
 
         seeTodayTab()
         seeSportOnTheWeek("Today, BJJ planned")
-        seeCoachSays("class day", "Today is for the mat. Loosen up first.")
+        seeCoachSays("BJJ today. Loosen up first.")
         seeStepAfter("BJJ class")
     }
 

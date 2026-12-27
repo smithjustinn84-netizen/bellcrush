@@ -1,5 +1,6 @@
 package dev.justinsmith.lift.acceptance
 
+import kotlinx.coroutines.flow.map
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

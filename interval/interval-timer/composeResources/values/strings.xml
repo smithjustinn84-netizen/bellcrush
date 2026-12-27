@@ -7,7 +7,6 @@
     <string name="common_calories_estimate">≈ %1$d kcal</string>
     <string name="activity_title">Activity</string>
     <string name="activity_choose_cd">Activity: %1$s. Change</string>
-    <string name="timer_all_presets_cd">All presets</string>
     <string name="timer_save_as_preset_cd">Save as preset</string>
     <string name="timer_block">Block %1$d</string>
     <string name="timer_block_rest">%1$s between blocks</string>
@@ -17,5 +16,4 @@
     <string name="timer_make_cap">Time cap: as many rounds as you can</string>
     <!-- On a time cap's sheet: back to rounds of work and rest. -->
     <string name="timer_make_intervals">Back to work and rest</string>
-    <string name="preset_editor_total">Total</string>
 </resources>

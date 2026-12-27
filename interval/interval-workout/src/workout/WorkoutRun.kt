@@ -31,6 +31,7 @@ import dev.justinsmith.interval.timer.isSparring
 import dev.justinsmith.interval.timer.matching
 import dev.justinsmith.interval.timer.nameOf
 import dev.justinsmith.interval.timer.stepAt
+import dev.justinsmith.lift.domain.sets
 
 /**
  * One workout as it stands in [WorkoutSession]: where the engine is, whether the timer runs, the time it has run,
@@ -79,7 +80,7 @@ data class WorkoutRun(
     val heartRateSamples: List<Int>? = null,
     /**
      * The samples so far while it runs, one every five seconds from [startedAt] (0 where none was read), for the
-     * trace under the ring and for a process killed under it to come back to; empty with no sensor.
+     * trace under the clock and for a process killed under it to come back to; empty with no sensor.
      */
     val liveSamples: List<Int> = emptyList(),
     /** Read once at start, like the configuration: a setting changed mid-workout applies next time. */
@@ -338,7 +339,7 @@ data class WorkoutRun(
  * What of a run [WorkoutRun.toUiState] can show, its time as the whole seconds the screen counts in: the interval's
  * clock as it rounds up, the time run and worked as they round, and a cap's round so far in whole seconds. Ticks
  * within one of those seconds have the same key, so the screen's state is worked out once a second, not at every
- * tick; anything else that changes (a pause, a tap, a sample) is a new key at once. The ring's progress, which moves
+ * tick; anything else that changes (a pause, a tap, a sample) is a new key at once. The ground's progress, which moves
  * every tick, is read from the run itself.
  */
 internal data class ShownKey(val run: WorkoutRun, val capSecond: Long?)

@@ -8,7 +8,7 @@ import kotlin.time.Duration.Companion.seconds
 
 /**
  * `journeys/time-cap.xml`: the Timer made a time cap, on Work's sheet, runs one countdown; each Round done is
- * counted under the ring and Undo takes one back; the cap's end says the rounds, the summary says them in its
+ * counted under the clock and Undo takes one back; the cap's end says the rounds, the summary says them in its
  * minutes, and the Log keeps them.
  */
 class TimeCapAcceptanceTest {

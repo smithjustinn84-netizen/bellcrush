@@ -123,7 +123,7 @@ data class ExerciseDemoColors(
                 reference = palette.line,
                 bell = palette.accent,
                 shadow = Color.Black.copy(alpha = if (dark) DARK_SHADOW_ALPHA else LIGHT_SHADOW_ALPHA),
-                set = palette.prepMark,
+                set = palette.restMark,
                 drive = palette.workMark,
                 ease = palette.restMark,
             )
@@ -146,7 +146,7 @@ data class ExerciseDemoColors(
         @ReadOnlyComposable
         fun theme(): ExerciseDemoColors = of(IntervalTheme.palette)
 
-        /** The dark pine workout screen's colours, matching the chronograph ring. */
+        /** The colours of a figure on the workout's own ground. */
         @Composable
         @ReadOnlyComposable
         fun workout(): ExerciseDemoColors {
@@ -406,7 +406,7 @@ private fun DemoPhases(vararg phases: DemoPhase) {
             ) {
                 phases.forEach { phase ->
                     Column(
-                        Modifier.fillMaxWidth().clip(Corners.radius18).background(palette.surface)
+                        Modifier.fillMaxWidth().clip(Corners.tile).background(palette.surface)
                             .padding(Spacing.space12),
                     ) {
                         Text(phase.caption, style = IntervalTheme.type.caption, color = palette.textDim)

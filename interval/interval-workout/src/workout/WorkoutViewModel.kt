@@ -21,6 +21,7 @@ import dev.justinsmith.lift.domain.IntervalSnatches
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.domain.intervalSets
+import dev.justinsmith.lift.domain.openingBellKg
 import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.domain.wantsHandCare
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -63,7 +64,7 @@ class WorkoutViewModel(
      */
     private var bests: CapBestsKept? = null
 
-    /** Whether the heart rate under the ring shows as its trace; the scale until tapped. Before [state] too. */
+    /** Whether the heart rate under the clock shows as its trace; the scale until tapped. Before [state] too. */
     private val heartTrace = MutableStateFlow(false)
 
     // Worked out only while the screen collects it (WhileShown): locked, the workout goes on in its session alone.
@@ -101,7 +102,7 @@ class WorkoutViewModel(
             ),
         )
 
-    /** Turns the heart rate under the ring between the zones' scale and the trace of the workout so far. */
+    /** Turns the heart rate under the clock between the zones' scale and the trace of the workout so far. */
     fun toggleHeartTrace() {
         heartTrace.value = !heartTrace.value
     }
@@ -112,7 +113,7 @@ class WorkoutViewModel(
     }
 
     /**
-     * How far through its interval the workout is, 0 to 1, for the ring; 0 once it is over. Apart from [state],
+     * How far through its interval the workout is, 0 to 1, for the ground; 0 once it is over. Apart from [state],
      * which changes once a second, since this moves every tick.
      */
     val progress: StateFlow<Float> = session.state.filterNotNull().filter { it.id == id }
@@ -132,7 +133,12 @@ class WorkoutViewModel(
         lifted: LiftSide,
         liveHeartRate: LiveHeartRateState,
     ): WorkoutUiState {
-        val shown = toUiState(presets, flows, history, bestsOf(history)).copy(liveHeartRate = liveHeartRate)
+        val shown = toUiState(presets, flows, history, bestsOf(history))
+            .copy(
+                liveHeartRate = liveHeartRate,
+                bellKg = openingBellKg(lifted.bells),
+                saved = entryUid != null && history.any { it.startedAtEpochMillis == startedAt },
+            )
         if (entryUid == null || !presets.asksSnatches(config)) return shown
         // Its own entry, in History by now, holds this count or none, so the last one said stands either way.
         return shown.copy(

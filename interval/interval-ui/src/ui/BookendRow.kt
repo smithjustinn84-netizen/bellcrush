@@ -2,7 +2,6 @@ package dev.justinsmith.interval.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,11 +20,12 @@ import dev.justinsmith.interval.timer.ConfigField
 import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.valueOf
 import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.lift.domain.sets
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The warm-up and the cool-down side by side, under a shape's rows (or other [fields], such as the sets beside
- * them): each a quiet card on the surface, its name small over its value, which is dim while it is off ("Off",
+ * them): each a quiet tile on the surface, its name small over its value, which is dim while it is off ("Off",
  * or one set). The sets say the rest between them beside their count once it has one: "2 · 1m". Nothing here
  * takes a colour, so the rows above keep theirs. Tapping one opens its edit sheet through [onEdit].
  */
@@ -40,8 +40,8 @@ fun BookendRow(
     val stacked = isLargeText()
     FlowRow(
         modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-        verticalArrangement = Arrangement.spacedBy(Spacing.space8),
+        horizontalArrangement = Arrangement.spacedBy(Sizes.seam),
+        verticalArrangement = Arrangement.spacedBy(Sizes.seam),
         maxItemsInEachRow = if (stacked) 1 else Int.MAX_VALUE,
     ) {
         fields.forEach { field ->
@@ -75,13 +75,12 @@ private fun BookendChip(
             .heightIn(min = Sizes.listRow)
             .surfaceButton(
                 interaction,
-                Corners.radius12,
+                Corners.tile,
                 palette.surface,
                 onClick = onClick,
                 onClickLabel = stringResource(field.editRes),
             )
-            .border(Sizes.hairline, palette.line, Corners.radius12)
-            .padding(horizontal = Spacing.space12, vertical = Spacing.space8),
+            .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
         verticalArrangement = Arrangement.Center,
     ) {
         Text(

@@ -1,19 +1,18 @@
 package dev.justinsmith.interval.ui
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -21,40 +20,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.draw.DrawResult
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
+import dev.justinsmith.interval.timer.Activity
 import dev.justinsmith.interval.timer.Block
 import dev.justinsmith.interval.timer.Course
 import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.Phase
-
-/**
- * Round-by-round marks (the workout's dots) stop being readable past a dozen rounds; beyond that the text carries
- * the count.
- */
-const val MAX_ROUND_MARKS = 12
+import dev.justinsmith.interval.ui.bell.CoachLight
+import kotlin.time.Duration.Companion.seconds
 
 /** Individual round peaks drawn on a waveform before falling back to block-level summary bars. */
 private const val MAX_WAVEFORM_ROUNDS = 40
 
 /**
- * The workout's intensity profile as a stepped waveform: work intervals rise to full height in conditioning's red
- * ([work]), warm-up and cool-down sit at mid-height in a medium wash, rests sit low in
- * [IntervalPalette.timelineRest], and get-ready leads in subtly in [IntervalPalette.surfaceVariant]. Each bar's width
- * is proportional to its duration, each is lit from the top, and all stand on a hairline. Decorative: the text beside
- * it says the same thing.
+ * The workout's intensity profile as a stepped waveform: work intervals rise to full height in the timer's red, warm-up
+ * and cool-down sit at mid-height in a medium wash, rests sit low in its blue, and get-ready leads in subtly in
+ * [IntervalPalette.surfaceVariant]. A flow, or another [work] colour, rests in [IntervalPalette.timelineRest].
+ * Each bar is a strip of its phase as wide as it is long. Decorative: the text beside it says the same thing.
  */
 @Composable
 fun Timeline(
@@ -63,16 +51,15 @@ fun Timeline(
     height: Dp = IntervalSizes.timeline,
     gap: Dp = IntervalSizes.timelineGap,
     showPrep: Boolean = true,
-    work: Color = IntervalTheme.palette.workMark,
+    work: Color = workInk(config),
 ) {
     val palette = IntervalTheme.palette
     val segments = remember(config, showPrep) { timelineSegments(config, showPrep) }
     val inks = WaveInks(
         work = work,
         bookend = work.copy(alpha = BOOKEND_ALPHA),
-        rest = palette.timelineRest,
+        rest = if (work == palette.mobilityMark) palette.timelineRest else palette.restMark,
         prep = palette.surfaceVariant,
-        baseline = palette.line,
     )
     Spacer(
         modifier
@@ -83,15 +70,19 @@ fun Timeline(
     )
 }
 
-private data class WaveInks(val work: Color, val bookend: Color, val rest: Color, val prep: Color, val baseline: Color)
+/** What [config]'s work is drawn in: a flow's in mobility's sage, any other in the coach's paint. */
+@Composable
+@ReadOnlyComposable
+private fun workInk(config: IntervalConfig): Color = with(IntervalTheme.palette) {
+    if (config.activity == Activity.Mobility) mobilityMark else CoachLight.paint
+}
+
+private data class WaveInks(val work: Color, val bookend: Color, val rest: Color, val prep: Color)
 
 /** A bar of the waveform, placed: built once a size in [waveform]. */
-private class WaveBar(val at: Offset, val size: Size, val radius: CornerRadius, val brush: Brush)
+private class WaveBar(val at: Offset, val size: Size, val ink: Color)
 
-/**
- * The bars placed and their brushes built, once a size, set of segments and palette: each phase's bar lit from
- * the top, a brighter lip falling to its own colour, and all of them standing on a hairline.
- */
+/** The bars placed, once a size, set of segments and palette. */
 private fun CacheDrawScope.waveform(segments: List<Pair<Phase, Int>>, gapPx: Float, inks: WaveInks): DrawResult {
     val totalSeconds = segments.sumOf { it.second }
     if (segments.isEmpty() || totalSeconds <= 0) return onDrawBehind {}
@@ -99,47 +90,22 @@ private fun CacheDrawScope.waveform(segments: List<Pair<Phase, Int>>, gapPx: Flo
     // Shrink gap smoothly when many rounds are packed into a narrow card so bars never vanish.
     val maxGap = if (count > 1) (size.width * MAX_GAP_SHARE / (count - 1)).coerceAtMost(gapPx) else 0f
     val availableWidth = (size.width - maxGap * (count - 1)).coerceAtLeast(1f)
-    val brushes = mapOf(
-        Phase.Prep to bevel(inks.prep, PREP_HEIGHT),
-        Phase.Work to bevel(inks.work, WORK_HEIGHT),
-        Phase.WarmUp to bevel(inks.bookend, BOOKEND_HEIGHT),
-        Phase.Rest to bevel(inks.rest, REST_HEIGHT),
-    )
     var x = 0f
     val bars = segments.map { (phase, seconds) ->
         val w = (availableWidth * (seconds.toFloat() / totalSeconds)).coerceAtLeast(MIN_BAR_PX)
         val h = size.height * phaseHeight(phase)
-        val brush = when (phase) {
-            Phase.Prep -> brushes.getValue(Phase.Prep)
-            Phase.Work -> brushes.getValue(Phase.Work)
-            Phase.WarmUp, Phase.CoolDown -> brushes.getValue(Phase.WarmUp)
-            Phase.Rest, Phase.SetRest, Phase.Done -> brushes.getValue(Phase.Rest)
+        val ink = when (phase) {
+            Phase.Prep -> inks.prep
+            Phase.Work -> inks.work
+            Phase.WarmUp, Phase.CoolDown -> inks.bookend
+            Phase.Rest, Phase.SetRest, Phase.Done -> inks.rest
         }
-        val bar = WaveBar(
-            Offset(x, size.height - h),
-            Size(w, h),
-            CornerRadius(minOf(w / 2f, h / 2f, MAX_CORNER_PX)),
-            brush,
-        )
+        val bar = WaveBar(Offset(x, size.height - h), Size(w, h), ink)
         x += w + maxGap
         bar
     }
-    val hairline = Sizes.hairline.toPx()
-    val baseAt = size.height - hairline / 2f
-    return onDrawBehind {
-        bars.forEach { drawRoundRect(it.brush, it.at, it.size, it.radius) }
-        drawLine(inks.baseline, Offset(0f, baseAt), Offset(size.width, baseAt), hairline)
-    }
+    return onDrawBehind { bars.forEach { drawRect(it.ink, it.at, it.size) } }
 }
-
-/** [color] lit from the top over a bar [share] of the waveform's height: a brighter lip, its own colour, a shade. */
-private fun CacheDrawScope.bevel(color: Color, share: Float): Brush = Brush.verticalGradient(
-    0f to lerp(color, Color.White.copy(alpha = color.alpha), BEVEL_HIGHLIGHT),
-    BEVEL_STOP to color,
-    1f to lerp(color, Color.Black.copy(alpha = color.alpha), BEVEL_SHADE),
-    startY = size.height * (1f - share),
-    endY = size.height,
-)
 
 private fun phaseHeight(phase: Phase): Float = when (phase) {
     Phase.Work -> WORK_HEIGHT
@@ -147,6 +113,12 @@ private fun phaseHeight(phase: Phase): Float = when (phase) {
     Phase.Rest, Phase.SetRest, Phase.Done -> REST_HEIGHT
     Phase.Prep -> PREP_HEIGHT
 }
+
+/** [config]'s stretches as [IntervalArt] draws them, its get-ready left out. */
+fun artBars(config: IntervalConfig): List<ArtBar> =
+    timelineSegments(config, showPrep = false).map { (phase, seconds) ->
+        ArtBar(seconds.toFloat(), phase == Phase.Work)
+    }
 
 internal fun timelineSegments(config: IntervalConfig, showPrep: Boolean): List<Pair<Phase, Int>> {
     val course = Course.of(config).filter { showPrep || it.phase != Phase.Prep }
@@ -167,27 +139,6 @@ internal fun timelineSegments(config: IntervalConfig, showPrep: Boolean): List<P
     }
 }
 
-/**
- * The ground of a card that can be the current choice, such as a preset: the surface with a line
- * border, or the accent's tint and the accent itself once [selected], crossfading between the two.
- * Also tells screen readers.
- */
-@Composable
-fun Modifier.selectableCard(
-    selected: Boolean,
-    shape: Shape = Corners.radius18,
-    announceSelection: Boolean = true,
-): Modifier {
-    val palette = IntervalTheme.palette
-    val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
-    val fill by animateColorAsState(if (selected) palette.accentTint else palette.surface, spec, label = "fill")
-    val line by animateColorAsState(if (selected) palette.accent else palette.line, spec, label = "line")
-    return clip(shape)
-        .drawBehind { drawRect(fill) }
-        .border(Sizes.border, line, shape)
-        .then(if (announceSelection) Modifier.semantics { this.selected = selected } else Modifier)
-}
-
 /** A value in a pill of its own colour, on a pale wash of it: "0:20" in work red, "×8" in accent. */
 @Composable
 fun ValuePill(
@@ -201,7 +152,7 @@ fun ValuePill(
     Box(
         modifier
             .heightIn(min = height)
-            .clip(Corners.radius12)
+            .clip(Corners.control)
             .background(tint)
             .padding(horizontal = Spacing.space16, vertical = Spacing.space4),
         contentAlignment = Alignment.Center,
@@ -215,7 +166,7 @@ fun ValuePill(
  * marked by its kind passes that mark as [work], so the shape and the stripe beside it are one colour.
  */
 @Composable
-fun MiniTimeline(config: IntervalConfig, modifier: Modifier = Modifier, work: Color = IntervalTheme.palette.workMark) {
+fun MiniTimeline(config: IntervalConfig, modifier: Modifier = Modifier, work: Color = workInk(config)) {
     Timeline(
         config,
         modifier = modifier,
@@ -233,10 +184,6 @@ private const val PREP_HEIGHT = 0.18f
 private const val BOOKEND_ALPHA = 0.45f
 private const val MAX_GAP_SHARE = 0.30f
 private const val MIN_BAR_PX = 1.5f
-private const val MAX_CORNER_PX = 4f
-private const val BEVEL_HIGHLIGHT = 0.26f
-private const val BEVEL_STOP = 0.45f
-private const val BEVEL_SHADE = 0.14f
 
 @PreviewFormFactors
 @Composable

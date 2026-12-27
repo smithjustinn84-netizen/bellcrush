@@ -30,7 +30,7 @@ fun MoveThumb(rep: ExerciseRep, modifier: Modifier = Modifier) = ExerciseThumb(r
 /**
  * [move]'s figure doing it over and over, a band across the screen: shares the same [ExerciseBand] as Lift's
  * session card. Holds still while the workout is [paused] and runs on with it; a tap opens the move's page
- * ([onOpen]). Drawn in [colors] on [fill]: the workout screen's, over the ring.
+ * ([onOpen]). Drawn in [colors] on [fill]: the workout screen's, over the clock.
  */
 @Composable
 fun MoveFigureBand(
@@ -48,9 +48,9 @@ fun MoveFigureBand(
         contentDescription = stringResource(Res.string.move_figure_cd, move.name),
         onClick = onOpen,
         onClickLabel = stringResource(Res.string.move_show_how),
-        modifier = modifier.border(Sizes.hairline, border, Corners.radius18),
+        modifier = modifier.border(Sizes.hairline, border, Corners.tile),
         paused = paused,
-        shape = Corners.radius18,
+        shape = Corners.tile,
         fill = fill,
         colors = colors,
     )

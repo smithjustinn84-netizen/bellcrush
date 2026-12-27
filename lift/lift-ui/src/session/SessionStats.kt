@@ -2,40 +2,50 @@ package dev.justinsmith.lift.session
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
+import dev.justinsmith.interval.platform.heartRateZone
 import dev.justinsmith.interval.timer.formatElapsed
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.HeartSummary
+import dev.justinsmith.interval.ui.HeartReading
+import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.ListCard
+import dev.justinsmith.interval.ui.LocalRestingHeartRate
 import dev.justinsmith.interval.ui.LocalWeightUnit
 import dev.justinsmith.interval.ui.RowDivider
+import dev.justinsmith.interval.ui.ScaledHeartRateChart
+import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatFigure
-import dev.justinsmith.interval.ui.StatTiles
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.ZoneBreakdown
 import dev.justinsmith.interval.ui.countUp
+import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.PersonalRecord
-import dev.justinsmith.lift.domain.formatGroupedNumber
 import dev.justinsmith.lift.domain.tonnage
 import dev.justinsmith.lift.ui.RecordRow
+import dev.justinsmith.lift.ui.StatTile
 import dev.justinsmith.lift.ui.resources.Res
 import dev.justinsmith.lift.ui.resources.session_heart_average_peak
 import dev.justinsmith.lift.ui.resources.session_moved
 import dev.justinsmith.lift.ui.resources.session_time
 import dev.justinsmith.lift.ui.resources.summary_records
 import dev.justinsmith.lift.ui.resources.summary_reps
-import dev.justinsmith.lift.ui.unitLabel
+import dev.justinsmith.lift.ui.tonnageValue
+import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /**
  * A finished session's numbers: its time and reps, the weight moved, its heart rate once read from the health
  * store, then the [records] it set, if any, each tagged when [highlight]. The summary shows them as a session
- * ends, counting the three up from nothing as they arrive ([countUp]); its page in History shows them at once.
- * The heart rate's zones are worked out from [maxBpm].
+ * ends, counting them up from nothing as they arrive ([countUp]), without the weight where its poster says it
+ * ([moved]); its page in History shows them at once. The heart rate's zones are worked out from [maxBpm].
  */
 @Composable
 fun SessionStats(
@@ -45,49 +55,51 @@ fun SessionStats(
     highlight: Boolean = false,
     countUp: Boolean = false,
     maxBpm: Int = DEFAULT_MAX_BPM,
+    moved: Boolean = true,
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-        // The weight counts up whole, and reads to the half once it has landed.
-        val unit = LocalWeightUnit.current
-        val tonnage = session.tonnage(unit)
-        val whole = tonnage.roundToInt()
-        val counted = countUp(whole, countUp)
-        StatTiles(
-            listOfNotNull(
-                StatFigure(
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Sizes.seam)) {
+        TilePair(
+            {
+                StatTile(
                     stringResource(Res.string.session_time),
                     formatElapsed(countUp(session.elapsedSeconds(0), countUp)),
-                ),
-                StatFigure(
-                    stringResource(Res.string.summary_reps),
-                    formatGroupedNumber(countUp(session.reps, countUp).toDouble()),
-                    share = REPS_SHARE,
-                ),
-                // Bands and bodyweight move no weight there is a figure for: "0 kg" would say the session was nothing.
-                StatFigure(
-                    stringResource(Res.string.session_moved),
-                    formatGroupedNumber(if (counted == whole) tonnage else counted.toDouble()),
-                    unit = unitLabel(unit),
-                    share = MOVED_SHARE,
-                ).takeIf { tonnage > 0 },
-            ),
+                    it,
+                )
+            },
+            { StatTile(stringResource(Res.string.summary_reps), countUp(session.reps, countUp).toString(), it) },
         )
+        if (moved) MovedTile(session, countUp)
         val average = session.averageBpm
         val peak = session.peakBpm
         if (average != null && peak != null) {
+            // As the live heart card reads: the average with its zone, its dot held still since the session is
+            // over, then the session's heart rate and its time in each zone, and the peak.
             ListCard {
-                HeartSummary(
-                    average,
-                    session.heartRateSamples,
-                    maxBpm,
-                    caption = stringResource(Res.string.session_heart_average_peak, peak),
-                    modifier = Modifier.padding(Spacing.space16),
-                )
+                Column(
+                    Modifier.padding(Spacing.space16),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.space12),
+                ) {
+                    HeartReading(
+                        average,
+                        heartRateZone(average, maxBpm, LocalRestingHeartRate.current),
+                        onWorkoutGround = false,
+                        beating = false,
+                    )
+                    val samples = session.heartRateSamples
+                    if (!samples.isNullOrEmpty()) {
+                        ScaledHeartRateChart(samples, maxBpm = maxBpm)
+                        ZoneBreakdown(samples, maxBpm = maxBpm)
+                    }
+                    Text(
+                        stringResource(Res.string.session_heart_average_peak, peak),
+                        style = IntervalTheme.type.meta,
+                        color = IntervalTheme.palette.textDim,
+                    )
+                }
             }
         }
         if (records.isNotEmpty()) {
-            GroupLabel(stringResource(Res.string.summary_records))
-            ListCard {
+            TitledTile(stringResource(Res.string.summary_records)) {
                 records.forEachIndexed { i, record ->
                     if (i > 0) RowDivider()
                     RecordRow(record, tagged = highlight)
@@ -97,6 +109,38 @@ fun SessionStats(
     }
 }
 
-/** The three tiles' parts of the row: "1,440 kg" is the longest of them, the reps the shortest. */
-private const val REPS_SHARE = 0.75f
-private const val MOVED_SHARE = 1.35f
+/** The weight moved, counting up whole and reading to the half once it has landed. */
+@Composable
+private fun MovedTile(session: LiftSession, countUp: Boolean) {
+    StatTile(
+        stringResource(Res.string.session_moved),
+        tonnageValue(countedTonnage(session, countUp), LocalWeightUnit.current),
+        Modifier.fillMaxWidth(),
+    )
+}
+
+/** What [session] moved in the user's unit, on its way up from nothing with [countUp]: whole until it has landed. */
+@Composable
+fun countedTonnage(session: LiftSession, countUp: Boolean): Double {
+    val tonnage = session.tonnage(LocalWeightUnit.current)
+    val whole = tonnage.roundToInt()
+    val counted = countUp(whole, countUp)
+    return if (counted == whole) tonnage else counted.toDouble()
+}
+
+/**
+ * Two tiles side by side, or with large text one over the other, each the whole width: half a phone's width breaks
+ * a clock in two ("25:0 / 0").
+ */
+@Composable
+private fun TilePair(first: @Composable (Modifier) -> Unit, second: @Composable (Modifier) -> Unit) {
+    FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(Sizes.seam),
+        verticalArrangement = Arrangement.spacedBy(Sizes.seam),
+        maxItemsInEachRow = if (isLargeText()) 1 else 2,
+    ) {
+        first(Modifier.weight(1f))
+        second(Modifier.weight(1f))
+    }
+}

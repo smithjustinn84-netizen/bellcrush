@@ -3,7 +3,9 @@ package dev.justinsmith.interval.acceptance
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
+import kotlinx.coroutines.flow.map
 import kotlin.test.assertEquals
+import kotlin.time.Duration.Companion.seconds
 
 // Building a flow of your own, apart from the driver they extend: it is as large as a class may be.
 

@@ -1,20 +1,20 @@
 package dev.justinsmith.lift.session
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
 import dev.justinsmith.core.resources.heart_rate_unit
 import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
 import dev.justinsmith.interval.platform.HeartRate
 import dev.justinsmith.interval.timer.WeekStanding
 import dev.justinsmith.interval.timer.formatClock
+import dev.justinsmith.interval.timer.formatCount
 import dev.justinsmith.interval.timer.formatElapsed
 import dev.justinsmith.interval.ui.FittedShareCard
 import dev.justinsmith.interval.ui.IntervalTheme
@@ -26,26 +26,31 @@ import dev.justinsmith.interval.ui.ShareCardSheet
 import dev.justinsmith.interval.ui.ShareHeartRate
 import dev.justinsmith.interval.ui.ShareStat
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.LocalCoach
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.LiftSession
+import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.PersonalRecord
 import dev.justinsmith.lift.domain.SetLog
-import dev.justinsmith.lift.domain.formatGroupedNumber
+import dev.justinsmith.lift.domain.formatTabularWeight
 import dev.justinsmith.lift.domain.newRecords
 import dev.justinsmith.lift.domain.primaryExercise
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.domain.timeUnderTensionSeconds
 import dev.justinsmith.lift.domain.tonnage
 import dev.justinsmith.lift.domain.working
 import dev.justinsmith.lift.session.resources.Res
-import dev.justinsmith.lift.session.resources.record_tag
 import dev.justinsmith.lift.session.resources.session_time
 import dev.justinsmith.lift.session.resources.share_card_more_lifts
 import dev.justinsmith.lift.session.resources.share_card_more_records
 import dev.justinsmith.lift.session.resources.share_card_peak_bpm
+import dev.justinsmith.lift.session.resources.share_card_records
 import dev.justinsmith.lift.session.resources.share_card_sets
 import dev.justinsmith.lift.session.resources.share_card_tut
-import dev.justinsmith.lift.session.resources.share_card_volume
+import dev.justinsmith.lift.session.resources.summary_moved
 import dev.justinsmith.lift.session.resources.summary_reps
+import dev.justinsmith.lift.session.resources.summary_reps_done
 import dev.justinsmith.lift.ui.demo.rep
 import dev.justinsmith.lift.ui.exerciseName
 import dev.justinsmith.lift.ui.recordLine
@@ -55,10 +60,9 @@ import org.jetbrains.compose.resources.stringResource
 import dev.justinsmith.core.resources.Res as CoreRes
 
 /**
- * A finished session as a printed telemetry card: [eyebrow] over its title, its [week] standing dial badge, a
- * `DemoPainter` figure of its primary movement, the records it set (or lifts performed),
- * its `HeartRateChart` with zone-banding shader, and tabular Barlow Condensed stats (total volume, peak BPM,
- * time under tension, and duration).
+ * A finished session as a picture to send: the heaviest bell in it (or the coach) on the weight moved, or on the reps
+ * with none to move; the records it set, or its lifts; its heart rate; and its peak, its time under tension and its
+ * length.
  */
 @Composable
 internal fun SessionShareCard(
@@ -73,55 +77,53 @@ internal fun SessionShareCard(
     val heartRate = session.heartRateSamples?.let { ShareHeartRate(it, maxHeartRate) }?.takeIf { it.hasChart }
     val peakBpm = heartRate?.peakBpm ?: session.peakBpm?.takeIf { it in HeartRate.BPM_RANGE }
     val tonnage = session.tonnage(unit)
-    val volumeStat = if (tonnage > 0.0) {
-        ShareStat(
-            value = formatGroupedNumber(tonnage),
-            label = stringResource(Res.string.share_card_volume),
-            unit = unitLabel(unit),
-        )
+    val reps = ShareStat(formatCount(session.reps), pluralStringResource(Res.plurals.summary_reps_done, session.reps))
+    val figure = if (tonnage > 0.0) {
+        ShareStat(formatTabularWeight(tonnage), stringResource(Res.string.summary_moved, unitLabel(unit)))
     } else {
-        ShareStat(session.reps.toString(), stringResource(Res.string.summary_reps))
+        reps
     }
     val tutSeconds = session.timeUnderTensionSeconds
     val stats = buildList {
-        add(volumeStat)
+        if (tonnage > 0.0) add(reps.copy(label = stringResource(Res.string.summary_reps)))
         peakBpm?.let {
             add(
                 ShareStat(
                     value = it.toString(),
                     label = stringResource(Res.string.share_card_peak_bpm),
                     unit = stringResource(CoreRes.string.heart_rate_unit),
-                    accent = true,
                 ),
             )
         }
-        if (tutSeconds > 0) {
-            add(ShareStat(formatClock(tutSeconds), stringResource(Res.string.share_card_tut)))
-        }
+        if (tutSeconds > 0) add(ShareStat(formatClock(tutSeconds), stringResource(Res.string.share_card_tut)))
         add(ShareStat(formatElapsed(session.elapsedSeconds(0)), stringResource(Res.string.session_time)))
     }
-    val showHeart = heartRate != null && config.showHeartRate
+    val load = remember(session) { session.topLoad }
+    val rows = if (heartRate != null && config.showHeartRate) ROWS_WITH_HEART else ROWS_SHOWN
     ShareCard(
         eyebrow = eyebrow,
         title = session.title,
+        figure = figure,
         stats = stats,
+        body = (load as? Load.Bell)?.let { BellBody(it.kg) } ?: LocalCoach.current,
         week = week,
+        pile = session.pile(LocalCoach.current, of = session.sets.size),
         heartRate = heartRate,
         movement = session.primaryExercise?.rep,
         config = config,
-    ) {
-        Column(
-            Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(if (showHeart) Spacing.space4 else Spacing.space8),
-        ) {
-            if (records.isNotEmpty()) {
-                val maxRows = if (showHeart) RECORD_ROWS_WITH_HEART else ROWS_SHOWN
-                RecordRows(records, maxRows = maxRows, compact = showHeart)
-            } else {
-                LiftRows(session.sets)
+        detail = when {
+            records.isNotEmpty() -> {
+                { RecordRows(records, rows) }
             }
-        }
-    }
+
+            // The heart rate's chart stands in for the list of what it was done over.
+            rows > ROWS_WITH_HEART -> {
+                { LiftRows(session.sets, rows) }
+            }
+
+            else -> null
+        },
+    )
 }
 
 /** Share's interactive sheet for a session: its [SessionShareCard] under [eyebrow], to send as PNG or [text]. */
@@ -145,102 +147,74 @@ internal fun SessionShareSheet(
         onSharePicture = onSharePicture,
         onDismiss = onDismiss,
         hasHeartRate = hasHeart,
-        hasWeekBadge = week != null,
+        hasWeek = week != null,
         hasMovement = hasMovement,
     ) { config ->
         SessionShareCard(eyebrow, session, records, week, maxHeartRate, config)
     }
 }
 
-/** The records, the first [maxRows] each on a row under its tag, then how many more there were. */
+/** The records, the first [most] each on a row of its own, then how many more there were; the one row stands alone. */
 @Composable
-private fun RecordRows(records: List<PersonalRecord>, maxRows: Int = ROWS_SHOWN, compact: Boolean = false) {
-    val palette = IntervalTheme.palette
-    val tagStyle = if (compact) {
-        IntervalTheme.type.caption.copy(fontSize = COMPACT_TAG_SP.sp, lineHeight = COMPACT_TAG_LINE_SP.sp)
-    } else {
-        IntervalTheme.type.caption
+private fun RecordRows(records: List<PersonalRecord>, most: Int) {
+    if (most > 1) {
+        Text(
+            stringResource(Res.string.share_card_records),
+            style = IntervalTheme.type.meta,
+            color = IntervalTheme.palette.textDim,
+        )
     }
-    records.take(maxRows).forEach { record ->
-        Column {
-            Text(
-                stringResource(Res.string.record_tag).uppercase(),
-                style = tagStyle,
-                color = palette.accent,
-            )
-            ShareRow(exerciseName(record.exercise), recordLine(record), compact = compact)
-        }
-    }
-    val more = records.size - maxRows
-    if (more > 0) MoreLine(pluralStringResource(Res.plurals.share_card_more_records, more, more), compact = compact)
+    records.take(most).forEach { ShareRow(exerciseName(it.exercise), recordLine(it)) }
+    val more = records.size - most
+    if (more > 0 && most > 1) MoreLine(pluralStringResource(Res.plurals.share_card_more_records, more, more))
 }
 
-/** Each lift the session held, in the order it came, with its working sets, then how many more there were. */
+/**
+ * Each lift the session held, in the order it came, with its working sets, then how many more there were; one row
+ * stands alone.
+ */
 @Composable
-private fun LiftRows(sets: List<SetLog>) {
+private fun LiftRows(sets: List<SetLog>, most: Int) {
     val lifts = sets.working().groupBy { it.exercise }.toList()
-    lifts.take(ROWS_SHOWN).forEach { (exercise, done) ->
+    lifts.take(most).forEach { (exercise, done) ->
         ShareRow(exerciseName(exercise), pluralStringResource(Res.plurals.share_card_sets, done.size, done.size))
     }
-    val more = lifts.size - ROWS_SHOWN
-    if (more > 0) MoreLine(pluralStringResource(Res.plurals.share_card_more_lifts, more, more))
+    val more = lifts.size - most
+    if (more > 0 && most > 1) MoreLine(pluralStringResource(Res.plurals.share_card_more_lifts, more, more))
 }
 
 @Composable
-private fun ShareRow(name: String, detail: String, compact: Boolean = false) {
+private fun ShareRow(name: String, detail: String) {
     val palette = IntervalTheme.palette
-    val nameStyle = if (compact) {
-        IntervalTheme.type.label.copy(fontSize = COMPACT_ROW_SP.sp, lineHeight = COMPACT_ROW_LINE_SP.sp)
-    } else {
-        IntervalTheme.type.label
-    }
-    val detailStyle = if (compact) {
-        IntervalTheme.type.meta.copy(fontSize = COMPACT_DETAIL_SP.sp, lineHeight = COMPACT_ROW_LINE_SP.sp)
-    } else {
-        IntervalTheme.type.meta
-    }
-    val named: @Composable (Modifier) -> Unit = {
-        Text(name, it, style = nameStyle, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-    if (compact) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            named(Modifier.weight(1f))
-            Text(detail, style = detailStyle, color = palette.textDim, maxLines = 1)
-        }
-    } else {
-        // Beside the figure a row has half the card: its detail under its name.
-        Column(Modifier.fillMaxWidth()) {
-            named(Modifier)
-            Text(detail, style = detailStyle, color = palette.textDim, maxLines = 1)
-        }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
+        Text(
+            name,
+            Modifier.weight(1f).alignByBaseline(),
+            style = IntervalTheme.type.label,
+            color = palette.text,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            detail,
+            Modifier.alignByBaseline(),
+            style = IntervalTheme.type.label,
+            color = palette.text,
+            maxLines = 1,
+        )
     }
 }
 
 @Composable
-private fun MoreLine(text: String, compact: Boolean = false) {
-    val style = if (compact) {
-        IntervalTheme.type.meta.copy(fontSize = COMPACT_DETAIL_SP.sp, lineHeight = COMPACT_ROW_LINE_SP.sp)
-    } else {
-        IntervalTheme.type.meta
-    }
-    Text(text, style = style, color = IntervalTheme.palette.textDim)
-}
+private fun MoreLine(text: String) =
+    Text(text, style = IntervalTheme.type.meta, color = IntervalTheme.palette.textDim)
 
 /** The name a session shared as a picture goes by, from its summary or its page in the Log. */
 internal const val SHARED_PICTURE = "session.png"
 
 /** The rows a card has room for when no heart-rate chart sits below them, and when one does. */
 private const val ROWS_SHOWN = 3
-private const val RECORD_ROWS_WITH_HEART = 2
-private const val COMPACT_TAG_SP = 10f
-private const val COMPACT_TAG_LINE_SP = 12f
-private const val COMPACT_ROW_SP = 14f
-private const val COMPACT_ROW_LINE_SP = 17f
-private const val COMPACT_DETAIL_SP = 12.5f
+private const val ROWS_WITH_HEART = 1
 
 /** Swings, goblet squats and presses, a set every two minutes, for the previews. */
 private val previewSets = List(PREVIEW_SETS) { index ->
@@ -275,7 +249,7 @@ private fun SessionShareCardPreview() = FittedShareCard {
 @Composable
 private fun SessionShareCardRecordsPreview() = FittedShareCard {
     SessionShareCard(
-        "Sunday, Nov 22 · 7:05 AM",
+        "Sunday, Nov 22",
         previewSession.copy(heartRateSamples = previewHeart),
         newRecords(emptyList(), previewSession),
         week = WeekStanding(count = 4, goal = 4, streak = 3),

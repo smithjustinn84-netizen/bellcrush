@@ -53,9 +53,9 @@ class AppNavigationTest {
         mainClock.autoAdvance = false
         onNodeWithText("Start workout").performClick()
         mainClock.advanceTimeBy(Motion.PAGE_MILLIS / 5L)
-        val moving = onNodeWithContentDescription("End workout").fetchSemanticsNode().boundsInRoot
+        val moving = onNodeWithText("Pause").fetchSemanticsNode().boundsInRoot
         mainClock.advanceTimeBy(Motion.PAGE_MILLIS * 2L)
-        val settled = onNodeWithContentDescription("End workout").fetchSemanticsNode().boundsInRoot
+        val settled = onNodeWithText("Pause").fetchSemanticsNode().boundsInRoot
         assertTrue(moving.top > settled.top + SETTLED_SLACK, "still below its place: $moving vs $settled")
         assertTrue(abs(moving.left - settled.left) < SETTLED_SLACK, "not sliding sideways: $moving vs $settled")
     }
@@ -209,9 +209,10 @@ class AppNavigationTest {
         onNode(hasText("Conditioning") and isSelectable()).performClick()
         onNodeWithText("Tabata").performClick()
         onNodeWithText("Start workout").performClick()
-        onNodeWithContentDescription("End workout").assertExists()
+        onNodeWithText("Pause").assertExists()
         assertTrue(app.repository.settings.config.value.sameShape(builtInPresets.first().config))
 
+        onNodeWithText("Pause").performClick()
         onNodeWithContentDescription("End workout").performClick()
         onNodeWithText("End workout").performClick()
         onNodeWithText("Anywhere").assertExists()
@@ -236,9 +237,10 @@ class AppNavigationTest {
     fun `a workout opens full screen and ends back on the timer`() = appTest {
         openTimer()
         onNodeWithText("Start workout").performClick()
-        onNodeWithContentDescription("End workout").assertExists()
+        onNodeWithText("Pause").assertExists()
         tab("Train").assertDoesNotExist()
 
+        onNodeWithText("Pause").performClick()
         onNodeWithContentDescription("End workout").performClick()
         onNodeWithText("End workout").performClick()
         onNodeWithText("Start workout").assertExists()
@@ -265,7 +267,7 @@ class AppNavigationTest {
         onNodeWithText("Workout and cues").assertDoesNotExist()
 
         onNodeWithText("Open-source licenses").performClick()
-        onNodeWithText("Barlow").assertExists()
+        onNodeWithText("Archivo").assertExists()
 
         onNodeWithContentDescription("Back").performClick()
         onNodeWithText("Version 1.2.3").assertExists()

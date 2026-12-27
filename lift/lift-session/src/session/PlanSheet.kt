@@ -25,13 +25,14 @@ import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.SheetColumns
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TitledTile
 import dev.justinsmith.interval.ui.sheetIsSideways
+import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BlockKind
 import dev.justinsmith.lift.domain.Exercise
@@ -40,6 +41,7 @@ import dev.justinsmith.lift.domain.PlanRow
 import dev.justinsmith.lift.domain.SessionPlan
 import dev.justinsmith.lift.domain.SupersetOffer
 import dev.justinsmith.lift.domain.SupersetRest
+import dev.justinsmith.lift.domain.bands
 import dev.justinsmith.lift.domain.otherAbcProtocol
 import dev.justinsmith.lift.domain.supersetOffer
 import dev.justinsmith.lift.library.rememberPickerList
@@ -62,33 +64,16 @@ import dev.justinsmith.lift.session.resources.plan_skipped
 import dev.justinsmith.lift.session.resources.plan_unskip
 import dev.justinsmith.lift.session.resources.session_plan_title
 import dev.justinsmith.lift.ui.blockLine
+import dev.justinsmith.lift.ui.demo.ExerciseThumb
+import dev.justinsmith.lift.ui.demo.rep
 import dev.justinsmith.lift.ui.liftName
+import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/**
- * Today's plan while [planning], and block [changing] of it (-1 for none) open to change: opening a block
- * from the plan swaps one sheet for the other.
- */
+/** Block [changing] of today's plan (-1 for none) open to change. */
 @Composable
-internal fun PlanSheets(
-    state: SessionUiState,
-    actions: SessionActions,
-    planning: Boolean,
-    changing: Int,
-    onPlanning: (Boolean) -> Unit,
-    onChanging: (Int) -> Unit,
-) {
-    if (planning) {
-        PlanSheet(
-            state,
-            onOpen = {
-                onPlanning(false)
-                onChanging(it)
-            },
-            onDismiss = { onPlanning(false) },
-        )
-    }
+internal fun PlanChanges(state: SessionUiState, actions: SessionActions, changing: Int, onChanging: (Int) -> Unit) {
     val row = state.plan.getOrNull(changing) ?: return
     PlanBlockSheet(
         row,
@@ -114,66 +99,66 @@ internal val SessionUiState.blockChoices: BlockChoices
     get() = BlockChoices(bells, bands, library, bar, dumbbells)
 
 /**
- * Today's plan: each of the day's blocks with how many of its sets are done, changed or skipped ones marked.
- * A block with sets still to do, or skipped, opens on a tap to change for today.
+ * Today's plan, under the set to do: each of the day's blocks with how many of its sets are done, those over quiet,
+ * changed or skipped ones marked. A block with sets still to do, or skipped, opens on a tap to change for today.
  */
 @Composable
-internal fun PlanSheet(state: SessionUiState, onOpen: (Int) -> Unit, onDismiss: () -> Unit) {
+internal fun TodaysPlan(state: SessionUiState, onOpen: (Int) -> Unit, modifier: Modifier = Modifier) {
     val palette = IntervalTheme.palette
-    IntervalSheet(stringResource(Res.string.session_plan_title), onDismiss = onDismiss) {
-        Column(
-            Modifier.padding(vertical = Spacing.space8),
-            verticalArrangement = Arrangement.spacedBy(Spacing.space8),
-        ) {
-            ListCard {
-                state.plan.forEachIndexed { i, row ->
-                    if (i > 0) RowDivider()
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = Sizes.listRow)
-                            .then(if (row.open) Modifier.clickable(role = Role.Button) { onOpen(i) } else Modifier)
-                            .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                liftName(row.block.exercise, row.block.double),
-                                style = IntervalTheme.type.label,
-                                color = palette.text,
-                            )
-                            row.superset?.let { place ->
-                                JoinedText(
-                                    supersetLine(place, toNext = false),
-                                    style = IntervalTheme.type.meta,
-                                    color = palette.accent,
-                                )
-                            }
-                            Text(
-                                blockLine(row.block, state.bands),
-                                style = IntervalTheme.type.meta,
-                                color = palette.textDim,
-                            )
-                            Text(
-                                row.doneText(),
-                                style = IntervalTheme.type.meta,
-                                color = palette.textDim,
-                            )
-                        }
-                        PlanTag(row)
-                        if (row.open) {
-                            Icon(
-                                IntervalIcons.Chevron,
-                                null,
-                                tint = palette.textDim,
-                                modifier = Modifier.size(Sizes.icon),
-                            )
-                        }
-                    }
-                }
+    TitledTile(stringResource(Res.string.session_plan_title), modifier) {
+        state.plan.forEachIndexed { i, row ->
+            if (i > 0) RowDivider()
+            PlanBlockRow(row, state.bands, onOpen = if (row.open) ({ onOpen(i) }) else null)
+        }
+        if (state.plan.any { it.changed || it.entry.skipped }) {
+            Text(
+                stringResource(Res.string.plan_hint),
+                style = IntervalTheme.type.meta,
+                color = palette.textDim,
+                modifier = Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12),
+            )
+        }
+    }
+}
+
+/** A block of today's plan: its lift, what it asks for and how much of it is done. */
+@Composable
+private fun PlanBlockRow(row: PlanRow, bands: List<Band>, onOpen: (() -> Unit)?) {
+    val palette = IntervalTheme.palette
+    val over = row.entry.skipped || row.done >= row.total
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = Sizes.listRow)
+            .then(if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen))
+            .padding(start = Spacing.space16, end = Spacing.space12)
+            .padding(vertical = Spacing.space8),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
+    ) {
+        row.block.exercise.rep?.let { ExerciseThumb(it) }
+        Column(Modifier.weight(1f)) {
+            Text(
+                liftName(row.block.exercise, row.block.double),
+                style = IntervalTheme.type.label,
+                color = if (over) palette.textDim else palette.text,
+            )
+            row.superset?.let { place ->
+                JoinedText(
+                    supersetLine(place, toNext = false),
+                    style = IntervalTheme.type.meta,
+                    color = palette.accent,
+                )
             }
-            Text(stringResource(Res.string.plan_hint), style = IntervalTheme.type.meta, color = palette.textDim)
+            Text(blockLine(row.block, bands), style = IntervalTheme.type.meta, color = palette.textDim)
+            // None of a skipped one is planned any more: its tag says what became of it.
+            if (!row.entry.skipped) {
+                Text(row.doneText(), style = IntervalTheme.type.meta, color = palette.textDim)
+            }
+        }
+        PlanTag(row)
+        if (onOpen != null) {
+            Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
         }
     }
 }

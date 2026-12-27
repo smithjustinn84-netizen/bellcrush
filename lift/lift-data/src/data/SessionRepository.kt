@@ -8,7 +8,6 @@ import dev.justinsmith.interval.storage.SerialWriter
 import dev.justinsmith.interval.storage.orEmptyOnError
 import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.CustomExercise
-import dev.justinsmith.lift.domain.DEFAULT_BELL_KG
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.PerceivedEffort
@@ -21,6 +20,7 @@ import dev.justinsmith.lift.domain.at
 import dev.justinsmith.lift.domain.attempts
 import dev.justinsmith.lift.domain.doneAsPlanned
 import dev.justinsmith.lift.domain.offeredBands
+import dev.justinsmith.lift.domain.openingBellKg
 import dev.justinsmith.lift.domain.plannedLoad
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -159,7 +159,7 @@ class SessionRepository(
         val bands = offeredBands(gear.bands.value)
         val owned = gear.bells.value
         val session = day.doneAsPlanned(finishedAtEpochMillis, before, restSeconds.value) { set ->
-            plannedLoad(set, history, bar, bands, DEFAULT_BELL_KG, Band.Default, owned, gear.dumbbells.value)
+            plannedLoad(set, history, bar, bands, openingBellKg(owned), Band.Default, owned, gear.dumbbells.value)
         } ?: return null
         val counted = session.within(followed.startedAtEpochMillis, clock.nowMillis())
         return logPastSession(day.program.key, day.number, title, counted)

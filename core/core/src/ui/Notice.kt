@@ -117,7 +117,7 @@ private fun NoticePill(notice: Notice, onAction: () -> Unit, modifier: Modifier 
         modifier
             .widthIn(max = Sizes.content)
             .heightIn(min = Sizes.listRow)
-            .clip(Corners.radius12)
+            .clip(Corners.control)
             .background(palette.surfaceVariant)
             .padding(start = Spacing.space16, end = Spacing.space4)
             .semantics { liveRegion = LiveRegionMode.Polite },
@@ -132,7 +132,7 @@ private fun NoticePill(notice: Notice, onAction: () -> Unit, modifier: Modifier 
                     .heightIn(min = Sizes.pillHeight)
                     .surfaceButton(
                         interaction,
-                        Corners.radius12,
+                        Corners.control,
                         Color.Transparent,
                         onClick = {
                             action.onClick()
@@ -143,7 +143,7 @@ private fun NoticePill(notice: Notice, onAction: () -> Unit, modifier: Modifier 
                     .padding(horizontal = Spacing.space12),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(action.label, style = IntervalTheme.type.control, color = palette.accent)
+                Text(action.label, style = IntervalTheme.type.label, color = palette.accent)
             }
         }
     }

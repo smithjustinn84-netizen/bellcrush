@@ -13,6 +13,10 @@ import dev.justinsmith.interval.ui.ConfirmDialog
 import dev.justinsmith.interval.ui.DialogChoice
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.PreviewFormFactors
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.lift.domain.Load
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.common_cancel
 import dev.justinsmith.lift.session.resources.session_discard
@@ -33,7 +37,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * What a session asks before it is left or ended, each while it is up: [leaving] by ×, or by Finish with nothing
- * logged, and [finishingEarly] with sets of the program's day still to do. [onStay] closes either.
+ * logged, and [finishingEarly] with sets of the program's day still to do; the bell in hand does the asking. [onStay]
+ * closes either.
  */
 @Composable
 internal fun SessionAsks(
@@ -43,6 +48,9 @@ internal fun SessionAsks(
     finishingEarly: Boolean,
     onStay: () -> Unit,
 ) {
+    // The bell of what is up next, or of the last set done.
+    val up = (state.upNext?.load ?: state.session?.sets?.lastOrNull()?.load) as? Load.Bell
+    val asker = up?.let { BellBody(it.kg) } ?: LocalCoach.current
     if (leaving) {
         LeaveDialog(
             running = null,
@@ -50,9 +58,10 @@ internal fun SessionAsks(
             onLeave = actions.onLeave,
             onDiscard = actions.onDiscard,
             onDismiss = onStay,
+            asker = asker,
         )
     }
-    if (finishingEarly) FinishEarlyDialog(state.setsToGo, onFinish = actions.onFinish, onDismiss = onStay)
+    if (finishingEarly) FinishEarlyDialog(state.setsToGo, actions.onFinish, onStay, asker)
 }
 
 /**
@@ -67,6 +76,7 @@ internal fun LeaveDialog(
     onLeave: () -> Unit,
     onDiscard: () -> Unit,
     onDismiss: () -> Unit,
+    asker: BellBody = LocalCoach.current,
 ) {
     var discarding by rememberSaveable { mutableStateOf(false) }
     if (discarding) {
@@ -81,6 +91,7 @@ internal fun LeaveDialog(
             },
             onDismiss = onDismiss,
             destructive = true,
+            asker = asker,
         )
         return
     }
@@ -102,6 +113,7 @@ internal fun LeaveDialog(
         },
         onDismiss = onDismiss,
         other = if (hasSets) DialogChoice(discard) { discarding = true } else null,
+        asker = asker,
     )
 }
 
@@ -110,7 +122,12 @@ internal fun LeaveDialog(
  * done and the program move on, so a tap meant for Log set asks first.
  */
 @Composable
-private fun FinishEarlyDialog(setsToGo: Pair<Int, Int>?, onFinish: () -> Unit, onDismiss: () -> Unit) {
+private fun FinishEarlyDialog(
+    setsToGo: Pair<Int, Int>?,
+    onFinish: () -> Unit,
+    onDismiss: () -> Unit,
+    asker: BellBody = LocalCoach.current,
+) {
     // Kept as asked, so the words stand while the dialog leaves.
     val (done, all) = remember { setsToGo } ?: return
     ConfirmDialog(
@@ -123,6 +140,7 @@ private fun FinishEarlyDialog(setsToGo: Pair<Int, Int>?, onFinish: () -> Unit, o
             onFinish()
         },
         onDismiss = onDismiss,
+        asker = asker,
     )
 }
 

@@ -20,6 +20,17 @@ fun Context.notificationIcon(): Int {
 }
 
 /**
+ * The bell of [kilograms] (the app's own, a 16, for null) as a notification shows it, [asleep] while nothing runs: a
+ * picture among the app's resources, found by name as [notificationIcon] is; null in a build without it.
+ */
+fun Context.bellPicture(kilograms: Int?, asleep: Boolean = false): Int? {
+    val name = "bell_${kilograms ?: OWN_BELL}" + if (asleep) "_asleep" else ""
+
+    @Suppress("DiscouragedApi") // As above.
+    return resources.getIdentifier(name, "drawable", packageName).takeIf { it != 0 }
+}
+
+/**
  * Brings the app's task forward, as tapping its launcher icon does, rather than opening a second one. The
  * launcher's intent finds a task the launcher started; single top covers one started otherwise (a launcher
  * shortcut's, or `am start`), whose root intent differs, where it would put a second app over the first.
@@ -44,3 +55,6 @@ private fun Context.activityBehind(entry: ComponentName): String? = runCatching 
 }.getOrNull()
 
 private const val SMALL_ICON_NAME = "ic_notification"
+
+/** The size of the bell the app is known by. */
+private const val OWN_BELL = 16

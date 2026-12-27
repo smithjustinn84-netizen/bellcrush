@@ -19,8 +19,7 @@ class LiftProgramsAcceptanceTest {
         tap("One bell beside BJJ")
         see("Follow this program")
         tap("Follow this program")
-        see("Following")
-        see("Day 1 of 12 · week 1")
+        seeProgramDay("Day 1 of 12 · week 1")
     }
 
     @Test

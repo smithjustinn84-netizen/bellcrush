@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Over the flows, on the page's plate: how many there are and how long they take -->
+    <!-- Over the flow that leads the page, on its plate -->
+    <string name="mobility_any_day">For any day</string>
+    <string name="mobility_yours">Yours</string>
     <string name="mobility_before">Before training</string>
     <string name="mobility_after">After, or on a day off</string>
     <string name="mobility_open_cd">What is in it</string>

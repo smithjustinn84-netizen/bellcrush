@@ -8,6 +8,7 @@ import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import dev.justinsmith.interval.fakes.TODAY
 import dev.justinsmith.interval.history.HistoryDay
@@ -24,6 +26,7 @@ import dev.justinsmith.interval.timer.builtInPresets
 import dev.justinsmith.interval.timer.weekdayOf
 import dev.justinsmith.interval.ui.runUiTest
 import dev.justinsmith.interval.ui.setThemedContent
+import kotlinx.coroutines.flow.map
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -111,6 +114,7 @@ class PlanSportScreenTest {
         onNodeWithText("Every week · 1 conditioning · 2 sport days").assertExists()
         onNodeWithContentDescription("Remove BJJ class from Tuesday").assertExists()
         onNodeWithContentDescription("Remove Judo from Saturday").performClick()
+        onNode(hasScrollToNodeAction()).performScrollToNode(hasContentDescription("Remove Climbing, Sat"))
         onNodeWithContentDescription("Remove Climbing, Sat").performClick()
         assertEquals(listOf("remove 6", "remove 7"), events)
     }

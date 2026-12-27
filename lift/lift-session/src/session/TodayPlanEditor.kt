@@ -1,5 +1,6 @@
 package dev.justinsmith.lift.session
 
+import androidx.compose.runtime.key
 import dev.justinsmith.interval.timer.WeightUnit
 import dev.justinsmith.lift.data.GearStore
 import dev.justinsmith.lift.data.ProgramStore
@@ -21,6 +22,8 @@ import dev.justinsmith.lift.domain.pairedWithNext
 import dev.justinsmith.lift.domain.pickedDayNumber
 import dev.justinsmith.lift.domain.planRows
 import dev.justinsmith.lift.domain.plannedLoad
+import dev.justinsmith.lift.domain.program
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.domain.shippedPrograms
 import dev.justinsmith.lift.domain.standardBells
 import dev.justinsmith.lift.domain.stepped

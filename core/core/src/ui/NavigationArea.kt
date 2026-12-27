@@ -1,6 +1,7 @@
 package dev.justinsmith.interval.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.rememberTransition
@@ -11,21 +12,37 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuite
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -34,12 +51,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.navigation3.runtime.NavEntry
@@ -51,6 +73,7 @@ import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.transform
 
 /**
  * The navigation area: the bar along a phone's foot or the rail along a wider window's start. It lies over the
@@ -76,14 +99,16 @@ class NavigationArea internal constructor(type: NavigationSuiteType) {
 
     /**
      * What a tab's scene keeps inside: on a phone ([bar]), the horizontal safe area and the bar's own height
-     * (leaving the top status bar open so [TabGrid] draws its lanes and scrolls content edge-to-edge behind it);
-     * on a wider window with a rail, the vertical and end safe areas plus the rail's width.
+     * (leaving the top status bar open so [TabGrid] draws its poster and scrolls content edge-to-edge behind it);
+     * on a wider window with a rail, the top and end safe areas plus the rail's width: the status bar's clock is over
+     * the rail there and its icons over the page, so neither may be over a poster, and the page runs on under the
+     * gesture bar.
      */
     @Composable
     fun tabInsets(): WindowInsets = if (bar) {
         WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal).add(room)
     } else {
-        WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End).add(room)
+        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End).add(room)
     }
 }
 
@@ -123,6 +148,16 @@ fun <T : Any> NavigationArea.tabScenes(): SceneDecoratorStrategy<T> = SceneDecor
     if (scene.entries.any { it.isTab }) TabScene(scene, this@tabScenes) else scene
 }
 
+/** What a tab's scene keeps clear of itself, so its pages needn't: nothing for a page that has the window. */
+private val LocalTakenInsets = compositionLocalOf { WindowInsets() }
+
+/**
+ * What is left of these insets to keep clear of. A modifier knows what those around it have taken; insets read as
+ * padding (`asPaddingValues`) do not, and a page under a tab that reads them so keeps clear of the system twice.
+ */
+@Composable
+fun WindowInsets.untaken(): WindowInsets = exclude(LocalTakenInsets.current)
+
 /** [inner] inside [area]'s insets. A data class: NavDisplay tells scenes apart by `==`, their class and key. */
 private data class TabScene<T : Any>(val inner: Scene<T>, val area: NavigationArea) : Scene<T> {
     override val key: Any get() = inner.key
@@ -131,7 +166,9 @@ private data class TabScene<T : Any>(val inner: Scene<T>, val area: NavigationAr
     override val metadata: Map<String, Any> get() = inner.metadata
     override val content: @Composable () -> Unit = {
         val insets = area.tabInsets()
-        Box(Modifier.fillMaxSize().windowInsetsPadding(insets).consumeWindowInsets(insets)) { inner.content() }
+        CompositionLocalProvider(LocalTakenInsets provides insets) {
+            Box(Modifier.fillMaxSize().windowInsetsPadding(insets).consumeWindowInsets(insets)) { inner.content() }
+        }
     }
 }
 
@@ -140,7 +177,7 @@ private data class TabScene<T : Any>(val inner: Scene<T>, val area: NavigationAr
  * in it. As [visible] turns false it slides off its edge and fades, in step with the page pushed over its tab,
  * and comes back the same way as the tab returns; the pages under it never move. A back swipe that would
  * return to a tab brings it in with the finger, as far as the swipe has come, and lets it go again if the
- * swipe is let go. The bar carries the hairline along its top.
+ * swipe is let go. The bar is a last row of tiles, a seam between it and the page.
  */
 @Composable
 fun NavigationAreaBar(
@@ -174,14 +211,16 @@ fun NavigationAreaBar(
         exit = fadeOut(areaFade()) +
             (if (bar) slideOutVertically(areaSlide()) { it } else slideOutHorizontally(areaSlide()) { it * start }),
     ) {
-        NavigationSuite(
-            navigationSuiteType = area.type,
-            modifier = Modifier
-                .onSizeChanged { area.thickness = if (bar) it.height else it.width }
-                .then(if (bar) Modifier.hairlineAtTop(IntervalTheme.palette.edge) else Modifier),
-            colors = navigationSuiteColors(),
-            content = items,
-        )
+        if (bar) {
+            TabRow(Modifier.onSizeChanged { area.thickness = it.height }, items)
+        } else {
+            NavigationSuite(
+                navigationSuiteType = area.type,
+                modifier = Modifier.onSizeChanged { area.thickness = it.width },
+                colors = navigationSuiteColors(),
+                content = items,
+            )
+        }
     }
 }
 
@@ -229,10 +268,51 @@ private fun <T> areaSlide() = tween<T>(Motion.PAGE_MILLIS, easing = EnterEasing)
 
 private fun areaFade() = tween<Float>(Motion.PAGE_MILLIS, easing = StandardEasing)
 
-/** The line along the bar's top edge, over the foot of the content under it. */
-private fun Modifier.hairlineAtTop(color: Color): Modifier = drawWithContent {
-    drawContent()
-    val stroke = Sizes.hairline.toPx()
-    val y = stroke / 2
-    drawLine(color, Offset(0f, y), Offset(size.width, y), stroke)
+/** The bar's [items], each an equal share of the window's width, down to its foot. */
+@Composable
+private fun TabRow(modifier: Modifier = Modifier, items: @Composable () -> Unit) {
+    val palette = IntervalTheme.palette
+    Layout(
+        content = items,
+        modifier = modifier
+            .fillMaxWidth()
+            .background(palette.background)
+            .padding(top = Sizes.seam)
+            .background(palette.surface)
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+    ) { measurables, constraints ->
+        val count = measurables.size.coerceAtLeast(1)
+        val edges = List(count + 1) { constraints.maxWidth * it / count }
+        val height = measurables.maxOfOrNull { it.minIntrinsicHeight(constraints.maxWidth / count) } ?: 0
+        val placed = measurables.mapIndexed { i, item ->
+            item.measure(Constraints.fixed(edges[i + 1] - edges[i], height))
+        }
+        layout(constraints.maxWidth, height) { placed.forEachIndexed { i, item -> item.placeRelative(edges[i], 0) } }
+    }
+}
+
+/**
+ * One tab of the bar: its [icon] over its [label], on a slab of ink while it is [selected].
+ */
+@Composable
+fun TabTile(icon: ImageVector, label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val palette = IntervalTheme.palette
+    val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
+    val fill by animateColorAsState(if (selected) palette.accent else palette.surface, spec, label = "tab")
+    val ink by animateColorAsState(if (selected) palette.onAccent else palette.textDim, spec, label = "tabInk")
+    val interaction = remember { MutableInteractionSource() }
+    Column(
+        modifier
+            .drawBehind { drawRect(fill) }
+            .selectable(selected, interaction, LocalIndication.current, role = Role.Tab, onClick = onClick)
+            .pressScale(interaction)
+            .heightIn(min = Sizes.tabRow)
+            .padding(horizontal = Spacing.space4, vertical = Spacing.space8),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.space4, Alignment.CenterVertically),
+    ) {
+        Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(Sizes.icon))
+        Text(label, style = IntervalTheme.type.caption, color = ink, maxLines = 1, softWrap = false)
+    }
 }

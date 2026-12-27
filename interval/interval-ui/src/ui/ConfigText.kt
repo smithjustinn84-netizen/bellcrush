@@ -30,6 +30,7 @@ import dev.justinsmith.interval.ui.resources.flow_moves
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * A workout's shape in one line: "20s on · 10s off · ×8" ("20s on, +10s a round · 10s off · ×5" for a ladder),

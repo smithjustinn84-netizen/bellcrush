@@ -9,6 +9,7 @@ import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.Equipment
 import dev.justinsmith.lift.domain.Exercise
 import dev.justinsmith.lift.domain.LiftSession
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * A finished session as the health store takes it: one strength-training session, titled as the summary

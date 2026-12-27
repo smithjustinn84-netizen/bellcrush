@@ -101,6 +101,9 @@ data class TrainingDay(
 
     val seconds: Int get() = workouts.sumOf { it.elapsedSeconds } + liftWorkouts.sumOf { it.elapsedSeconds }
 
+    /** The heaviest kettlebell lifted that day; null where none was. */
+    val bellKg: Double? get() = liftWorkouts.mapNotNull { it.bellKg }.maxOrNull()
+
     /** The day's sport, for the label under it: the one logged, else the one planned. */
     val sport: Sport?
         get() = sports.firstOrNull()?.sport

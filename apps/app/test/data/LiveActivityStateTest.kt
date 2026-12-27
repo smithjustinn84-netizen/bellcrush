@@ -22,13 +22,14 @@ class LiveActivityStateTest {
             segments = listOf(LiveActivitySegment(10, -1), LiveActivitySegment(20)),
             toggleLabel = "Pause",
             endLabel = "End",
+            bellKg = 24,
         )
         assertEquals(
             """{"title":"Work","detail":"Round 2 of 8","staleTitle":"Open the app","color":-16711936,""" +
                 """"paused":false,"pausedClock":null,"intervalStart":1000,"intervalEnd":21000,"runStart":0,""" +
                 """"runEnd":240000,"runLabel":"Workout","progress":0.25,""" +
                 """"segments":[{"length":10,"color":-1},{"length":20,"color":null}],""" +
-                """"toggleLabel":"Pause","endLabel":"End"}""",
+                """"toggleLabel":"Pause","endLabel":"End","bellKg":24}""",
             content.state().toJson(),
         )
     }
@@ -39,7 +40,7 @@ class LiveActivityStateTest {
         assertEquals(
             """{"title":"Rest","detail":null,"staleTitle":null,"color":null,"paused":true,"pausedClock":"0:12",""" +
                 """"intervalStart":null,"intervalEnd":null,"runStart":null,"runEnd":null,"runLabel":null,""" +
-                """"progress":0.5,"segments":[],"toggleLabel":null,"endLabel":null}""",
+                """"progress":0.5,"segments":[],"toggleLabel":null,"endLabel":null,"bellKg":null}""",
             content.state().toJson(),
         )
     }

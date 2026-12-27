@@ -13,19 +13,19 @@
     <action>Tap the "Train" tab, which opens on "Strength", then "Follow a program"</action>
     <action>Tap "Goblet squat and row", then "Follow this program"</action>
     <action>Tap "Start day 1"</action>
-    <action>Verify that the session shows "Up next · 1 of 9 sets", a figure doing the goblet squat over "Goblet squat", "16 kg × 10", "Change", "Skip lift" and "Today's plan", with "Log set" at the bottom</action>
-    <action>Tap "Change" on the Up next card</action>
-    <action>Verify that a sheet shows an exercise card "Goblet squat" with "Change", "Bell" chips with "Last time" selected, "How it runs", "Sets" at "3" and "Reps" at "10"</action>
+    <action>Verify that the session shows "Up next · 1 of 9 sets" over "Goblet squat" with "× 10" and "16 kg", a figure doing the squat in a tile under it, "Change" and "Skip lift", then "Today's plan" with "Goblet squat" and "Row", and "Log set" at the bottom</action>
+    <action>Tap "Change" beside "Skip lift"</action>
+    <action>Verify that a sheet shows "Goblet squat" with "Change" under it, "Bell" chips with "Last time" selected, "How it runs", "Sets" at "3" and "Reps" at "10"</action>
     <action>Tap "24", then "Done"</action>
-    <action>Verify that Up next reads "24 kg × 10"</action>
+    <action>Verify that Up next reads "× 10" and "24 kg"</action>
     <action>Tap "Log set"</action>
     <action>Verify that "Up next · 2 of 9 sets" is shown and the session lists "Goblet squat" with a set "24 kg × 10", "Moved" at "240 kg"</action>
     <action>Tap the set "24 kg × 10"</action>
     <action>Verify that a sheet shows "Goblet squat" without "Change", no "An EMOM", and "Save set"</action>
     <action>Tap "+" beside the reps once, then "Save set"</action>
     <action>Verify that the set reads "24 kg × 11" and "Moved" reads "264 kg"</action>
-    <action>Tap "Today's plan"</action>
-    <action>Verify that the sheet lists "Goblet squat" "3 × 10 (10–15) · 24 kg" "1 of 3 done" with "Changed", and "Row" "3 × 10 a side" "0 of 6 done"</action>
+    <action>Scroll to "Today's plan" under the set up next</action>
+    <action>Verify that it lists "Goblet squat" "3 × 10 (10–15) · 24 kg" "1 of 3 done" with "Changed", and "Row" "3 × 10 a side" "0 of 6 done"</action>
     <action>Tap "Row"</action>
     <action>Tap "Skip this block"</action>
     <action>Verify that Up next reads "Goblet squat" and "Up next · 2 of 3 sets"</action>
@@ -43,8 +43,8 @@
     <action>Tap "Close"</action>
     <action>Verify that no "Keep today's changes?" question is asked, and Lift shows "Day 3 of 8 · week 2" with "Goblet squat" still "3 × 10 (10–15)"</action>
     <action>Tap "All programs", find "20 minutes beside BJJ", tap it, then "Follow this program" and "Switch"</action>
-    <action>Tap "Start day 1" and verify that the session's foot offers "Start EMOM"</action>
-    <action>Tap "Today's plan", then "Armor Building Complex"</action>
+    <action>Switch "Easier today" off, which the last session's "All out" put on, then tap "Start day 1" and verify that the session's foot offers "Start EMOM"</action>
+    <action>Tap "Armor Building Complex" under "Today's plan"</action>
     <action>Verify that the sheet offers "As many as you can" under the block's minutes, at 15; tap it</action>
     <action>Verify that "Time cap" is now picked, "Minutes" still reads 15, and the button reads "On the minute"; tap "Done"</action>
     <action>Verify that Up next reads "Up next · 15 min cap" and the foot offers "Start the clock"</action>
@@ -52,7 +52,7 @@
     <action>Verify that Lift shows "Day 1 of 12 · week 1", "Armor Building Complex" "1 every minute for 15 minutes": the program is still on the minute</action>
     <action>Open "Your equipment" and leave only the 16 kg and 20 kg bells owned</action>
     <action>Tap "All programs", then "New program"; tap "Add block", keep "Two-hand swing" 5 × 10, pick the "16" bell, tap "Done"; name it "Swings" and save it, then tap "Swings" and "Follow this program": no "Switch" is asked, since the program it replaces is still on day 1</action>
-    <action>Tap "Start day 1", then "Log set" five times (skipping each rest), then "Finish"</action>
+    <action>With "Easier today" off, tap "Start day 1", then "Log set" five times (skipping each rest), then "Finish"</action>
     <action>Verify that "Next time" lists "Two-hand swing" "5 × 10 · 16 kg → 5 × 10 · 75 s rest · 16 kg", switched on, with "Denser first: the same work in less rest" under it</action>
   </actions>
 </journey>

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import dev.justinsmith.interval.platform.days
 import dev.justinsmith.interval.timer.WeekStanding
 import dev.justinsmith.interval.ui.Motion
 import dev.justinsmith.interval.ui.runUiTest
@@ -26,6 +27,7 @@ import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.history.LiftDetailScreen
 import dev.justinsmith.lift.history.LiftDetailUiState
+import kotlinx.coroutines.test.advanceTimeBy
 import org.jetbrains.skia.Image
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -83,17 +85,10 @@ class SummaryScreenTest {
     }
 
     @Test
-    fun `the week's line says the session counts and says it once`() = runUiTest {
-        var finished by mutableStateOf(
-            Finished(session, emptyList(), week = WeekStanding(count = 3, goal = 4, streak = 0)),
-        )
+    fun `the week stands with the session in it`() = runUiTest {
+        val finished = Finished(session, emptyList(), week = WeekStanding(count = 3, goal = 4, streak = 0))
         setThemedContent(dark = true) { SummaryScreen(finished, onDone = {}) }
         onNodeWithText("3 of 4 days this week").assertExists()
-        onNodeWithText("Counts toward your week and your goal").assertDoesNotExist()
-
-        // With no week to show, the line says it.
-        finished = Finished(session, emptyList())
-        onNodeWithText("Counts toward your week and your goal").assertExists()
     }
 
     @Test
@@ -118,8 +113,7 @@ class SummaryScreenTest {
         onNodeWithText("Share").performClick()
         onNodeWithText("Two-hand swing").assertExists()
         onNodeWithText("1 set").assertExists()
-        onNodeWithText("Figure").assertExists()
-        onNodeWithText("Pose").assertExists()
+        onNodeWithText("Figure").performClick()
         onNodeWithText("Pose").performClick()
         onNodeWithText("Share picture").performClick()
         waitUntil { picture != null }
@@ -172,9 +166,10 @@ class SummaryScreenTest {
         mainClock.advanceTimeByFrame()
         onNodeWithText("0:00").assertExists()
         onNodeWithText("10:00").assertDoesNotExist()
-        mainClock.advanceTimeBy(Motion.SUMMARY_RING_MILLIS + Motion.ENTER_MILLIS.toLong())
+        mainClock.advanceTimeBy(Motion.COUNT_UP_MILLIS + Motion.ENTER_MILLIS.toLong())
         onNodeWithText("10:00").assertExists()
-        onNodeWithText("240 kg").assertExists()
+        // Drawn under the bell, and said in words.
+        onNodeWithContentDescription("240 kg moved").assertExists()
     }
 
     @Test

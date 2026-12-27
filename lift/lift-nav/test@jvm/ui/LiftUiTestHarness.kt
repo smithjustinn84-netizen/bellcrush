@@ -27,6 +27,7 @@ import dev.justinsmith.interval.fakes.FakeLiveHeartRate
 import dev.justinsmith.interval.fakes.RecordingSharer
 import dev.justinsmith.interval.fakes.RecordingSpeaker
 import dev.justinsmith.interval.platform.LiveHeartRate
+import dev.justinsmith.interval.ui.FlatBells
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LocalNotices
 import dev.justinsmith.interval.ui.LocalWeightUnit
@@ -141,7 +142,7 @@ fun liftAppTest(
     val input = DirectNavigationEventInput()
     owner.navigationEventDispatcher.addInput(input)
     try {
-        setContent { LiftHost(koin, owner) }
+        setContent { FlatBells { LiftHost(koin, owner) } }
         val heart = koin.koin.get<LiveHeartRate>() as FakeLiveHeartRate
         block(LiftAppFixture(storage, clock, beeper, sharer, speaker, heart, input))
     } finally {

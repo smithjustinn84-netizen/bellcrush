@@ -1,24 +1,15 @@
 package dev.justinsmith.interval.ui
 
+import dev.justinsmith.interval.ui.bell.LIVING_BELL_SKSL
 import kotlin.test.Test
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 /**
- * A shader that fails to compile is no error where it is drawn: the ring and the clock fall back to their plain
- * drawing, as they must on a platform with no shaders. So here, where Skia compiles them, each must.
+ * A shader that fails to compile is no error where it is drawn: a sheen and a heart rate's chart fall back to their
+ * plain drawing, as they must on a platform with no shaders. So here, where Skia compiles them, each must.
  */
 class ShaderSourcesTest {
-    @Test
-    fun `the ring's shader compiles`() {
-        assertNotNull(shaderProgram(RING_SKSL))
-    }
-
-    @Test
-    fun `the clock's shader compiles`() {
-        assertNotNull(shaderProgram(CLOCK_SKSL))
-    }
-
     @Test
     fun `the sensor pulse's shader compiles`() {
         assertNotNull(shaderProgram(SENSOR_PULSE_SHADER))
@@ -37,6 +28,11 @@ class ShaderSourcesTest {
     @Test
     fun `the shockwave's shader compiles`() {
         assertNotNull(shaderProgram(SHOCKWAVE_SKSL))
+    }
+
+    @Test
+    fun `the living bell's shader compiles`() {
+        assertNotNull(shaderProgram(LIVING_BELL_SKSL))
     }
 
     @Test

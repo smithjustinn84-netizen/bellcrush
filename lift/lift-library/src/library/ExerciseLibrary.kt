@@ -1,10 +1,11 @@
 package dev.justinsmith.lift.library
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -12,13 +13,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IconAction
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.TabGrid
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.CustomExercise
 import dev.justinsmith.lift.domain.Equipment
@@ -28,13 +30,11 @@ import dev.justinsmith.lift.domain.Focus
 import dev.justinsmith.lift.domain.Measure
 import dev.justinsmith.lift.domain.offeredExercises
 import dev.justinsmith.lift.library.resources.Res
-import dev.justinsmith.lift.library.resources.library_group
 import dev.justinsmith.lift.library.resources.library_new
 import dev.justinsmith.lift.library.resources.library_recent
 import dev.justinsmith.lift.library.resources.library_title
 import dev.justinsmith.lift.library.resources.library_yours
 import dev.justinsmith.lift.ui.equipmentName
-import dev.justinsmith.lift.ui.iconRes
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -92,18 +92,18 @@ fun ExerciseLibraryScreen(
         }
         if (!matches.narrowed && list.recents.isNotEmpty()) {
             item(key = "recent") {
-                Column(card) {
-                    GroupLabel(stringResource(Res.string.library_recent))
+                TitledTile(stringResource(Res.string.library_recent), Modifier.seam()) {
                     ExerciseList(list.recents, matches.names, null, onPick, canPick, opens = true)
                 }
             }
         }
         if (yours.isNotEmpty()) {
             item(key = "yours") {
-                Column(card) {
-                    GroupLabel(
-                        stringResource(Res.string.library_group, stringResource(Res.string.library_yours), yours.size),
-                    )
+                TitledTile(
+                    stringResource(Res.string.library_yours),
+                    Modifier.seam(),
+                    trailing = { GroupCount(yours.size) },
+                ) {
                     ExerciseList(yours, matches.names, null, onPick, canPick, opens = true, tagYours = false)
                 }
             }
@@ -111,11 +111,11 @@ fun ExerciseLibraryScreen(
         Equipment.entries.forEach { equipment ->
             val exercises = byEquipment[equipment] ?: return@forEach
             item(key = "group-${equipment.name}") {
-                Column(card) {
-                    GroupLabel(
-                        stringResource(Res.string.library_group, equipmentName(equipment), exercises.size),
-                        icon = equipment.iconRes(),
-                    )
+                TitledTile(
+                    equipmentName(equipment),
+                    Modifier.seam(),
+                    trailing = { GroupCount(exercises.size) },
+                ) {
                     ExerciseList(exercises, matches.names, null, onPick, canPick, opens = true, equipment = false)
                 }
             }
@@ -126,6 +126,12 @@ fun ExerciseLibraryScreen(
             }
         }
     }
+}
+
+/** How many a group holds, at its name's end. */
+@Composable
+private fun GroupCount(count: Int) {
+    Text(count.toString(), style = IntervalTheme.type.value, color = IntervalTheme.palette.textDim)
 }
 
 @PreviewFormFactors

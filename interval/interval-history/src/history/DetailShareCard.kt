@@ -3,7 +3,6 @@ package dev.justinsmith.interval.history
 import androidx.compose.runtime.Composable
 import dev.justinsmith.core.resources.heart_rate_unit
 import dev.justinsmith.interval.history.resources.Res
-import dev.justinsmith.interval.history.resources.common_joined
 import dev.justinsmith.interval.history.resources.detail_kcal_unit
 import dev.justinsmith.interval.history.resources.detail_peak_bpm
 import dev.justinsmith.interval.history.resources.detail_total
@@ -37,31 +36,25 @@ internal fun DetailShareSheet(
         onSharePicture = onSharePicture,
         onDismiss = onDismiss,
         hasHeartRate = workout.hasShareHeartChart,
-        hasWeekBadge = workout.week != null,
+        hasWeek = workout.week != null,
         hasMovement = workout.movement != null,
     ) { config ->
         DetailShareCard(workout, config)
     }
 }
 
-/**
- * A workout in the Log as a printed telemetry card: when it was, its name and shape, its week standing badge,
- * optional movement figure, timeline waveform, heart-rate zone-banding chart, and tabular
- * Barlow Condensed stats (total, work, peak BPM, calories).
- */
+/** A workout in the Log as a picture to send: when it was, its name and shape, its total, and what it came to. */
 @Composable
 internal fun DetailShareCard(workout: FinishedWorkout, config: ShareCardConfig = ShareCardConfig()) {
     val peakBpm = workout.heartRateSamples?.filter { it in HeartRate.BPM_RANGE }?.maxOrNull()
         ?: workout.heartRate?.peakBpm?.takeIf { it in HeartRate.BPM_RANGE }
     val stats = listOfNotNull(
-        ShareStat(workout.total, stringResource(Res.string.detail_total)),
         ShareStat(workout.work, stringResource(Res.string.detail_work)),
         peakBpm?.let {
             ShareStat(
                 value = it.toString(),
                 label = stringResource(Res.string.detail_peak_bpm),
                 unit = stringResource(CoreRes.string.heart_rate_unit),
-                accent = true,
             )
         },
         workout.calories?.let {
@@ -73,10 +66,11 @@ internal fun DetailShareCard(workout: FinishedWorkout, config: ShareCardConfig =
         },
     )
     WorkoutShareCard(
-        eyebrow = stringResource(Res.string.common_joined, dayHeading(workout.day), workout.time),
+        eyebrow = dayHeading(workout.day),
         title = workout.presetName ?: workoutDescription(workout.config),
         subtitle = workout.presetName?.let { workoutDescription(workout.config) },
-        config = workout.config,
+        rounds = workout.rounds,
+        figure = ShareStat(workout.total, stringResource(Res.string.detail_total)),
         stats = stats,
         week = workout.week,
         heartRateSamples = workout.heartRateSamples,

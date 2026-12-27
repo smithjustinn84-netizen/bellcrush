@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Models the app's gear in Blender and renders its studio plates and the rack's kettlebell.
+"""Models gear in Blender and renders studio plates of it. No page shows them since the bells the app draws itself
+(core's `ui/bell/`) took their place; the pictures and this script stay until they are taken out together.
 
     uv run --with pillow tools/render_gear_3d.py [--draft] [name ...]
 
 A cast-iron kettlebell, a pair, a loaded barbell and a pair of hex dumbbells, on the dark-pine studio ground the
 app's editorial plates share (`StudioHeroPlate`): the gear on the right, the left falling away to `PhaseColors.ground`
-so a headline can stand on it. Plus `bell`, the kettlebell alone with no ground, which the equipment page's rack
-(`KettlebellRack`) stands at each size owned, and `welcome_art`, the pair taller and closer, for the app's first page.
+so a headline can stand on it. Plus `bell`, the kettlebell alone with no ground.
 
 Each picture is rendered by a Blender of its own, headless (`BLENDER` names another), three at a time, to
 build/gear3d/, then composed with Pillow and written where the app reads it. `--draft` renders fewer samples.
@@ -24,7 +24,6 @@ ROOT = Path(__file__).resolve().parent.parent
 LAYERS = ROOT / "build/gear3d"
 PLATES = ROOT / "lift/lift-session/composeResources/drawable"
 RACK = ROOT / "lift/lift-ui/composeResources/drawable"
-WELCOME = ROOT / "apps/app/composeResources/drawable"
 
 # `PhaseColors` in core/core/src/ui/Theme.kt.
 GROUND = "0D1814"
@@ -40,8 +39,6 @@ RUBBER = "161B1A"
 # A plate is 4:1, as every studio plate is, and compressed to stay a header's weight.
 PLATE = (960, 240)
 PLATE_QUALITY = 84
-# The welcome's picture: a phone's width at three pixels a dp, near enough, and two thirds of it tall.
-WELCOME_SIZE = (1080, 780)
 BELL_HEIGHT = 384
 
 SCENES = {
@@ -51,7 +48,6 @@ SCENES = {
     "programs_art_barbell": "barbell",
     "programs_art_dumbbell": "dumbbell",
     "bell": "bell",
-    "welcome_art": "welcome",
 }
 
 BASE_Z = -0.86  # Where a bell of radius 1 is cut flat to stand
@@ -242,7 +238,7 @@ def render_scene(kind, out, samples):
         kettlebell((5.3, 0.1), 0.98, math.radians(24), band=GREEN)
     elif kind == "classic":
         kettlebell((5.3, 0.0), 1.06, math.radians(-18), band=GOLD)
-    elif kind in ("pair", "welcome"):
+    elif kind == "pair":
         kettlebell((3.7, 0.6), 0.98, math.radians(32), band=GOLD)
         kettlebell((5.9, -0.25), 1.04, math.radians(-14), band=GOLD)
     elif kind == "dumbbell":
@@ -307,10 +303,6 @@ def render_scene(kind, out, samples):
         camera_data.ortho_scale = 3.1
         eye, look_at = Vector((0, -12, 2.6)), focus
         scene.render.resolution_x, scene.render.resolution_y = 768, 1024
-    elif kind == "welcome":
-        camera_data.lens = 46
-        eye, look_at = Vector((4.1, -9.6, 2.7)), Vector((4.1, 0, 1.75))
-        scene.render.resolution_x, scene.render.resolution_y = WELCOME_SIZE
     else:
         camera_data.lens = 51
         eye, look_at = Vector((0, -21.5, 2.9)), Vector((0, 0, 1.62))
@@ -395,9 +387,6 @@ def compose(name):
         out = RACK / "kettlebell_iron.webp"
         out.parent.mkdir(parents=True, exist_ok=True)
         bell.save(out, quality=86, method=6)
-    elif name == "welcome_art":
-        out = WELCOME / f"{name}.jpg"
-        layer.convert("RGB").save(out, quality=PLATE_QUALITY, optimize=True, progressive=True)
     else:
         plate = layer.convert("RGB").resize(PLATE, Image.LANCZOS)
         # The left falls to the plate's own ground, so a headline stands on one colour however wide the card is.

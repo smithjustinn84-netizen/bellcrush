@@ -2,7 +2,6 @@ package dev.justinsmith.interval.ui
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +23,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.AlignmentLine
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.dp
 fun TitleBar(
     title: String,
     modifier: Modifier = Modifier,
+    ink: Color = IntervalTheme.palette.text,
     navigation: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
 ) {
@@ -74,7 +76,7 @@ fun TitleBar(
                     Text(
                         title,
                         style = style,
-                        color = IntervalTheme.palette.text,
+                        color = ink,
                         modifier = Modifier
                             .padding(start = Spacing.space12)
                             .capTopAt(capTop, capHeight)
@@ -85,12 +87,7 @@ fun TitleBar(
             ),
             modifier = modifier
                 .fillMaxWidth()
-                // A large title's descenders need the room, or a "g" stands on the picker under it.
-                .padding(
-                    start = Spacing.space4,
-                    end = Spacing.space8,
-                    bottom = if (large) Spacing.space16 else Spacing.space4,
-                ),
+                .padding(start = Spacing.space4, end = Spacing.space8, bottom = Spacing.space4),
         ) { (navigations, titles, actionRows), constraints ->
             val loose = constraints.copy(minWidth = 0, minHeight = 0)
             val nav = navigations.single().measure(loose)
@@ -123,8 +120,8 @@ fun TitleBar(
     }
 }
 
-/** Barlow Condensed's cap height, from the font's OS/2 table: 700 of 1000 units. */
-private const val TITLE_CAP_HEIGHT_EM = 0.7f
+/** Interval Wide's cap height, from the font's OS/2 table: 1456 of 2048 units. */
+private const val TITLE_CAP_HEIGHT_EM = 0.711f
 
 /** How far a [TitleBar] moves its icon glyphs from their touch target's centre; zero elsewhere. */
 // Kept to this module (the sensor's pulse reads it too) and set only by TitleBar: the alternative is a
@@ -147,7 +144,8 @@ private fun Modifier.capTopAt(capTop: Dp, capHeight: Dp): Modifier = layout { me
  * An icon-only top-bar action, with its [description] for screen readers: the gear on Timer, + on
  * Presets, ⋯ on History. The whole 48dp box takes the touch; the circle, its press and its ripple
  * follow the glyph, which a [TitleBar] raises to its title. One that commits something (removes a
- * set, say) passes the [haptic] it answers with, as [surfaceButton] does.
+ * set, say) passes the [haptic] it answers with, as [surfaceButton] does. Over a stage, where a bell may throw its
+ * shadow behind it, it stands on a slab of its own, [ground].
  */
 @Composable
 fun IconAction(
@@ -157,16 +155,11 @@ fun IconAction(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     haptic: HapticFeedbackType? = null,
-    bordered: Boolean = false,
+    tint: Color = IntervalTheme.palette.text,
+    ground: Color? = null,
 ) {
-    val palette = IntervalTheme.palette
     val interaction = remember { MutableInteractionSource() }
     val haptics = LocalHapticFeedback.current
-    val chrome = if (bordered) {
-        Modifier.background(palette.surface).border(Sizes.hairline, palette.line, CircleShape)
-    } else {
-        Modifier
-    }
     Box(
         modifier
             .size(Sizes.iconButton)
@@ -188,15 +181,15 @@ fun IconAction(
                 .offset(y = LocalTitleBarGlyphShift.current)
                 .pressScale(interaction)
                 .size(Sizes.iconButtonVisual)
-                .clip(CircleShape)
-                .then(chrome)
+                .clip(if (ground == null) CircleShape else RoundedCornerShape(Radius.control))
+                .background(ground ?: Color.Transparent)
                 .indication(interaction, LocalIndication.current),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 icon,
                 contentDescription = null,
-                tint = if (enabled) palette.text else palette.textDim.copy(alpha = Opacity.DISABLED),
+                tint = if (enabled) tint else tint.copy(alpha = Opacity.DISABLED),
                 modifier = Modifier.size(Sizes.icon),
             )
         }

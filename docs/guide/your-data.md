@@ -33,7 +33,7 @@ month.
 ## Widgets and shortcuts
 
 **Android**
-:   A home-screen widget with the week's goal ring, your streak and one-tap starts. Long-press the app's icon for
+:   A home-screen widget with the bell standing on the days you've trained, your streak and one-tap starts. Long-press the app's icon for
     *Start a workout* and *Start a strength session*.
 
 **iOS**

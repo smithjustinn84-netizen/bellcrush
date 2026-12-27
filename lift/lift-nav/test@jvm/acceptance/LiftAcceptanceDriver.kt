@@ -15,6 +15,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isSelectable
@@ -32,10 +33,12 @@ import dev.justinsmith.interval.ui.JOURNEY_TIMEOUT
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.program
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeIntervalActivity
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import dev.justinsmith.lift.ui.LiftAppFixture
 import dev.justinsmith.lift.ui.liftAppTest
+import kotlinx.coroutines.flow.map
 import kotlin.test.assertEquals
 
 /**
@@ -49,8 +52,9 @@ class LiftAcceptanceDriver(ui: DesktopComposeUiTest, val app: LiftAppFixture) : 
     // Today
 
     fun seeNoSessionsYet() {
-        see("No sessions yet")
-        see("Bells, barbells, dumbbells, bodyweight, bands and the mat")
+        see("Start session")
+        scrollTo("Bells, barbells, dumbbells, bodyweight, bands and the mat")
+        scrollTo("No sessions yet")
     }
 
     fun startSession() {
@@ -98,7 +102,7 @@ class LiftAcceptanceDriver(ui: DesktopComposeUiTest, val app: LiftAppFixture) : 
     }
 
     /** About how long a day takes, as a program's sheet says of each of its days and Today of the day followed. */
-    fun seeEstimate(words: String) = see(words)
+    fun seeEstimate(words: String) = see(hasText(words, substring = true))
 
     /** From a program's sheet: follow it, which closes Programs. */
     fun followFromSheet() {
@@ -147,8 +151,9 @@ class LiftAcceptanceDriver(ui: DesktopComposeUiTest, val app: LiftAppFixture) : 
         app.storage.programs.rows.value.any { "custom:${it.uid}" == id && it.name == name && it.weeks == weeks }
     }
 
+    /** Where the day stands and about how long it takes are one line. */
     fun seeProgramDay(day: String, vararg exercises: String) {
-        see(day)
+        see(hasText(day, substring = true))
         exercises.forEach { see(it) }
     }
 
@@ -193,7 +198,7 @@ class LiftAcceptanceDriver(ui: DesktopComposeUiTest, val app: LiftAppFixture) : 
 
     fun pickDay(day: String) {
         tap(day)
-        see("Today's plan")
+        see(hasText("Up next", substring = true))
     }
 
     fun seeUpNext(progress: String) = see("Up next · $progress")
@@ -207,10 +212,11 @@ class LiftAcceptanceDriver(ui: DesktopComposeUiTest, val app: LiftAppFixture) : 
         see(left)
     }
 
-    /** The rest stands under the next set's card, the lift it leads to in view with its figure. */
-    fun seeRestLeadsTo(exercise: String) {
-        see("Next set")
-        seeNextLiftShown(exercise)
+    /** While it rests, the set the rest leads to stays on the board: [exercise] by name, at [load]. */
+    fun seeRestLeadsTo(exercise: String, load: String) {
+        see("Rest")
+        see(hasText(exercise) and isHeading())
+        see(load)
     }
 
     fun skipRest() = tap("Skip")
@@ -296,7 +302,10 @@ class LiftAcceptanceDriver(ui: DesktopComposeUiTest, val app: LiftAppFixture) : 
     fun saveSet() = tap("Save set")
 
     /** On the card about the next set, under its figure: the worst fault the lift is prone to. */
-    fun seeWatchFor(fault: String) = see("Watch for · $fault")
+    fun seeWatchFor(fault: String) {
+        see("Watch for")
+        see(fault)
+    }
 
     /** On the Log sheet: An EMOM, then Start EMOM on its draft's lift, which counts in. */
     fun startEmom() {
@@ -422,15 +431,19 @@ class LiftAcceptanceDriver(ui: DesktopComposeUiTest, val app: LiftAppFixture) : 
         tap("Save set")
     }
 
-    fun openTodaysPlan() = tap("Today's plan")
+    /** On the day's plan, under the set up next: the block of [exercise], opened to change it. */
+    fun openPlanned(exercise: String) = tap(exercise)
 
-    /** On Today's plan: skips the block of [exercise]. */
+    /** On the day's plan, under the set up next: skips the block of [exercise]. */
     fun skipBlock(exercise: String) {
-        tap(exercise)
+        openPlanned(exercise)
         tap("Skip this block")
     }
 
     // A program's last day and its recap
+
+    /** On the program's own page: the [day] it is on, of all its days. */
+    fun seeProgramOnDay(day: Int, of: Int) = see(hasText("Day $day of $of", substring = true))
 
     /** From Strength: starts [id]'s last day, logs each of its sets as planned, and finishes. */
     fun doTheLastDay(id: ProgramId) {

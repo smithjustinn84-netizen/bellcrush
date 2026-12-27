@@ -36,6 +36,7 @@ import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.ListCard
+import dev.justinsmith.interval.ui.LocalRowInset
 import dev.justinsmith.interval.ui.NameField
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.Sizes
@@ -45,6 +46,7 @@ import dev.justinsmith.interval.ui.WeekdayForm
 import dev.justinsmith.interval.ui.joined
 import dev.justinsmith.interval.ui.weekdayText
 import dev.justinsmith.interval.ui.workoutDescription
+import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -77,7 +79,7 @@ internal fun DescribeRoutineSheet(state: PlanUiState, onPlan: (DescribedRoutine)
                 hide()
             }
         }
-        Text(title, style = IntervalTheme.type.value, color = palette.text)
+        Text(title, style = IntervalTheme.type.title, color = palette.text)
         NameField(
             words,
             placeholder = stringResource(Res.string.plan_describe_placeholder),
@@ -119,7 +121,7 @@ private fun DescribedRoutinePreview(routine: DescribedRoutine, today: Long) {
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = Sizes.listRow)
-                    .padding(horizontal = Spacing.space16, vertical = Spacing.space8),
+                    .padding(horizontal = LocalRowInset.current, vertical = Spacing.space8),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
             ) {
@@ -156,7 +158,7 @@ private fun DescribedRoutinePreview(routine: DescribedRoutine, today: Long) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = Sizes.listRow)
-                    .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
+                    .padding(horizontal = LocalRowInset.current, vertical = Spacing.space12),
             )
         }
     }

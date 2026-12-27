@@ -1,5 +1,6 @@
 package dev.justinsmith.interval.plan
 
+import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.justinsmith.interval.data.HistoryStore
@@ -25,7 +26,12 @@ import dev.justinsmith.interval.timer.DAYS_PER_WEEK
 import dev.justinsmith.interval.timer.MINUTES_PER_DAY
 import dev.justinsmith.interval.timer.weekdayOf
 import dev.justinsmith.lift.data.LiftActivity
+import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramDay
+import dev.justinsmith.lift.domain.SetLog
+import dev.justinsmith.lift.domain.leadLoad
+import dev.justinsmith.lift.domain.program
+import dev.justinsmith.lift.domain.setsOldestFirst
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,13 +39,20 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 /**
  * A planned workout as the plan lists it. [programDay] is the day of the program a plan of its next day comes to
- * next, from where the program stands now; null for any other plan, or past the next two weeks.
+ * next, from where the program stands now, and [load] what that day is known by; null for any other plan, or past the
+ * next two weeks.
  */
-data class PlanEntry(val planId: Long, val workout: PlanWorkout, val programDay: Int? = null)
+data class PlanEntry(
+    val planId: Long,
+    val workout: PlanWorkout,
+    val programDay: Int? = null,
+    val load: Load? = null,
+)
 
 /** One weekday of the routine, 1 for Monday, and what is planned on it every week. */
 data class RoutineDay(val weekday: Int, val plans: List<PlanEntry>)
@@ -73,6 +86,8 @@ data class PlanUiState(
     val reminder: ReminderUi,
     /** The day of the program followed to do next, or null when none is followed. */
     val programDay: ProgramDay? = null,
+    /** What that day is known by: the bell, the bar or the dumbbell of its first lift. */
+    val programLoad: Load? = null,
     /** Of the routine's weekdays, how many hold a plan of the program's next day. */
     val programWeekdays: Int = 0,
     /** The routine's sessions on Lift a week, and its interval workouts. */
@@ -100,7 +115,13 @@ data class PlanUiState(
 }
 
 /** Everything done that the streak counts: the interval workouts, Lift's sessions and the sport days logged. */
-private class Done(val history: List<HistoryEntry>, val lifts: List<LiftWorkout>, val sports: List<LoggedSport>)
+private class Done(
+    val history: List<HistoryEntry>,
+    val lifts: List<LiftWorkout>,
+    val sports: List<LoggedSport>,
+    val sets: List<SetLog>,
+    val bells: List<Double>,
+)
 
 /**
  * The plan: the weekly goal, the routine for each weekday, and one-offs on dates to come. Adding goes
@@ -128,11 +149,11 @@ class PlanViewModel(
         combine(
             historyStore.history,
             historyStore.sportDays,
-            lift.sessions,
+            combine(lift.sessions, lift.bells, ::Pair),
             lift.programDay,
             clock.days(timestamps, dayCheckMillis),
-        ) { history, sports, sessions, programDay, _ ->
-            Done(history, sessions.asLiftWorkouts(), sports) to programDay
+        ) { history, sports, (sessions, bells), programDay, _ ->
+            Done(history, sessions.asLiftWorkouts(), sports, sessions.setsOldestFirst(), bells) to programDay
         },
     ) { planned, app, (done, programDay) -> buildState(planned, app, done, programDay) }
 
@@ -190,7 +211,11 @@ class PlanViewModel(
         val today = timestamps.dayNumber(clock.nowMillis())
         val log = TrainingLog(done.history, planned, today, done.lifts, done.sports, timestamps::dayNumber)
         val days = programDays(log, programDay)
-        val entries = planned.associateWith { PlanEntry(it.id, it.workout, days[it.id]) }
+        fun loadOf(day: ProgramDay?): Load? = day?.leadLoad(done.sets, done.bells)
+        val entries = planned.associateWith {
+            val day = days[it.id]
+            PlanEntry(it.id, it.workout, day, loadOf(day?.let { number -> programDay?.program?.day(number) }))
+        }
         val weekly = planned.filter { it.schedule is PlanSchedule.Weekly }
         return PlanUiState(
             goal = app.weeklyGoal,
@@ -215,6 +240,7 @@ class PlanViewModel(
             today = today,
             reminder = reminder(app.reminderMinuteOfDay),
             programDay = programDay,
+            programLoad = loadOf(programDay),
             programWeekdays = weekly
                 .filter { it.workout == PlanWorkout.Lift.ProgramDay }
                 .mapNotNull { (it.schedule as? PlanSchedule.Weekly)?.weekday }

@@ -21,6 +21,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
+import kotlinx.coroutines.flow.map
 
 /**
  * What an acceptance driver builds its operations from: seeing and tapping by what a person reads, each
@@ -67,27 +68,35 @@ open class AcceptanceSteps(protected val ui: DesktopComposeUiTest) {
         runCatching { ui.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text)) }.isSuccess
     }
 
+    /**
+     * Sees what [matcher] finds wherever it is on the page, scrolling its list or grid to it when it is out of view.
+     */
+    fun seeOnPage(matcher: SemanticsMatcher) = waitFor("to see ${matcher.description} on the page") {
+        ui.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() ||
+            runCatching { ui.onNode(hasScrollToNodeAction()).performScrollToNode(matcher) }.isSuccess
+    }
+
     /** Waits for [condition]; on a timeout, fails saying what was [expected] and what the screen shows instead. */
     fun waitFor(expected: String, condition: () -> Boolean) {
         try {
             ui.waitUntil(timeoutMillis = TIMEOUT_MILLIS, condition = condition)
         } catch (timeout: ComposeTimeoutException) {
-            throw AssertionError("Expected $expected. On screen: ${onScreen()}", timeout)
+            throw AssertionError("Expected $expected. On screen: ${ui.onScreen()}", timeout)
         }
     }
-
-    /** Every text on screen, what is typed in a field in quotes, and every content description in brackets. */
-    private fun onScreen(): List<String> =
-        ui.onAllNodes(SemanticsMatcher.keyIsDefined(Text) or SemanticsMatcher.keyIsDefined(ContentDescription))
-            .fetchSemanticsNodes()
-            .flatMap { node ->
-                node.config.getOrElse(Text) { emptyList() }.map { it.text } +
-                    listOfNotNull(node.config.getOrNull(EditableText)?.text?.ifEmpty { null }?.let { "“$it”" }) +
-                    node.config.getOrElse(ContentDescription) { emptyList() }.map { "[$it]" }
-            }
-            .distinct()
 
     private companion object {
         const val TIMEOUT_MILLIS = 5_000L
     }
 }
+
+/** Every text on screen, what is typed in a field in quotes, and every content description in brackets. */
+internal fun DesktopComposeUiTest.onScreen(): List<String> =
+    onAllNodes(SemanticsMatcher.keyIsDefined(Text) or SemanticsMatcher.keyIsDefined(ContentDescription))
+        .fetchSemanticsNodes()
+        .flatMap { node ->
+            node.config.getOrElse(Text) { emptyList() }.map { it.text } +
+                listOfNotNull(node.config.getOrNull(EditableText)?.text?.ifEmpty { null }?.let { "“$it”" }) +
+                node.config.getOrElse(ContentDescription) { emptyList() }.map { "[$it]" }
+        }
+        .distinct()

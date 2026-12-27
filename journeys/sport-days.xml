@@ -13,35 +13,35 @@
     <action>In the "Add to plan" sheet, tap "Sport"</action>
     <action>Verify that the sheet lists "BJJ", "Climbing", "Running" and "Something else", with "BJJ" picked</action>
     <action>Tap "Add to plan"</action>
-    <action>Verify that today's row shows a "BJJ class" chip with a pennant beside it</action>
+    <action>Verify that today's row shows a "BJJ class" block with a pennant on it</action>
     <action>Verify that the "Routine" heading reads "Every week · 1 sport day"</action>
     <action>Tap "Back"</action>
-    <action>Verify that "BJJ" is written under today's dot on the week, which is the plain one of a rest day</action>
-    <action>Verify that the card under the week reads "Before class" over "Before rolling" and "Mobility · 6 moves", with a "Start" button that says "9:00"</action>
-    <action>Verify that a line under the title reads today's weekday and "class day" over "Today is for the mat. Loosen up first.", and that the card's second step is "BJJ class" with "Counts toward your week" and "Log it"</action>
+    <action>Verify that "BJJ" is written at the foot of today's tile on the week, which is the plain one of a rest day</action>
+    <action>Verify that the poster at the top reads "Before class" over "Before rolling" and "Mobility · 6 moves · before BJJ", with a "Start" button that says "9 min"</action>
+    <action>Verify that the page is headed by today's weekday over "BJJ today. Loosen up first.", and that a tile under the poster has "BJJ class" with "Counts toward your week" and "Log it"</action>
     <action>Tap "Log it"</action>
     <action>Verify that a notice says "BJJ class logged" with "Undo"</action>
-    <action>Verify that today's dot on the week is filled and checked, the week card counts "1 day trained", the card under it says "Done for today" with "BJJ class" ticked and no "Start" shows, and the card after it says "Nothing more due"</action>
+    <action>Verify that the poster says "Nothing else due. I'm off to sleep." (or "That's the week's goal too. I'm off to sleep." where it meets one) with no "Start", that "BJJ class" over "Done · Counts toward your week" is ticked in a tile under it, and that today's tile on the week is filled and the week counts "1 day trained"</action>
     <action>Tap "Undo"</action>
-    <action>Verify that "Before class" leads again with "BJJ class" and its "Log it" as the step after it, and today's dot is the plain one again</action>
+    <action>Verify that "Before class" leads again with "BJJ class" and its "Log it" in a tile under it, and today's tile on the week is the plain one again</action>
     <action>Tap "Start" and verify that the workout shows "Get ready" with "Hip escape" and "Move 1 of 6"</action>
     <action>Tap "Skip" until the summary shows "6 moves", then tap "Close"</action>
-    <action>Verify that Today's card now shows "Before rolling" ticked, then "Up next · Today" with "BJJ class" and "Counts toward your week" over a "Log it" button, with no "Before class", and the week counts "1 day trained"</action>
+    <action>Verify that the poster now leads with "BJJ class" and "Counts toward your week" over a "Log it" button, with no "Before class", that "Before rolling" is ticked in a tile under it, and that the week counts "1 day trained"</action>
     <action>Tap the "Log" tab</action>
-    <action>Verify that the week card counts "1 day trained" with a "Mobility" row reading "1 of 1"</action>
-    <action>Tap today's dot on the week</action>
+    <action>Verify that the week reads "1" beside "day this week", with a "Mobility" row under its days reading "1 of 1"</action>
+    <action>Tap today on the week</action>
     <action>Verify that the day sheet shows "BJJ class" reading "Every" and today's weekday, with "Log it"</action>
     <action>Tap "Log it"</action>
     <action>Verify that the plan reads "Done" and a "BJJ class" row reading "Logged" has an "×"</action>
     <action>Close the sheet</action>
-    <action>Verify that the log lists "BJJ class" under "Today" and the week card's "Sport days" row reads "1 of 1"</action>
+    <action>Verify that the log lists "BJJ class" under "Today" and the week's "Sport days" row reads "1 of 1"</action>
     <action>Tap the "×" on the "BJJ class" row</action>
     <action>Verify that a notice says "Removed BJJ class" with "Undo", and the row is gone</action>
     <action>Tap the "Train" tab, then "All programs", and follow "Your first 100 swings"</action>
     <action>Tap the "Today" tab</action>
-    <action>Verify that "Up next · Today" still leads with "BJJ class" and "Log it" (the flow is done for today)</action>
-    <action>Verify that the step after it is "Your first 100 swings" under "If there is time", with "about 15 min" and "Do it now", and no "Start day 1" shows</action>
+    <action>Verify that the poster leads with "Your first 100 swings" under "If there is time", with "Day 1 of 12 · week 1" and a "Start day 1" button ending "~15 min" (the flow is done for today, so no "Before class" shows)</action>
+    <action>Verify that "BJJ class" is still to log, in a tile under the poster with "Log it", and that the page still says "BJJ today." under the weekday</action>
     <action>Tap "Log it"</action>
-    <action>Verify that the card now says "Done for today" under a line ending "done" and "That is the day.", and that "Your first 100 swings" waits in the card after it under "If there is time" with "Do it now" and no "Start day 1"</action>
+    <action>Verify that the poster now says "Nothing else due. I'm off to sleep." (or "That's the week's goal too. I'm off to sleep." where it meets one), and that "Your first 100 swings" waits in a tile under it, under "If there is time" with "Do it now" and no "Start day 1"</action>
   </actions>
 </journey>

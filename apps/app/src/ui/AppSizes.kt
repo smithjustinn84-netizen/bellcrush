@@ -19,17 +19,6 @@ internal object AppSizes {
      */
     val twoPaneMinWidth = 1000.dp
 
-    /** The app's mark on the About screen: the launcher icon's coin, at a size that reads as a logo. */
-    val aboutMark = 112.dp
-
-    /** The mark on the welcome's opening page, bare on the page: larger than About's, which sits on its coin. */
-    val welcomeMark = 144.dp
-
-    /** The mark on the opening's picture, and the least height of page the picture is shown on. */
-    val welcomeMarkOnArt = 64.dp
-    val welcomeArtRoom = 520.dp
-
-    /** A tab at the head of its page of the welcome: the pill the bar draws behind the selected tab's icon. */
-    val welcomeTabWidth = 56.dp
-    val welcomeTabHeight = 32.dp
+    /** The opening on the About screen: room for the bell to be thrown in. */
+    val aboutStage = 300.dp
 }

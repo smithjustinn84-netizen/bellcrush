@@ -1,6 +1,6 @@
 package dev.justinsmith.lift.domain
 
-/** The kind of program a built-in is, which groups it on the Programs page. */
+/** The kind of program a built-in is, which groups it on the Programs page, in this order: a sport's comes last. */
 enum class ProgramFamily {
     /** Light, with few lifts to learn: where someone new to the bell starts. */
     Beginner,
@@ -8,9 +8,6 @@ enum class ProgramFamily {
 
     /** After Dan John's kettlebell programming. */
     DanJohn,
-
-    /** Strength and conditioning for grapplers, light enough to sit beside mat time. */
-    Grappling,
 
     /** Bodyweight alone, or with bells, bands and the mat. */
     Mixed,
@@ -26,6 +23,9 @@ enum class ProgramFamily {
      * with bells, bodyweight and, for the all-rounder, the bar.
      */
     Functional,
+
+    /** Strength and conditioning for grapplers, light enough to sit beside mat time. */
+    Grappling,
 }
 
 /** The built-in programs, by a stable id that is stored. Screens name them from the app's strings. */

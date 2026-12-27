@@ -4,12 +4,12 @@ import dev.justinsmith.interval.history.HistoryDay
 import dev.justinsmith.interval.history.TodayAgenda
 import dev.justinsmith.interval.history.TrainingDay
 import dev.justinsmith.interval.history.UpNextItem
-import dev.justinsmith.interval.history.WorkoutKind
-import dev.justinsmith.interval.history.upNextKind
 import dev.justinsmith.interval.model.Sport
 import dev.justinsmith.interval.sensor.SensorCard
 import dev.justinsmith.interval.timer.IntervalConfig
+import dev.justinsmith.interval.timer.nameOf
 import dev.justinsmith.lift.domain.ReadinessReason
+import kotlinx.coroutines.flow.map
 
 // Today as a coach lays the day out: what is done, what is still to do and in what order, and what can wait.
 
@@ -45,8 +45,8 @@ sealed interface DoneStep {
     /** An interval workout or a flow: its [name] where it has one, else worded by its [config]; how long it ran. */
     data class Workout(val name: String?, val config: IntervalConfig, val elapsedSeconds: Int) : DoneStep
 
-    /** A session on Lift, by its [title], blank for one with none. */
-    data class Session(val title: String, val elapsedSeconds: Int) : DoneStep
+    /** A session on Lift, by its [title], blank for one with none, and the heaviest bell lifted in it. */
+    data class Session(val title: String, val elapsedSeconds: Int, val bellKg: Double? = null) : DoneStep
 
     /** A day of [sport], logged. */
     data class SportLogged(val sport: Sport) : DoneStep
@@ -87,6 +87,12 @@ fun todayPlan(agenda: TodayAgenda, done: List<DoneStep>): TodayPlan {
     }
 }
 
+/**
+ * What Today's poster is for: the first step there is to train, a session, a workout or a flow, since that is what the
+ * app runs; a day of a sport, which it only logs, leads a day that holds nothing else.
+ */
+val TodayPlan.featured: UpNextItem? get() = steps.firstOrNull { it !is UpNextItem.SportDay } ?: steps.firstOrNull()
+
 /** Whether [item], a step after the first on a day with a sport, is the program's day stood back: for spare time. */
 fun TodayPlan.spare(item: UpNextItem): Boolean =
     item is UpNextItem.Lift && item.planId == null && !item.resume && item != steps.firstOrNull() &&
@@ -96,29 +102,19 @@ fun TodayPlan.spare(item: UpNextItem): Boolean =
 internal fun TrainingDay.doneSteps(nameOf: (IntervalConfig) -> String?): List<DoneStep> {
     val timed = workouts.map {
         it.finishedAtEpochMillis to DoneStep.Workout(nameOf(it.config), it.config, it.elapsedSeconds)
-    } + liftWorkouts.map { it.finishedAtEpochMillis to DoneStep.Session(it.title, it.elapsedSeconds) }
+    } + liftWorkouts.map { it.finishedAtEpochMillis to DoneStep.Session(it.title, it.elapsedSeconds, it.bellKg) }
     return timed.sortedBy { it.first }.map { it.second } + sports.map { DoneStep.SportLogged(it.sport) }
 }
 
-/** The kind of day today is, which the line over the day says: by what it holds, done once nothing is left. */
-sealed interface DayKind {
-    /** A day of [sport], still to log. */
-    data class SportDay(val sport: Sport) : DayKind
+/** The bell the day was done with, as the week has it: the heaviest lifted where strength took the most of it. */
+internal val List<DoneStep>.bellKg: Double?
+    get() {
+        val (sessions, others) = partition { it is DoneStep.Session }
+        if (sessions.sumOf { it.seconds } < others.sumOf { it.seconds }) return null
+        return sessions.mapNotNull { (it as DoneStep.Session).bellKg }.maxOrNull()
+    }
 
-    data object Strength : DayKind
-
-    data object Conditioning : DayKind
-
-    data object Mobility : DayKind
-
-    /** Nothing asked of today, and nothing done. */
-    data object Rest : DayKind
-
-    /** Everything today asked for is done. */
-    data object Done : DayKind
-}
-
-/** What the coach says of the day, under its [DayKind]: at most one of these, the first that holds. */
+/** What the coach says of the day, under its name: at most one of these, the first that holds. */
 sealed interface CoachNote {
     /** A day to take easier, and why. */
     data class Taxed(val reason: ReadinessReason) : CoachNote
@@ -134,48 +130,13 @@ sealed interface CoachNote {
 
     /** A training day not yet started, short of the week's [goal]: today makes it [days] trained. */
     data class TowardGoal(val days: Int, val goal: Int) : CoachNote
-
-    /** A training day with [count] steps still to do; [started] once something today is done. */
-    data class Steps(val count: Int, val started: Boolean) : CoachNote
 }
 
 /**
- * The colour a day goes by, from its kind: the accent for strength, as Lift is marked everywhere, and for a
- * sport's day and a day done; the work mark for conditioning; the rest mark for mobility and a rest day.
- */
-enum class DayTone { Accent, Work, Rest }
-
-/** The tone this kind of day takes: its Start and its step's number are drawn in it. */
-val DayKind.tone: DayTone
-    get() = when (this) {
-        DayKind.Conditioning -> DayTone.Work
-        DayKind.Mobility, DayKind.Rest -> DayTone.Rest
-        is DayKind.SportDay, DayKind.Strength, DayKind.Done -> DayTone.Accent
-    }
-
-/** The kind of day this plan makes today. */
-val TodayPlan.kind: DayKind
-    get() {
-        val sport = steps.firstNotNullOfOrNull { (it as? UpNextItem.SportDay)?.sport }
-        return when {
-            sport != null -> DayKind.SportDay(sport)
-
-            steps.isEmpty() -> if (done.isEmpty()) DayKind.Rest else DayKind.Done
-
-            else -> when (upNextKind(steps.first())) {
-                WorkoutKind.Strength -> DayKind.Strength
-                WorkoutKind.Mobility -> DayKind.Mobility
-                else -> DayKind.Conditioning
-            }
-        }
-    }
-
-/**
- * What there is to say of the day, or null with nothing to speak of: that it is one to take easier ([taxed], while
- * something to train leads it), that it is a sport's, that it is done (and whether the week's [goal] is, by the
- * days [trained] this week), that it is a rest day (only [resting], in a week with something still to come), or on a
- * plain training day where today takes the week while the goal is short, else how much the day holds. So a day with
- * anything to it always has its line, and the cards under it keep their place from day to day.
+ * What there is to say of the day, or null for a plain one, which is left to the bell: that it is one to take easier
+ * ([taxed], while something to train leads it), that it is a sport's, that it is done (and whether the week's [goal]
+ * is, by the days [trained] this week), that it is a rest day (only [resting], in a week with something still to
+ * come), or where today takes the week while the goal is short.
  */
 fun TodayPlan.note(taxed: ReadinessReason?, trained: Int = 0, goal: Int? = null): CoachNote? {
     val lead = steps.firstOrNull()
@@ -191,12 +152,10 @@ fun TodayPlan.note(taxed: ReadinessReason?, trained: Int = 0, goal: Int? = null)
 
         resting -> CoachNote.RestDay
 
-        steps.isEmpty() -> null
-
         // Today counts toward the week once anything of it is done; until then it is the day the week takes.
-        done.isEmpty() && goal != null && !goalMet -> CoachNote.TowardGoal(trained + 1, goal)
+        steps.isNotEmpty() && done.isEmpty() && goal != null && !goalMet -> CoachNote.TowardGoal(trained + 1, goal)
 
-        else -> CoachNote.Steps(steps.size, started = done.isNotEmpty())
+        else -> null
     }
 }
 

@@ -3,6 +3,7 @@ package dev.justinsmith.interval.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,14 +48,17 @@ fun <T> HowWasIt(
         // The first value is the note handed in: only what is typed goes back.
         snapshotFlow { noteState.text.toString() }.drop(1).collect { noteChange(it) }
     }
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
+    Column(
+        modifier.fillMaxWidth().tile().padding(Spacing.space16),
+        verticalArrangement = Arrangement.spacedBy(Spacing.space12),
+    ) {
         Text(
             title,
-            style = IntervalTheme.type.label,
-            color = IntervalTheme.palette.textDim,
+            style = IntervalTheme.type.section,
+            color = IntervalTheme.palette.text,
             modifier = Modifier.semantics { heading() },
         )
-        SegmentedPicker(efforts, effort, effortLabel, onEffortChange, maxLines = 2)
+        SegmentedPicker(efforts, effort, effortLabel, onEffortChange, check = false, maxLines = 2)
         // A line until it is written, then as many as it takes, up to four; the keyboard's Done puts it away, as on
         // a field of one.
         NameField(

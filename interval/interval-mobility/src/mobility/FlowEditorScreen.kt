@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -66,11 +64,10 @@ import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.timer.keyed
 import dev.justinsmith.interval.ui.AccentButton
 import dev.justinsmith.interval.ui.BackAction
+import dev.justinsmith.interval.ui.BesideOrUnder
+import dev.justinsmith.interval.ui.ControlTile
 import dev.justinsmith.interval.ui.DragHandle
-import dev.justinsmith.interval.ui.GroupLabel
-import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.LocalNotices
 import dev.justinsmith.interval.ui.MoveNumberBadge
 import dev.justinsmith.interval.ui.MoveThumb
@@ -84,13 +81,18 @@ import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.SegmentedPicker
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.isLargeText
+import dev.justinsmith.interval.ui.longestWordWidth
 import dev.justinsmith.interval.ui.pressScale
 import dev.justinsmith.interval.ui.rememberReorderState
 import dev.justinsmith.interval.ui.reorderItem
 import dev.justinsmith.interval.ui.rep
+import dev.justinsmith.interval.ui.seam
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Resolves the editor's ViewModel for the flow [id] (one of the user's), a copy of the shipped flow [copyOf], or a
@@ -152,18 +154,19 @@ fun FlowEditorScreen(state: FlowEditorUiState, actions: FlowEditorActions, modif
     val title = stringResource(if (state.edits) Res.string.flow_edit_title else Res.string.flow_new_title)
     ScrollPage(title, modifier, navigation = { BackAction(actions.onBack) }, foot = { Foot(state, actions) }) {
         FlowWords(draft, actions.onChange)
-        GroupLabel(stringResource(Res.string.flow_moves))
-        MoveList(
-            draft.moves,
-            onOpen = { editing = it },
-            onMove = { index, by -> actions.onChange { it.moving(index, by) } },
-        )
-        SecondaryButton(
-            stringResource(Res.string.flow_add_move),
-            { adding = true },
-            Modifier.fillMaxWidth().padding(top = Spacing.space12),
-            enabled = draft.roomForMore,
-        )
+        TitledTile(stringResource(Res.string.flow_moves)) {
+            MoveList(
+                draft.moves,
+                onOpen = { editing = it },
+                onMove = { index, by -> actions.onChange { it.moving(index, by) } },
+            )
+            SecondaryButton(
+                stringResource(Res.string.flow_add_move),
+                { adding = true },
+                Modifier.fillMaxWidth().padding(Spacing.space16),
+                enabled = draft.roomForMore,
+            )
+        }
         if (state.edits) {
             QuietTextButton(
                 stringResource(Res.string.flow_delete),
@@ -206,51 +209,42 @@ private fun FlowWords(draft: FlowDraft, onChange: ((FlowDraft) -> FlowDraft) -> 
     LaunchedEffect(name, note) {
         snapshotFlow { name.text.toString() to note.text.toString() }.collect { (typedName, typedNote) ->
             change {
-                if (it.name == typedName &&
-                    it.note == typedNote
-                ) {
-                    it
-                } else {
-                    it.copy(name = typedName, note = typedNote)
-                }
+                val same = it.name == typedName && it.note == typedNote
+                if (same) it else it.copy(name = typedName, note = typedNote)
             }
         }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-        // Each field under its name: filled in, a field with only a placeholder to say what it is says nothing.
-        GroupLabel(stringResource(Res.string.flow_name))
-        NameField(
-            name,
-            placeholder = stringResource(Res.string.flow_name_placeholder),
-            label = stringResource(Res.string.flow_name_label),
-            maxLength = Flow.NAME_MAX_LENGTH,
-            capitalization = KeyboardCapitalization.Sentences,
-        )
-        GroupLabel(stringResource(Res.string.flow_use))
-        SegmentedPicker(
-            FlowUse.entries,
-            draft.use,
-            label = {
-                stringResource(
-                    if (it ==
-                        FlowUse.Before
-                    ) {
-                        Res.string.flow_use_before
-                    } else {
-                        Res.string.flow_use_after
-                    },
-                )
-            },
-            onSelect = { use -> change { it.copy(use = use) } },
-            maxLines = 2,
-        )
-        GroupLabel(stringResource(Res.string.flow_note))
-        NameField(
-            note,
-            placeholder = stringResource(Res.string.flow_note_placeholder),
-            label = stringResource(Res.string.flow_note_label),
-            maxLength = Flow.NOTE_MAX_LENGTH,
-        )
+    // Each field under its name: filled in, a field with only a placeholder to say what it is says nothing.
+    Column {
+        ControlTile(stringResource(Res.string.flow_name), Modifier.seam()) {
+            NameField(
+                name,
+                placeholder = stringResource(Res.string.flow_name_placeholder),
+                label = stringResource(Res.string.flow_name_label),
+                maxLength = Flow.NAME_MAX_LENGTH,
+                capitalization = KeyboardCapitalization.Sentences,
+            )
+        }
+        ControlTile(stringResource(Res.string.flow_use), Modifier.seam()) {
+            SegmentedPicker(
+                FlowUse.entries,
+                draft.use,
+                label = {
+                    stringResource(if (it == FlowUse.Before) Res.string.flow_use_before else Res.string.flow_use_after)
+                },
+                onSelect = { use -> change { it.copy(use = use) } },
+                check = false,
+                maxLines = 2,
+            )
+        }
+        ControlTile(stringResource(Res.string.flow_note), Modifier.seam()) {
+            NameField(
+                note,
+                placeholder = stringResource(Res.string.flow_note_placeholder),
+                label = stringResource(Res.string.flow_note_label),
+                maxLength = Flow.NOTE_MAX_LENGTH,
+            )
+        }
     }
 }
 
@@ -262,11 +256,16 @@ private fun FlowWords(draft: FlowDraft, onChange: ((FlowDraft) -> FlowDraft) -> 
 private fun MoveList(moves: List<Move>, onOpen: (Int) -> Unit, onMove: (index: Int, by: Int) -> Unit) {
     val palette = IntervalTheme.palette
     if (moves.isEmpty()) {
-        Text(stringResource(Res.string.flow_no_moves), style = IntervalTheme.type.meta, color = palette.textDim)
+        Text(
+            stringResource(Res.string.flow_no_moves),
+            style = IntervalTheme.type.meta,
+            color = palette.textDim,
+            modifier = Modifier.padding(horizontal = Spacing.space16),
+        )
         return
     }
     val order = rememberReorderState()
-    ListCard {
+    Column {
         moves.forEachIndexed { index, move ->
             Column(
                 Modifier
@@ -329,21 +328,30 @@ private fun EditorMoveRowBody(number: Int, move: Move, onOpen: () -> Unit, modif
         MoveNumberBadge(number)
         Column(Modifier.weight(1f)) {
             val name = move.name.ifBlank { stringResource(Res.string.flow_move_unnamed) }
-            // The time under the name, which has the row's width: how the move is done is on its sheet.
-            Text(
-                name,
-                style = IntervalTheme.type.label,
-                color = if (move.name.isBlank()) palette.danger else palette.text,
+            // The time at the name's end, or under it with large text, where "0:40 a side" leaves a name no room.
+            BesideOrUnder(
+                main = {
+                    Text(
+                        name,
+                        style = IntervalTheme.type.label,
+                        color = if (move.name.isBlank()) palette.danger else palette.text,
+                    )
+                },
+                trailing = {
+                    val time = formatClock(move.seconds)
+                    Text(
+                        if (move.sided) stringResource(Res.string.mobility_move_time_sides, time) else time,
+                        style = IntervalTheme.type.label,
+                        color = palette.textDim,
+                    )
+                },
+                gap = Spacing.space12,
+                mainMinWidth = longestWordWidth(name, IntervalTheme.type.label),
+                under = isLargeText(),
             )
-            val time = formatClock(move.seconds)
-            Text(
-                if (move.sided) stringResource(Res.string.mobility_move_time_sides, time) else time,
-                style = IntervalTheme.type.meta,
-                color = palette.textDim,
-            )
+            if (move.cue.isNotBlank()) Text(move.cue, style = IntervalTheme.type.meta, color = palette.textDim)
         }
         move.rep?.let { MoveThumb(it) }
-        Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.chipIcon))
     }
 }
 
@@ -365,6 +373,7 @@ private fun ColumnScope.Foot(state: FlowEditorUiState, actions: FlowEditorAction
     AccentButton(stringResource(Res.string.flow_save), actions.onSave, Modifier.fillMaxWidth(), state.canSave)
 }
 
+/** A copy of the shipped flow whose moves are Lift's exercises, so its rows have their figures. */
 @PreviewFormFactors
 @Composable
 private fun FlowEditorScreenPreview() {

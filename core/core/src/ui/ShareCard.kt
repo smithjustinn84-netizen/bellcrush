@@ -1,16 +1,13 @@
 package dev.justinsmith.interval.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,7 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
@@ -46,6 +45,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -57,7 +58,7 @@ import dev.justinsmith.core.resources.share_as_text
 import dev.justinsmith.core.resources.share_card_cd
 import dev.justinsmith.core.resources.share_card_cycle_pose
 import dev.justinsmith.core.resources.share_card_mark
-import dev.justinsmith.core.resources.share_card_toggle_backdrop
+import dev.justinsmith.core.resources.share_card_toggle_black
 import dev.justinsmith.core.resources.share_card_toggle_figure
 import dev.justinsmith.core.resources.share_card_toggle_hr
 import dev.justinsmith.core.resources.share_card_toggle_week
@@ -66,6 +67,17 @@ import dev.justinsmith.core.resources.share_sheet_title
 import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
 import dev.justinsmith.interval.platform.HeartRate
 import dev.justinsmith.interval.timer.WeekStanding
+import dev.justinsmith.interval.ui.bell.AppMark
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.BellRack
+import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.interval.ui.bell.PressedFigures
+import dev.justinsmith.interval.ui.bell.RackBell
+import dev.justinsmith.interval.ui.bell.RackPlace
+import dev.justinsmith.interval.ui.bell.StageLight
+import dev.justinsmith.interval.ui.bell.StagePile
+import dev.justinsmith.interval.ui.bell.StageStill
+import dev.justinsmith.interval.ui.bell.stageLight
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -73,20 +85,14 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /**
- * A telemetry figure on a [ShareCard]: its [value] in tabular Barlow Condensed, an optional inline [unit]
- * ("kg", "bpm", "kcal"), and its uppercase [label] beneath it ("1,440" + "kg" over "Volume").
+ * A figure on a [ShareCard]: its [value], a [unit] after it where it has one ("kg", "bpm"), and what it counts
+ * ([label]): "1,440" "kg" over "Volume".
  */
 @Immutable
-data class ShareStat(
-    val value: String,
-    val label: String,
-    val unit: String? = null,
-    val accent: Boolean = false,
-)
+data class ShareStat(val value: String, val label: String, val unit: String? = null)
 
 /**
- * Heart-rate telemetry composited onto a [ShareCard]: 5-second [samples] drawn through [HeartRateChart] with
- * its [HEART_RATE_CHART_SHADER] zone banding, keyed to [maxBpm], with optional work-interval [marks].
+ * A heart rate on a [ShareCard]: [samples] five seconds apart, read against [maxBpm], with the work in it at [marks].
  */
 @Immutable
 data class ShareHeartRate(
@@ -100,283 +106,238 @@ data class ShareHeartRate(
     val averageBpm: Int? get() = validSamples.takeIf { it.isNotEmpty() }?.average()?.roundToInt()
 }
 
-/**
- * Interactive display configuration for a [ShareCard], controlled live in [ShareCardSheet] before PNG capture:
- * toggle individual telemetry layers and scrub [movementProgress] through the primary movement's kinematic rep.
- */
+/** What of a [ShareCard] is shown, as [ShareCardSheet]'s switches have it before the picture is taken. */
 @Immutable
 data class ShareCardConfig(
     val showHeartRate: Boolean = true,
-    val showWeekBadge: Boolean = true,
-    /** The movement's figure, in the room the heart rate leaves when it is off or was never read. */
-    val showFigure: Boolean = true,
-    /** Normalized kinematic phase in `[0, 1]`, or null to freeze at the movement's iconic [ExerciseRep.still]. */
+    val showWeek: Boolean = true,
+    /** Whether the athlete doing the movement stands on the card, in place of what it was done with. */
+    val showFigure: Boolean = false,
+    /** How far through its rep the athlete is, from 0 to 1, or null at the pose the movement is known by. */
     val movementProgress: Float? = null,
-    /**
-     * Whether the card is printed on the studio's chalked slate rather than the plain pine stock: the poster, not
-     * the readout. Off unless asked for.
-     */
-    val studioBackdrop: Boolean = false,
+    /** Whether the card is on black cast iron rather than on the colour of what was done. */
+    val onIron: Boolean = false,
 )
 
 /**
- * A finished workout or session as an industrial telemetry readout picture to send: [eyebrow] (what it was and
- * when) over its [title] and [subtitle], an optional [week] standing badge (`WeekRing` / `ProgressRing` dial
- * shader), [art] (timeline waveform, records, or lift summary) with the figure of [movement] beside it, or under it a
- * [heartRate] telemetry module with [HeartRateChart] and its zone-banding shader, which takes the figure's room;
- * tabular Barlow Condensed [stats], and the app's colophon at its foot.
+ * A finished workout or session as a picture to send, the finish as the app itself had it: the bell it was done with
+ * ([body]) on the [figure] it came to, over the [pile] of what was done to get there, and under them the [title], what
+ * the figure counts and the [subtitle]. Then on black what was in it ([detail]), its [heartRate] and its [stats]; and
+ * at the foot the app's mark and name, with the [week]'s days beside them. [eyebrow] is when it was.
  *
- * Always dark and always laid out at [Sizes.shareCardWidth] by [Sizes.shareCardHeight] at a fixed density with
- * `fontScale = 1f`, so the exported PNG is 1080 by 1350 pixels (4:5) on every device and text scale.
+ * Always laid out at [Sizes.shareCardWidth] by [Sizes.shareCardHeight] at a fixed density with `fontScale = 1f`, so the
+ * exported PNG is 1080 by 1350 pixels (4:5) on every device, in either theme and at any text size.
  */
 @Composable
 fun ShareCard(
     eyebrow: String,
     title: String,
+    figure: ShareStat,
     stats: List<ShareStat>,
     modifier: Modifier = Modifier,
+    body: BellBody = LocalCoach.current,
     subtitle: String? = null,
     week: WeekStanding? = null,
+    pile: StagePile? = null,
     heartRate: ShareHeartRate? = null,
     movement: ExerciseRep? = null,
     config: ShareCardConfig = ShareCardConfig(),
-    art: @Composable BoxScope.() -> Unit = {},
+    detail: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     CompositionLocalProvider(
         LocalDensity provides Density(SHARE_CARD_DENSITY, fontScale = 1f),
         LocalLayoutDirection provides LayoutDirection.Ltr,
     ) {
-        IntervalTheme(darkTheme = true) {
-            val showHeart = heartRate != null && heartRate.hasChart && config.showHeartRate
-            val showWeek = week != null && config.showWeekBadge
-            Box(modifier.size(Sizes.shareCardWidth, Sizes.shareCardHeight)) {
-                ShareTelemetryBackdrop(studio = config.studioBackdrop)
-                ShareCardBody(
-                    eyebrow = eyebrow,
-                    title = title,
-                    subtitle = subtitle,
-                    week = week.takeIf { showWeek },
-                    heartRate = heartRate.takeIf { showHeart },
-                    stats = stats,
-                    figure = movement?.takeIf { config.showFigure && !showHeart }?.let { rep ->
-                        { ShareMovementFigure(rep, config.movementProgress, Modifier.fillMaxHeight()) }
-                    },
-                    art = art,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ShareCardBody(
-    eyebrow: String,
-    title: String,
-    subtitle: String?,
-    week: WeekStanding?,
-    heartRate: ShareHeartRate?,
-    stats: List<ShareStat>,
-    figure: (@Composable () -> Unit)?,
-    art: @Composable BoxScope.() -> Unit,
-) {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(
-                start = Spacing.space20,
-                end = Spacing.space20,
-                top = Spacing.space20,
-                bottom = Spacing.space16,
-            ),
-    ) {
-        ShareHeader(eyebrow, title, subtitle, week)
-        Column(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(vertical = Spacing.space8),
-            verticalArrangement = Arrangement.spacedBy(Spacing.space8, Alignment.CenterVertically),
-        ) {
-            Row(
-                Modifier.fillMaxWidth().weight(1f, fill = heartRate == null),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
-                verticalAlignment = Alignment.CenterVertically,
+        IntervalTheme(darkTheme = true, coach = LocalCoach.current) {
+            val light = if (config.onIron) StageLight.night(body) else StageLight.day(body)
+            val paint = StageLight.night(body).figures
+            Column(
+                modifier
+                    .size(Sizes.shareCardWidth, Sizes.shareCardHeight)
+                    .background(Fields.iron.fill),
             ) {
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center, content = art)
-                figure?.invoke()
+                Column(Modifier.weight(1f).fillMaxWidth().clipToBounds().stageLight(body) { light.dim }) {
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                        ShareStage(body, figure, pile, movement.takeIf { config.showFigure }, config, light)
+                        Text(
+                            eyebrow,
+                            Modifier.padding(horizontal = Spacing.space16, vertical = Spacing.space12)
+                                .fillMaxWidth(CORNER_SHARE),
+                            style = IntervalTheme.type.label,
+                            color = light.field.ink,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    ShareWords(title, subtitle, figure, light.field)
+                }
+                InkedFor(Fields.iron) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(horizontal = Spacing.space16, vertical = Spacing.space12),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.space12),
+                    ) {
+                        detail?.let { Column(verticalArrangement = Arrangement.spacedBy(Spacing.space4), content = it) }
+                        heartRate?.takeIf { it.hasChart && config.showHeartRate }?.let { ShareHeartLine(it) }
+                        if (stats.isNotEmpty()) ShareStats(stats, paint)
+                        ShareFoot(week.takeIf { config.showWeek }, body)
+                    }
+                }
             }
-            heartRate?.let { ShareHeartRatePanel(it) }
         }
-        if (stats.isNotEmpty()) ShareStats(stats)
-        ShareMark()
     }
 }
 
+/** The bell on what it came to; or with its switch on, the athlete who did it, on the same number. */
 @Composable
-private fun ShareHeader(eyebrow: String, title: String, subtitle: String?, week: WeekStanding?) {
-    val palette = IntervalTheme.palette
-    val type = IntervalTheme.type
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
-        verticalAlignment = Alignment.Top,
+private fun ShareStage(
+    body: BellBody,
+    figure: ShareStat,
+    pile: StagePile?,
+    movement: ExerciseRep?,
+    config: ShareCardConfig,
+    light: StageLight,
+) {
+    // The whole of it: what is after a decimal point is not worth a figure this size.
+    val figures = figure.value.substringBefore('.').filter { it.isDigit() || it == ':' }
+    val said = Modifier.semantics { text = AnnotatedString(figure.value) }
+    if (movement == null) {
+        StageStill(
+            body,
+            figures,
+            Modifier.fillMaxSize().padding(top = Spacing.space8).then(said),
+            asleep = config.onIron,
+            whole = true,
+            pile = pile,
+            fills = true,
+        )
+        return
+    }
+    Box(Modifier.fillMaxSize().then(said), contentAlignment = Alignment.BottomCenter) {
+        PressedFigures(
+            figures,
+            light.figures,
+            Modifier.fillMaxWidth().padding(horizontal = Spacing.space12).height(Sizes.shareFigure),
+        )
+        ShareFigure(
+            movement,
+            config.movementProgress,
+            light.field,
+            Modifier.padding(bottom = Sizes.shareFigure - Sizes.shareFigureSunk),
+        )
+    }
+}
+
+/** Who counted: the app's mark and name, and at the other end the [week]'s days, each asleep on what was done. */
+@Composable
+private fun ShareFoot(week: WeekStanding?, body: BellBody) = Row(
+    Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    AppMark(Modifier.size(Sizes.shareMark).clip(Corners.control))
+    Text(
+        stringResource(Res.string.share_card_mark),
+        Modifier.weight(1f),
+        style = IntervalTheme.type.stat,
+        color = IntervalTheme.palette.text,
+        maxLines = 1,
+    )
+    if (week != null) {
+        BellRack(
+            List(maxOf(week.goal ?: 0, week.count)) { day ->
+                RackBell(body, if (day < week.count) RackPlace.Lifted else RackPlace.Ahead)
+            },
+            Modifier.size(Sizes.shareWeek, Sizes.shareMark),
+            ink = IntervalTheme.palette.text,
+        )
+    }
+}
+
+/** Under the number: what was done, what the number counts at its end, and how it was done. */
+@Composable
+private fun ShareWords(title: String, subtitle: String?, figure: ShareStat, field: Field) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = Spacing.space16, vertical = Spacing.space12),
+        verticalArrangement = Arrangement.spacedBy(Spacing.space4),
     ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                eyebrow.uppercase(),
-                style = type.caption.copy(
-                    letterSpacing = EYEBROW_TRACKING_SP.sp,
-                    fontFeatureSettings = TABULAR_NUMERALS,
-                ),
-                color = palette.accent,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
             Text(
                 title,
-                Modifier.padding(top = Spacing.space4),
-                style = type.title.copy(fontSize = CARD_TITLE_SP.sp, lineHeight = CARD_TITLE_LINE_SP.sp),
-                color = palette.text,
+                Modifier.weight(1f).alignByBaseline(),
+                style = IntervalTheme.type.headline,
+                color = field.ink,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            subtitle?.let {
-                JoinedText(
-                    it,
-                    type.meta.copy(fontFeatureSettings = TABULAR_NUMERALS),
-                    palette.textDim,
-                    Modifier.padding(top = Spacing.space4),
-                )
-            }
+            Text(
+                figure.label,
+                Modifier.alignByBaseline(),
+                style = IntervalTheme.type.section,
+                color = field.ink,
+                maxLines = 1,
+                softWrap = false,
+            )
         }
-        week?.let { ShareWeekBadge(it) }
+        subtitle?.let {
+            Text(
+                it,
+                style = IntervalTheme.type.label,
+                color = field.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
+/** The figures beside each other, each in the bell's [paint]. */
 @Composable
-private fun ShareStats(stats: List<ShareStat>) {
-    val palette = IntervalTheme.palette
-    val compact = stats.size >= COMPACT_STAT_COUNT
-    Column(Modifier.fillMaxWidth()) {
-        Spacer(Modifier.fillMaxWidth().height(Sizes.hairline).background(palette.line))
-        Row(
-            Modifier.fillMaxWidth().padding(top = Spacing.space12),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            stats.forEachIndexed { index, stat ->
-                if (index > 0) {
-                    Spacer(
-                        Modifier
-                            .padding(horizontal = if (compact) Spacing.space4 else Spacing.space8)
-                            .width(Sizes.hairline)
-                            .height(Sizes.shareStatDividerHeight)
-                            .background(palette.line.copy(alpha = STAT_DIVIDER_ALPHA)),
-                    )
-                }
-                ShareStatCell(stat, compact, Modifier.weight(1f))
-            }
+private fun ShareStats(stats: List<ShareStat>, paint: Color) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
+        stats.forEach { stat ->
+            ShareStatOf(stat, paint, compact = stats.size >= COMPACT_STAT_COUNT, Modifier.weight(1f))
         }
     }
 }
 
 @Composable
-private fun ShareStatCell(stat: ShareStat, compact: Boolean, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+private fun ShareStatOf(stat: ShareStat, paint: Color, compact: Boolean, modifier: Modifier = Modifier) {
     val type = IntervalTheme.type
+    val palette = IntervalTheme.palette
     val valueSize = if (compact) STAT_VALUE_COMPACT_SP.sp else STAT_VALUE_SP.sp
-    val unitSize = if (compact) STAT_UNIT_COMPACT_SP.sp else STAT_UNIT_SP.sp
     Column(modifier) {
-        Row(
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(if (compact) Spacing.space4 / 2 else Spacing.space4),
-        ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             // Shrinks to fit rather than cut: a session past an hour, "2:06:48", is wider than a third of the card
             // at full size. Weighted, so the unit is measured first and the value takes what is left; a line
             // height in em, so it shrinks with the font.
             BasicText(
                 stat.value,
-                Modifier.weight(1f, fill = false),
-                style = type.stat.copy(
-                    color = if (stat.accent) palette.accent else palette.text,
-                    fontSize = valueSize,
-                    lineHeight = 1.em,
-                    fontFeatureSettings = TABULAR_NUMERALS,
-                ),
+                Modifier.weight(1f, fill = false).alignByBaseline(),
+                style = type.stat.copy(color = paint, fontSize = valueSize, lineHeight = 1.em),
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Ellipsis,
-                autoSize = TextAutoSize.StepBased(
-                    minFontSize = if (compact) STAT_VALUE_COMPACT_MIN_SP.sp else STAT_VALUE_MIN_SP.sp,
-                    maxFontSize = valueSize,
-                ),
+                autoSize = TextAutoSize.StepBased(minFontSize = STAT_VALUE_MIN_SP.sp, maxFontSize = valueSize),
             )
-            stat.unit?.let { unit ->
+            stat.unit?.let {
                 Text(
-                    unit.uppercase(),
-                    Modifier.padding(bottom = if (compact) Spacing.space4 / 2 else Spacing.space4),
-                    style = type.section.copy(
-                        fontSize = unitSize,
-                        lineHeight = unitSize,
-                        fontFeatureSettings = TABULAR_NUMERALS,
-                    ),
-                    color = palette.textDim,
+                    it,
+                    Modifier.alignByBaseline(),
+                    style = type.meta,
+                    color = palette.text,
                     maxLines = 1,
                     softWrap = false,
                 )
             }
         }
-        Text(
-            stat.label.uppercase(),
-            Modifier.padding(top = Spacing.space4),
-            style = type.caption.copy(
-                fontSize = STAT_LABEL_SP.sp,
-                lineHeight = STAT_LABEL_LINE_SP.sp,
-                letterSpacing = STAT_LABEL_TRACKING_SP.sp,
-            ),
-            color = palette.textDim,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-/** The foot: a hairline, then the app's name in varsity gold beside the three-phase telemetry mark. */
-@Composable
-private fun ShareMark() {
-    val palette = IntervalTheme.palette
-    Column(Modifier.fillMaxWidth()) {
-        Spacer(
-            Modifier.padding(top = Spacing.space12).fillMaxWidth().height(Sizes.hairline).background(palette.line),
-        )
-        Row(
-            Modifier.fillMaxWidth().padding(top = Spacing.space8),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                stringResource(Res.string.share_card_mark).uppercase(),
-                style = IntervalTheme.type.control.copy(
-                    fontSize = FOOTER_MARK_SP.sp,
-                    lineHeight = FOOTER_MARK_SP.sp,
-                    letterSpacing = FOOTER_TRACKING_SP.sp,
-                ),
-                color = palette.accent,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space4)) {
-                val swatch = Modifier.size(Sizes.coachDot, Sizes.shareHeaderRule).clip(Corners.full)
-                Box(swatch.background(palette.prepMark))
-                Box(swatch.background(palette.workMark))
-                Box(swatch.background(palette.restMark))
-            }
-        }
+        Text(stat.label, style = type.meta, color = palette.textDim, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
 /**
- * Share's interactive sheet: the [card] as it will be sent, scaled to fit, its layer toggles (Backdrop always,
- * the telemetry layers and horizontal kinematic pose scrubbing when [hasHeartRate], [hasWeekBadge], or
- * [hasMovement] are available), then
- * Share picture (capturing the configured 1080×1350 PNG) and Share as text.
+ * Share's sheet: the [card] as it will be sent, scaled to fit; what is on it, to switch off or on (Black always, the
+ * rest where there is a heart rate, a week or a movement to show, and a finger across the card moves the athlete
+ * through the rep); then Share picture, the 1080 by 1350 PNG, and Share as text.
  */
 @Composable
 fun ShareCardSheet(
@@ -385,7 +346,7 @@ fun ShareCardSheet(
     onSharePicture: suspend (png: ByteArray) -> Unit,
     onDismiss: () -> Unit,
     hasHeartRate: Boolean = false,
-    hasWeekBadge: Boolean = false,
+    hasWeek: Boolean = false,
     hasMovement: Boolean = false,
     card: @Composable (ShareCardConfig) -> Unit,
 ) {
@@ -394,8 +355,7 @@ fun ShareCardSheet(
     var config by remember { mutableStateOf(ShareCardConfig()) }
     IntervalSheet(stringResource(Res.string.share_sheet_title), onDismiss) { hide ->
         val description = stringResource(Res.string.share_card_cd)
-        val showsFigure = hasMovement && config.showFigure && !(hasHeartRate && config.showHeartRate)
-        val scrubModifier = if (showsFigure) {
+        val scrubModifier = if (hasMovement && config.showFigure) {
             Modifier.pointerInput(Unit) {
                 detectHorizontalDragGestures { _, dragAmount ->
                     val current = config.movementProgress ?: DEFAULT_SCRUB_START
@@ -425,7 +385,7 @@ fun ShareCardSheet(
         ShareLayerControls(
             config = config,
             hasHeartRate = hasHeartRate,
-            hasWeekBadge = hasWeekBadge,
+            hasWeek = hasWeek,
             hasMovement = hasMovement,
             onConfigChange = { config = it },
             modifier = Modifier.padding(bottom = Spacing.space12),
@@ -456,7 +416,7 @@ fun ShareCardSheet(
 private fun ShareLayerControls(
     config: ShareCardConfig,
     hasHeartRate: Boolean,
-    hasWeekBadge: Boolean,
+    hasWeek: Boolean,
     hasMovement: Boolean,
     onConfigChange: (ShareCardConfig) -> Unit,
     modifier: Modifier = Modifier,
@@ -473,20 +433,19 @@ private fun ShareLayerControls(
                 onClick = { onConfigChange(config.copy(showHeartRate = !config.showHeartRate)) },
             )
         }
-        if (hasWeekBadge) {
+        if (hasWeek) {
             ShareToggleChip(
                 label = stringResource(Res.string.share_card_toggle_week),
-                active = config.showWeekBadge,
-                onClick = { onConfigChange(config.copy(showWeekBadge = !config.showWeekBadge)) },
+                active = config.showWeek,
+                onClick = { onConfigChange(config.copy(showWeek = !config.showWeek)) },
             )
         }
         ShareToggleChip(
-            label = stringResource(Res.string.share_card_toggle_backdrop),
-            active = config.studioBackdrop,
-            onClick = { onConfigChange(config.copy(studioBackdrop = !config.studioBackdrop)) },
+            label = stringResource(Res.string.share_card_toggle_black),
+            active = config.onIron,
+            onClick = { onConfigChange(config.copy(onIron = !config.onIron)) },
         )
-        // The figure stands where the heart rate does, so it is offered once that is off.
-        if (hasMovement && !(hasHeartRate && config.showHeartRate)) {
+        if (hasMovement) {
             ShareToggleChip(
                 label = stringResource(Res.string.share_card_toggle_figure),
                 active = config.showFigure,
@@ -505,6 +464,7 @@ private fun ShareLayerControls(
     }
 }
 
+/** A switch for one of the card's parts: filled in while the part is on it. */
 @Composable
 private fun ShareToggleChip(
     label: String,
@@ -513,25 +473,26 @@ private fun ShareToggleChip(
     modifier: Modifier = Modifier,
 ) {
     val palette = IntervalTheme.palette
-    val fill = if (active) palette.accentTint else palette.surfaceVariant
-    val border = if (active) palette.accent else palette.line
-    val ink = if (active) palette.accent else palette.textDim
     Box(
         modifier
             .heightIn(min = Sizes.shareToggleHeight)
-            .clip(Corners.full)
-            .background(fill)
-            .border(Sizes.hairline, border, Corners.full)
+            .clip(Corners.control)
+            .background(if (active) palette.text else palette.surfaceVariant)
             .semantics { selected = active }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.space12),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = IntervalTheme.type.caption, color = ink, maxLines = 1)
+        Text(
+            label,
+            style = IntervalTheme.type.label,
+            color = if (active) palette.background else palette.text,
+            maxLines = 1,
+        )
     }
 }
 
-/** Steps cleanly through iconic kinematic pose stops (null = rep's default peak `still` frame). */
+/** The next of the poses a tap goes through: three along the rep, then back to the one it is known by (null). */
 internal fun nextPoseProgress(current: Float?): Float? = when {
     current == null -> POSE_STOP_START
     current < POSE_STOP_MID - POSE_EPSILON -> POSE_STOP_MID
@@ -541,7 +502,7 @@ internal fun nextPoseProgress(current: Float?): Float? = when {
 
 /**
  * A [ShareCard] (the [card]) at the width there is, and no taller than [windowShare] of the window,
- * scaled down whole, never up, with rounded corners: it is laid out in its own density, so it is wider than most
+ * scaled down whole, never up: it is laid out in its own density, so it is wider than most
  * phones' sheets in theirs, and a phone held sideways would otherwise push the sheet's buttons off the screen. With
  * [capture] the card is recorded into it at its full size, to be taken as a picture. Previews show a card through
  * this.
@@ -554,7 +515,7 @@ fun FittedShareCard(
     card: @Composable () -> Unit,
 ) {
     val tallest = (LocalWindowInfo.current.containerSize.height * windowShare).roundToInt()
-    Box(modifier.clip(Corners.radius18).fitWithin(tallest)) {
+    Box(modifier.fitWithin(tallest)) {
         Box(if (capture != null) Modifier.capturedBy(capture) else Modifier) { card() }
     }
 }
@@ -592,28 +553,19 @@ private fun Modifier.fitWithin(tallest: Int): Modifier = layout { measurable, co
 /** The most of the window's height a card is drawn over in its sheet, leaving the title and buttons room. */
 private const val SHARE_CARD_WINDOW_SHARE = 0.45f
 
-/** Compact height share when interactive telemetry toggle pills sit beneath the preview card. */
+/** Compact height share when its switches sit beneath the preview card. */
 private const val SHARE_CARD_WINDOW_SHARE_INTERACTIVE = 0.35f
 
 /** The card's density: its dp are three pixels each, so 360 dp come to 1080 pixels. */
 private const val SHARE_CARD_DENSITY = 3f
 
-private const val EYEBROW_TRACKING_SP = 0.8f
-private const val CARD_TITLE_SP = 32f
-private const val CARD_TITLE_LINE_SP = 35f
+/** How much of the card's width its corner's words take, clear of the bell's handle. */
+private const val CORNER_SHARE = 0.4f
+
 private const val COMPACT_STAT_COUNT = 4
-private const val STAT_DIVIDER_ALPHA = 0.6f
-private const val STAT_VALUE_SP = 30f
+private const val STAT_VALUE_SP = 28f
 private const val STAT_VALUE_COMPACT_SP = 22f
-private const val STAT_VALUE_MIN_SP = 16f
-private const val STAT_VALUE_COMPACT_MIN_SP = 12f
-private const val STAT_UNIT_SP = 13f
-private const val STAT_UNIT_COMPACT_SP = 10f
-private const val STAT_LABEL_SP = 9.5f
-private const val STAT_LABEL_LINE_SP = 11.5f
-private const val STAT_LABEL_TRACKING_SP = 0.5f
-private const val FOOTER_MARK_SP = 18f
-private const val FOOTER_TRACKING_SP = 1.6f
+private const val STAT_VALUE_MIN_SP = 12f
 private const val DEFAULT_SCRUB_START = 0.5f
 private const val POSE_STOP_START = 0.12f
 private const val POSE_STOP_MID = 0.45f
@@ -629,16 +581,18 @@ internal val previewTelemetryMarks = listOf(0.15f..0.38f, 0.52f..0.78f)
 @Composable
 private fun ShareCardTelemetryPreview() = FittedShareCard {
     ShareCard(
-        eyebrow = "Sunday, Nov 22 · 7:05 AM",
+        eyebrow = "Sunday, Nov 22",
         title = "Kettlebell Snatch",
-        subtitle = "15s on · 15s off · ×20",
+        figure = ShareStat("3,200", "kg moved"),
+        body = BellBody(PREVIEW_KG),
         week = WeekStanding(count = 4, goal = 5, streak = 3),
+        pile = StagePile(PREVIEW_PILE),
         heartRate = ShareHeartRate(previewTelemetrySamples, marks = previewTelemetryMarks),
         movement = KettlebellReps.Snatch,
-        stats = listOf(
-            ShareStat("3,200", "Volume", unit = "kg"),
-            ShareStat("179", "Peak BPM", unit = "bpm", accent = true),
-            ShareStat("5:00", "Under tension"),
-        ),
+        stats = listOf(ShareStat("179", "Peak", unit = "bpm"), ShareStat("5:00", "Under tension")),
+        config = ShareCardConfig(showFigure = true),
     )
 }
+
+private const val PREVIEW_KG = 24.0
+private const val PREVIEW_PILE = 6

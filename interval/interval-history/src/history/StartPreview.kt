@@ -17,7 +17,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.history.resources.Res
@@ -40,7 +39,6 @@ import dev.justinsmith.interval.timer.Flow
 import dev.justinsmith.interval.timer.Preset
 import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.timer.weekdayOf
-import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.FlowMoves
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalSizes
@@ -105,7 +103,6 @@ fun StartPreviewSheet(preview: StartPreview, actions: PreviewActions, onDismiss:
                 Box(
                     Modifier
                         .size(IntervalSizes.kindSwatch, Sizes.progressBar)
-                        .clip(Corners.full)
                         .background(kindColor(preview.kind)),
                 )
                 Text(previewCaption(preview), style = IntervalTheme.type.caption, color = palette.textDim)

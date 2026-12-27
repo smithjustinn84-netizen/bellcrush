@@ -11,8 +11,10 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
+import androidx.core.graphics.drawable.IconCompat
 import co.touchlab.kermit.Logger
 import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.interval.platform.bellPicture
 import dev.justinsmith.interval.platform.notificationIcon
 import dev.justinsmith.interval.platform.openAppIntent
 import dev.justinsmith.interval.timer.formatClock
@@ -205,6 +207,7 @@ class TimerService : Service(), KoinComponent {
         val bar = NotificationCompat.ProgressStyle()
             .setProgressSegments(listOf(NotificationCompat.ProgressStyle.Segment(length)))
             .setProgress((length - secondsLeft(run.endAt)).coerceIn(0, length))
+            .setProgressTrackerIcon(bellPicture(null)?.let { IconCompat.createWithResource(this, it) })
         return builder()
             .setContentTitle(title)
             .setContentText(getString(Res.string.timer_left, left))

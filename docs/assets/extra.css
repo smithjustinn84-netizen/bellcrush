@@ -1,24 +1,46 @@
-/* The app's own colours (core's Theme.kt): Track & Chalk. Pine for the header and the dark ground, the deep gold
-   (0xFF8A5F00) for links by day and the bright gold (0xFFE5A910) by night. */
+/* The app's own letters (tools/mkdocs_hooks.py publishes its font). */
+@font-face {
+  font-family: "Interval Wide";
+  src: url("fonts/interval_wide.ttf") format("truetype");
+  font-display: swap;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset .hero__title,
+.md-typeset .hero__tagline,
+.md-header__title {
+  font-family: "Interval Wide", var(--md-text-font-family), sans-serif;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  color: var(--md-default-fg-color);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* The app's own colours (core's Theme.kt): the dark a rest stands on for the header, and the yellow 16's paint by night;
+   by day a brown of it, dark enough to read. */
 :root,
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #13221b;
-  --md-primary-fg-color--light: #1e332b;
-  --md-primary-fg-color--dark: #0d1814;
-  --md-accent-fg-color: #8a5f00;
-  --md-typeset-a-color: #8a5f00;
+  --md-primary-fg-color: #101113;
+  --md-primary-fg-color--light: #2b2e31;
+  --md-primary-fg-color--dark: #000000;
+  --md-accent-fg-color: #8a5200;
+  --md-typeset-a-color: #8a5200;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #15241e;
-  --md-primary-fg-color--light: #1e332b;
-  --md-primary-fg-color--dark: #0d1814;
-  --md-accent-fg-color: #e5a910;
-  --md-default-bg-color: #0d1814;
-  --md-typeset-a-color: #e5a910;
+  --md-primary-fg-color: #101113;
+  --md-primary-fg-color--light: #2b2e31;
+  --md-primary-fg-color--dark: #000000;
+  --md-accent-fg-color: #f5b21a;
+  --md-default-bg-color: #101113;
+  --md-typeset-a-color: #f5b21a;
 }
 
-/* Two-up transparent 3D device showcase renders on the home page. */
+/* Two pictures of the devices, side by side on the home page. */
 .showcase {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
@@ -35,7 +57,6 @@
 .showcase img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 14px 28px rgb(0 0 0 / 28%));
 }
 
 .showcase figcaption {
@@ -61,7 +82,7 @@
 
 .shots img {
   width: 100%;
-  border-radius: 1rem;
+  border-radius: 0.4rem;
   box-shadow: var(--md-shadow-z2);
 }
 
@@ -71,6 +92,9 @@
   margin-top: 0.4rem;
 }
 
+/* The bell at work (tools/render_hero_loop.py), on the app's yellow and its dark by turns, so the words keep a panel of
+   their own: over the picture's empty left where there is room, under it on a phone. The picture is a muted loop over its
+   poster, started only where motion isn't reduced (index.md); its box is the poster's before either has loaded. */
 .hero {
   clear: both;
   container-type: inline-size;
@@ -79,8 +103,7 @@
 
 .hero__frame {
   display: grid;
-  background-color: #11171a;
-  border-radius: 0.6rem;
+  background-color: #101113;
   overflow: hidden;
 }
 
@@ -89,124 +112,59 @@
   width: 100%;
   height: auto;
   margin: 0;
-}
-
-/* The hero is a muted loop over its poster, started only where motion isn't reduced (index.md); its box is the
-   poster's before either has loaded. */
-.md-typeset video.hero__img {
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: right center;
 }
 
 .hero__copy {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1.25rem 1.5rem;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
   box-sizing: border-box;
-  color: #f7f3e9;
+  background-color: #101113;
 }
 
 .md-typeset .hero__title {
   margin: 0;
-  color: #f7f3e9;
-  font-size: clamp(1.75rem, 1.1rem + 3vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  color: #f6f6f2;
+  font-size: 2.4rem;
+  line-height: 1;
 }
 
 .md-typeset .hero__tagline {
   margin: 0;
-  color: #d2dad6;
-  font-size: clamp(0.85rem, 0.65rem + 0.8vw, 1.05rem);
-  line-height: 1.4;
-  letter-spacing: 0.01em;
+  color: #f5b21a;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
-.md-typeset .hero__tagline::before {
-  content: "";
-  display: block;
-  width: 2.25rem;
-  height: 2px;
-  margin-bottom: 0.55rem;
-  background-color: #e5a910;
-  border-radius: 1px;
-}
-
-@supports (font-size: 1cqi) {
-  .md-typeset .hero__title {
-    font-size: clamp(1.75rem, 1.1rem + 3.2cqi, 3.25rem);
-  }
-
-  .md-typeset .hero__tagline {
-    font-size: clamp(0.85rem, 0.6rem + 0.9cqi, 1.05rem);
-  }
-}
-
-/* Fallback overlay for browsers without container query support. */
-@media (min-width: 48rem) {
+@container (min-width: 36rem) {
   .md-typeset .hero__img,
   .hero__copy {
     grid-area: 1 / 1;
   }
 
   .md-typeset .hero__img {
-    height: 100%;
-    object-fit: cover;
-    object-position: right center;
+    aspect-ratio: 2 / 1;
   }
 
   .hero__copy {
     z-index: 1;
-    align-self: center;
-    max-inline-size: 34%;
-    padding: clamp(1.25rem, 4vw, 3rem) clamp(0.75rem, 2vw, 1.5rem) clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 4.5vw, 3.25rem);
-  }
-}
-
-/* Prefer size-aware container queries over viewport width when supported. */
-@supports (container-type: inline-size) {
-  @media (min-width: 48rem) {
-    .md-typeset .hero__img,
-    .hero__copy {
-      grid-area: auto;
-    }
-
-    .md-typeset .hero__img {
-      height: auto;
-      object-fit: initial;
-      object-position: initial;
-    }
-
-    .hero__copy {
-      z-index: auto;
-      align-self: auto;
-      max-inline-size: none;
-      padding: 1.25rem 1.5rem;
-    }
+    max-inline-size: 38%;
+    padding: 4cqi;
   }
 
-  @container (min-width: 36rem) {
-    .md-typeset .hero__img,
-    .hero__copy {
-      grid-area: 1 / 1;
-    }
+  .md-typeset .hero__title {
+    font-size: 5.6cqi;
+  }
 
-    .md-typeset .hero__img {
-      height: 100%;
-      object-fit: cover;
-      object-position: right center;
-    }
-
-    .hero__copy {
-      z-index: 1;
-      align-self: center;
-      max-inline-size: 34%;
-      padding: clamp(1.25rem, 4cqi, 3rem) clamp(0.75rem, 2cqi, 1.5rem) clamp(1.25rem, 4cqi, 3rem) clamp(1.25rem, 4.5cqi, 3.25rem);
-    }
+  .md-typeset .hero__tagline {
+    font-size: 2.2cqi;
   }
 }
 
@@ -224,32 +182,21 @@
   .md-typeset .hero__tagline {
     color: CanvasText;
   }
-
-  .md-typeset .hero__tagline::before {
-    background-color: CanvasText;
-  }
 }
-
-/* The work, rest and done colours of the timer, for the guide's small legends. */
-.phase { font-weight: 700; }
-.phase.work { color: #f0583a; }
-.phase.rest { color: #34c785; }
-.phase.prep { color: #f58a3d; }
-.phase.set-rest { color: #b18cff; }
 
 /* In dark mode the header takes the dark ground, so buttons go by the accent instead. */
 [data-md-color-scheme="slate"] .md-typeset .md-button {
-  color: #e5a910;
-  border-color: #e5a910;
+  color: #f5b21a;
+  border-color: #f5b21a;
 }
 
 [data-md-color-scheme="slate"] .md-typeset .md-button--primary {
-  color: #0d1814;
-  background-color: #e5a910;
+  color: #101113;
+  background-color: #f5b21a;
 }
 
 [data-md-color-scheme="slate"] .md-typeset .md-button:hover {
-  color: #0d1814;
-  background-color: #e5a910;
-  border-color: #e5a910;
+  color: #101113;
+  background-color: #f5b21a;
+  border-color: #f5b21a;
 }

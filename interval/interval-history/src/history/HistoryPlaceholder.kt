@@ -13,7 +13,6 @@ import dev.justinsmith.interval.history.resources.history_pick_title
 import dev.justinsmith.interval.ui.EmptyState
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.SetupLanes
 import dev.justinsmith.interval.ui.Sizes
 import org.jetbrains.compose.resources.stringResource
 
@@ -21,7 +20,6 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun HistoryPlaceholder(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize().background(IntervalTheme.palette.background), contentAlignment = Alignment.Center) {
-        SetupLanes(Modifier.fillMaxSize())
         EmptyState(
             IntervalIcons.History,
             stringResource(Res.string.history_pick_title),

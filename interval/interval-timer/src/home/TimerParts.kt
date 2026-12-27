@@ -1,6 +1,7 @@
 package dev.justinsmith.interval.home
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -8,21 +9,22 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -34,13 +36,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.em
 import dev.justinsmith.interval.home.resources.Res
 import dev.justinsmith.interval.home.resources.activity_choose_cd
 import dev.justinsmith.interval.home.resources.activity_title
@@ -61,7 +66,9 @@ import dev.justinsmith.interval.timer.valueOf
 import dev.justinsmith.interval.ui.BackAction
 import dev.justinsmith.interval.ui.BookendRow
 import dev.justinsmith.interval.ui.Corners
+import dev.justinsmith.interval.ui.Field
 import dev.justinsmith.interval.ui.FieldStepButton
+import dev.justinsmith.interval.ui.Fields
 import dev.justinsmith.interval.ui.IconAction
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalSizes
@@ -73,19 +80,26 @@ import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.StartButton
 import dev.justinsmith.interval.ui.TitleBar
+import dev.justinsmith.interval.ui.bell.CoachLight
+import dev.justinsmith.interval.ui.bell.PressedFigures
+import dev.justinsmith.interval.ui.bell.pressedWidth
+import dev.justinsmith.interval.ui.bell.stageFigures
 import dev.justinsmith.interval.ui.blockDescription
-import dev.justinsmith.interval.ui.curvedAccentEdge
 import dev.justinsmith.interval.ui.displayText
 import dev.justinsmith.interval.ui.editRes
 import dev.justinsmith.interval.ui.enterExpanding
 import dev.justinsmith.interval.ui.exitShrinking
+import dev.justinsmith.interval.ui.field
 import dev.justinsmith.interval.ui.labelRes
 import dev.justinsmith.interval.ui.ladderNote
+import dev.justinsmith.interval.ui.landingSpring
 import dev.justinsmith.interval.ui.presetNameOrCustom
 import dev.justinsmith.interval.ui.rememberRising
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.interval.ui.shortDurationText
-import dev.justinsmith.interval.ui.stripe
 import dev.justinsmith.interval.ui.surfaceButton
+import dev.justinsmith.interval.ui.tile
+import dev.justinsmith.interval.ui.windowIsRoomy
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -112,7 +126,6 @@ internal fun TimerTitleBar(
                 IntervalIcons.Add,
                 stringResource(Res.string.timer_save_as_preset_cd),
                 onClick = onSave,
-                bordered = true,
             )
         }
         SettingsAction(onOpenSettings)
@@ -156,7 +169,7 @@ internal fun Total(state: TimerUiState, onEditActivity: () -> Unit, modifier: Mo
             )
         }
         Row(
-            Modifier.padding(top = Spacing.space12, bottom = Spacing.space8),
+            Modifier.padding(top = Spacing.space4),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
         ) {
@@ -186,8 +199,7 @@ private fun ActivityPill(activity: Activity, onClick: () -> Unit, modifier: Modi
     Row(
         modifier
             .heightIn(min = Sizes.pillHeight)
-            .surfaceButton(interaction, Corners.full, palette.surfaceVariant, onClick)
-            .border(Sizes.hairline, palette.line, Corners.full)
+            .surfaceButton(interaction, Corners.control, palette.surfaceVariant, onClick)
             .semantics(mergeDescendants = true) { contentDescription = description }
             .padding(start = Spacing.space16, end = Spacing.space12),
         verticalAlignment = Alignment.CenterVertically,
@@ -211,10 +223,12 @@ private fun ActivityPill(activity: Activity, onClick: () -> Unit, modifier: Modi
 }
 
 /**
- * Work, Rest and Rounds, sharing the height they're given (or stacking naturally when scrolling), then one row of
- * quiet chips under them: the sets, the warm-up and the cool-down. Everything else is on the sheet of the value it
- * changes: a ladder on the work's, whose row says it ("Work · +10s a round"), and the rest between sets on the
- * sets'. So the three rows keep the height and the colour.
+ * Work, Rest and Rounds in the height they're given (or stacking naturally when scrolling): the work and the rest
+ * share it by how long each is, so a step of either gives it room or presses it flat, and the rounds, a count and no
+ * time, keep a height of their own but where the window has plenty; then one row of quiet chips under them: the sets,
+ * the warm-up and the cool-down. Everything else is on the sheet of the value it changes: a ladder on the work's,
+ * whose row says it ("Work · +10s a round"), and the rest between sets on the sets'. So the three rows keep the
+ * height and the colour.
  */
 @Composable
 internal fun ColumnScope.StepperRows(
@@ -226,21 +240,43 @@ internal fun ColumnScope.StepperRows(
     val ladder = ladderNote(config)
     // A time cap is its one length: no rest after it to time, no rounds or sets to count ahead.
     val fields = if (config.capped) listOf(ConfigField.Cap) else ConfigField.shape
+    val worked by animateFloatAsState(config.workShare, landingSpring(), label = "work")
+    val counted = if (windowIsRoomy()) Modifier.weight(COUNTED) else Modifier.height(IntervalSizes.countedRow)
     fields.forEachIndexed { index, field ->
-        if (index > 0) Spacer(Modifier.size(Spacing.space8))
+        if (index > 0) Spacer(Modifier.size(Sizes.seam))
+        val room = when (field) {
+            ConfigField.Work -> Modifier.weight(worked)
+            ConfigField.Rest -> Modifier.weight(1f - worked)
+            ConfigField.Rounds -> counted
+            else -> Modifier.weight(1f)
+        }
         StepperRow(
             field,
             config.valueOf(field),
             onStep = { onStep(field, it) },
             onEdit = { onEdit(field) },
-            modifier = if (fillHeight) Modifier.weight(1f) else Modifier,
+            modifier = if (fillHeight) room else Modifier,
             note = ladder.takeIf { field == ConfigField.Work },
+            fills = fillHeight,
         )
     }
-    Spacer(Modifier.size(Spacing.space8))
+    Spacer(Modifier.size(Sizes.seam))
     val chips = if (config.capped) ConfigField.bookends else listOf(ConfigField.Sets) + ConfigField.bookends
     BookendRow(config, onEdit, fields = chips)
 }
+
+/** How much of the height work and rest take together is the work's: by its time, kept to where both hold a number. */
+private val IntervalConfig.workShare: Float
+    get() = if (workSeconds + restSeconds == 0) {
+        1f - LEAST_SHARE
+    } else {
+        (workSeconds.toFloat() / (workSeconds + restSeconds)).coerceIn(LEAST_SHARE, 1f - LEAST_SHARE)
+    }
+
+private const val LEAST_SHARE = 0.38f
+
+/** What the rounds take beside the two, in a window with the room. */
+private const val COUNTED = 0.3f
 
 /**
  * A sequence on the Timer, whose blocks the three rows can't hold: one card of them, each "Block 2" over what it runs
@@ -263,12 +299,11 @@ internal fun ColumnScope.SequenceRows(
             .fillMaxWidth()
             .surfaceButton(
                 interaction,
-                Corners.radius18,
+                Corners.tile,
                 palette.surface,
                 onClick = onEditBlocks,
                 onClickLabel = stringResource(Res.string.timer_edit_blocks),
             )
-            .border(Sizes.hairline, palette.line, Corners.radius18)
             .then(height)
             .padding(Spacing.space16),
         verticalArrangement = Arrangement.spacedBy(Spacing.space12),
@@ -280,7 +315,7 @@ internal fun ColumnScope.SequenceRows(
                     style = IntervalTheme.type.label,
                     color = palette.textDim,
                 )
-                Text(blockDescription(block), style = IntervalTheme.type.value, color = palette.text)
+                Text(blockDescription(block), style = IntervalTheme.type.section, color = palette.text)
             }
         }
         if (config.blockRestSeconds > 0) {
@@ -304,14 +339,15 @@ internal fun ColumnScope.SequenceRows(
             )
         }
     }
-    Spacer(Modifier.size(Spacing.space8))
+    Spacer(Modifier.size(Sizes.seam))
     BookendRow(config, onEdit, fields = ConfigField.bookends)
 }
 
 /**
- * One value as a card: its phase stripe down the start edge, its name in the stripe's colour over the
- * value as big as the row allows, and − and + at thumb reach. The name and value open the edit sheet. A [note]
- * follows the name, dimmer: what else shapes the value, such as a ladder's step.
+ * One value as a tile, laid in the colour the workout will run it in, its number cut to fill it: a long stretch stands
+ * tall and a short one lies flat, as the bell will leave them. − and + are pressed into it by the thumb, the name over
+ * the number, and both open the edit sheet. A [note] follows the name, dimmer: what else shapes the value, such as a
+ * ladder's step. A tile [fills] the height it is given, or on a page that scrolls is as tall as its number.
  */
 @Composable
 private fun StepperRow(
@@ -321,65 +357,69 @@ private fun StepperRow(
     onEdit: () -> Unit,
     modifier: Modifier = Modifier,
     note: String? = null,
+    fills: Boolean = true,
 ) {
-    val palette = IntervalTheme.palette
-    val stripe = field.stripe()
-    val text = field.displayText(value)
+    val ground = field.field
     val name = stringResource(field.labelRes)
     val noted = note?.let { stringResource(Res.string.common_joined, name, it) }
     val label = buildAnnotatedString {
-        withStyle(SpanStyle(color = stripe)) { append(name) }
+        withStyle(SpanStyle(color = ground.ink)) { append(name) }
         // The name is the line's start in every language the join is written for; the rest of it is the note.
         noted?.let { append(it.removePrefix(name)) }
     }
-    // The whole card opens the sheet, so its ripple and press fill the card; − and + take their own taps.
-    val interaction = remember { MutableInteractionSource() }
+    // The whole tile opens the sheet, so its ripple fills it; − and + take their own taps.
     Row(
         modifier
             .fillMaxWidth()
             .heightIn(min = IntervalSizes.intervalRow)
-            .surfaceButton(
-                interaction,
-                Corners.radius18,
-                palette.surface,
-                onClick = onEdit,
-                onClickLabel = stringResource(field.editRes),
-            )
-            .border(Sizes.hairline, palette.line, Corners.radius18)
-            .curvedAccentEdge(stripe)
-            .padding(start = IntervalSizes.accentEdge + Spacing.space16, end = Spacing.space12),
+            .field(ground)
+            .clickable(role = Role.Button, onClickLabel = stringResource(field.editRes), onClick = onEdit)
+            .padding(start = Spacing.space16, end = Spacing.space12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         Column(
-            Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .padding(vertical = Spacing.space8),
-            verticalArrangement = Arrangement.Center,
+            Modifier.weight(1f).fillMaxHeight().padding(top = Spacing.space8, bottom = Spacing.space12),
+            verticalArrangement = Arrangement.spacedBy(Spacing.space4),
         ) {
             Text(
                 label,
                 style = IntervalTheme.type.label,
-                color = palette.textDim,
+                color = ground.dim,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            BasicText(
-                text,
-                // A line height in em, so it shrinks with the auto-sized font; display's 96.sp would not.
-                style = IntervalTheme.type.display.copy(color = palette.text, lineHeight = 1.em),
-                maxLines = 1,
-                autoSize = TextAutoSize.StepBased(
-                    minFontSize = IntervalTheme.type.stat.fontSize,
-                    maxFontSize = IntervalSizes.stepperValueMax,
-                ),
-            )
+            // With no height to share, a weight would leave it none at all.
+            val room = if (fills) Modifier.weight(1f, fill = false).fillMaxSize() else Modifier.fillMaxWidth()
+            StepperFigure(field, value, ground, room)
         }
-        FieldStepButton(field, value, more = false, onStep = onStep)
-        FieldStepButton(field, value, more = true, onStep = onStep)
+        FieldStepButton(field, value, more = false, onStep = onStep, on = ground)
+        FieldStepButton(field, value, more = true, onStep = onStep, on = ground)
     }
 }
+
+/** The number itself, as tall as its tile leaves it and as wide as it goes without a digit losing its shape. */
+@Composable
+private fun StepperFigure(field: ConfigField, value: Int, ground: Field, modifier: Modifier = Modifier) {
+    val said = field.displayText(value)
+    val figures = when (field) {
+        ConfigField.Rounds -> value.toString()
+        else -> stageFigures(value)
+    }
+    BoxWithConstraints(
+        modifier.heightIn(min = IntervalSizes.stepperFigure).clearAndSetSemantics { text = AnnotatedString(said) },
+    ) {
+        val tall = if (constraints.hasBoundedHeight) maxHeight else IntervalSizes.stepperFigureLoose
+        // The dark is told by the coach's own paint, as the running workout's is.
+        val ink = if (ground == Fields.rest) CoachLight.paint else ground.ink
+        val widest = pressedWidth(figures, tall) * if (figures.length > 1) WIDEST else WIDEST_ALONE
+        PressedFigures(figures, ink, Modifier.size(minOf(maxWidth, widest), tall))
+    }
+}
+
+/** How much wider than its own shape a number is stretched to fill its tile, and a digit with none beside it. */
+private const val WIDEST = 1.8f
+private const val WIDEST_ALONE = 1.25f
 
 /** Start workout, full-width at the foot of the Timer. */
 @Composable

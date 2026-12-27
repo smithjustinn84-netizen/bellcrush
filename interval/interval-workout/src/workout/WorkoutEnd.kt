@@ -11,6 +11,7 @@ import dev.justinsmith.interval.workout.resources.workout_end_progress_moves
 import dev.justinsmith.interval.workout.resources.workout_end_title
 import dev.justinsmith.interval.workout.resources.workout_keep_paused
 import dev.justinsmith.interval.workout.resources.workout_resume
+import kotlinx.coroutines.flow.flow
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -27,6 +28,7 @@ internal fun EndDialog(state: WorkoutUiState, pausedToAsk: Boolean, onEnd: () ->
         onConfirm = onEnd,
         onDismiss = onDismiss,
         destructive = true,
+        asker = state.bell,
     )
 }
 

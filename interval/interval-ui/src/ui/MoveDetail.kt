@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.timer.Move
@@ -24,6 +23,7 @@ import dev.justinsmith.lift.ui.cues
 import dev.justinsmith.lift.ui.demo.repCues
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * One move of a flow, a page in place of the flow's on its sheet (or a sheet of its own over the running flow):
@@ -47,15 +47,14 @@ fun MoveDetail(move: Move, number: Int, of: Int, onBack: () -> Unit, modifier: M
                     ),
                 ),
                 style = IntervalTheme.type.caption,
-                color = palette.restMark,
+                color = palette.text,
                 modifier = Modifier
-                    .clip(Corners.full)
-                    .background(palette.tint(palette.restMark))
+                    .background(palette.tint(palette.mobilityMark))
                     .padding(horizontal = Spacing.space12, vertical = Spacing.space4),
             )
             Text(
                 move.name,
-                style = IntervalTheme.type.value,
+                style = IntervalTheme.type.title,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )

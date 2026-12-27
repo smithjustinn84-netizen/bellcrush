@@ -12,15 +12,15 @@ class WelcomeAcceptanceTest {
     fun `a new install is shown round on the way to set up`() = acceptanceScenario(firstRun = true) {
         seeWelcome()
         tap("Get started")
-        seeWelcomePage("Today picks for you")
+        seeWelcomePage("Lift me and we start.")
         tap("Next")
-        seeWelcomePage("Three ways to train")
+        seeWelcomePage("Light is work. Dark is rest.")
         // Back steps a page back, not out of the welcome.
         pressSystemBack()
-        seeWelcomePage("Today picks for you")
+        seeWelcomePage("Lift me and we start.")
         tap("Next")
         tap("Next")
-        seeWelcomePage("Everything counts toward the week")
+        seeWelcomePage("You train. I keep count.")
         seeKeptOnThisDevice()
         tap("Set up my week")
         seeSetUp()
@@ -33,7 +33,7 @@ class WelcomeAcceptanceTest {
     fun `any page of the welcome skips to set up`() = acceptanceScenario(firstRun = true) {
         seeWelcome()
         tap("Get started")
-        seeWelcomePage("Today picks for you")
+        seeWelcomePage("Lift me and we start.")
         tap("Skip")
         seeSetUp()
     }

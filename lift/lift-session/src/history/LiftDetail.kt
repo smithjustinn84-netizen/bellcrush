@@ -5,13 +5,16 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -34,33 +38,45 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.platform.Sharer
 import dev.justinsmith.interval.ui.BackAction
 import dev.justinsmith.interval.ui.ConfirmDialog
-import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.HowWasIt
 import dev.justinsmith.interval.ui.IconAction
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalMenu
 import dev.justinsmith.interval.ui.IntervalMenuItem
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.ListCard
+import dev.justinsmith.interval.ui.JoinedText
 import dev.justinsmith.interval.ui.LocalNotices
+import dev.justinsmith.interval.ui.LocalWeightUnit
 import dev.justinsmith.interval.ui.NoticeAction
+import dev.justinsmith.interval.ui.Poster
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.TabGrid
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.interval.ui.bell.LoggedPoster
+import dev.justinsmith.interval.ui.bell.StageCaption
+import dev.justinsmith.interval.ui.bell.loggedField
 import dev.justinsmith.interval.ui.effortWord
 import dev.justinsmith.interval.ui.pressScale
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.LiftSession
 import dev.justinsmith.lift.domain.MuscleMap
 import dev.justinsmith.lift.domain.PerceivedEffort
 import dev.justinsmith.lift.domain.SetLog
 import dev.justinsmith.lift.domain.newRecords
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.session.SHARED_PICTURE
 import dev.justinsmith.lift.session.SessionShareSheet
 import dev.justinsmith.lift.session.SessionStats
+import dev.justinsmith.lift.session.bell
 import dev.justinsmith.lift.session.markedLiftName
+import dev.justinsmith.lift.session.movedLine
+import dev.justinsmith.lift.session.pile
 import dev.justinsmith.lift.session.resources.Res
 import dev.justinsmith.lift.session.resources.common_cancel
 import dev.justinsmith.lift.session.resources.common_joined
@@ -83,7 +99,10 @@ import dev.justinsmith.lift.session.resources.session_undo
 import dev.justinsmith.lift.session.resources.share_card_sets
 import dev.justinsmith.lift.session.resources.summary_note_placeholder
 import dev.justinsmith.lift.session.sessionShareText
+import dev.justinsmith.lift.session.stageFigure
+import dev.justinsmith.lift.session.stageUnit
 import dev.justinsmith.lift.ui.MusclesWorkedCard
+import dev.justinsmith.lift.ui.field
 import dev.justinsmith.lift.ui.programName
 import dev.justinsmith.lift.ui.setLine
 import org.jetbrains.compose.resources.pluralStringResource
@@ -153,48 +172,35 @@ fun LiftDetailScreen(
     val back by rememberUpdatedState(onBack)
     LaunchedEffect(session == null) { if (session == null) back() }
     if (session == null) return
-    var menu by rememberSaveable { mutableStateOf(false) }
     var sharing by rememberSaveable { mutableStateOf(false) }
     var confirming by rememberSaveable { mutableStateOf(false) }
     var editingSetId by rememberSaveable { mutableStateOf<Long?>(null) }
     val editingSet = editingSetId?.let { id -> session.sets.firstOrNull { it.id == id } }
     val muscles = remember(session) { MuscleMap.of(session) }
-    val gutter = Modifier.padding(horizontal = Spacing.space16)
+    val body = session.bell
+    val field = loggedField(body)
     // One column on a phone; a wider window puts the numbers in one column and the lifts beside them.
     TabGrid(
         session.title,
         modifier,
-        navigation = { if (!inPane) BackAction(onBack) },
-        actions = {
-            if (inPane) IconAction(IntervalIcons.Close, stringResource(Res.string.history_close_cd), onBack)
-            IntervalMenu(
-                expanded = menu,
-                onExpandedChange = { menu = it },
-                items = {
-                    DetailMenuItems(
-                        onShare = {
-                            menu = false
-                            sharing = true
-                        },
-                        onDelete = { confirming = true },
+        poster = Poster(field) { insets ->
+            DetailPoster(state, session, body, insets, back = onBack.takeUnless { inPane }) {
+                if (inPane) {
+                    IconAction(
+                        IntervalIcons.Close,
+                        stringResource(Res.string.history_close_cd),
+                        onBack,
+                        tint = field.ink,
                     )
-                },
-            ) {
-                IconAction(
-                    IntervalIcons.More,
-                    stringResource(Res.string.history_more_options_cd),
-                    onClick = { menu = true },
-                )
+                }
+                DetailMenu(field.ink, onShare = { sharing = true }, onDelete = { confirming = true })
             }
         },
     ) {
-        item(key = "when", span = StaggeredGridItemSpan.FullLine) {
-            When(state, gutter.padding(bottom = Spacing.space16))
-        }
         // A cell of its own, so on a wide window the numbers keep a column's width and the lifts sit beside them.
-        item(key = "numbers") { Numbers(session, state, gutter.padding(bottom = Spacing.space16)) }
+        item(key = "numbers") { Numbers(session, state, Modifier.seam()) }
         item(key = "how") {
-            HowItWent(session, onEffortChange, onNoteChange, gutter.padding(bottom = Spacing.space16))
+            HowItWent(session, onEffortChange, onNoteChange, Modifier.seam())
         }
         session.sets.groupBy { it.exercise to it.double }.forEach { (lift, sets) ->
             item(key = "lift-${lift.first.key}-${lift.second}") {
@@ -203,12 +209,12 @@ fun LiftDetailScreen(
                     markedLiftName(lift.first, lift.second, sets.firstNotNullOfOrNull { state.supersetMarks[it.id] }),
                     sets,
                     onEditSet = { editingSetId = it.id },
-                    modifier = gutter.padding(bottom = Spacing.space16),
+                    modifier = Modifier.seam(),
                 )
             }
         }
         if (!muscles.isEmpty) {
-            item(key = "muscles") { MusclesWorked(muscles, gutter.padding(bottom = Spacing.space16)) }
+            item(key = "muscles") { MusclesWorked(muscles, Modifier.seam()) }
         }
     }
     LiftDetailOverlays(
@@ -240,7 +246,7 @@ private fun LiftDetailShare(
     val moment = stringResource(Res.string.common_joined, state.date, state.time)
     val text = sessionShareText(session, state.records, moment)
     SessionShareSheet(
-        eyebrow = moment,
+        eyebrow = state.date,
         session = session,
         records = state.records,
         text = text,
@@ -288,22 +294,43 @@ private fun LiftDetailOverlays(
     }
 }
 
-/** The overflow's choices: Share, and Delete in the danger colour. */
+/** The page's overflow in the poster's [ink]: Share, as a picture or in words, and Delete, which asks first. */
 @Composable
-private fun DetailMenuItems(onShare: () -> Unit, onDelete: () -> Unit) {
-    IntervalMenuItem(stringResource(Res.string.history_share), onClick = onShare)
-    IntervalMenuItem(stringResource(Res.string.history_delete), onClick = onDelete, destructive = true)
+private fun DetailMenu(ink: Color, onShare: () -> Unit, onDelete: () -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    IntervalMenu(
+        expanded = open,
+        onExpandedChange = { open = it },
+        items = {
+            IntervalMenuItem(
+                stringResource(Res.string.history_share),
+                onClick = {
+                    open = false
+                    onShare()
+                },
+            )
+            IntervalMenuItem(stringResource(Res.string.history_delete), onDelete, destructive = true)
+        },
+    ) {
+        IconAction(
+            IntervalIcons.More,
+            stringResource(Res.string.history_more_options_cd),
+            onClick = { open = true },
+            tint = ink,
+        )
+    }
 }
 
 /** The session's numbers, its heart rate's zones by the max heart rate set in Settings. */
 @Composable
 private fun Numbers(session: LiftSession, state: LiftDetailUiState, modifier: Modifier = Modifier) {
-    SessionStats(session, state.records, modifier, maxBpm = state.maxHeartRate)
+    // The poster says the weight.
+    SessionStats(session, state.records, modifier, maxBpm = state.maxHeartRate, moved = false)
 }
 
 /**
- * One lift's logged sets in a card under its name. Sets the same one after the other are one row, the set and how
- * many of it, which opens onto each; a set by itself, or one of them, opens for editing.
+ * One lift's logged sets in a card under its name; tapping a set opens it for editing. Sets the same one after the
+ * other are one row that says how many, which opens onto each.
  */
 @Composable
 private fun LiftSets(
@@ -312,31 +339,22 @@ private fun LiftSets(
     onEditSet: (SetLog) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier) {
-        GroupLabel(name)
-        ListCard(Modifier.animateContentSize()) {
-            remember(sets) { sets.runs() }.forEachIndexed { i, run ->
-                if (i > 0) RowDivider()
-                val first = run.first()
-                if (run.size == 1) {
-                    DetailSetRow(setLine(first), stringResource(Res.string.session_edit_set_cd, setLine(first))) {
-                        onEditSet(first)
-                    }
-                } else {
-                    var open by rememberSaveable(first.id) { mutableStateOf(false) }
-                    SetRunRow(first, run.size, open) { open = !open }
-                    if (open) {
-                        run.forEachIndexed { j, set ->
-                            RowDivider()
-                            val number = stringResource(Res.string.detail_set_number, j + 1)
-                            DetailSetRow(
-                                number,
-                                stringResource(
-                                    Res.string.session_edit_set_cd,
-                                    stringResource(Res.string.common_joined, number, setLine(set)),
-                                ),
-                            ) { onEditSet(set) }
-                        }
+    TitledTile(name, modifier.animateContentSize()) {
+        remember(sets) { sets.runs() }.forEachIndexed { i, run ->
+            if (i > 0) RowDivider()
+            val first = run.first()
+            if (run.size == 1) {
+                val line = setLine(first)
+                DetailSetRow(line, stringResource(Res.string.session_edit_set_cd, line)) { onEditSet(first) }
+            } else {
+                var open by rememberSaveable(first.id) { mutableStateOf(false) }
+                SetRunRow(first, run.size, open) { open = !open }
+                if (open) {
+                    run.forEachIndexed { j, set ->
+                        RowDivider()
+                        val number = stringResource(Res.string.detail_set_number, j + 1)
+                        val line = stringResource(Res.string.common_joined, number, setLine(set))
+                        DetailSetRow(number, stringResource(Res.string.session_edit_set_cd, line)) { onEditSet(set) }
                     }
                 }
             }
@@ -371,10 +389,10 @@ private fun SetRunRow(set: SetLog, count: Int, open: Boolean, onToggle: () -> Un
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
-        Text(setLine(set), Modifier.weight(1f), style = IntervalTheme.type.label, color = palette.text)
+        Text(setLine(set), Modifier.weight(1f), style = IntervalTheme.type.body, color = palette.text)
         Text(
             pluralStringResource(Res.plurals.share_card_sets, count, count),
-            style = IntervalTheme.type.section,
+            style = IntervalTheme.type.label,
             color = palette.text,
         )
         Icon(
@@ -410,7 +428,7 @@ private fun DetailSetRow(line: String, editLabel: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
-        Text(line, style = IntervalTheme.type.label, color = palette.text, modifier = Modifier.weight(1f))
+        Text(line, style = IntervalTheme.type.body, color = palette.text, modifier = Modifier.weight(1f))
         Icon(IntervalIcons.Chevron, null, tint = palette.textDim, modifier = Modifier.size(Sizes.icon))
     }
 }
@@ -418,8 +436,7 @@ private fun DetailSetRow(line: String, editLabel: String, onClick: () -> Unit) {
 /** The muscles the session worked, as a body map over their names. */
 @Composable
 private fun MusclesWorked(muscles: MuscleMap, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        GroupLabel(stringResource(Res.string.detail_muscles_worked))
+    TitledTile(stringResource(Res.string.detail_muscles_worked), modifier) {
         MusclesWorkedCard(muscles)
     }
 }
@@ -432,43 +449,63 @@ private fun HowItWent(
     onNoteChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier) {
-        ListCard {
-            key(session.uid) {
-                HowWasIt(
-                    title = stringResource(Res.string.detail_how_it_went),
-                    efforts = PerceivedEffort.entries,
-                    effort = session.effort,
-                    effortLabel = { effortWord(it.level) },
-                    onEffortChange = { picked -> onEffortChange(if (picked == session.effort) null else picked) },
-                    note = session.note.orEmpty(),
-                    onNoteChange = onNoteChange,
-                    notePlaceholder = stringResource(Res.string.summary_note_placeholder),
-                    noteMaxLength = PerceivedEffort.NOTE_MAX_LENGTH,
-                    modifier = Modifier.padding(Spacing.space16),
-                )
-            }
-        }
+    key(session.uid) {
+        HowWasIt(
+            title = stringResource(Res.string.detail_how_it_went),
+            efforts = PerceivedEffort.entries,
+            effort = session.effort,
+            effortLabel = { effortWord(it.level) },
+            onEffortChange = { picked -> onEffortChange(if (picked == session.effort) null else picked) },
+            note = session.note.orEmpty(),
+            onNoteChange = onNoteChange,
+            notePlaceholder = stringResource(Res.string.summary_note_placeholder),
+            noteMaxLength = PerceivedEffort.NOTE_MAX_LENGTH,
+            modifier = modifier,
+        )
     }
 }
 
-/** When the session was, and under it the program day it was, if it was one. */
+/**
+ * The session with the lights down: the heaviest bell in it asleep on the weight it moved, and under it the title, when
+ * it was and the program's day it was, if it was one. [back] leads out of a page of its own.
+ */
 @Composable
-private fun When(state: LiftDetailUiState, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
-        Text(
+private fun DetailPoster(
+    state: LiftDetailUiState,
+    session: LiftSession,
+    body: BellBody,
+    insets: PaddingValues,
+    back: (() -> Unit)?,
+    actions: @Composable RowScope.() -> Unit,
+) {
+    val field = loggedField(body)
+    LoggedPoster(
+        body,
+        session.stageFigure(LocalWeightUnit.current),
+        insets,
+        said = movedLine(session),
+        pile = session.pile(LocalCoach.current, of = session.sets.size),
+        beside = back == null,
+        bar = {
+            back?.let { BackAction(it, Modifier.offset(x = -Spacing.space12), tint = field.ink) }
+            Spacer(Modifier.weight(1f))
+            actions()
+        },
+    ) {
+        StageCaption(session.title, field.ink, Modifier.fillMaxWidth(), session.stageUnit())
+        Spacer(Modifier.height(Spacing.space4))
+        JoinedText(
             stringResource(Res.string.common_joined, state.date, state.time),
-            style = IntervalTheme.type.meta,
-            color = palette.textDim,
+            style = IntervalTheme.type.label,
+            color = field.ink,
         )
         val program = state.program
-        val day = state.session?.day
+        val day = session.day
         if (program != null && day != null) {
             Text(
                 stringResource(Res.string.history_program_day, programName(program), day),
-                style = IntervalTheme.type.meta,
-                color = palette.textDim,
+                style = IntervalTheme.type.label,
+                color = field.ink,
             )
         }
     }

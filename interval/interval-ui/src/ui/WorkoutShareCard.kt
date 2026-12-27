@@ -1,12 +1,14 @@
 package dev.justinsmith.interval.ui
 
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
 import dev.justinsmith.interval.timer.Activity
 import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.WeekStanding
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.LocalCoach
+import dev.justinsmith.interval.ui.bell.StagePile
 
 /**
  * Picks the primary kinematic movement silhouette for an interval workout's [ShareCard]: a mobility flow's
@@ -25,17 +27,18 @@ fun workoutShareMovement(
 }
 
 /**
- * A finished workout as a printed telemetry card: core's [ShareCard] compositing the workout's stepped [Timeline]
- * waveform, [HeartRateChart] with zone-banding shader ([heartRateSamples]), [WeekStanding] dial badge, optional
- * `DemoPainter` [movement] figure, and tabular Barlow Condensed [stats].
+ * A finished workout as a picture to send: the coach on its time ([figure]), over the [rounds] of it that were done,
+ * with its heart rate and its [stats].
  */
 @Composable
 fun WorkoutShareCard(
     eyebrow: String,
     title: String,
-    config: IntervalConfig,
+    rounds: Int,
+    figure: ShareStat,
     stats: List<ShareStat>,
     modifier: Modifier = Modifier,
+    body: BellBody = LocalCoach.current,
     subtitle: String? = null,
     week: WeekStanding? = null,
     heartRateSamples: List<Int>? = null,
@@ -44,41 +47,34 @@ fun WorkoutShareCard(
     movement: ExerciseRep? = null,
     cardConfig: ShareCardConfig = ShareCardConfig(),
 ) {
-    val heartRate = heartRateSamples?.let { ShareHeartRate(it, maxHeartRate, heartRateMarks) }?.takeIf { it.hasChart }
-    val showHeart = heartRate != null && cardConfig.showHeartRate
     ShareCard(
         eyebrow = eyebrow,
         title = title,
+        figure = figure,
         stats = stats,
         modifier = modifier,
+        body = body,
         subtitle = subtitle,
         week = week,
-        heartRate = heartRate,
+        heartRate = heartRateSamples?.let { ShareHeartRate(it, maxHeartRate, heartRateMarks) },
         movement = movement,
+        pile = StagePile(rounds),
         config = cardConfig,
-    ) {
-        Timeline(
-            config,
-            Modifier.fillMaxWidth(),
-            height = if (showHeart) IntervalSizes.shareTimeline else IntervalSizes.shareTimelineAlone,
-            // The card is printed in the app's gold.
-            work = IntervalTheme.palette.accent,
-        )
-    }
+    )
 }
 
 @PreviewFormFactors
 @Composable
 private fun WorkoutShareCardPreview() = FittedShareCard {
     WorkoutShareCard(
-        eyebrow = "Sunday, Nov 22 · 7:05 AM",
+        eyebrow = "Sunday, Nov 22",
         title = "15:15 MVO2",
         subtitle = "15s on · 15s off · ×20",
-        config = IntervalConfig(workSeconds = 15, restSeconds = 15, rounds = 20, activity = Activity.Kettlebell),
+        rounds = 20,
+        figure = ShareStat("10:00", "Time"),
         stats = listOf(
-            ShareStat("10:00", "Time"),
             ShareStat("5:00", "Work"),
-            ShareStat("178", "Peak BPM", unit = "bpm", accent = true),
+            ShareStat("178", "Peak", unit = "bpm"),
             ShareStat("142", "Calories", unit = "kcal"),
         ),
         week = WeekStanding(count = 4, goal = 5, streak = 3),
@@ -95,9 +91,9 @@ private fun WorkoutShareCardNoHeartPreview() = FittedShareCard {
         eyebrow = "Workout done",
         title = "Tabata",
         subtitle = "20s on · 10s off · ×8",
-        config = IntervalConfig(workSeconds = 20, restSeconds = 10, rounds = 8),
+        rounds = 8,
+        figure = ShareStat("4:00", "Time"),
         stats = listOf(
-            ShareStat("4:00", "Time"),
             ShareStat("2:40", "Work"),
             ShareStat("8/8", "Rounds"),
         ),

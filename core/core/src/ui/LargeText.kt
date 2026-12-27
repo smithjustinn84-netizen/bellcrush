@@ -1,7 +1,8 @@
 package dev.justinsmith.interval.ui
 
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -9,12 +10,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
@@ -94,23 +101,52 @@ fun BesideOrUnder(
 }
 
 /**
- * A figure the page is read for, such as a clock, on one line: as large as [style] where there is room and smaller
- * where there isn't, since "1:02:10" broken over two lines, or a digit to a line, is no longer a time.
+ * Words set large or in a narrow place, wrapping only between them: in [style], or as much smaller as keeps the longest
+ * whole ("tomorro / w" is not a word), which large text or a narrow window can ask for. A [heading] is one to a screen
+ * reader; in a button the words are the button's own.
  */
 @Composable
-fun FigureText(text: String, style: TextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
-    BasicText(
+fun NameText(
+    text: String,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    heading: Boolean = false,
+) {
+    // The lines keep to the words' size, whatever that comes to.
+    val leading = if (style.lineHeight.isSp) (style.lineHeight.value / style.fontSize.value).em else style.lineHeight
+    Text(
         text,
-        modifier,
-        // A line height in em, so it shrinks with the font.
-        style = style.copy(color = color, lineHeight = 1.em),
-        maxLines = 1,
-        autoSize = TextAutoSize.StepBased(
-            minFontSize = IntervalTheme.type.section.fontSize,
-            maxFontSize = style.fontSize,
-        ),
+        if (heading) modifier.semantics { heading() } else modifier,
+        style = style.copy(lineHeight = leading),
+        color = color,
+        autoSize = remember(style.fontSize) { WholeWords(style.fontSize) },
     )
 }
+
+/** Text at its full [size], or the largest under it that breaks no word over two lines, down to [LEAST_OF_SIZE]. */
+private data class WholeWords(private val size: TextUnit) : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
+        var share = 1f
+        while (share > LEAST_OF_SIZE &&
+            performLayout(constraints, text, size * share).breaksAWord()
+        ) {
+            share -= SMALLER_BY
+        }
+        return size * share
+    }
+
+    private fun TextLayoutResult.breaksAWord(): Boolean {
+        val said = layoutInput.text.text
+        return (0 until lineCount - 1).any { line ->
+            val end = getLineEnd(line)
+            end in 1..<said.length && said[end - 1].isLetterOrDigit() && said[end].isLetterOrDigit()
+        }
+    }
+}
+
+private const val LEAST_OF_SIZE = 0.4f
+private const val SMALLER_BY = 0.04f
 
 private fun List<Placeable>.widest(): Int = maxOfOrNull { it.width } ?: 0
 
@@ -125,4 +161,23 @@ fun longestWordWidth(text: String, style: TextStyle): Int {
             measurer.measure(word, style, softWrap = false, maxLines = 1).size.width
         } ?: 0
     }
+}
+
+/**
+ * A text of a few lines broken where they come out as long as each other, not the last of them a word on its own: as
+ * narrow as it goes on no more lines than it has to take, or than it has [room] for, down the page, if that is more.
+ */
+fun Modifier.evenLines(room: Dp = 0.dp): Modifier = layout { measurable, constraints ->
+    var wide = constraints.maxWidth
+    if (constraints.hasBoundedWidth) {
+        val least = measurable.minIntrinsicWidth(Int.MAX_VALUE).coerceAtMost(wide)
+        val tall = maxOf(measurable.minIntrinsicHeight(wide), room.roundToPx())
+        var narrow = least
+        while (narrow < wide) {
+            val half = (narrow + wide) / 2
+            if (measurable.minIntrinsicHeight(half) <= tall) wide = half else narrow = half + 1
+        }
+    }
+    val placed = measurable.measure(constraints.copy(minWidth = 0, maxWidth = wide))
+    layout(placed.width.coerceAtLeast(constraints.minWidth), placed.height) { placed.place(0, 0) }
 }

@@ -2,7 +2,6 @@
 <resources>
     <string name="common_cancel">Cancel</string>
     <string name="common_save">Save</string>
-    <string name="common_joined">%1$s · %2$s</string>
     <string name="common_prep_line">%1$s to get ready</string>
     <string name="common_calories_estimate">≈ %1$d kcal</string>
     <string name="presets_calories_estimate_as">≈ %1$d kcal as %2$s</string>

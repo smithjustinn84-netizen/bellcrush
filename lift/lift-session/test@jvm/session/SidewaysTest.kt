@@ -49,7 +49,7 @@ class SidewaysTest {
         onNodeWithText("End").assertIsDisplayed()
         onNodeWithText("Set done").assertIsDisplayed().assertIsEnabled()
         onNodeWithContentDescription("A figure doing Two-hand swing").assertIsDisplayed()
-        // Beside the ring, not over it as when the readout sat inside a ring too short for it.
+        // Beside the clock, not over it.
         val clock = onNodeWithText("0:45").getUnclippedBoundsInRoot()
         assertTrue(onNodeWithText("Work").getUnclippedBoundsInRoot().left >= clock.right)
     }

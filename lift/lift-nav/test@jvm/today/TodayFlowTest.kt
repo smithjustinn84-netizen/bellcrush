@@ -8,8 +8,10 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import dev.justinsmith.interval.ui.performClick
+import dev.justinsmith.interval.ui.scrollToText
 import dev.justinsmith.interval.ui.waitForText
 import dev.justinsmith.lift.data.FollowingEntity
 import dev.justinsmith.lift.data.SessionEntity
@@ -78,8 +80,9 @@ class TodayFlowTest {
         }
         val pushUp = app.storage.sessions.sets.value.first()
         assertEquals(Triple("PushUp", "Bodyweight", 0.0), Triple(pushUp.exercise, pushUp.equipment, pushUp.bellKg))
-        onNodeWithText("0:30").assertExists()
-        onNodeWithText("Log set").performClick()
+        // A hold's button is its clock; one held without it is logged as done.
+        onNodeWithText("Time it").assertExists()
+        onNodeWithText("Log set").performScrollTo().performClick()
         waitForText("Up next · 11 of 12 sets")
         val plank = app.storage.sessions.sets.value.last()
         assertEquals(Triple("Plank", 30, 0), Triple(plank.exercise, plank.seconds, plank.reps))
@@ -108,10 +111,11 @@ class TodayFlowTest {
             )
         },
     ) {
-        waitForText("Day 2 of 8 · week 1")
-        onNodeWithText("Day 2 of 8 · week 1").performClick()
-        waitForText("Days left")
-        onNodeWithText("Day 1").assertExists()
+        waitForText("Day 2 of 8 · week 1", substring = true)
+        onNodeWithText("Day 2 of 8 · week 1", substring = true).performClick()
+        waitForText("Start day 2")
+        scrollToText("Days done")
+        scrollToText("Day 1")
         onNodeWithText("day 0 · 0 of 9 sets").assertExists()
     }
 

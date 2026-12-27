@@ -6,7 +6,9 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -31,8 +33,8 @@ class EditSetFlowTest {
         onNodeWithText("An EMOM").assertDoesNotExist()
         onNodeWithText("Change").assertDoesNotExist()
         onNodeWithText("24").performScrollTo().performClick()
-        onNodeWithContentDescription("More reps").performScrollTo().performClick()
-        onNodeWithText("Save set").performScrollTo().performClick()
+        onAllNodesWithContentDescription("More reps").onLast().performScrollTo().performClick()
+        onNodeWithText("Save set").performClick()
         waitForText("24 kg × 11")
         onNodeWithText("264 kg").assertExists()
         val set = app.storage.sessions.sets.value.single()

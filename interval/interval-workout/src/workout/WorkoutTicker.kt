@@ -31,15 +31,20 @@ class WorkoutTicker(
 
     val running: Boolean get() = job?.isActive == true
 
-    /** Calls [onElapsed] with the milliseconds since the last call (or since now) at each tick, until [stop]. */
-    fun start(onElapsed: (Long) -> Unit) {
+    /**
+     * Calls [onElapsed] with the milliseconds since the last call (or since now) at each tick, until [stop]. A tick
+     * comes early when something is [due] before the next one would, in milliseconds from the last: so a second of the
+     * clock turns, sounds and lands in the same instant, not up to a tick late.
+     */
+    fun start(due: () -> Long = { TICK_MILLIS }, onElapsed: (Long) -> Unit) {
         stop()
         // Marked now, not once the coroutine gets to run: the time until then counts too.
         mark = timeSource.markNow()
         this.onElapsed = onElapsed
         job = scope.launch {
             while (isActive) {
-                delay(TICK_MILLIS)
+                val since = mark?.elapsedNow()?.inWholeMilliseconds ?: 0
+                delay((minOf(due(), TICK_MILLIS) - since).coerceAtLeast(1))
                 catchUp()
             }
         }

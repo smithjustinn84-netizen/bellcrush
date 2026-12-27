@@ -13,21 +13,22 @@ import kotlin.test.assertFalse
 /** A stat on the card is shown whole however long it runs, shrunk to fit its cell rather than cut. */
 class ShareCardStatsTest {
     @Test
-    fun `a session past an hour reads whole beside three other stats`() = runComposeUiTest {
+    fun `a session past an hour reads whole beside the figure and two other stats`() = runComposeUiTest {
         val values = listOf("4,320", "182", "12:30", "2:06:48")
         setContent {
             ShareCard(
                 eyebrow = "Lift",
                 title = "Day 3",
+                figure = ShareStat(values[0], "Volume", unit = "kg"),
                 stats = listOf(
-                    ShareStat(values[0], "Volume", unit = "kg"),
-                    ShareStat(values[1], "Peak", unit = "bpm", accent = true),
+                    ShareStat(values[1], "Peak", unit = "bpm"),
                     ShareStat(values[2], "Under tension"),
                     ShareStat(values[3], "Time"),
                 ),
             )
         }
-        values.forEach { value ->
+        // The figure is drawn, as wide as the card: only the words beside it could be cut short.
+        values.drop(1).forEach { value ->
             val results = mutableListOf<TextLayoutResult>()
             onNodeWithText(value).fetchSemanticsNode()
                 .config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
@@ -36,14 +37,14 @@ class ShareCardStatsTest {
     }
 
     @Test
-    fun `a session past an hour reads whole as the third of three stats`() = runComposeUiTest {
+    fun `a session past an hour reads whole as the last of its stats`() = runComposeUiTest {
         setContent {
             ShareCard(
                 eyebrow = "Lift",
                 title = "Day 3",
+                figure = ShareStat("14,320", "Volume", unit = "kg"),
                 stats = listOf(
-                    ShareStat("14,320", "Volume", unit = "kg"),
-                    ShareStat("182", "Peak", unit = "bpm", accent = true),
+                    ShareStat("182", "Peak", unit = "bpm"),
                     ShareStat("12:06:48", "Time"),
                 ),
             )

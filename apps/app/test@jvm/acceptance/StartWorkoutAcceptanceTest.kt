@@ -1,5 +1,6 @@
 package dev.justinsmith.interval.acceptance
 
+import kotlin.coroutines.resume
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 

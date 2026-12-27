@@ -1,69 +1,98 @@
 package dev.justinsmith.lift.session
 
+import androidx.compose.animation.CapturedAnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.computedStateOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import dev.justinsmith.interval.platform.LiveHeartRateState
+import dev.justinsmith.interval.timer.formatClock
 import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.HeartCard
+import dev.justinsmith.interval.ui.Field
+import dev.justinsmith.interval.ui.Fields
 import dev.justinsmith.interval.ui.IntervalTheme
-import dev.justinsmith.interval.ui.LocalWeightUnit
-import dev.justinsmith.interval.ui.RollingText
+import dev.justinsmith.interval.ui.Motion
 import dev.justinsmith.interval.ui.SecondaryButton
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.StatTile
-import dev.justinsmith.interval.ui.fadeWhenMoreBelow
+import dev.justinsmith.interval.ui.StandardEasing
+import dev.justinsmith.interval.ui.StatusBarOver
+import dev.justinsmith.interval.ui.bell.RestOnStage
+import dev.justinsmith.interval.ui.bell.SetStage
+import dev.justinsmith.interval.ui.bell.StageLight
+import dev.justinsmith.interval.ui.bell.WordsBeside
+import dev.justinsmith.interval.ui.bell.paintedWall
+import dev.justinsmith.interval.ui.enterExpanding
+import dev.justinsmith.interval.ui.exitShrinking
+import dev.justinsmith.interval.ui.field
 import dev.justinsmith.interval.ui.isLandscape
 import dev.justinsmith.interval.ui.isLargeText
-import dev.justinsmith.interval.ui.rememberRising
-import dev.justinsmith.lift.domain.tonnage
+import dev.justinsmith.interval.ui.seam
 import dev.justinsmith.lift.session.resources.Res
-import dev.justinsmith.lift.session.resources.common_joined
 import dev.justinsmith.lift.session.resources.density_start
+import dev.justinsmith.lift.session.resources.hold_time_it
 import dev.justinsmith.lift.session.resources.next_emom
 import dev.justinsmith.lift.session.resources.session_extra_set
 import dev.justinsmith.lift.session.resources.session_finish
 import dev.justinsmith.lift.session.resources.session_log
-import dev.justinsmith.lift.session.resources.session_moved
-import dev.justinsmith.lift.session.resources.session_since_last
-import dev.justinsmith.lift.session.resources.session_time
-import dev.justinsmith.lift.ui.demo.rep
-import dev.justinsmith.lift.ui.liftName
-import dev.justinsmith.lift.ui.setLine
-import dev.justinsmith.lift.ui.tonnageValue
 import org.jetbrains.compose.resources.stringResource
 
 /** Maximum share of window width the primary column takes on compact landscape phones. */
 internal const val LANDSCAPE_PRIMARY_SHARE = 0.45f
+
+/** The stage's share of the page's height, with a set waiting on it and with a rest's words under it. */
+private const val SET_SHARE = 0.46f
+private const val REST_SHARE = 0.40f
+
+/** What large text leaves of them, so that the set still shows under it. */
+private const val BESIDE_LARGE = 0.64f
+
+/** The stage's share of the width beside its words. */
+private const val STAGE_OF_SIDE = 0.5f
 
 /**
  * Whether a session's screens (the session, its summary) are upright on a window wider than a phone, as a tablet
@@ -75,206 +104,202 @@ internal val BoxWithConstraintsScope.isWideUpright: Boolean
 
 /** The session screen's parts, which [SessionLayout] lays out in one column or two. */
 internal class SessionParts(
-    val bar: @Composable () -> Unit,
-    /** The session's numbers, in the form the layout has room for. */
+    /** The set to do; null only while there is nothing to show. */
+    val board: SetBoard?,
+    /** The rest counting down after the last one; null while none does. */
+    val rest: SessionRest?,
+    /** How many sets are logged, by which the bell finds something else to say. */
+    val logged: Int,
+    /** Whether the bell going through the reps is felt. */
+    val beats: Boolean,
+    /** What a tap on the bell does, putting it down: logs the set; null where that takes more than a tap. */
+    val onPutDown: (() -> Unit)?,
+    /**
+     * The title bar, on the stage's [Field]: with the session's [numbers] in it beside the stage, and only its two
+     * actions over it, either side of the bell's handle.
+     */
+    val bar: @Composable (on: Field, numbers: Boolean) -> Unit,
+    /** The session's numbers, where the bar hasn't the room. */
     val tiles: @Composable (form: TilesForm) -> Unit,
+    /** What goes with that set: how it is done, and what is offered in its place. */
+    val beside: @Composable ColumnScope.() -> Unit,
+    /** The day's plan, and what is done. */
     val plan: @Composable ColumnScope.() -> Unit,
-    /** The rest counting down, while one does, over Finish and Log set. */
+    /** Finish and Log set. */
     val foot: @Composable () -> Unit,
 )
 
 /**
- * Upright, one column: the title, then the clock, what is next and what is done scrolling, then the rest and Log
- * set, the numbers one strip (with large text on a phone, under what is next and what is done, so the next set's
- * weight and reps stay over the rest); on a tablet ([isWideUpright]) the column widens and they are a row of tiles. On
- * its side, the title, the clock, the rest and Log set on the left, and what is next and what is done on the
- * right.
+ * Upright, one column that scrolls: the stage from the very top of the window, its bell standing on the reps to do or
+ * asleep on the rest that is left; its words; the session's numbers; then what goes with the set and what is done; and
+ * Log set under it all. On its side the stage has half the window to itself, and its words, the rest and
+ * Log set stand beside it.
  */
 @Composable
 internal fun SessionLayout(parts: SessionParts, modifier: Modifier = Modifier) {
-    val scrolling = Arrangement.spacedBy(Spacing.space8)
+    val night = animateFloatAsState(
+        if (parts.rest != null) 1f else 0f,
+        tween(Motion.STATE_MILLIS, easing = StandardEasing),
+        label = "night",
+    )
+    val low = remember(night) { { night.value } }
     BoxWithConstraints(
         modifier.fillMaxSize().background(IntervalTheme.palette.background),
         contentAlignment = Alignment.TopCenter,
     ) {
-        if (isLandscape) {
-            val sideWidth = minOf(Sizes.setupColumnLandscape, maxWidth * LANDSCAPE_PRIMARY_SHARE)
-            Row(Modifier.fillMaxSize().safeDrawingPadding(), horizontalArrangement = Arrangement.Center) {
-                Column(Modifier.width(sideWidth).fillMaxHeight()) {
-                    parts.bar()
-                    Column(
-                        Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = Spacing.space16),
-                    ) { parts.tiles(TilesForm.Stacked) }
-                    parts.foot()
-                }
-                Column(
-                    Modifier
-                        .weight(1f, fill = false)
-                        .widthIn(max = Sizes.contentWide)
-                        .fillMaxHeight()
-                        .padding(end = Spacing.space16),
-                ) {
-                    Column(
-                        Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = Spacing.space16),
-                        verticalArrangement = scrolling,
-                        content = parts.plan,
-                    )
+        if (isLandscape) SessionOnItsSide(parts, low) else UprightSession(parts, low, maxHeight, wide = isWideUpright)
+    }
+}
+
+/** What the stage and the bar over it stand on now: the bell's own paint, or the dark while a rest runs. */
+private val SessionParts.field: Field?
+    get() = board?.let { (if (rest != null) StageLight.night(it.bell) else StageLight.day(it.bell)).field }
+
+/** [SessionLayout] on its side: the stage, and everything else. */
+@Composable
+private fun SessionOnItsSide(parts: SessionParts, night: () -> Float) {
+    val insets = WindowInsets.safeDrawing
+    Row(Modifier.fillMaxSize()) {
+        parts.board?.let { board ->
+            BoxWithConstraints(Modifier.fillMaxWidth(STAGE_OF_SIDE).fillMaxHeight()) {
+                val floor = maxHeight - Spacing.space24
+                Box(Modifier.fillMaxSize().paintedWall(board.bell, night, floor)) {
+                    val head = insets.asPaddingValues().calculateTopPadding()
+                    WordsBeside { SessionStage(board, parts, night, head, Modifier.fillMaxWidth().height(floor)) }
                 }
             }
-        } else {
-            val wide = isWideUpright
+        }
+        Column(Modifier.weight(1f).fillMaxHeight()) {
             Column(
-                Modifier.widthIn(
-                    max = if (wide) Sizes.contentWide else Sizes.content,
-                ).fillMaxSize().safeDrawingPadding(),
+                Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(Sizes.seam),
             ) {
-                parts.bar()
-                val scroll = rememberScrollState()
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .fadeWhenMoreBelow(scroll)
-                        .verticalScroll(scroll)
-                        .padding(horizontal = Spacing.space16),
-                    verticalArrangement = scrolling,
-                ) {
-                    val setFirst = isLargeText() && !wide
-                    if (setFirst) parts.plan(this)
-                    parts.tiles(if (wide) TilesForm.Row else TilesForm.Strip)
-                    if (!setFirst) parts.plan(this)
+                val edges = insets.only(WindowInsetsSides.End + WindowInsetsSides.Top)
+                val field = parts.field
+                Column(Modifier.then(if (field == null) Modifier else Modifier.background(field.fill))) {
+                    Box(Modifier.windowInsetsPadding(edges)) { parts.bar(field ?: Fields.iron, true) }
+                    Column(Modifier.windowInsetsPadding(insets.only(WindowInsetsSides.End))) { StageWords(parts) }
                 }
+                Column(
+                    Modifier.windowInsetsPadding(insets.only(WindowInsetsSides.End)),
+                    verticalArrangement = Arrangement.spacedBy(Sizes.seam),
+                ) {
+                    if (isLargeText()) parts.tiles(TilesForm.Rows)
+                    parts.beside(this)
+                    parts.plan(this)
+                }
+            }
+            Box(Modifier.windowInsetsPadding(insets.only(WindowInsetsSides.End + WindowInsetsSides.Bottom))) {
                 parts.foot()
             }
         }
     }
 }
 
-/** How the session's numbers are laid out: see [SessionTiles]. */
-internal enum class TilesForm { Strip, Stacked, Row }
-
-/**
- * The session's time and weight moved, and from the first set on, once its rest is over, how long since the last.
- * On a phone upright they are one strip ([TilesForm.Strip]), so the set up next and its steppers stay over the rest
- * band; a tablet upright has a tile each in a row, and a window on its side, whose column holds nothing else, two
- * rows of tiles. Under them the live heart rate on its card ([HeartCard]) while a sensor is in use. The rest counts
- * down at the foot ([SessionFoot]); while it does, the third number's place is kept empty, so the other two stay
- * where they are as it comes and goes.
- */
+/** A rest's words, opening over the set's as it starts and closing as it ends. */
 @Composable
-internal fun SessionTiles(state: SessionUiState, clocks: () -> SessionClocks, form: TilesForm) {
-    val unit = LocalWeightUnit.current
-    val moved = state.session?.tonnage(unit) ?: 0.0
-    // Without the timers, which tick four times a second: the tiles change only as their seconds and the heart do.
-    val now by remember(clocks) { computedStateOf(structuralEqualityPolicy()) { clocks().untimed } }
-    val resting by remember(clocks) { computedStateOf { clocks().rest != null } }
-    val stats = listOfNotNull(
-        SessionStat(stringResource(Res.string.session_time), now.elapsed),
-        SessionStat(
-            stringResource(Res.string.session_moved),
-            tonnageValue(moved, unit),
-            rank = moved.toInt(),
-        ),
-        // One clock for a rest: while the band under the page counts it down, not a second one counting it up.
-        now.sinceLast?.takeUnless { resting }?.let { SessionStat(stringResource(Res.string.session_since_last), it) },
-    )
-    val columns = if (now.sinceLast == null) 2 else 3
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-        when (form) {
-            TilesForm.Strip -> StatStrip(stats, columns)
-
-            TilesForm.Row -> TileRow(stats, columns)
-
-            TilesForm.Stacked -> {
-                TileRow(stats.take(2))
-                stats.getOrNull(2)?.let { StatTile(it.label, it.value, Modifier.fillMaxWidth(), it.rank) }
-            }
+private fun ColumnScope.StageWords(parts: SessionParts) {
+    val board = parts.board ?: return
+    CapturedAnimatedVisibility(parts.rest != null, enter = enterExpanding(), exit = exitShrinking()) {
+        parts.rest?.let {
+            RestWords(it, board.bell, parts.logged - 1, Modifier.background(StageLight.night(board.bell).field.fill))
         }
-        // The heart, while a sensor is in use: the number, its zone and the session so far.
-        HeartCard(now.liveHeartRate, now.liveSamples, maxBpm = now.maxHeartRate)
     }
+    SetWords(board, Modifier.paintedWall(board.bell, { 0f }, 0.dp))
 }
 
-/** One of the session's numbers under its caption; [rank] as [StatTile] takes it. */
-private class SessionStat(val label: String, val value: String, val rank: Int? = null)
-
+/** [SessionLayout] upright, [wide] on a tablet, in a window [tall]. */
 @Composable
-private fun TileRow(stats: List<SessionStat>, columns: Int = stats.size) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
-        stats.forEach { StatTile(it.label, it.value, Modifier.weight(1f), it.rank) }
-        repeat(columns - stats.size) { Spacer(Modifier.weight(1f)) }
-    }
-}
-
-/**
- * The session's numbers on one card, a column each of its [columns], a third of the height of a tile apiece. With
- * large text a row each, the caption at the start and the value at the end: a third of the width breaks both
- * ("1280 / kg").
- */
-@Composable
-private fun StatStrip(stats: List<SessionStat>, columns: Int) {
-    if (isLargeText()) {
-        StatRows(stats)
-        return
-    }
-    val palette = IntervalTheme.palette
-    Row(
-        Modifier
-            .fillMaxWidth()
-            // As tall as the tallest column, so a caption that wraps (large text) leaves the values level.
-            .height(IntrinsicSize.Min)
-            .clip(Corners.radius18)
-            .background(palette.surface)
-            .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-    ) {
-        stats.forEach { stat ->
+private fun UprightSession(parts: SessionParts, night: () -> Float, tall: Dp, wide: Boolean) {
+    val large = isLargeText()
+    val insets = WindowInsets.safeDrawing
+    val scroll = rememberScrollState()
+    parts.field?.let { StatusBarOver(it) }
+    Column(Modifier.widthIn(max = if (wide) Sizes.contentWide else Sizes.content).fillMaxSize()) {
+        Box(Modifier.weight(1f)) {
             Column(
-                Modifier.weight(1f).fillMaxHeight().semantics(mergeDescendants = true) {},
-                verticalArrangement = Arrangement.SpaceBetween,
+                Modifier
+                    .windowInsetsPadding(insets.only(WindowInsetsSides.Horizontal))
+                    .verticalScroll(scroll)
+                    .padding(bottom = Spacing.space16),
+                verticalArrangement = Arrangement.spacedBy(Sizes.seam),
             ) {
-                Text(stat.label, style = IntervalTheme.type.caption, color = palette.textDim)
-                if (stat.rank != null) {
-                    val rising = rememberRising(stat.rank)
-                    RollingText(stat.value, rising = rising, style = IntervalTheme.type.value, color = palette.text)
-                } else {
-                    Text(stat.value, style = IntervalTheme.type.value, color = palette.text)
+                parts.board?.let { board ->
+                    val room by animateDpAsState(
+                        tall * (if (parts.rest != null) REST_SHARE else SET_SHARE) * if (large) BESIDE_LARGE else 1f,
+                        tween(Motion.STATE_MILLIS, easing = StandardEasing),
+                        label = "stage",
+                    )
+                    Column {
+                        SessionStage(
+                            board,
+                            parts,
+                            night,
+                            head = insets.asPaddingValues().calculateTopPadding() + Spacing.space24,
+                            Modifier.paintedWall(board.bell, night, room).fillMaxWidth().height(room),
+                        )
+                        StageWords(parts)
+                    }
                 }
+                parts.tiles(if (large && !wide) TilesForm.Rows else TilesForm.Row)
+                parts.beside(this)
+                parts.plan(this)
             }
+            BarOver(parts, scrolled = { scroll.value > 0 })
         }
-        repeat(columns - stats.size) { Spacer(Modifier.weight(1f)) }
+        Box(Modifier.windowInsetsPadding(insets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
+            parts.foot()
+        }
     }
 }
 
-/** [StatStrip] with large text: a row a number on one card, its caption at the start and its value at the end. */
+/** The bar, clear on the wall while the page is at its top, on a ground of the same once anything goes under it. */
 @Composable
-private fun StatRows(stats: List<SessionStat>) {
-    val palette = IntervalTheme.palette
-    Column(
+private fun BarOver(parts: SessionParts, scrolled: () -> Boolean) {
+    val field = parts.field ?: Field(IntervalTheme.palette.background)
+    val under by remember(scrolled) { derivedStateOf(scrolled) }
+    val ground = animateFloatAsState(if (under) 1f else 0f, tween(Motion.CONTENT_MILLIS), label = "bar")
+    val insets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+    Box(
         Modifier
             .fillMaxWidth()
-            .clip(Corners.radius18)
-            .background(palette.surface)
-            .padding(horizontal = Spacing.space16, vertical = Spacing.space12),
-        verticalArrangement = Arrangement.spacedBy(Spacing.space4),
-    ) {
-        stats.forEach { stat ->
-            Row(
-                Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-            ) {
-                Text(stat.label, Modifier.weight(1f), style = IntervalTheme.type.caption, color = palette.textDim)
-                if (stat.rank != null) {
-                    RollingText(
-                        stat.value,
-                        rising = rememberRising(stat.rank),
-                        style = IntervalTheme.type.value,
-                        color = palette.text,
-                    )
-                } else {
-                    Text(stat.value, style = IntervalTheme.type.value, color = palette.text)
-                }
-            }
+            .drawBehind { drawRect(field.fill, alpha = ground.value) }
+            .windowInsetsPadding(insets),
+    ) { parts.bar(field, false) }
+}
+
+/** The bell on what there is to do, the time or the reps as words for whoever can't see them. A tap puts it down. */
+@Composable
+private fun SessionStage(
+    board: SetBoard,
+    parts: SessionParts,
+    night: () -> Float,
+    head: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val haptics = LocalHapticFeedback.current
+    val rest = parts.rest
+    val left by rememberUpdatedState(rest?.left)
+    val seconds = rest?.state?.seconds
+    val counting = remember(seconds) { seconds?.let { RestOnStage(it) { (left?.invoke() ?: 0f) * it } } }
+    val putDown by rememberUpdatedState(parts.onPutDown)
+    Box(modifier.pointerInput(Unit) { detectTapGestures { putDown?.invoke() } }) {
+        SetStage(
+            board.onStage,
+            counting,
+            night,
+            head,
+            onCrush = { if (parts.beats) haptics.performHapticFeedback(HapticFeedbackType.LongPress) },
+            Modifier.fillMaxSize(),
+        )
+        val words = rest?.let { formatClock(it.state.secondsLeft) } ?: board.count?.count
+        words?.let {
+            Spacer(
+                Modifier.fillMaxSize().clearAndSetSemantics {
+                    text = AnnotatedString(it)
+                    if (rest == null) liveRegion = LiveRegionMode.Polite
+                },
+            )
         }
     }
 }
@@ -289,34 +314,16 @@ internal fun rememberLiveHeart(clocks: () -> SessionClocks): Pair<LiveHeartRateS
     return heart
 }
 
-/**
- * The session's foot: the rest counting down while one does ([RestBand]), read from [clocks] here so each tick
- * redraws only the band's bar, over the buttons ([SessionButtons]). The band says the set the rest leads to only
- * while its card is scrolled away (not [nextInView]).
- */
+/** The session's foot: the round a test's cap cut short, over the buttons ([SessionButtons]). */
 @Composable
 internal fun SessionFoot(
     state: SessionUiState,
-    clocks: () -> SessionClocks,
     actions: SessionActions,
     onFinish: () -> Unit,
     onOpenSheet: () -> Unit,
-    nextInView: Boolean,
+    onTimeHold: (() -> Unit)? = null,
 ) {
-    // What the band says changes once a second, and only while a rest runs; its bar moves every tick, read where
-    // it is drawn.
-    val rest by remember(clocks) { computedStateOf(structuralEqualityPolicy()) { clocks().rest?.copy(progress = 0f) } }
-    val restHeart by remember(clocks) { computedStateOf(structuralEqualityPolicy()) { clocks().restHeart } }
     Column {
-        RestBand(
-            rest,
-            actions.onStepRest,
-            actions.onSkipRest,
-            progress = remember(clocks) { heldShare { clocks().rest?.progress } },
-            modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, top = Spacing.space8),
-            heart = restHeart,
-            next = if (nextInView) null else restNext(state),
-        )
         state.partRoundOf?.let { round ->
             PartRound(
                 round,
@@ -324,36 +331,14 @@ internal fun SessionFoot(
                 Modifier.padding(start = Spacing.space16, end = Spacing.space16, top = Spacing.space8),
             )
         }
-        SessionButtons(state, actions, onFinish, onOpenSheet)
+        SessionButtons(state, actions, onFinish, onOpenSheet, onTimeHold)
     }
 }
 
 /**
- * The set a rest leads to, as the band's Next row has it ([RestNext]): the plan's next set as its card words it,
- * in a free session the draft, a hold by its length; none once the day's sets are done.
- */
-@Composable
-private fun restNext(state: SessionUiState): RestNext? {
-    if (state.free) {
-        val draft = state.draft
-        val side = draft.side.takeIf { draft.exercise.sided(draft.doubled) }
-        val line = setLine(draft.load, draft.reps, side, draft.seconds.takeIf { draft.held })
-        return RestNext(draft.exercise.rep, joined(liftName(draft.exercise, draft.doubled), line))
-    }
-    val next = state.upNext ?: return null
-    val set = next.set
-    val line = setLine(next.load, set.reps, set.side, set.reps.takeIf { set.held })
-    val lift = joined(liftName(set.exercise, set.double), line)
-    // In a superset, its place first: "A2 · Row · 24 kg × 8".
-    return RestNext(set.exercise.rep, next.superset?.let { joined(it.mark, lift) } ?: lift)
-}
-
-@Composable
-private fun joined(first: String, second: String): String = stringResource(Res.string.common_joined, first, second)
-
-/**
- * Finish beside Log set (or Start EMOM when an EMOM block is up next, Start the clock when a density block is); once a
- * program day's sets are done, Extra set beside Finish in the accent.
+ * Finish beside Log set, or the clock of what has one: Start EMOM when an EMOM block is up next, Start the clock when a
+ * density block is, Time it for a hold ([onTimeHold]). Once a program day's sets are done, Extra set beside Finish in
+ * the accent.
  */
 @Composable
 private fun SessionButtons(
@@ -361,14 +346,14 @@ private fun SessionButtons(
     actions: SessionActions,
     onFinish: () -> Unit,
     onOpenSheet: () -> Unit,
+    onTimeHold: (() -> Unit)?,
 ) {
     val next = state.upNext
     BoxWithConstraints(Modifier.padding(Spacing.space16)) {
         // The quiet button takes a third, or its word's width if that is more (large text), so it never breaks
         // inside its word ("Finis / h"); the accent one the rest.
-        val quiet = Modifier.widthIn(min = (maxWidth - Spacing.space8) / QUIET_SHARE).fillMaxHeight()
-        // As tall as the taller of the two, which with large text the accent one is.
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
+        val quiet = Modifier.widthIn(min = (maxWidth - Spacing.space8) / QUIET_SHARE)
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space8)) {
             if (state.dayDone) {
                 SecondaryButton(stringResource(Res.string.session_extra_set), onOpenSheet, quiet)
                 AccentButton(stringResource(Res.string.session_finish), onFinish, Modifier.weight(1f))
@@ -381,11 +366,13 @@ private fun SessionButtons(
                         when {
                             emom -> Res.string.next_emom
                             density -> Res.string.density_start
+                            onTimeHold != null -> Res.string.hold_time_it
                             else -> Res.string.session_log
                         },
                     ),
                     onClick = when {
                         emom || density -> actions.onStartPlannedClock
+                        onTimeHold != null -> onTimeHold
                         next != null -> actions.onLogNext
                         else -> actions.onLog
                     },

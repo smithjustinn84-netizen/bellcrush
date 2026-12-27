@@ -24,6 +24,7 @@ import dev.justinsmith.interval.platform.LocalFileOpener
 import dev.justinsmith.interval.platform.WallClock
 import dev.justinsmith.interval.ui.UI_TEST_TIMEOUT
 import dev.justinsmith.interval.ui.Window
+import dev.justinsmith.interval.ui.bell.LocalSolidBells
 import dev.justinsmith.interval.ui.onMainThread
 import dev.justinsmith.interval.ui.performClick
 import dev.justinsmith.interval.ui.runUiTest
@@ -98,6 +99,7 @@ fun appTest(
             CompositionLocalProvider(
                 LocalNavigationEventDispatcherOwner provides owner,
                 LocalFileOpener provides fixture.files,
+                LocalSolidBells provides false,
             ) {
                 AppContent(
                     koin,

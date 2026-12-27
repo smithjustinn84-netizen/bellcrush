@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The week widget (src/widget/WeekWidget.kt): two cells by one at the least, resized freely; its layouts
      are WeekWidget's by size. No periodic update: it is drawn as the stores change while the app runs, and at
-     midnight by its own alarm. -->
+     midnight by its own alarm. The picker shows a photograph of it at this size, one workout into a week of three. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_week_description"
+    android:previewImage="@drawable/widget_week_preview"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:minWidth="110dp"
     android:minHeight="40dp"

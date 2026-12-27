@@ -43,7 +43,7 @@ class LiftProgramRecapAcceptanceTest {
         secondsPass(60)
         tap("Follow again")
         waitFor("the program followed again from day 1") { app.storage.following.row.value?.daysBefore == 0 }
-        see("Start day 1")
+        seeProgramOnDay(1, of = 8)
         assertEquals(ProgramId.GobletSquatRow.name, app.storage.following.row.value?.programId)
     }
 

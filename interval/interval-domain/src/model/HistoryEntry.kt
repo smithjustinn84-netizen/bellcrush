@@ -5,6 +5,7 @@ import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.MILLIS_PER_SECOND
 import dev.justinsmith.interval.timer.Phase
 import dev.justinsmith.interval.timer.plannedWorkSeconds
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * A finished workout that ran for [elapsedSeconds], pauses excluded, to the end or [endedEarly]. Of that,
@@ -51,6 +52,16 @@ data class HistoryEntry(
         get() {
             val work = workActiveSeconds ?: config.plannedWorkSeconds(elapsedSeconds, endedEarly)
             return work.coerceAtMost(elapsedSeconds)
+        }
+
+    /** Its rounds done: each whose work it got through, and in a time cap those counted there. */
+    val roundsDone: Int
+        get() {
+            var left = workDoneSeconds
+            val timed = Course.of(config).filter { it.phase == Phase.Work }
+                .takeWhile { round -> !endedEarly || (left >= round.seconds).also { left -= round.seconds } }
+                .count { !config.blocks[it.block].capped }
+            return timed + capRounds.orEmpty().size
         }
 
     /** The calories it burned by [body], or null without a weight. */

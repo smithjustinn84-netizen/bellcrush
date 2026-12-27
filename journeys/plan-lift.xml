@@ -11,7 +11,7 @@
     <action>In the "Add to plan" sheet, tap "Strength"</action>
     <action>Verify that the sheet says "No program followed" and "Any strength session" is picked</action>
     <action>Tap "Add to plan"</action>
-    <action>Verify that today's row shows an "Any strength session" chip with a kettlebell beside it</action>
+    <action>Verify that today's row shows a block reading "Any strength session" with a kettlebell beside it</action>
     <action>Tap "Back"</action>
     <action>Verify that "Coming up" shows "Today" with "Strength session" with "Start"</action>
     <action>Tap "Start"</action>

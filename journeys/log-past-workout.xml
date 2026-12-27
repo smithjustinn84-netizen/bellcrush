@@ -10,36 +10,36 @@
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>
     <action>Tap the "Log" tab and verify that it reads "Train to a plan"</action>
     <action>Tap "Plan your week", then the "+" on today's weekday row in "Routine", and in the "Add to plan" sheet tap "Add to plan"</action>
-    <action>Tap "Back" and verify that the week shows, today's dot marked planned</action>
-    <action>Tap yesterday's dot on the week</action>
+    <action>Tap "Back" and verify that the week shows, today drawn as planned, a dashed outline</action>
+    <action>Tap yesterday on the week</action>
     <action>Verify that the day sheet reads "Yesterday" over "Nothing done or planned.", with one button, "Log a workout", and neither "Open plan" nor "Add workout"</action>
     <action>Tap "Log a workout"</action>
     <action>Verify that a "Log a workout" sheet opens with "Conditioning", "Mobility" and "Sport" to pick from, a list of workouts headed "Workout" ("On the Timer" first, then the presets), the line "Done away from the app, or without the Timer. It goes on this day in full and counts toward your week.", and a "Log it" button in view under the list without scrolling</action>
     <action>Tap "Tabata", then "Log it"</action>
     <action>Verify that a notice says "Tabata logged" with "Undo"</action>
-    <action>Verify that yesterday's dot on the week is filled, the week card counts "1 day trained", and the log lists "Tabata" under yesterday's short weekday ("Sat") with "Conditioning" and "4:00"</action>
+    <action>Verify that yesterday has a bar on the week, the week reads a large "1" beside "day this week", and the log lists "Tabata" under yesterday's short weekday ("Sat") with "Conditioning" and "4:00"</action>
     <action>Tap "Undo"</action>
-    <action>Verify that the "Tabata" row is gone and yesterday's dot is the plain one again</action>
-    <action>Tap yesterday's dot, then "Log a workout", then "Mobility"</action>
+    <action>Verify that the "Tabata" row is gone and yesterday is empty on the week again</action>
+    <action>Tap yesterday on the week, then "Log a workout", then "Mobility"</action>
     <action>Verify that the list is headed "Which flow" and lists "Hips and shoulders" with "Mobility · 6 moves", picked</action>
     <action>Tap "Log it"</action>
-    <action>Verify that a notice says "Hips and shoulders logged", the log lists "Hips and shoulders" with "Mobility · 6 moves" under yesterday's weekday, the Log's week card shows "Mobility" at "1 of 1", and the Today tab's week card counts "1 day trained" with yesterday's dot in mobility's green</action>
-    <action>On the "Log" tab, tap yesterday's dot, then "Log a workout", then "Sport"</action>
+    <action>Verify that a notice says "Hips and shoulders logged", the log lists "Hips and shoulders" with "Mobility · 6 moves" under yesterday's weekday, "Mobility" under the Log's week reads "1 of 1", and the Today tab's "This week" counts "1 day trained" with yesterday's tile filled in mobility's green</action>
+    <action>On the "Log" tab, tap yesterday on the week, then "Log a workout", then "Sport"</action>
     <action>Verify that the list is headed "Which sport" and lists "BJJ", "Climbing", "Running" and "Something else"</action>
     <action>Tap "Climbing", then "Log it"</action>
     <action>Verify that a notice says "Climbing logged" and the week names "Climb" under yesterday's day</action>
-    <action>Tap today's dot on the week</action>
+    <action>Tap today on the week</action>
     <action>Verify that the day sheet lists the planned workout reading "Every" and today's weekday with "Start", "Log it" and "Move", and under the plans "Open plan", "Add workout" and "Log a workout"</action>
     <action>Tap the row's "Log it"</action>
     <action>Verify that the plan's row reads "Done · Every" and today's weekday, with neither "Start" nor "Log it", and the workout is listed among the day's (the sheet stays open, so its notice shows under it, as a sport's "Log it" there does)</action>
     <action>Close the sheet and tap the "Today" tab</action>
-    <action>Verify that the card under the week says "Done for today" and the week counts "2 days trained" (yesterday's three and today's, a day each)</action>
-    <action>Tap the "Log" tab, then tomorrow's dot on the week if the week has one</action>
+    <action>Verify that the poster says "Done for today" and "This week" counts "2 days trained" (yesterday's three and today's, a day each)</action>
+    <action>Tap the "Log" tab, then tomorrow on the week if the week has it</action>
     <action>Verify that the day sheet offers "Open plan" and "Add workout" and no "Log a workout": nothing is logged ahead of its day</action>
-    <action>Close the sheet. On the "Train" tab's Strength pillar, follow "Press ladders 1-2-3", then go back to the "Log" tab and tap today's dot, then "Log a workout"</action>
+    <action>Close the sheet. On the "Train" tab's Strength pillar, follow "Press ladders 1-2-3", then go back to the "Log" tab and tap today on the week, then "Log a workout"</action>
     <action>Verify that the sheet opens on "Strength", picked first, listing "Press ladders 1-2-3" with "Day 1 of" and its lifts under "The program’s next day", and the line "Done as planned: every set at the load the program asks for. It counts as the program’s day and toward your week."</action>
     <action>Tap "Log it" and verify that a notice says "Press ladders 1-2-3 logged" and the log lists "Press and Two-hand swing" under today with "Strength"</action>
-    <action>Tap yesterday's dot, then "Log a workout", and verify that there is no "Strength" to pick: the program was taken up today</action>
+    <action>Tap yesterday on the week, then "Log a workout", and verify that there is no "Strength" to pick: the program was taken up today</action>
     <action>Close the sheet. On the "Train" tab's Strength pillar, verify that the program is at day 2; back on the "Log" tab, tap "Undo" if its notice still shows, or open the session's page and delete it, and verify that the program is back at day 1</action>
     <action>Tap the title bar's + ("Log or plan a workout"), then "Log a workout", and verify that the same sheet opens with the last seven days to pick from under "When", today picked; pick "Conditioning", "Tabata" and yesterday, then tap "Log it", and verify that the log lists "Tabata" under yesterday; tap the + again and verify that "Plan a workout" opens the "Add to plan" sheet</action>
     <action>Open the "Tabata" row from earlier if it is still there, or any logged workout's page, and verify that it shows the whole workout as done with no heart rate</action>

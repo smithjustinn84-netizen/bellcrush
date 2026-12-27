@@ -1,29 +1,40 @@
 package dev.justinsmith.interval.workout
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import dev.justinsmith.interval.timer.FlowSide
 import dev.justinsmith.interval.timer.FlowStep
+import dev.justinsmith.interval.timer.Move
 import dev.justinsmith.interval.timer.Phase
+import dev.justinsmith.interval.timer.WorkoutEngine
+import dev.justinsmith.interval.timer.builtInFlows
 import dev.justinsmith.interval.ui.ExerciseDemoColors
 import dev.justinsmith.interval.ui.IntervalTheme
+import dev.justinsmith.interval.ui.LARGE_FONT_SCALE
 import dev.justinsmith.interval.ui.MoveFigureBand
+import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.Sizes
+import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.TextScaleAtMost
+import dev.justinsmith.interval.ui.bell.saidStyle
 import dev.justinsmith.interval.ui.rep
+import dev.justinsmith.interval.ui.windowIsRoomy
 import dev.justinsmith.interval.workout.resources.Res
+import dev.justinsmith.interval.workout.resources.common_joined
 import dev.justinsmith.interval.workout.resources.flow_hold
 import dev.justinsmith.interval.workout.resources.flow_left_side
 import dev.justinsmith.interval.workout.resources.flow_move
@@ -38,41 +49,58 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A flow's move over the clock: its name, the side it is on, and how it is done in a line. In a change-over it is
- * the move coming, so there is its whole length to read it in. [centered] over the ring; sideways it leads the
- * words beside it. The side and the cue keep their lines when a move has none, so the ring under them stays put.
+ * A flow's move under the stage's floor, where a workout has what its bell says: the figure doing it, its name and the
+ * side it is on as the headline, how it is done in a line, and where the flow stands. In a change-over it is the move
+ * coming, so there is its whole length to read it in. A move's name keeps its line's room and the figure its own
+ * whenever the flow has one to show, so the floor never moves; [filling] the height there is, the figure takes what the
+ * words leave.
  */
 @Composable
-internal fun FlowHeading(step: FlowStep, accent: () -> Color, modifier: Modifier = Modifier, centered: Boolean = true) {
-    val align = if (centered) TextAlign.Center else TextAlign.Start
-    Column(modifier, horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start) {
-        Text(
-            step.move.name,
-            style = IntervalTheme.type.title,
-            color = IntervalTheme.workout.onGround,
-            textAlign = align,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.semantics {
-                heading()
-                liveRegion = LiveRegionMode.Polite
-            },
-        )
-        Text(
-            step.side?.let { stringResource(sideWord(it)) }.orEmpty(),
-            style = IntervalTheme.type.label,
-            color = accent(),
-            textAlign = align,
-        )
-        Text(
-            step.move.cue,
-            style = IntervalTheme.type.meta,
-            color = IntervalTheme.workout.onGroundDim,
-            textAlign = align,
-            minLines = CUE_LINES,
-            maxLines = CUE_LINES,
-            overflow = TextOverflow.Ellipsis,
-        )
+internal fun FlowWords(
+    state: WorkoutUiState,
+    flow: FlowNow,
+    onOpenMove: () -> Unit,
+    asides: @Composable RowScope.() -> Unit,
+    modifier: Modifier = Modifier,
+    filling: Boolean = false,
+) {
+    val move = flow.step?.move
+    // No larger than large text begins, so the stage keeps its room.
+    TextScaleAtMost(LARGE_FONT_SCALE) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
+            if (flow.figures) {
+                val band = if (windowIsRoomy()) Sizes.figureBandWide else Sizes.figureBand
+                val room = if (filling) Modifier.weight(1f) else Modifier.height(band)
+                FlowFigure(move, state.paused, onOpenMove, room.fillMaxWidth())
+            }
+            Text(
+                move?.name.orEmpty(),
+                style = if (windowIsRoomy()) saidStyle() else IntervalTheme.type.title,
+                color = IntervalTheme.workout.onGround,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics {
+                    heading()
+                    liveRegion = LiveRegionMode.Polite
+                },
+            )
+            Text(
+                move?.cue.orEmpty(),
+                style = IntervalTheme.type.meta,
+                color = IntervalTheme.workout.onGround,
+                minLines = CUE_LINES,
+                maxLines = CUE_LINES,
+                overflow = TextOverflow.Ellipsis,
+            )
+            val word = phaseWord(state)
+            // "Move 1 of 6" already says that it is one.
+            val named = stringResource(word).takeUnless { word == Res.string.flow_move }
+            val side = flow.step?.side?.let { stringResource(sideWord(it)) }
+            val said = listOfNotNull(named, side).reduceOrNull { a, b ->
+                stringResource(Res.string.common_joined, a, b)
+            }
+            WhereItStands(state, said, asides)
+        }
     }
 }
 
@@ -80,23 +108,22 @@ internal fun FlowHeading(step: FlowStep, accent: () -> Color, modifier: Modifier
 private const val CUE_LINES = 2
 
 /**
- * The figure doing the move held, or coming, between the heading and the ring: Lift's, in the workout's colours,
- * holding still while [paused]; a tap opens the move's page ([onOpen]). Its room is kept whenever the flow has a
- * figure to show ([FlowNow.figures]), empty for a move without one, so the ring never moves between moves.
+ * The figure doing the move held, or coming: Lift's, in white as a timed block has it, holding still while [paused]; a
+ * tap opens the move's page ([onOpen]). Its room is kept for a move without one.
  */
 @Composable
-internal fun FlowFigure(flow: FlowNow, paused: Boolean, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    val move = flow.step?.move
+private fun FlowFigure(move: Move?, paused: Boolean, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val rep = move?.rep
-    Box(modifier.fillMaxWidth().height(Sizes.figureBand)) {
+    Box(modifier) {
         if (move != null && rep != null) {
             MoveFigureBand(
                 move,
                 rep,
                 paused = paused,
                 onOpen = onOpen,
-                fill = IntervalTheme.workout.control,
-                border = IntervalTheme.workout.upcoming,
+                modifier = Modifier.fillMaxHeight(),
+                fill = Color.Transparent,
+                border = Color.Transparent,
                 colors = ExerciseDemoColors.workout(),
             )
         }
@@ -132,3 +159,22 @@ internal fun flowNextText(phase: Phase, flow: FlowNow): String {
         else -> stringResource(Res.string.next_move, next.move.name)
     }
 }
+
+/** The first of the flows with a move held for a while, or with all of them [done]. */
+private fun previewFlow(done: Boolean): WorkoutUiState {
+    val states = generateSequence(WorkoutEngine.start(builtInFlows.first().config).state) {
+        WorkoutEngine.advance(it).state
+    }
+    val state = if (done) states.first { it.isDone } else WorkoutEngine.tick(states.elementAt(1), PREVIEW_HELD).state
+    return state.toUiState(running = !done, elapsedSeconds = state.config.totalSeconds, flows = builtInFlows)
+}
+
+private const val PREVIEW_HELD = 9_000L
+
+@PreviewFormFactors
+@Composable
+private fun WorkoutFlowPreview() = WorkoutPreview(previewFlow(done = false))
+
+@PreviewFormFactors
+@Composable
+private fun WorkoutFlowSummaryPreview() = WorkoutPreview(previewFlow(done = true))

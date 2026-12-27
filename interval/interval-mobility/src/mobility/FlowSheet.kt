@@ -3,7 +3,7 @@ package dev.justinsmith.interval.mobility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -14,7 +14,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.mobility.resources.Res
@@ -25,12 +24,10 @@ import dev.justinsmith.interval.mobility.resources.mobility_prep_line
 import dev.justinsmith.interval.mobility.resources.mobility_sheet_note
 import dev.justinsmith.interval.mobility.resources.mobility_start
 import dev.justinsmith.interval.timer.formatClock
-import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.FlowMoves
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.MoveDetail
-import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.QuietTextButton
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.StartButton
@@ -67,21 +64,19 @@ internal fun FlowSheet(
             Text(
                 joined(listOfNotNull(stringResource(Res.string.mobility_kind), movesText(flow), flow.note)),
                 style = IntervalTheme.type.caption,
-                color = palette.restMark,
+                color = palette.text,
                 modifier = Modifier
-                    .clip(Corners.full)
-                    .background(palette.tint(palette.restMark))
+                    .background(palette.tint(palette.mobilityMark))
                     .padding(horizontal = Spacing.space12, vertical = Spacing.space4),
             )
             Text(
                 flow.name,
-                style = IntervalTheme.type.value,
+                style = IntervalTheme.type.title,
                 color = palette.text,
                 modifier = Modifier.semantics { heading() },
             )
         }
-        // The lead-in goes under the clock where large text leaves it no room beside.
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space12)) {
             Text(
                 item.total,
                 style = IntervalTheme.type.display,
@@ -105,20 +100,6 @@ internal fun FlowSheet(
             stringResource(if (flow.custom) Res.string.mobility_edit else Res.string.mobility_make_yours),
             onChange,
             Modifier.align(Alignment.CenterHorizontally),
-        )
-    }
-}
-
-@PreviewFormFactors
-@Composable
-private fun FlowSheetPreview() {
-    IntervalTheme {
-        FlowSheet(
-            mobilityState(prepSeconds = 10).before.first(),
-            prepSeconds = 10,
-            onStart = {},
-            onChange = {},
-            onDismiss = {},
         )
     }
 }

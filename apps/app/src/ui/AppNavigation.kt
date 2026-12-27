@@ -41,26 +41,32 @@ private val Tabs = listOf(
 fun NavigationItems(current: Tab, type: NavigationSuiteType, pillar: Tab, onSelect: (Tab) -> Unit) {
     val palette = IntervalTheme.palette
     val colors = ShortNavigationBarItemDefaults.colors(
-        selectedIconColor = palette.onFill(palette.accentFill),
+        selectedIconColor = palette.onAccent,
         selectedTextColorTopIconPosition = palette.text,
         selectedTextColorStartIconPosition = palette.text,
-        selectedIndicatorColor = palette.accentFill,
+        selectedIndicatorColor = palette.accent,
         unselectedIconColor = palette.textDim,
         unselectedTextColor = palette.textDim,
     )
     val haptics = LocalHapticFeedback.current
     Tabs.forEach { spec ->
         val selected = current in spec.tabs
-        NavigationSuiteItem(
-            selected = selected,
-            onClick = {
-                if (!selected) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                onSelect(spec.tabs.singleOrNull() ?: pillar)
-            },
-            icon = { Icon(spec.icon, contentDescription = null, modifier = Modifier.size(Sizes.icon)) },
-            label = { Text(stringResource(spec.label), style = IntervalTheme.type.caption) },
-            navigationSuiteType = type,
-            colors = colors,
-        )
+        val label = stringResource(spec.label)
+        val select = {
+            if (!selected) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            onSelect(spec.tabs.singleOrNull() ?: pillar)
+        }
+        if (type == NavigationSuiteType.NavigationBar) {
+            TabTile(spec.icon, label, selected, select)
+        } else {
+            NavigationSuiteItem(
+                selected = selected,
+                onClick = select,
+                icon = { Icon(spec.icon, contentDescription = null, modifier = Modifier.size(Sizes.icon)) },
+                label = { Text(label, style = IntervalTheme.type.caption) },
+                navigationSuiteType = type,
+                colors = colors,
+            )
+        }
     }
 }

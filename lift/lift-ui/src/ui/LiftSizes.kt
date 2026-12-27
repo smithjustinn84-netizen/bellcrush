@@ -4,27 +4,32 @@ import androidx.compose.ui.unit.dp
 
 /** Lift's own fixed dimensions, beside core's [dev.justinsmith.interval.ui.Sizes]. */
 object LiftSizes {
-    /**
-     * A day on a program's map: a round mark with its number in it, smaller than the week strip's so seven and
-     * their week's label fit a phone's card.
-     */
-    val programDayMark = 32.dp
+    /** A program's name, left standing by a light week and pressed flat by a heavy one. */
+    val nameStanding = 52.dp
+    val namePressed = 17.dp
 
-    /** An EMOM's ring at its widest on a tablet or a desktop, where the readout sits inside it at any turn. */
-    val ringMaxRoomy = 560.dp
+    /** The edge of a shelf the bells of a rack stand on. */
+    val shelf = 4.dp
 
-    /**
-     * A timed block's ghost on its stage, upright: between the ring and the action, where a phone has the height,
-     * so near twice the ghost beside a rest's clock. The line of floor under it reaches past it by a share each side.
-     */
-    val blockFigure = 112.dp
+    /** A day on a program's map, a tile of its mat, and the least its week's name takes before them. */
+    val programWeek = 84.dp
 
-    /** An EMOM's minutes as pips under its heading: a pip's height, and the gap between two. */
-    val minutePip = 6.dp
-    val minutePipGap = 3.dp
+    /** The shelf a week of a program stands on, its bells and what they stand on. */
+    val programShelf = 56.dp
 
-    /** A density block's Round done: the one control tapped between rounds, so taller than a workout's. */
-    val roundDone = 112.dp
+    /** The stage a set is counted up on before it is logged; and a bell to pick, by its hand. */
+    val setStage = 208.dp
+    val pickHand = 17.dp
+
+    /** A bell or a plate on a recap's row. */
+    val recapLoad = 44.dp
+
+    /** A timed block's ghost, beside what to do; wide, on a tablet. */
+    val blockFigure = 144.dp
+    val blockFigureWide = 232.dp
+
+    /** A timed block's action, Set done or Round done: the one control tapped while working, so the largest. */
+    val roundDone = 96.dp
 
     /** A muscle group's bar on the Lift tab's balance: thin, so seven of them and their names fit a phone's card. */
     val balanceBar = 8.dp
@@ -36,20 +41,11 @@ object LiftSizes {
     /** The symmetric barbell plate diagram. */
     val barbellDiagram = 56.dp
 
-    /** The tallest bell on the rack over the sizes owned, and the widest place one is given. */
-    val kettlebellRack = 104.dp
-    val kettlebellSlot = 84.dp
-
-    /** The week's ring round Done on a session's summary, and the room the word keeps from its band. */
-    val summaryRing = 232.dp
-    val summaryRingInset = 52.dp
+    /** The narrowest a choice of one digit gets: a thumb's target that still sets seven weights a row on a phone. */
+    val choiceWidth = 44.dp
 
     /** The bar beside a cue a demo lights. */
     val cueBar = 6.dp
-
-    /** A set-up's stretch at its narrowest on a demo's timeline, and the gap that keeps it apart from the rep. */
-    val demoSetUpLeast = 36.dp
-    val demoSetUpGap = 12.dp
 
     /** A trend's line on an exercise's page: compact, so months of sessions read in one glance. */
     val sparkline = 56.dp
@@ -76,18 +72,20 @@ object LiftSizes {
     /** The grip's four weeks on Lift's Grip card: short bars under its lines. */
     val gripChart = 48.dp
 
-    /** Strength's Following card movement hero plate, and the figure on it. */
-    val programHeroHeight = 124.dp
+    /** The same on a shorter plate: a family's on Programs, a program's own. */
+    val plateLoad = 176.dp
+    val plateLoadOut = 26.dp
+    val plateLoadDown = 4.dp
 
-    /** The studio plates on Programs: over the program followed, and over each family's card. */
-    val programFollowingPlate = 112.dp
-    val programFamilyPlate = 88.dp
+    val plateLoadNone = 0.dp
 
-    /** Circular benchmark progress dial beside each challenge on Strength. */
-    val challengeGauge = 44.dp
-    val challengeGaugeStroke = 3.5.dp
+    /** A load at the end of a row: its colour beside its number. */
+    val loadMark = 40.dp
 
-    /** The program recap's completion ring. */
-    val recapDial = 76.dp
-    val recapDialStroke = 6.dp
+    /** The plates on Programs: over the program followed, and over each family's card. */
+    val programFollowingPlate = 148.dp
+    val programFamilyPlate = 64.dp
+
+    /** How far each challenge on Strength has come, a bar under its words. */
+    val challengeBar = 8.dp
 }

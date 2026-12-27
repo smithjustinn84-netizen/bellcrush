@@ -33,12 +33,12 @@ actual fun KeepScreenOn() {
 }
 
 @Composable
-actual fun SystemBarIcons(lightIcons: Boolean) {
+actual fun SystemBarIcons(lightIcons: Boolean, lightStatusIcons: Boolean) {
     val view = LocalView.current
     SideEffect {
         val window = view.context.findActivity()?.window ?: return@SideEffect
         WindowCompat.getInsetsController(window, view).apply {
-            isAppearanceLightStatusBars = !lightIcons
+            isAppearanceLightStatusBars = !lightStatusIcons
             isAppearanceLightNavigationBars = !lightIcons
         }
     }

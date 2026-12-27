@@ -6,7 +6,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performScrollTo
 import dev.justinsmith.interval.ui.performClick
 import dev.justinsmith.interval.ui.waitForText
 import dev.justinsmith.lift.domain.EmomClock
@@ -25,7 +24,7 @@ class EmomFlowTest {
         onNodeWithContentDescription("Add set or EMOM").performClick()
         onNodeWithText("An EMOM").performClick()
         waitForText("Start EMOM")
-        onNodeWithText("Start EMOM").performScrollTo().performClick()
+        onNodeWithText("Start EMOM").performClick()
         waitForText("Get ready")
         onNodeWithText("Set done").assertIsNotEnabled()
 

@@ -63,20 +63,19 @@ class WeightUnitsTest {
     }
 
     @Test
+    fun `a total groups its thousands and keeps its decimals`() {
+        assertEquals("0", formatTabularWeight(0.0))
+        assertEquals("160", formatTabularWeight(160.0))
+        assertEquals("1,440", formatTabularWeight(1440.0))
+        assertEquals("12,345.5", formatTabularWeight(12345.5))
+    }
+
+    @Test
     fun `session tonnage in pounds leaves warm-ups out as in kilograms`() {
         val warmUp = SetLog(1, BuiltInExercise.TwoHandSwing, Load.Bell(8.0), 10, null, 0, warmUp = true)
         val work = SetLog(2, BuiltInExercise.TwoHandSwing, Load.Bell(16.0), 10, null, 1)
         val session = LiftSession("s1", 0, 1000, "Test", listOf(warmUp, work))
         assertEquals(350.0, session.tonnage(WeightUnit.Lb))
         assertEquals(160.0, session.tonnage(WeightUnit.Kg))
-    }
-
-    @Test
-    fun `a total has a comma every three digits and keeps its half`() {
-        assertEquals("0", formatGroupedNumber(0.0))
-        assertEquals("160", formatGroupedNumber(160.0))
-        assertEquals("1,440", formatGroupedNumber(1440.0))
-        assertEquals("12,345.5", formatGroupedNumber(12345.5))
-        assertEquals("1,234,567", formatGroupedNumber(1234567.0))
     }
 }

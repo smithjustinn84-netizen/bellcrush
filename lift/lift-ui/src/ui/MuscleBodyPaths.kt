@@ -1,5 +1,6 @@
 package dev.justinsmith.lift.ui
 
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.vector.PathParser
 import dev.justinsmith.lift.domain.Muscle

@@ -12,6 +12,8 @@ data class LiftWorkout(
     val finishedAtEpochMillis: Long,
     val elapsedSeconds: Int,
     val title: String,
+    /** The heaviest kettlebell lifted in it; null where it had none. */
+    val bellKg: Double? = null,
 ) {
     /**
      * The estimated calories burned, or null without a body weight. A session's rests are short, so all of

@@ -1,23 +1,24 @@
 package dev.justinsmith.interval.welcome
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -31,17 +32,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import dev.justinsmith.interval.resources.Res
 import dev.justinsmith.interval.resources.app_name
-import dev.justinsmith.interval.resources.welcome_about
-import dev.justinsmith.interval.resources.welcome_art
+import dev.justinsmith.interval.resources.welcome_ahead
+import dev.justinsmith.interval.resources.welcome_bell
 import dev.justinsmith.interval.resources.welcome_next
 import dev.justinsmith.interval.resources.welcome_page_cd
 import dev.justinsmith.interval.resources.welcome_set_up
@@ -49,23 +47,23 @@ import dev.justinsmith.interval.resources.welcome_skip
 import dev.justinsmith.interval.resources.welcome_skip_to_set_up
 import dev.justinsmith.interval.resources.welcome_start
 import dev.justinsmith.interval.resources.welcome_tagline
-import dev.justinsmith.interval.splash.drawIntervalMark
-import dev.justinsmith.interval.ui.AccentButton
-import dev.justinsmith.interval.ui.AppSizes
 import dev.justinsmith.interval.ui.BackAction
-import dev.justinsmith.interval.ui.Corners
-import dev.justinsmith.interval.ui.FigureText
-import dev.justinsmith.interval.ui.IntervalSizes
+import dev.justinsmith.interval.ui.FieldSlab
+import dev.justinsmith.interval.ui.InkedFor
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.ModalBackHandler
-import dev.justinsmith.interval.ui.PhaseColors
+import dev.justinsmith.interval.ui.NameText
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.QuietTextButton
-import dev.justinsmith.interval.ui.SetupLanes
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.StatusBarOver
+import dev.justinsmith.interval.ui.bell.WordsBeside
+import dev.justinsmith.interval.ui.bell.stageLight
+import dev.justinsmith.interval.ui.fadeThroughContent
+import dev.justinsmith.interval.ui.field
+import dev.justinsmith.interval.ui.isLandscape
 import dev.justinsmith.interval.ui.isLargeText
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /** The pages after the opening one: Today, Train and Log, a tab each. */
@@ -103,148 +101,142 @@ class WelcomeActions(
 )
 
 /**
- * The welcome's [page]: 0 the opening (the mark, the name, what the app is, and how much is ahead), 1 to
- * [WELCOME_TABS] a tab's page, headed by the tab as the bar shows it selected and showing what is on it. Over the
- * lanes, in the column a pushed page keeps, its one action pinned at the foot.
+ * The welcome's [page]: 0 the opening (the bell on the clock, the name, and what the app is), 1 to [WELCOME_TABS] a
+ * tab's page. Each is a stage the size of the window with its own bell on it, behind the system's bars, its words
+ * under it and its one action at the foot.
  */
 @Composable
 fun WelcomeScreen(page: Int, actions: WelcomeActions, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxSize().background(IntervalTheme.palette.background), contentAlignment = Alignment.TopCenter) {
-        SetupLanes(Modifier.matchParentSize())
-        Column(
-            Modifier
-                .widthIn(max = Sizes.content)
-                .fillMaxSize()
-                .safeDrawingPadding()
-                .padding(horizontal = Spacing.space16)
-                .padding(bottom = Spacing.space16),
-        ) {
-            if (page > 0) PageBar(page, actions)
-            AnimatedContent(page, Modifier.weight(1f).fillMaxWidth(), label = "welcome") { shown ->
-                if (shown == 0) Opening() else TabPage(shown, active = shown == page)
+    StatusBarOver(welcomeField(page))
+    AnimatedContent(
+        page,
+        modifier.fillMaxSize(),
+        transitionSpec = { fadeThroughContent() },
+        label = "welcome",
+    ) { shown ->
+        InkedFor(welcomeField(shown)) { WelcomePage(shown, actions) }
+    }
+}
+
+/** A page: its stage over its words, or on a window's side the two next to each other. */
+@Composable
+private fun WelcomePage(page: Int, actions: WelcomeActions) {
+    val body = remember(page) { welcomeBell(page) }
+    val night = if (welcomeNight(page)) 1f else 0f
+    val top = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
+    BoxWithConstraints(Modifier.fillMaxSize().clipToBounds().stageLight(body) { night }) {
+        if (isLandscape) {
+            Row(Modifier.fillMaxSize()) {
+                val stage = Modifier.weight(1f).fillMaxHeight().padding(bottom = Spacing.space16)
+                WordsBeside { WelcomeStage(page, top, actions.onNext, stage) }
+                Column(Modifier.weight(1f).fillMaxHeight().safeDrawingPadding().padding(bottom = Spacing.space8)) {
+                    if (page > 0) PageBar(page, actions)
+                    Words(page, Modifier.weight(1f).wrapContentHeight(Alignment.Bottom))
+                    PageFoot(page, actions)
+                }
             }
-            Foot(page, actions)
+        } else {
+            val words = maxHeight * if (isLargeText()) WORDS_LARGE else WORDS
+            Column(Modifier.fillMaxSize()) {
+                WelcomeStage(page, top + Spacing.space24, actions.onNext, Modifier.weight(1f).fillMaxWidth())
+                Column(
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .widthIn(max = Sizes.content)
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(BottomAndSides))
+                        .padding(bottom = Spacing.space8),
+                ) {
+                    Words(page, Modifier.heightIn(max = words))
+                    PageFoot(page, actions)
+                }
+            }
+            if (page > 0) PageBar(page, actions, Modifier.safeDrawingPadding())
         }
     }
 }
 
-/** A tab's page's bar: Back, how far through the three pages, and Skip. */
+@Composable
+private fun Words(page: Int, modifier: Modifier = Modifier) = Column(
+    modifier
+        .fillMaxWidth()
+        .verticalScroll(rememberScrollState())
+        .padding(horizontal = Spacing.space16, vertical = Spacing.space20),
+) {
+    if (page == 0) OpeningWords() else TabWords(page)
+}
+
+/** A tab's page's bar: Back, how far through the pages, and Skip, either side of the bell's handle. */
 @Composable
 private fun PageBar(page: Int, actions: WelcomeActions, modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
+    val field = welcomeField(page)
     val described = stringResource(Res.string.welcome_page_cd, page, WELCOME_TABS)
-    Box(modifier.fillMaxWidth().padding(top = Spacing.space8), contentAlignment = Alignment.Center) {
-        BackAction(actions.onBack, Modifier.align(Alignment.CenterStart))
-        // The workout's round marks: the pages gone by, the one shown, the ones to come.
-        Row(
-            Modifier.clearAndSetSemantics { contentDescription = described },
-            horizontalArrangement = Arrangement.spacedBy(Spacing.space8),
-        ) {
-            for (mark in 1..WELCOME_TABS) {
-                val fill = when {
-                    mark < page -> palette.text
-                    mark == page -> palette.accent
-                    else -> palette.surfaceVariant
-                }
-                Box(
-                    Modifier
-                        .size(IntervalSizes.roundMarkWidth, IntervalSizes.roundMarkHeight)
-                        .clip(Corners.full)
-                        .background(fill),
-                )
-            }
-        }
-        QuietTextButton(
-            stringResource(Res.string.welcome_skip),
-            actions.onSkip,
-            Modifier.align(Alignment.CenterEnd),
-        )
-    }
-}
-
-/**
- * The opening page: the mark at rest on a studio picture of the gear, the name as the intro sets it, and what the app
- * is in two lines, all from one edge, the action's under them. With large text, or on a window too short for both, the
- * picture gives its room to the words and the mark stands alone.
- */
-@Composable
-private fun Opening(modifier: Modifier = Modifier) {
-    val palette = IntervalTheme.palette
-    BoxWithConstraints(modifier.fillMaxSize()) {
-        val pictured = maxHeight >= AppSizes.welcomeArtRoom && !isLargeText()
-        Column(
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(vertical = Spacing.space24),
-            verticalArrangement = Arrangement.spacedBy(Spacing.space16, Alignment.Bottom),
-        ) {
-            if (pictured) WelcomeArt() else WelcomeMark(palette.text, Modifier.size(AppSizes.welcomeMark))
-            // On one line whatever the text's size: a name broken in its middle is another word.
-            FigureText(
-                stringResource(Res.string.app_name),
-                style = IntervalTheme.type.display,
-                color = palette.text,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(stringResource(Res.string.welcome_tagline), style = IntervalTheme.type.value, color = palette.text)
-            Text(stringResource(Res.string.welcome_about), style = IntervalTheme.type.body, color = palette.textDim)
-        }
-    }
-}
-
-/** A pair of bells on the studio's floor (`tools/render_gear_3d.py`), the mark in chalk in the corner over them. */
-@Composable
-private fun WelcomeArt(modifier: Modifier = Modifier) {
-    Box(
-        modifier
-            .fillMaxWidth()
-            .aspectRatio(WELCOME_ART_ASPECT)
-            .clip(Corners.radius18)
-            .border(Sizes.hairline, IntervalTheme.palette.line, Corners.radius18)
-            .clearAndSetSemantics {},
+    Row(
+        modifier.fillMaxWidth().padding(horizontal = Spacing.space4),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(
-            painterResource(Res.drawable.welcome_art),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
+        BackAction(
+            actions.onBack,
+            Modifier.semantics { stateDescription = described },
+            tint = field.ink,
         )
-        WelcomeMark(PhaseColors.onGround, Modifier.padding(Spacing.space16).size(AppSizes.welcomeMarkOnArt))
+        QuietTextButton(stringResource(Res.string.welcome_skip), actions.onSkip)
     }
 }
 
-/** The app's mark, its hand in [hand]. */
+/** The name as large as a sign over a gym's door, what the bell on the clock has to say, and what the app is. */
 @Composable
-private fun WelcomeMark(hand: Color, modifier: Modifier = Modifier) {
-    Canvas(modifier) {
-        drawIntervalMark(center, unit = size.minDimension / MARK_VISIBLE_UNITS, handColor = hand)
-    }
-}
-
-/** The page's one action, and on the opening page the way past it. */
-@Composable
-private fun ColumnScope.Foot(page: Int, actions: WelcomeActions) {
-    val next = when (page) {
-        0 -> Res.string.welcome_start
-        WELCOME_TABS -> Res.string.welcome_set_up
-        else -> Res.string.welcome_next
-    }
-    AccentButton(stringResource(next), actions.onNext, Modifier.fillMaxWidth())
-    if (page == 0) {
-        QuietTextButton(
-            stringResource(Res.string.welcome_skip_to_set_up),
-            actions.onSkip,
-            Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.space8),
+private fun OpeningWords() {
+    val field = welcomeField(0)
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.space8)) {
+        NameText(
+            stringResource(Res.string.app_name),
+            IntervalTheme.type.display,
+            color = field.ink,
+            heading = true,
         )
+        Text(stringResource(Res.string.welcome_bell), style = IntervalTheme.type.headline, color = field.ink)
+        Text(stringResource(Res.string.welcome_tagline), style = IntervalTheme.type.body, color = field.ink)
     }
 }
 
-/** The mark's ring and a little air, in the units `drawIntervalMark` measures in: no coin round it here. */
-private const val MARK_VISIBLE_UNITS = 64f
+/** The way on; on the opening page with how much is ahead over it and the way past it all under it. */
+@Composable
+private fun PageFoot(page: Int, actions: WelcomeActions) {
+    val field = welcomeField(page)
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = Spacing.space16),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (page == 0) {
+            Text(
+                stringResource(Res.string.welcome_ahead),
+                style = IntervalTheme.type.meta,
+                color = field.dim,
+                modifier = Modifier.padding(bottom = Spacing.space8),
+            )
+        }
+        val action = when (page) {
+            0 -> Res.string.welcome_start
+            WELCOME_TABS -> Res.string.welcome_set_up
+            else -> Res.string.welcome_next
+        }
+        FieldSlab(stringResource(action), actions.onNext, field, Modifier.fillMaxWidth())
+        if (page == 0) {
+            QuietTextButton(
+                stringResource(Res.string.welcome_skip_to_set_up),
+                actions.onSkip,
+                Modifier.padding(top = Spacing.space8),
+            )
+        }
+    }
+}
 
-/** The picture's shape, as it is rendered. */
-private const val WELCOME_ART_ASPECT = 1080f / 780f
+private val BottomAndSides = WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
+
+/** The most of the window's height a page's words take before they scroll. */
+private const val WORDS = 0.42f
+private const val WORDS_LARGE = 0.52f
 
 @PreviewFormFactors
 @Composable

@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import dev.justinsmith.interval.timer.ConfigField
@@ -99,7 +100,7 @@ private fun SheetHeader(field: ConfigField, modifier: Modifier = Modifier) {
     ) {
         StripeMark(field.stripe(), height = IntervalSizes.sheetHeaderStripe)
         Column {
-            Text(stringResource(field.labelRes), style = IntervalTheme.type.value, color = palette.text)
+            Text(stringResource(field.labelRes), style = IntervalTheme.type.title, color = palette.text)
             Text(stringResource(field.hintRes), style = IntervalTheme.type.meta, color = palette.textDim)
         }
     }
@@ -140,7 +141,7 @@ private fun QuickPick(
     modifier: Modifier = Modifier,
 ) {
     val palette = IntervalTheme.palette
-    val shape = Corners.radius12
+    val shape = Corners.control
     val spec = tween<Color>(Motion.STATE_MILLIS, easing = StandardEasing)
     val fill by animateColorAsState(if (selected) field.tint() else palette.surface, spec, label = "fill")
     val line by animateColorAsState(if (selected) field.stripe() else palette.line, spec, label = "line")

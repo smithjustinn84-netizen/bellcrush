@@ -3,14 +3,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
         android:width="108dp" android:height="108dp"
         android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#0D1814" android:pathData="M28,6 h52 a22,22 0 0,1 22,22 v52 a22,22 0 0,1 -22,22 h-52 a22,22 0 0,1 -22,-22 v-52 a22,22 0 0,1 22,-22 Z"/>
-    <path android:pathData="M59.806,30.713 A24,24 0 0,1 75.571,43.479" android:strokeColor="#F58A3D"
-          android:strokeWidth="7" android:strokeLineCap="round"/>
-    <path android:pathData="M77.967,55.256 A24,24 0 0,1 36.448,70.368" android:strokeColor="#F0583A"
-          android:strokeWidth="7" android:strokeLineCap="round"/>
-    <path android:pathData="M30.713,59.806 A24,24 0 0,1 48.194,30.713" android:strokeColor="#34C785"
-          android:strokeWidth="7" android:strokeLineCap="round"/>
-    <path android:pathData="M54,49.5 V39" android:strokeColor="#F7F3E9"
-          android:strokeWidth="4.5" android:strokeLineCap="round"/>
-    <path android:fillColor="#F7F3E9" android:fillType="evenOdd" android:pathData="M49.5,54 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 Z M52.3,54 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 Z"/>
+    <path android:fillColor="#101112" android:pathData="M28,6 h52 a22,22 0 0,1 22,22 v52 a22,22 0 0,1 -22,22 h-52 a22,22 0 0,1 -22,-22 v-52 a22,22 0 0,1 22,-22 Z"/>
+    <path android:fillColor="#F5B21A" android:fillType="evenOdd"
+          android:pathData="M43.999,20 L64.001,20 C72.236,20 78.707,26.324 78.942,34.265 C79.06,38.972 82.237,43.089 82.237,49.56 C82.237,58.384 75.178,65.591 66.354,65.591 L41.646,65.591 C32.822,65.591 25.763,58.384 25.763,49.56 C25.763,43.089 28.94,38.972 29.058,34.265 C29.293,26.324 35.764,20 43.999,20 Z M43.999,30.883 h20.001 a4.118,4.118 0 0,1 4.118,4.118 V65.591 H39.882 V35.001 a4.118,4.118 0 0,1 4.118,-4.118 Z"/>
+    <path android:fillColor="#F5B21A" android:fillType="evenOdd"
+          android:pathData="M41.199,88 A25.085,25.085 0 1,1 66.801,88 Z M46.294,59.335 h6.324 A6.324,6.324 0 1,1 41.823,54.862 H46.294 Z M61.706,59.335 h6.324 A6.324,6.324 0 1,1 57.235,54.862 H61.706 Z"/>
 </vector>

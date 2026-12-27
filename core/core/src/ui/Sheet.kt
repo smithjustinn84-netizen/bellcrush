@@ -28,6 +28,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -56,6 +57,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
@@ -314,7 +316,7 @@ private fun ModalBottomSheetState.shownShare(): Float =
 
 /**
  * A sheet's content under its handle or close button: it scrolls, its blocks spaced alike in every sheet, over the
- * [foot] when there is one, and fades out while there is more below.
+ * [foot] when there is one, fading into it while there is more below.
  */
 @Composable
 private fun SheetBody(
@@ -324,27 +326,27 @@ private fun SheetBody(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.(hide: () -> Unit) -> Unit,
 ) {
-    if (list != null) {
-        LazyColumn(modifier.fillMaxWidth().padding(top = Spacing.space8).then(list.modifier)) { list.items(this, hide) }
-        return
-    }
-    val scroll = rememberScrollState()
-    Column(modifier.fillMaxWidth().padding(top = Spacing.space8)) {
-        Column(
-            Modifier
-                .weight(1f, fill = false)
-                .fillMaxWidth()
-                // Out to the sheet's edges and back in: the fade and the scroll cut what they hold to their own bounds,
-                // which took a raised button's light off square at its sides and under it.
-                .bleed(Spacing.space16)
-                .fadeWhenMoreBelow(scroll)
-                .verticalScroll(scroll)
-                .padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space16),
-            verticalArrangement = Arrangement.spacedBy(Spacing.space20),
-        ) {
-            content(hide)
+    CompositionLocalProvider(LocalRowInset provides 0.dp) {
+        if (list != null) {
+            LazyColumn(modifier.fillMaxWidth().padding(top = Spacing.space8).then(list.modifier)) {
+                list.items(this, hide)
+            }
+        } else {
+            val scroll = rememberScrollState()
+            Column(modifier.fillMaxWidth().padding(top = Spacing.space8)) {
+                Column(
+                    Modifier
+                        .weight(1f, fill = false)
+                        .fillMaxWidth()
+                        .then(if (foot != null) Modifier.fadeWhenMoreBelow(scroll) else Modifier)
+                        .verticalScroll(scroll),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.space20),
+                ) {
+                    content(hide)
+                }
+                if (foot != null) Box(Modifier.fillMaxWidth().padding(top = Spacing.space16)) { foot(hide) }
+            }
         }
-        if (foot != null) Box(Modifier.fillMaxWidth().padding(top = Spacing.space16)) { foot(hide) }
     }
 }
 

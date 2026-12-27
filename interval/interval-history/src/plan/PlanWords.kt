@@ -9,6 +9,7 @@ import dev.justinsmith.interval.history.resources.plan_lift_program_day
 import dev.justinsmith.interval.model.PlanWorkout
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalTheme
+import dev.justinsmith.interval.ui.bell.CoachLight
 import org.jetbrains.compose.resources.stringResource
 
 /** What a plan is called: an interval workout by its name, a session on Lift by its kind, a sport day by its sport. */
@@ -21,12 +22,12 @@ internal fun planName(workout: PlanWorkout): String = when (workout) {
 }
 
 /**
- * The colour a plan is marked in, as History's rows mark the kinds: the work mark, Lift's accent, or for a sport,
+ * The colour a plan is marked in, as History's rows mark the kinds: the coach's paint, Lift's accent, or for a sport,
  * which the app has no part in, the dim of secondary text.
  */
 @Composable
 internal fun planMark(workout: PlanWorkout): Color = when (workout) {
-    is PlanWorkout.Interval -> IntervalTheme.palette.workMark
+    is PlanWorkout.Interval -> CoachLight.paint
     is PlanWorkout.Lift -> IntervalTheme.palette.accent
     is PlanWorkout.SportDay -> IntervalTheme.palette.textDim
 }

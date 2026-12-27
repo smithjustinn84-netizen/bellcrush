@@ -1,5 +1,6 @@
 package dev.justinsmith.interval.acceptance
 
+import androidx.compose.runtime.key
 import androidx.compose.ui.test.hasText
 import dev.justinsmith.interval.fakes.FakeStorage
 import dev.justinsmith.interval.platform.WallClock
@@ -11,6 +12,7 @@ import dev.justinsmith.lift.domain.BuiltInExercise
 import dev.justinsmith.lift.domain.PerceivedEffort
 import dev.justinsmith.lift.domain.ProgramId
 import dev.justinsmith.lift.domain.ProgramKey
+import dev.justinsmith.lift.domain.sets
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import kotlin.test.Test
 import dev.justinsmith.interval.model.PerceivedEffort as IntervalEffort
@@ -124,7 +126,7 @@ class TodayAcceptanceTest {
                 finished("w", "Press ladders", -2 * HOUR_MILLIS, -HOUR_MILLIS, 16.0 to 6, program = ladders)
             },
         ) {
-            seeCoachSays("rest day", "Rest is part of the week.")
+            seeCoachSays("Rest is part of the week. I'm taking mine.")
             see("Nothing due until tomorrow")
             see("Up next · Tomorrow")
             seeNo("Not today")
@@ -140,7 +142,7 @@ class TodayAcceptanceTest {
         seeUpNext("15-minute kettlebell plan")
         tap("Not today")
         see("15-minute kettlebell plan moved to tomorrow")
-        seeCoachSays("rest day", "Rest is part of the week.")
+        seeCoachSays("Rest is part of the week. I'm taking mine.")
         see("Nothing due until tomorrow")
         undoNotice()
         seeUpNext("15-minute kettlebell plan")
@@ -154,7 +156,7 @@ class TodayAcceptanceTest {
         goBack()
 
         // The app's clock starts on a Thursday.
-        seeCoachSays("rest day", "Rest is part of the week.")
+        seeCoachSays("Rest is part of the week. I'm taking mine.")
         seeNo("Rest day")
         see("Nothing due until tomorrow")
         see("Up next · Tomorrow")
@@ -180,7 +182,7 @@ class TodayAcceptanceTest {
             following.row.value = FollowingEntity(programId = ProgramId.BjjKettlebell.name, startedAtEpochMillis = 0)
         },
     ) {
-        seeCoachSays("strength day", "The last session felt very hard. Take today a notch easier.")
+        seeCoachSays("Last session was hard. Take me easier today.")
         see("Easier today")
         tap("Start day 1, easier")
         // The ABC on the minute is thrown: its 15 minutes are 12 already, with no offer left to take.
@@ -201,7 +203,7 @@ class TodayAcceptanceTest {
             following.row.value = FollowingEntity(programId = ProgramId.BjjKettlebell.name, startedAtEpochMillis = 0)
         },
     ) {
-        seeCoachSays("strength day", "A workout in the last two days felt very hard. Take today a notch easier.")
+        seeCoachSays("That last workout was hard. Go easier today.")
         see("Easier today")
         see("Start day 1, easier")
     }

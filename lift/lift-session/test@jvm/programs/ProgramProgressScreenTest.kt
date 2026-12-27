@@ -2,14 +2,21 @@
 
 package dev.justinsmith.lift.programs
 
+import androidx.compose.runtime.key
+import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import dev.justinsmith.interval.ui.Window
 import dev.justinsmith.interval.ui.runUiTest
 import dev.justinsmith.interval.ui.scrollToText
@@ -27,6 +34,7 @@ import dev.justinsmith.lift.domain.Side
 import dev.justinsmith.lift.domain.program
 import dev.justinsmith.lift.domain.programProgress
 import dev.justinsmith.lift.domain.programRecap
+import kotlinx.coroutines.flow.map
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -70,13 +78,11 @@ class ProgramProgressScreenTest {
     @Test
     fun `in progress the page maps the days done and next and lists each day done`() = runUiTest {
         setThemedContent(dark = true) { ProgramProgressScreen(state(1, 2), ProgramProgressActions()) }
-        onNodeWithText("2").assertIsDisplayed()
-        onNodeWithText("6").assertIsDisplayed()
-        onNodeWithText("Start day 3").assertIsDisplayed()
-        onNodeWithContentDescription("Day 1: done").assertIsDisplayed()
-        onNodeWithContentDescription("Day 3: next").assertIsDisplayed()
-        onNodeWithContentDescription("Day 8: to come").assertIsDisplayed()
-        onNodeWithText("Day 2").assertIsDisplayed()
+        // The day it is at, which its bell stands on, and the week that is in.
+        onNodeWithText("Day 3 of 8 · Week 2").assertIsDisplayed()
+        for (day in listOf("Day 1: done", "Day 3: next", "Day 8: to come")) scrollToDay(day)
+        scrollToText("Days done")
+        scrollToText("Day 1")
         onAllNodesWithText("Mon · 9 of 9 sets").assertCountEquals(2)
         onNodeWithText("Follow again").assertDoesNotExist()
     }
@@ -98,6 +104,7 @@ class ProgramProgressScreenTest {
             )
         }
         setThemedContent(dark = true) { ProgramProgressScreen(shown, ProgramProgressActions()) }
+        scrollToText("Day 1")
         onNodeWithText("Mon · 9 of 9 sets · Very hard").assertExists()
         onAllNodesWithText("Mon · 9 of 9 sets").assertCountEquals(1)
     }
@@ -109,6 +116,7 @@ class ProgramProgressScreenTest {
             ProgramProgressScreen(state(1, 3), ProgramProgressActions(onOpenSession = { opened += it }))
         }
         onNodeWithContentDescription("Day 2: not logged").assertIsDisplayed()
+        scrollToText("Day 3")
         onNodeWithText("Day 3").performClick()
         assertEquals(listOf("s3"), opened)
     }
@@ -119,11 +127,11 @@ class ProgramProgressScreenTest {
         setThemedContent(dark = true) {
             ProgramProgressScreen(state(3, followed = Followed(copy, 0, daysBefore = 2)), ProgramProgressActions())
         }
-        onNodeWithText("Days 1 to 2").assertIsDisplayed()
-        onNodeWithText("Done before the copy").assertIsDisplayed()
-        onNodeWithContentDescription("Day 1: done before").assertIsDisplayed()
-        onNodeWithContentDescription("Day 3: done").assertIsDisplayed()
-        onNodeWithText("Day 3").assertIsDisplayed()
+        scrollToDay("Day 1: done before")
+        scrollToDay("Day 3: done")
+        scrollToText("Day 3")
+        onNodeWithText("Days 1 to 2").assertExists()
+        onNodeWithText("Done before the copy").assertExists()
     }
 
     @Test
@@ -132,8 +140,11 @@ class ProgramProgressScreenTest {
         setThemedContent(dark = true) {
             ProgramProgressScreen(state(), ProgramProgressActions(onStart = { started++ }))
         }
-        onNodeWithText("Up next · Day 1").assertIsDisplayed()
+        onNodeWithText("Day 1 of 8 · Week 1").assertIsDisplayed()
+        onNodeWithText("Up next").assertIsDisplayed()
         onNodeWithText("Goblet squat").assertIsDisplayed()
+        // With no day done there is no list of them.
+        onNodeWithText("Days done").assertDoesNotExist()
         onNodeWithText("Start day 1").performClick()
         assertEquals(1, started)
     }
@@ -157,7 +168,8 @@ class ProgramProgressScreenTest {
             )
         }
         onNodeWithText("Finished").assertIsDisplayed()
-        onNodeWithText("8").assertIsDisplayed()
+        onNodeWithText("Start day", substring = true).assertDoesNotExist()
+        onNodeWithText("8 days").assertIsDisplayed()
         onNodeWithText("Reps").assertIsDisplayed()
         onNodeWithText("720").assertIsDisplayed()
         onNodeWithText("Moved").assertIsDisplayed()
@@ -172,8 +184,14 @@ class ProgramProgressScreenTest {
     @Test
     fun `on a tablet the next day sits beside the map`() = runUiTest(Window.Tablet) {
         setThemedContent(dark = true) { ProgramProgressScreen(state(1), ProgramProgressActions()) }
-        val week = onNodeWithText("Week 1").getBoundsInRoot()
-        val next = onNodeWithText("Up next · Day 2").getBoundsInRoot()
+        val week = onAllNodesWithText("Week 1").onLast().getBoundsInRoot()
+        val next = onNodeWithText("Up next").getBoundsInRoot()
         assertTrue(next.left >= week.right || next.right <= week.left, "the next day should sit beside the map")
+    }
+
+    /** Scrolls to a day of the map, by what it says of itself. */
+    private fun DesktopComposeUiTest.scrollToDay(description: String) {
+        onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasContentDescription(description))
+        onNodeWithContentDescription(description).assertIsDisplayed()
     }
 }

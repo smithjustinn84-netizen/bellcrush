@@ -52,9 +52,9 @@ fun IntervalMenu(
             DropdownMenuPanel(
                 Modifier
                     .widthIn(min = Sizes.menu)
-                    .clip(Corners.radius18)
+                    .clip(Corners.tile)
                     .background(palette.surface)
-                    .border(Sizes.border, palette.line, Corners.radius18)
+                    .border(Sizes.border, palette.line, Corners.tile)
                     .padding(Spacing.space8),
             ) {
                 ModalBackHandler { onExpandedChange(false) }
@@ -88,7 +88,7 @@ fun IntervalMenuItem(
         modifier = modifier
             .semantics(mergeDescendants = true) { role = Role.Button }
             .fillMaxWidth()
-            .clip(Corners.radius12)
+            .clip(Corners.control)
             .background(if (focused || hovered) palette.surfaceVariant else Color.Transparent),
     ) {
         Box(

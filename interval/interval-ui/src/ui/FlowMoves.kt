@@ -27,6 +27,7 @@ import dev.justinsmith.interval.ui.resources.Res
 import dev.justinsmith.interval.ui.resources.flow_move_time_sides
 import dev.justinsmith.interval.ui.resources.move_show_how
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * A flow's moves in order on a sheet's card, each with its time ("0:30 a side") and how it is done, and, for one
@@ -51,12 +52,12 @@ fun MoveNumberBadge(number: Int, modifier: Modifier = Modifier) {
         modifier
             .size(IntervalSizes.stepNumber)
             .clip(CircleShape)
-            .background(palette.tint(palette.restMark))
+            .background(palette.tint(palette.mobilityMark))
             .border(Sizes.hairline, palette.line, CircleShape)
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {
-        Text("$number", style = IntervalTheme.type.caption, color = palette.restMark)
+        Text("$number", style = IntervalTheme.type.caption, color = palette.text)
     }
 }
 

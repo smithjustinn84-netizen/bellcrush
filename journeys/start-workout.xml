@@ -8,7 +8,7 @@
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>
     <action>Tap the "Train" tab, tap "Conditioning", then tap "Timer" at the top of the presets, and verify that the Timer is shown with a "Start workout" button</action>
-    <action>Tap the "Work" row under "Intervals"</action>
+    <action>Tap the "Work" row</action>
     <action>Verify that a sheet titled "Work" is shown with "Quick picks"</action>
     <action>Tap the "1:00" quick pick</action>
     <action>Tap "Done"</action>
@@ -25,7 +25,7 @@
     <action>Verify that the screen shows a "Pause" button</action>
     <action>Tap "Skip"</action>
     <action>Verify that the screen moves to the next interval with "Round 1 of 8": "Work" if Get ready was still on, else "Rest"</action>
-    <action>Tap "End"</action>
+    <action>Tap "Pause", then "End"</action>
     <action>Verify that a dialog titled "End workout?" says nothing is saved</action>
     <action>Tap "End workout" in the dialog</action>
     <action>Verify that the Timer is shown with a "Start workout" button</action>

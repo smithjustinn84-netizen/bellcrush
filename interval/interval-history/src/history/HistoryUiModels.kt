@@ -60,7 +60,7 @@ data class WentCounts(val well: Int = 0, val even: Int = 0, val rough: Int = 0) 
 }
 
 /** How these rounds went, counted. */
-internal fun List<ClassRound>.wentCounts() = WentCounts(
+fun List<ClassRound>.wentCounts(): WentCounts = WentCounts(
     well = count { it.tags.went == RoundWent.Well },
     even = count { it.tags.went == RoundWent.Even },
     rough = count { it.tags.went == RoundWent.Rough },
@@ -82,6 +82,8 @@ data class HistorySection(
  * One day of the week strip or the calendar. [dayOfMonth] is its number on the calendar; of its [seconds],
  * [liftSeconds] were spent on Lift's sessions, [mobilitySeconds] on mobility and the rest on interval workouts.
  * [sport] is the day's sport: logged with [sportLogged], gone by unlogged with [sportPassed], else still planned.
+ * [planned] is the kind of what is still to do on it, a sport's day aside; [bellKg] the heaviest bell lifted on it, or
+ * the one its strength is to be done with.
  */
 data class DayCell(
     val epochDay: Long,
@@ -99,6 +101,8 @@ data class DayCell(
     val sport: Sport? = null,
     val sportLogged: Boolean = false,
     val sportPassed: Boolean = false,
+    val planned: WorkoutKind? = null,
+    val bellKg: Double? = null,
 )
 
 /** Something still to do on [day]: an interval plan, a session on Lift, or a day of a sport to log. */

@@ -2,12 +2,10 @@ package dev.justinsmith.interval.workout
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -20,17 +18,17 @@ import dev.justinsmith.interval.ui.HeartZoneScale
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LiveHeartTrace
 import dev.justinsmith.interval.ui.PreviewFormFactors
-import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.tile
 import dev.justinsmith.interval.workout.resources.Res
 import dev.justinsmith.interval.workout.resources.workout_heart_show_scale
 import dev.justinsmith.interval.workout.resources.workout_heart_show_trace
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The live heart rate under the workout's ring: the zones as a scale, or once tapped the heart rate so far as a
- * line with each work interval shaded, and back with another tap. Both keep the same room, so the ring stays
- * where it is. A tap here turns it and doesn't pause, as one anywhere else on the ring would. Draws nothing
+ * The live heart rate under the workout's clock: the zones as a scale, or once tapped the heart rate so far as a
+ * line with each work interval shaded, and back with another tap. Both keep the same room, so the clock stays
+ * where it is. A tap here turns it and doesn't pause, as one anywhere else would. Draws nothing
  * without a sensor in use.
  */
 @Composable
@@ -38,11 +36,9 @@ internal fun WorkoutHeart(state: WorkoutUiState, onToggle: () -> Unit, modifier:
     if (!state.liveHeartRate.inUse) return
     val workout = IntervalTheme.workout
     val turning = modifier
-        .widthIn(max = Sizes.zoneScale)
         .fillMaxWidth()
-        .clip(Corners.radius18)
+        .clip(Corners.tile)
         .background(workout.control)
-        .border(Sizes.hairline, workout.upcoming, Corners.radius18)
         .clickable(
             interactionSource = remember { MutableInteractionSource() },
             indication = LocalIndication.current,

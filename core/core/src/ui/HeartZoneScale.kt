@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -47,15 +48,16 @@ import dev.justinsmith.interval.platform.heartRateZone
 import dev.justinsmith.interval.platform.inUse
 import dev.justinsmith.interval.platform.startShare
 import dev.justinsmith.interval.platform.zoneCutoff
+import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The live heart rate as the workout shows it under its ring, to be read from across a gym: a dot in the zone's
+ * The live heart rate as the workout shows it under its clock, to be read from across a gym: a dot in the zone's
  * colour beating with the heart, the beats a minute, the zone by number and name, and the five zones as bars a
  * fifth each, every one in its own colour faint and the one the heart is in lit and a little taller. A zone is
  * never told by its colour alone, which at Zone 4 is close to the work phase's.
  *
- * With no reading yet, or the sensor out of reach, the bars stay in their place, faint, so the ring over them
+ * With no reading yet, or the sensor out of reach, the bars stay in their place, faint, so the clock over them
  * doesn't move; a lost signal says the last heart rate read. Draws nothing unless the sensor is [inUse].
  * On the workout's ground only.
  */
@@ -86,7 +88,7 @@ fun HeartZoneScale(state: LiveHeartRateState, modifier: Modifier = Modifier, max
 /**
  * The heart rate read out as one line: a dot in [zone]'s colour beating with it (still, unless [beating]), the
  * beats a minute over BPM, and the zone by number and name dim at the right, in the workout's colours
- * [onWorkoutGround] or the app's. Where the line [keepsHeight] (under the workout's ring, so the ring never moves)
+ * [onWorkoutGround] or the app's. Where the line [keepsHeight] (under the workout's clock, so the clock never moves)
  * large text says the zone by number alone and its words grow no further than large text begins, since squeezed
  * they break mid-word ("Zon / e 4"). Anywhere else large text puts the zone, in full, on a line of its own under
  * the number. Either way it is read as one description.
@@ -113,11 +115,8 @@ fun HeartReading(
     val name = heartRateZoneName(zone)
     val description = stringResource(Res.string.heart_rate_scale_cd, bpm, zone.number, name)
     val large = isLargeText()
-    val zoneWords = if (large && keepsHeight) {
-        stringResource(Res.string.heart_rate_zone_number, zone.number)
-    } else {
-        stringResource(Res.string.heart_rate_zone_named, zone.number, name)
-    }
+    val numbered = stringResource(Res.string.heart_rate_zone_number, zone.number)
+    val named = stringResource(Res.string.heart_rate_zone_named, zone.number, name)
     val reading = @Composable {
         Row(
             horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
@@ -148,19 +147,23 @@ fun HeartReading(
     val described = modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description }
     when {
         keepsHeight -> TextScaleAtMost(LARGE_FONT_SCALE) {
-            Row(
-                described,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                reading()
-                JoinedText(zoneWords, style = IntervalTheme.type.body, color = dim)
+            BoxWithConstraints(described) {
+                // One line, whatever the panel's width: where the zone's name would take another, its number says it.
+                val brief = large || maxWidth < Sizes.zoneScale
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    reading()
+                    JoinedText(if (brief) numbered else named, style = IntervalTheme.type.body, color = dim)
+                }
             }
         }
 
         large -> Column(described, verticalArrangement = Arrangement.spacedBy(Spacing.space4)) {
             reading()
-            JoinedText(zoneWords, style = IntervalTheme.type.body, color = dim)
+            JoinedText(named, style = IntervalTheme.type.body, color = dim)
         }
 
         else -> Row(
@@ -169,7 +172,7 @@ fun HeartReading(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             reading()
-            JoinedText(zoneWords, style = IntervalTheme.type.body, color = dim)
+            JoinedText(named, style = IntervalTheme.type.body, color = dim)
         }
     }
 }

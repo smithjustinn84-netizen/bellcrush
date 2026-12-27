@@ -37,6 +37,7 @@ import dev.justinsmith.interval.history.resources.class_rounds_went_well
 import dev.justinsmith.interval.history.resources.common_joined
 import dev.justinsmith.interval.history.resources.history_calories_value
 import dev.justinsmith.interval.history.resources.history_cap_rounds
+import dev.justinsmith.interval.history.resources.history_done_week
 import dev.justinsmith.interval.history.resources.history_ended_early
 import dev.justinsmith.interval.history.resources.history_kind_conditioning
 import dev.justinsmith.interval.history.resources.history_kind_mobility
@@ -52,19 +53,19 @@ import dev.justinsmith.interval.timer.Activity
 import dev.justinsmith.interval.timer.isFlowShaped
 import dev.justinsmith.interval.timer.isSparring
 import dev.justinsmith.interval.ui.BesideOrUnder
-import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IconAction
 import dev.justinsmith.interval.ui.IntervalIcons
 import dev.justinsmith.interval.ui.IntervalSizes
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.JoinedText
-import dev.justinsmith.interval.ui.ListCard
 import dev.justinsmith.interval.ui.Motion
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.Sizes
 import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.StandardEasing
 import dev.justinsmith.interval.ui.StripeMark
+import dev.justinsmith.interval.ui.TitledTile
+import dev.justinsmith.interval.ui.bell.CoachLight
 import dev.justinsmith.interval.ui.effortWord
 import dev.justinsmith.interval.ui.isLargeText
 import dev.justinsmith.interval.ui.joined
@@ -85,9 +86,8 @@ internal fun DaySection(
     selected: (HistoryItem) -> Boolean,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier) {
-        GroupLabel(dayHeading(section.day))
-        ListCard {
+    TitledTile(dayHeading(section.day), modifier, style = IntervalTheme.type.section) {
+        Column {
             section.items.forEachIndexed { index, item ->
                 if (index > 0) RowDivider()
                 HistoryRow(item, actions.onOpenWorkout, onOpenLift = actions.onOpenLift, selected = selected(item))
@@ -112,7 +112,7 @@ internal fun WeekDoneCard(
     selected: (HistoryItem) -> Boolean,
     modifier: Modifier = Modifier,
 ) {
-    ListCard(modifier) {
+    TitledTile(stringResource(Res.string.history_done_week), modifier) {
         var rows = 0
         sections.forEach { section ->
             val label = dayColumn(section.day, section.dayNumber)
@@ -204,7 +204,7 @@ internal fun SportRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.space12),
     ) {
         day?.let { DayLabel(it.text, it.today) }
-        StripeMark(palette.textDim, height = IntervalSizes.historyMarkHeight)
+        StripeMark(palette.sportMark, height = IntervalSizes.historyMarkHeight)
         Column(Modifier.weight(1f)) {
             Text(name, style = IntervalTheme.type.label, color = palette.text)
             JoinedText(
@@ -240,14 +240,14 @@ private fun kindLead(item: HistoryItem): String? = when {
 }
 
 /**
- * A row's stripe: kettlebell sessions take the accent, as Lift draws them; mobility the rest mark, as its rows on
- * Train do; interval workouts, the work mark.
+ * A row's stripe: kettlebell sessions take the accent, as Lift draws them; mobility its green, as its rows on
+ * Train do; interval workouts, the coach's paint.
  */
 @Composable
 private fun markOf(item: HistoryItem): Color = when {
     item.liftUid != null -> IntervalTheme.palette.accent
-    item.config.activity == Activity.Mobility -> IntervalTheme.palette.restMark
-    else -> IntervalTheme.palette.workMark
+    item.config.activity == Activity.Mobility -> IntervalTheme.palette.mobilityMark
+    else -> CoachLight.paint
 }
 
 /**
@@ -374,7 +374,7 @@ internal fun classLine(recorded: ClassRow): String =
 
 /** "5 rounds", then how many went well, even and rough, each where any did: "5 rounds · 2 went well · 1 went rough". */
 @Composable
-internal fun roundsWent(rounds: Int, went: WentCounts): String {
+fun roundsWent(rounds: Int, went: WentCounts): String {
     val parts = listOfNotNull(
         pluralStringResource(Res.plurals.class_rounds, rounds, rounds),
         went.well.takeIf { it > 0 }?.let { stringResource(Res.string.class_rounds_went_well, it) },

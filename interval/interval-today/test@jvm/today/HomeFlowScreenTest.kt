@@ -20,6 +20,7 @@ import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.builtInPresets
 import dev.justinsmith.interval.timer.flowBefore
 import dev.justinsmith.interval.ui.runUiTest
+import dev.justinsmith.interval.ui.scrollToText
 import dev.justinsmith.interval.ui.setThemedContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -56,15 +57,14 @@ class HomeFlowScreenTest {
         onNodeWithText("Before class").assertIsDisplayed()
         onNodeWithText("Up next · Today").assertDoesNotExist()
         onNodeWithText("Before rolling").assertIsDisplayed()
-        onNodeWithText("Mobility · 6 moves").assertIsDisplayed()
+        onNodeWithText("Mobility · 6 moves · before BJJ").assertIsDisplayed()
         // How long it runs is on its Start, not in the line over it.
         onNode(hasText("Start") and hasText("9:00")).assertIsDisplayed()
         // The day in order: the flow first under the one Start, then the class to log.
-        onNodeWithText("Thursday · class day").assertIsDisplayed()
-        onNodeWithText("Today is for the mat. Loosen up first.").assertIsDisplayed()
-        onNodeWithText("BJJ class").assertIsDisplayed()
+        onNodeWithText("BJJ today. Loosen up first.").assertIsDisplayed()
         onNodeWithText("Start").performClick()
-        onNodeWithText("Log it").performClick()
+        scrollToText("BJJ class")
+        onNodeWithText("Log it").performScrollTo().performClick()
         assertEquals(listOf("Before rolling true"), started)
         assertEquals(listOf("Bjj"), logged)
     }
@@ -81,11 +81,11 @@ class HomeFlowScreenTest {
             HomeScreen(empty.copy(upNext = upNext, hasPlans = true), HomeActions())
         }
         onNodeWithText("Before climbing").assertIsDisplayed()
-        onNodeWithText("Mobility · 5 moves").assertIsDisplayed()
+        onNodeWithText("Mobility · 5 moves · before the wall").assertIsDisplayed()
         sport = Sport.Running
         waitForIdle()
         onNodeWithText("Before your run").assertIsDisplayed()
-        onNodeWithText("Mobility · 6 moves").assertIsDisplayed()
+        onNodeWithText("Mobility · 6 moves · before lifting").assertIsDisplayed()
         sport = Sport.Custom("Judo")
         waitForIdle()
         onNodeWithText("Before Judo").assertIsDisplayed()

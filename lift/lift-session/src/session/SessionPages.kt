@@ -15,7 +15,7 @@ internal fun sessionPage(state: SessionUiState, clocks: SessionClocks): SessionP
     return when {
         finished != null -> SessionPage.Summary(finished)
 
-        // Without the ring's share, which moves every tick: the page changes only as what it says does, and the ring
+        // Without the clock's share, which moves every tick: the page changes only as what it says does, and the stage
         // reads it from the clocks where it is drawn.
         emom != null && emomState != null -> SessionPage.Emom(emom, emomState.copy(minuteProgress = 0f))
 
@@ -37,8 +37,8 @@ internal sealed interface SessionPage {
 }
 
 /**
- * A ring's share as [read] gives it, held at the last one once it gives none: a page fading out after its clock
- * stopped keeps its ring where it was.
+ * A clock's share as [read] gives it, held at the last one once it gives none: a page fading out after its clock
+ * stopped keeps its ground where it was.
  */
 internal fun heldShare(read: () -> Float?): () -> Float {
     var last = 0f

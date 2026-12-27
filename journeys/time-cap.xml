@@ -8,7 +8,7 @@
     <action>Tap the "Train" tab, tap "Conditioning", then tap "Timer" at the top of the presets</action>
     <action>Tap the "Work" row and, on its sheet, tap "Time cap: as many rounds as you can"; verify that the Timer shows one "Time cap" row reading 20:00, with no "Rest", "Rounds" or "Sets"</action>
     <action>Tap the "Time cap" row, tap the quick pick "5:00", then "Done", and verify that the total reads 5:10</action>
-    <action>Tap "Start workout" and verify "Get ready", then "Work" with "Round 1" and "0 rounds" under the ring, a big "Round done" button and "Undo" in Back's place, with no "+10s"</action>
+    <action>Tap "Start workout" and verify "Get ready", then "Work" with "Round 1" and "0 rounds" under the clock, a big "Round done" button and "Undo" in Back's place, with no "+10s"</action>
     <action>Tap "Round done" three times, a few seconds apart, and verify that the count rolls up to "3 rounds" and a line reads "This round" with a time and "a round" with the average</action>
     <action>Tap "Undo" and verify "2 rounds"</action>
     <action>Pull down the notification shade and verify that the workout's notification reads "Work · 2 rounds done" under the clock</action>

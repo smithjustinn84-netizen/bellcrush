@@ -13,7 +13,7 @@
     <action>Verify that the Today tab is shown with "This week"</action>
     <action>Tap the "Train" tab, tap "Conditioning", then tap "Timer" at the top of the presets, and verify that the Timer is shown with a "Start workout" button</action>
     <action>Press the system back button</action>
-    <action>Verify that Train is shown on "Conditioning", the presets under the "Timer" row, with the "Train" tab selected</action>
+    <action>Verify that Train is shown on "Conditioning", the presets under the "Timer" card, with the "Train" tab selected</action>
     <action>Press the system back button</action>
     <action>Verify that the Today tab is shown with "This week"</action>
     <action>Tap the "Train" tab, tap "Timer" at the top of the presets, then tap "Start workout"</action>

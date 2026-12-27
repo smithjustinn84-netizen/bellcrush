@@ -3,7 +3,6 @@ package dev.justinsmith.lift.tests
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -13,14 +12,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.justinsmith.interval.ui.AccentButton
 import dev.justinsmith.interval.ui.BackAction
 import dev.justinsmith.interval.ui.Bar
 import dev.justinsmith.interval.ui.Bars
-import dev.justinsmith.interval.ui.ChoiceRow
-import dev.justinsmith.interval.ui.DashedKey
+import dev.justinsmith.interval.ui.ChartEnds
 import dev.justinsmith.interval.ui.GroupLabel
 import dev.justinsmith.interval.ui.IntervalSheet
 import dev.justinsmith.interval.ui.IntervalTheme
@@ -42,6 +39,7 @@ import dev.justinsmith.lift.today.resources.tests_attempts
 import dev.justinsmith.lift.today.resources.tests_attempts_at
 import dev.justinsmith.lift.today.resources.tests_bars_cd
 import dev.justinsmith.lift.today.resources.tests_bell
+import dev.justinsmith.lift.today.resources.tests_best_last
 import dev.justinsmith.lift.today.resources.tests_days_ago
 import dev.justinsmith.lift.today.resources.tests_due
 import dev.justinsmith.lift.today.resources.tests_due_again
@@ -61,10 +59,10 @@ import dev.justinsmith.lift.today.resources.tests_too_soon
 import dev.justinsmith.lift.today.resources.tests_warm_up
 import dev.justinsmith.lift.today.resources.tests_weeks_ago
 import dev.justinsmith.lift.today.resources.tests_yesterday
+import dev.justinsmith.lift.ui.ChoiceRow
 import dev.justinsmith.lift.ui.loadLine
 import dev.justinsmith.lift.ui.pairWeightValue
 import dev.justinsmith.lift.ui.testCount
-import dev.justinsmith.lift.ui.testFigure
 import dev.justinsmith.lift.ui.testName
 import dev.justinsmith.lift.ui.testProtocol
 import dev.justinsmith.lift.ui.weightValue
@@ -97,9 +95,9 @@ fun TestsRoute(open: TestId?, onStart: () -> Unit, onBack: () -> Unit) {
 }
 
 /**
- * Each test with its last result and when, the ones due again first, opened from Train's Strength pillar. A row opens
- * the test's sheet: how it is done, the bell, the attempts at that bell and whether today is a day for another, then
- * Start.
+ * Each test with its last result and when, those due again first, opened from Train's Strength pillar. A row opens the
+ * test's sheet:
+ * how it is done, the bell, the attempts at that bell and whether today is a day for another, then Start.
  */
 @Composable
 fun TestsScreen(
@@ -117,7 +115,7 @@ fun TestsScreen(
             stringResource(Res.string.tests_intro),
             style = IntervalTheme.type.meta,
             color = palette.textDim,
-            modifier = Modifier.padding(bottom = Spacing.space12),
+            modifier = Modifier.padding(start = Spacing.space16, end = Spacing.space16, bottom = Spacing.space12),
         )
         // What there is to do leads, under words of its own; the rest are to look back at.
         val (due, rest) = state.tests.partition { it.retest == Retest.Due }
@@ -139,7 +137,7 @@ fun TestsScreen(
     }
 }
 
-/** A card of [rows], each opening its test's sheet. */
+/** A card of [rows], each opening its test's sheet, with the last result large at its end. */
 @Composable
 private fun TestRows(rows: List<TestRow>, onOpen: (TestId) -> Unit) {
     ListCard {
@@ -155,7 +153,7 @@ private fun TestRows(rows: List<TestRow>, onOpen: (TestId) -> Unit) {
     }
 }
 
-/** What the row's figure was done with, and when: "24 kg · 3 weeks ago". */
+/** What the row's figure was done with, and when: "24 kg · 3 weeks ago", or that it hasn't been done. */
 @Composable
 private fun lastLine(row: TestRow): String {
     val last = row.last ?: return stringResource(Res.string.tests_never)
@@ -249,34 +247,24 @@ private fun ColumnScope.Attempts(row: TestRow, kg: Double?) {
         val best = at.maxOf { it.result }
         val bestWords = testCount(test, best)
         Bars(
-            at.map { Bar(it.result.toFloat(), label = testFigure(test, it.result)) },
+            at.map { Bar(it.result.toFloat()) },
             max = maxOf(best, test.target ?: 0).toFloat(),
             description = pluralStringResource(Res.plurals.tests_bars_cd, at.size, at.size, bestWords),
             line = test.target?.toFloat(),
-            lineLabel = test.target?.let { testFigure(test, it) },
         )
-        AttemptDates(at.map(row::dateOf))
+        ChartEnds(row.dateOf(at.first()), row.dateOf(at.last()))
+        Text(
+            stringResource(Res.string.tests_best_last, bestWords, testCount(test, at.last().result)),
+            style = IntervalTheme.type.meta,
+            color = palette.textDim,
+        )
     }
-    test.target?.let { DashedKey(stringResource(Res.string.tests_pass, testCount(test, it))) }
-}
-
-/**
- * The days of the first and the latest attempt charted, under the ends of their bars, each in its half; one alone has
- * its own.
- */
-@Composable
-private fun AttemptDates(dates: List<String>) {
-    val ends = listOf(dates.first(), dates.last()).distinct()
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.space16)) {
-        ends.forEachIndexed { index, day ->
-            Text(
-                day,
-                style = IntervalTheme.type.caption,
-                color = IntervalTheme.palette.textDim,
-                textAlign = if (index == 0) TextAlign.Start else TextAlign.End,
-                modifier = Modifier.weight(1f),
-            )
-        }
+    test.target?.let {
+        Text(
+            stringResource(Res.string.tests_pass, testCount(test, it)),
+            style = IntervalTheme.type.meta,
+            color = palette.textDim,
+        )
     }
 }
 
@@ -298,29 +286,24 @@ private fun ColumnScope.Advice(row: TestRow, taxed: Boolean) {
     Text(stringResource(Res.string.tests_warm_up), style = IntervalTheme.type.meta, color = palette.textDim)
 }
 
-/** Results for the previews: the snatch test three times at 24 kg, the push-ups once, the rest never. */
+/** The tests in their previews: the snatch test due again, one done lately, and the rest still to do. */
+@Suppress("detekt.MagicNumber") // Sample attempts.
 private val previewTests = TestsUiState(
-    strengthTests.map { test ->
-        val bells = listOf(16.0, 20.0, 24.0).takeIf { test.exercise.equipment == Equipment.Kettlebell }.orEmpty()
-        when (test.id) {
-            TestId.SnatchTest -> TestRow(
+    tests = strengthTests.mapIndexed { index, test ->
+        when (index) {
+            0 -> TestRow(
                 test,
-                listOf(82, 91, 97).mapIndexed { i, reps -> Attempt("$i", i.toLong(), Load.Bell(24.0), reps) },
+                listOf(74, 82, 88).mapIndexed { i, reps -> Attempt("t$i", i.toLong(), Load.Bell(24.0), reps) },
                 Retest.Due,
-                daysSince = 23,
-                dates = mapOf("0" to "Monday, Sep 14", "1" to "Monday, Oct 19", "2" to "Monday, Nov 30"),
-                bells = bells,
+                daysSince = 49,
+                dates = mapOf("t0" to "Sep 14", "t2" to "Nov 7"),
+                bells = listOf(16.0, 24.0),
                 bellKg = 24.0,
             )
 
-            TestId.PushUpReps -> TestRow(
-                test,
-                listOf(Attempt("p", 0, Load.Bodyweight(), 31)),
-                Retest.TooSoon,
-                daysSince = 5,
-            )
+            1 -> TestRow(test, listOf(Attempt("m", 0, Load.Bodyweight(), 41)), daysSince = 5)
 
-            else -> TestRow(test, bells = bells, bellKg = bells.firstOrNull())
+            else -> TestRow(test)
         }
     },
 )
@@ -329,12 +312,6 @@ private val previewTests = TestsUiState(
 @Composable
 private fun TestsScreenPreview() {
     IntervalTheme { TestsScreen(previewTests, onStart = { _, _ -> }, onBack = {}) }
-}
-
-@PreviewFormFactors
-@Composable
-private fun TestsScreenNonePreview() {
-    IntervalTheme { TestsScreen(TestsUiState(), onStart = { _, _ -> }, onBack = {}) }
 }
 
 @PreviewFormFactors

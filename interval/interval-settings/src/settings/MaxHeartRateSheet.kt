@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import dev.justinsmith.interval.platform.DEFAULT_MAX_BPM
 import dev.justinsmith.interval.platform.MAX_BPM_RANGE
@@ -45,7 +46,7 @@ internal fun MaxHeartRateSheet(
     val shown = maxHeartRate ?: DEFAULT_MAX_BPM
     val canReset = rememberSaveable { maxHeartRate != null }
     IntervalSheet(title = stringResource(Res.string.settings_max_hr), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.settings_max_hr), style = IntervalTheme.type.value, color = palette.text)
+        Text(stringResource(Res.string.settings_max_hr), style = IntervalTheme.type.title, color = palette.text)
         SheetStepper(
             shown,
             shown.toString(),
@@ -93,7 +94,7 @@ internal fun RestingHeartRateSheet(
     val shown = restingHeartRate ?: RESTING_START_BPM
     val canReset = rememberSaveable { restingHeartRate != null }
     IntervalSheet(title = stringResource(Res.string.settings_resting_hr), onDismiss = onDismiss) { hide ->
-        Text(stringResource(Res.string.settings_resting_hr), style = IntervalTheme.type.value, color = palette.text)
+        Text(stringResource(Res.string.settings_resting_hr), style = IntervalTheme.type.title, color = palette.text)
         Text(
             stringResource(Res.string.settings_resting_hr_how),
             style = IntervalTheme.type.meta,
@@ -124,6 +125,7 @@ internal fun RestingHeartRateSheet(
                     onSetRestingHeartRate(null)
                     hide()
                 },
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             )
         }
     }

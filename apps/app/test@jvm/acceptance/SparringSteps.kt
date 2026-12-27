@@ -7,7 +7,7 @@ import dev.justinsmith.interval.timer.isSparring
 
 /** Today's card offers the sparring timer, reading its rounds as they stand. */
 fun IntervalAcceptanceDriver.seeSparringOffered(rounds: String) {
-    see("Sparring timer")
+    scrollTo("Sparring timer")
     seeRound(rounds)
 }
 
@@ -15,6 +15,7 @@ fun IntervalAcceptanceDriver.seeNoSparringOffered() = seeNo("Sparring timer")
 
 /** Opens the sparring timer's sheet from the day's card. */
 fun IntervalAcceptanceDriver.openSparringSheet() {
+    scrollTo("Set rounds")
     tap("Set rounds")
     see("Start sparring")
 }

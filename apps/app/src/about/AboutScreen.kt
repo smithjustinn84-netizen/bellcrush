@@ -1,19 +1,33 @@
 package dev.justinsmith.interval.about
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Canvas
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import dev.justinsmith.interval.platform.AppInfo
 import dev.justinsmith.interval.platform.healthStoreName
+import dev.justinsmith.interval.platform.prefersReducedMotion
 import dev.justinsmith.interval.resources.Res
 import dev.justinsmith.interval.resources.about_licenses
 import dev.justinsmith.interval.resources.about_licenses_hint
@@ -25,20 +39,21 @@ import dev.justinsmith.interval.resources.about_title
 import dev.justinsmith.interval.resources.about_version
 import dev.justinsmith.interval.resources.about_version_unknown
 import dev.justinsmith.interval.resources.app_name
-import dev.justinsmith.interval.splash.Mark
-import dev.justinsmith.interval.splash.drawIntervalMark
 import dev.justinsmith.interval.ui.AppSizes
 import dev.justinsmith.interval.ui.BackAction
+import dev.justinsmith.interval.ui.Corners
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LinkRow
 import dev.justinsmith.interval.ui.ListCard
-import dev.justinsmith.interval.ui.PhaseColors
 import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.ScrollPage
 import dev.justinsmith.interval.ui.Spacing
-import dev.justinsmith.interval.ui.rememberEntrance
-import dev.justinsmith.interval.ui.risingEnter
+import dev.justinsmith.interval.ui.bell.MarkBell
+import dev.justinsmith.interval.ui.bell.OpeningStage
+import dev.justinsmith.interval.ui.bell.stageLight
+import dev.justinsmith.interval.ui.tile
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -79,8 +94,7 @@ fun AboutScreen(
         navigation = { BackAction(onBack) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // The hero rises in once, as the summary's does; the card below is in place already.
-        AnimatedVisibility(rememberEntrance(), enter = risingEnter()) { Hero(version) }
+        Hero(version, Modifier.padding(top = Spacing.space8))
         ListCard(Modifier.padding(top = Spacing.space32)) {
             LinkRow(
                 stringResource(Res.string.about_privacy),
@@ -104,44 +118,65 @@ fun AboutScreen(
     }
 }
 
-/** The launcher icon's coin with the mark at rest on it, the name beneath as the intro sets it, then the version. */
+/**
+ * The app's opening once more, by day: the bell on the name it pressed flat. A tap has it do it again. The version and
+ * what the app is for are under it.
+ */
 @Composable
 private fun Hero(version: String?, modifier: Modifier = Modifier) {
     val palette = IntervalTheme.palette
-    Column(modifier.padding(top = Spacing.space32), horizontalAlignment = Alignment.CenterHorizontally) {
-        // Always the icon's ground, in both themes: in the dark one it melts into the page and the
-        // mark floats, as it does on the intro; in the light one it is the coin the launcher shows.
-        Canvas(Modifier.size(AppSizes.aboutMark)) {
-            drawCircle(PhaseColors.ground)
-            drawIntervalMark(center, unit = size.minDimension / ICON_VISIBLE_UNITS)
+    val name = stringResource(Res.string.app_name)
+    val haptics = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+    val run = remember { Animatable(OpeningStage.SECONDS) }
+    val still = prefersReducedMotion()
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(AppSizes.aboutStage)
+                .clip(Corners.tile)
+                .stageLight(MarkBell) { 0f }
+                .pointerInput(still) {
+                    detectTapGestures {
+                        if (still || run.isRunning) return@detectTapGestures
+                        scope.launch {
+                            run.snapTo(0f)
+                            run.animateTo(OpeningStage.LANDS, tween(OpeningStage.LANDS.seconds, easing = LinearEasing))
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            val rest = OpeningStage.SECONDS - OpeningStage.LANDS
+                            run.animateTo(OpeningStage.SECONDS, tween(rest.seconds, easing = LinearEasing))
+                        }
+                    }
+                }
+                .clearAndSetSemantics {
+                    text = AnnotatedString(name)
+                    heading()
+                },
+        ) {
+            OpeningStage(name, { run.value }, Modifier.fillMaxSize(), day = true)
         }
         Text(
-            stringResource(Res.string.app_name),
-            style = IntervalTheme.type.title,
+            stringResource(Res.string.about_tagline),
+            style = IntervalTheme.type.body,
             color = palette.text,
-            modifier = Modifier.padding(top = Spacing.space16).semantics { heading() },
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = Spacing.space16),
         )
         Text(
             version?.let { stringResource(Res.string.about_version, it) }
                 ?: stringResource(Res.string.about_version_unknown),
             style = IntervalTheme.type.meta,
             color = palette.textDim,
-        )
-        Text(
-            stringResource(Res.string.about_tagline),
-            style = IntervalTheme.type.body,
-            color = palette.textDim,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = Spacing.space12),
+            modifier = Modifier.padding(top = Spacing.space4),
         )
     }
 }
 
-/**
- * Of the mark's [Mark.CANVAS] units, a round launcher icon shows the middle 72 across. The coin here
- * is that circle, so the mark sits on it at the launcher's proportions.
- */
-private const val ICON_VISIBLE_UNITS = 72f
+/** So many seconds, as an animation is given them. */
+private val Float.seconds: Int get() = (this * MILLIS).toInt()
+
+private const val MILLIS = 1000
 
 @PreviewFormFactors
 @Composable

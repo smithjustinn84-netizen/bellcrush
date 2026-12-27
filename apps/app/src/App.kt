@@ -3,6 +3,7 @@
 package dev.justinsmith.interval
 
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,7 +71,9 @@ import dev.justinsmith.interval.nav.push
 import dev.justinsmith.interval.platform.ActiveWorkout
 import dev.justinsmith.interval.platform.CuePlayer
 import dev.justinsmith.interval.platform.SystemBarIcons
+import dev.justinsmith.interval.platform.TimestampFormatter
 import dev.justinsmith.interval.platform.WallClock
+import dev.justinsmith.interval.platform.days
 import dev.justinsmith.interval.platform.materialBackPreview
 import dev.justinsmith.interval.resources.Res
 import dev.justinsmith.interval.resources.save_failed
@@ -79,6 +82,7 @@ import dev.justinsmith.interval.ui.AppSizes
 import dev.justinsmith.interval.ui.IntervalTheme
 import dev.justinsmith.interval.ui.LocalNotices
 import dev.justinsmith.interval.ui.LocalRestingHeartRate
+import dev.justinsmith.interval.ui.LocalStatusBarInk
 import dev.justinsmith.interval.ui.LocalWeightUnit
 import dev.justinsmith.interval.ui.NavigationArea
 import dev.justinsmith.interval.ui.NavigationAreaBar
@@ -86,10 +90,13 @@ import dev.justinsmith.interval.ui.NavigationItems
 import dev.justinsmith.interval.ui.NoticeHost
 import dev.justinsmith.interval.ui.Notices
 import dev.justinsmith.interval.ui.Spacing
+import dev.justinsmith.interval.ui.StatusBarInk
 import dev.justinsmith.interval.ui.WatchForIdle
 import dev.justinsmith.interval.ui.WithSensorPulse
 import dev.justinsmith.interval.ui.backPreviewCorners
 import dev.justinsmith.interval.ui.backPreviewTransition
+import dev.justinsmith.interval.ui.bell.BellBody
+import dev.justinsmith.interval.ui.bell.LocalCoachDay
 import dev.justinsmith.interval.ui.navigationSuiteType
 import dev.justinsmith.interval.ui.onlyBeside
 import dev.justinsmith.interval.ui.pagePopTransition
@@ -103,6 +110,7 @@ import dev.justinsmith.interval.weeksetup.isSetupTurn
 import dev.justinsmith.interval.weeksetup.nothingYet
 import dev.justinsmith.interval.weeksetup.opensOnSetup
 import dev.justinsmith.lift.data.LiftRepository
+import dev.justinsmith.lift.domain.openingBellKg
 import dev.justinsmith.lift.nav.LiftTab
 import dev.justinsmith.lift.nav.Lifting
 import dev.justinsmith.lift.nav.liftRoutes
@@ -195,7 +203,9 @@ internal fun AppContent(
             ThemeMode.Light -> false
             ThemeMode.Dark -> true
         }
-        IntervalTheme(darkTheme = dark) {
+        // The app wears the paint of the bell its user reaches for first.
+        val bells by lift.gear.bells.collectAsStateWithLifecycle()
+        IntervalTheme(darkTheme = dark, coach = BellBody(openingBellKg(bells))) {
             val backStack = rememberAppBackStack(
                 repository,
                 lift,
@@ -217,14 +227,20 @@ internal fun AppContent(
             LaunchedEffect(repository, lift) {
                 merge(repository.writeErrors, lift.writeErrors).collect { notices.show(saveFailed) }
             }
-            // The intro is dark in either theme while it covers the app.
-            SystemBarIcons(lightIcons = dark || introPlaying)
+            // The intro is dark in either theme while it covers the app; a page's poster has a ground of its own.
+            val statusBar = remember { StatusBarInk() }
+            SystemBarIcons(
+                lightIcons = dark || introPlaying,
+                lightStatusIcons = introPlaying || statusBar.light ?: dark,
+            )
             WatchForIdle {
                 CompositionLocalProvider(
                     LocalNotices provides notices,
+                    LocalStatusBarInk provides statusBar,
                     // Every heart-rate zone drawn goes by the reserve over this, once one is set.
                     LocalRestingHeartRate provides settings.body.restingHeartRate,
                     LocalWeightUnit provides settings.body.unit,
+                    LocalCoachDay provides rememberDay(clock),
                 ) {
                     WithSensorPulse(settings.body.maxHeartRate, onOpenSettings = { backStack.push(Settings) }) {
                         AppShell(backStack, notices)
@@ -233,6 +249,15 @@ internal fun AppContent(
             }
         }
     }
+}
+
+/** The day by [clock], which moves on what the coach has to say. */
+@Composable
+private fun rememberDay(clock: WallClock): Int {
+    val timestamps = koinInject<TimestampFormatter>()
+    val day by remember(clock, timestamps) { clock.days(timestamps) }
+        .collectAsStateWithLifecycle(remember { timestamps.dayNumber(clock.nowMillis()) })
+    return day.toInt()
 }
 
 /**
@@ -385,7 +410,8 @@ private fun AppNoticeHost(notices: Notices, area: NavigationArea, onTab: Boolean
     NoticeHost(
         notices,
         modifier
-            .then(if (onTab) Modifier.windowInsetsPadding(area.tabInsets()) else Modifier.safeDrawingPadding())
+            .then(if (onTab) Modifier.windowInsetsPadding(area.tabInsets()) else Modifier)
+            .safeDrawingPadding()
             .padding(Spacing.space16),
     )
 }

@@ -18,23 +18,24 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 /** A record on the timeline, dated as the Log dates a day. */
 data class RecordLine(val date: String, val moment: RecordMoment)
 
-/** The dates of a line's first and latest points, under its ends. */
+/** The dates under a line's two ends: its first point and its [latest]. */
 data class LineDates(val first: String, val latest: String)
 
 /**
- * Trends as the page shows it: [trends] with the weight in [unit], [since] the first week's Monday as a date, each of
- * [records] dated, and the dates of the heart's recovery ([recoveryDates]) and of each test's attempts ([testDates]),
- * where there is a line of them. [loading] until the first is built.
+ * Trends as the page shows it: [trends] with the weight in [unit], each week's Monday
+ * as a date in [dates], each of [records] dated, and the dates the heart's recovery ([recoveryDates]) and each test's
+ * attempts ([testDates]) run between, for those with a line. [loading] until the first is built.
  */
 data class TrendsUiState(
     val trends: Trends = Trends(),
     val unit: WeightUnit = WeightUnit.Kg,
-    val since: String = "",
+    val dates: List<String> = emptyList(),
     val records: List<RecordLine> = emptyList(),
     val recoveryDates: LineDates? = null,
     val testDates: Map<TestId, LineDates> = emptyMap(),
@@ -75,7 +76,7 @@ class TrendsViewModel(
         TrendsUiState(
             trends = trends,
             unit = app.body.unit,
-            since = trends.weeks.firstOrNull()?.let { timestamps.dateOfDay(it.weekStart) }.orEmpty(),
+            dates = trends.weeks.map { timestamps.dateOfDay(it.weekStart) },
             records = trends.records.map { RecordLine(timestamps.dateOfDay(it.epochDay), it) },
             recoveryDates = timestamps.ends(trends.recovery.map { it.epochDay }),
             testDates = trends.tests.mapNotNull { trend ->

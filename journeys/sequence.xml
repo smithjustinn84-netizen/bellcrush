@@ -2,7 +2,7 @@
   <description>
     Add a second block to the Timer's workout from the sets' sheet, give it a minute's work and a rest between the
     blocks in the editor, put it on the Timer, run the workout into the second block, and check what the notification
-    says of the block. Save it as a preset from the editor and find it on Presets. Run on a fresh install
+    says of the block. Save it as a preset from the editor and find it on Conditioning. Run on a fresh install
     (adb shell pm clear dev.justinsmith.interval).
   </description>
   <actions>
@@ -20,10 +20,10 @@
     <action>Tap "Skip" until the screen shows "Rest between blocks" with "Next: block 2 of 2 · 1:00"</action>
     <action>Tap "Skip" and verify that the screen shows "Work" with "Block 2 of 2 · Round 1 of 2"</action>
     <action>Press Home and verify that the notification reads "Work · Block 2 of 2 · Round 1 of 2"</action>
-    <action>Return to the workout, tap "End", then "End workout" in the dialog</action>
-    <action>Verify that the summary says "Saved to your log" and shows 2/4 rounds</action>
-    <action>Tap "Done", tap the Timer's block card, then "Save as preset" in the editor</action>
+    <action>Return to the workout, tap "Pause", "End", then "End workout" in the dialog</action>
+    <action>Verify that the summary says "Saved to your log" and reads "2 of 4 rounds"</action>
+    <action>Tap "Close", tap the Timer's block card, then "Save as preset" in the editor</action>
     <action>Verify that the sheet is now "Save as preset" with a name field reading "30/15 ×2, then 1m/15 ×2" as its placeholder, then tap "Save"</action>
-    <action>Open "All presets" and verify that "30/15 ×2, then 1m/15 ×2" is under "Yours", reading "30s on · 15s off · ×2, then 1m on · 15s off · ×2 · 30s between blocks"</action>
+    <action>Tap "Back" on the Timer and verify on Conditioning that "30/15 ×2, then 1m/15 ×2" is under "Yours", reading "30s on · 15s off · ×2, then 1m on · 15s off · ×2 · 30s between blocks"</action>
   </actions>
 </journey>

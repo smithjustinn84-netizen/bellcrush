@@ -6,7 +6,9 @@ lists them with their `description:`; the layering they keep is in [Architecture
 
 ```
 core/
-  core               the theme, tokens, motion, components, lanes, `Tab` and `push` (nav/), the Composable
+  core               the theme, tokens, motion and components: the fields and tiles every page is built of (`Field.kt`,
+                     `Tile.kt`, `Poster.kt`), the living bell, its stages, its figures and what it says (`bell/`), a
+                     bell's paint by its weight (`BellPaint.kt`); `Tab` and `push` (nav/), the Composable
                      platform hooks the UI needs (`SystemServices.kt`), and each platform's `corePlatformModule`
                      (`CorePlatform*.kt`: the `WallClock`, `IdGenerator`, `TimestampFormatter`, `AppInfo`, `Sharer`
                      and `HealthStore` both sides' containers take, with each platform's `Sharer`) and
@@ -23,8 +25,8 @@ core/
                      `HeartRateStream.kt`, the stream held, given way and tried again over any `HeartRateLink`;
                      the `HeartRateRadio` a scan is heard over, `HeardSensor`; Android's `AndroidHeartRateLink`, its GATT connection and
                      scan; iOS's `IosHeartRateLink`, CoreBluetooth's), `AppIconSwitcher` (`AppIcon.kt`:
-                     which icon the app wears, the kettlebell
-                     or the ring, and each platform's way to change it), `LiveActivities` (`LiveActivity.kt`: what a timer off screen shows on
+                     which icon the app wears, the rendered
+                     bell or the flat one, and each platform's way to change it), `LiveActivities` (`LiveActivity.kt`: what a timer off screen shows on
                      iOS's Lock Screen and Dynamic Island, worded and timed, and the `LiveActivityRelay` iosApp points
                      at Swift's), `Speaker` (the device's voice, both sides', and `SpokenLines`, which
                      words a side's lines one at a time), `ToneSynth` and `TonePlayer` (the app's tones,
@@ -88,35 +90,36 @@ interval/            the interval timer
                      `WeekdayForm`, `WeekdayPicker`, `ActivitySheet`, `StartButton`, `DescribeHint`, `SnatchQuestion`:
                      "About how many snatches a set?", the summary's and the Log page's, over `lift-domain`'s bell
                      sizes), a flow's moves shown by Lift's figure (`FlowMoves`, `MoveDetail`, `MoveFigureBand`,
-                     `Move.demo`, over `lift-ui`), `PhaseColorsOf`, the intro (splash/: `WithIntro`, `IntervalMark`)
+                     `Move.demo`, over `lift-ui`), `PhaseColorsOf`, the intro (splash/: `WithIntro`)
   interval-testing   `FakeStorage` and the fake DAOs, `RecordingCuePlayer`, `RecordingBackgroundWorkout`,
                      `RecordingPlanReminders`, `fakePlatformModule`/`fakeStorageModule`, the presets tests lean on
   interval-timer     the Timer, a page pushed over Train's Conditioning pillar, and its describe sheet (package
                      `dev.justinsmith.interval.home`)
-  interval-workout   the running workout, its readout, controls and summary; a flow's move's figure over the ring
+  interval-workout   the running workout, its readout, controls and summary; a flow's move's figure over the clock
   interval-presets   the presets, sheet and editor (`PresetEditorHost`, `PresetDraft`): Train's Conditioning
                      pillar, a tab's page (`PresetsTab`), with the row that opens the Timer, saying what is on it,
                      the user's own, then the built-ins by what each is for (`PresetPurpose`, interval-domain:
                      anywhere, with a bell, for the mat and the wall)
   interval-mobility  the flows by when each is for, a flow's sheet (its moves, then Start), and the editor of the
                      user's own (`FlowEditorScreen`, the library's moves in `LibraryMoves.kt`, over `lift-ui`'s names
-                     and cues): Train's Mobility pillar, a tab's page (`MobilityPage`)
+                     and cues): Train's Mobility pillar, a tab's page (`MobilityPage`), led by the flow for any day
   interval-settings  Settings (its groups in `SettingsGroups.kt`), the weight sheet, export (the file to keep, and the log as
                      a spreadsheet, `AppSheetExporter` in app's export/; both through interval-data's `Backups`, which
                      marks the last backup that Today's backup card asks after, `backupDue`), import and clearing the log
                      (`DataImporter`, the review sheet); opened by every tab's gear
   interval-history   History (titled "Log" on screen; the code keeps History) (log, calendar, summaries, a finished
-                     workout; how a day done, planned or missed is marked, here and on Today, `DayMarks.kt`), Trends (`trends/`: `trends` pure, the last 12 weeks of both logs, recovery, records by
+                     workout), Trends (`trends/`: `trends` pure, the last 12 weeks of both logs, recovery, records by
                      `recordMoments`, which the Log's Records filter takes too, the tests, and a class's rounds a
                      week and their tags, `TrendsRounds.kt`; the `Trends` key, opened
-                     from All time beside the log, nothing stored) and Plan: one module, each needs
+                     from All time beside the log, nothing stored) and Plan (the program that leads it while it has
+                     days with no place in the week, `PlanProgram.kt`): one module, each needs
                      the other; `PlanReminderScheduler` (`historyModule`, di/) keeps the platform's reminders
                      in step with the plan
   interval-today     Today, the first tab (`today/`: `HomeRoute`, `HomeViewModel`, named Home since Lift's tab is
                      `TodayRoute`; `todayModule`, di/): the week, what is up next and the presets that fit a few
                      minutes, with the flow that does (`QuickPicks.kt`), over History's log (`history/UpNext.kt`,
-                     `TodayAgenda.kt`), so the one feature over `interval-history`; the plate at the top of its
-                     card (`DayHeroArt.kt`, the JPEGs in its `composeResources/drawable/`); and the card that records a
+                     `TodayAgenda.kt`), so the one feature over `interval-history`; the poster it opens on
+                     (`TodayPoster.kt`, drawn by `PosterArt.kt`), the day's tiles and the week's; and the card that records a
                      class on a sensor (`sensor/`: `ClassSensorCard`, `ClassSensorViewModel`)
 
 lift/                Lift, the strength side (packages `dev.justinsmith.lift.*`)
@@ -200,8 +203,8 @@ lift/                Lift, the strength side (packages `dev.justinsmith.lift.*`)
                      `RecordingKeepAlive`, `LiftTestClock` (the wall clock and the timers' time, moved together),
                      `liftTestKoin`
   lift-today         Train's Strength pillar, Lift's tab (`TodayRoute`, in groups: Following, the program's day
-                     and how far through it, on its plate (`ProgramPlate.kt`), on a taxed day why and its Easier today switch (`LiftReadiness`, as
-                     Today has it); Beside the mat and the wall, `suggestedPrograms`, only for someone on the mat or
+                     and how far through it, on a taxed day why and its Easier today switch (`LiftReadiness`, as
+                     Today has it); Beside your sport, `suggestedPrograms`, only for someone on the mat or
                      the wall (`IntervalActivity.matOrWall`), else Programs with All programs alone, each opening the
                      `ProgramSheet` key; On your own, a free session and the tests; Exercises and equipment;
                      Lately, the last session and the balance, `MuscleBalance` in
@@ -209,11 +212,11 @@ lift/                Lift, the strength side (packages `dev.justinsmith.lift.*`)
                      test's last result, and its sheet, the bell and the attempts with it, which starts one through
                      `SessionStore.startTest`)
   lift-session       the session (log sheet, EMOM, hold, density and rest timers under `SessionTimers`, plan sheets,
-                     summary, its week's ring in `SummaryHeading.kt`; a free one takes a day of any program from
+                     summary, on the bell the day was done with, `SummaryHeading.kt`; a free one takes a day of any program from
                      `ProgramDaySheet`), the programs (`programs/ProgramCards.kt`: the one followed and a card a family,
-                     each under its gear's plate) and their editor and progress (they share the block editor; a finished program's recap,
+                     each on the colour of what it trains with, `ProgramArt.kt`) and their editor and progress (they share the block editor; a finished program's recap,
                      `programs/ProgramRecap.kt` over lift-domain's `programRecap`: the next cycle, go again, ease in
-                     or move on, and how each lift moved, which the last day's summary opens through "See the recap"),
+                     or move on, and how far each lift came, `ProgramRecapArt.kt`, which the last day's summary opens through "See the recap"),
                      a finished session's page
   lift-library       the exercise library, each exercise's page and editor, the picker
   lift-nav           Lift's entry point: its navigation keys (`nav/LiftRoutes.kt`) and the entry for each
@@ -231,8 +234,7 @@ apps/
   androidApp         Android host application: `IntervalApplication` (starts the container, and keeps the widget
                      drawn), `AppActivity` (the one screen, behind the launcher's two aliases, one an app icon),
                      AndroidManifest.xml, res/, launch theme, ProGuard rules, keystore, `ShortcutActivity`,
-                     and the home-screen widget (`widget/`: Glance's `WeekWidget` and its receiver, the ring drawn
-                     on a bitmap in `PhaseColors`, `WidgetSizes`, `WidgetDayAlarm` for the day's turn, `WidgetPreview`
+                     and the home-screen widget (`widget/`: Glance's `WeekWidget` and its receiver, the bell on the days trained, `WidgetSizes`, `WidgetDayAlarm` for the day's turn, `WidgetPreview`
                      publishing the picker's preview once a version on Android 15+; its words in
                      `res/values/strings.xml`)
   desktopApp         the development harness, not a shipped platform (Hot Reload, QA): main.kt entry point, Swing

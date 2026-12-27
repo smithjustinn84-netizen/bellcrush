@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
+import androidx.core.graphics.drawable.IconCompat
 import co.touchlab.kermit.Logger
 import dev.justinsmith.interval.platform.resources.Res
 import dev.justinsmith.interval.platform.resources.common_joined
@@ -151,33 +152,33 @@ class WorkoutService :
         notifications?.createNotificationChannel(channel)
     }
 
+    /** What the notification calls where the workout is: its phase, or that it is paused. */
+    private fun phaseWord(status: WorkoutStatus) = if (status.paused) {
+        Res.string.workout_paused
+    } else {
+        when (status.phase) {
+            Phase.Prep -> Res.string.phase_get_ready
+            Phase.WarmUp -> Res.string.phase_warm_up
+            Phase.Work -> workWord(status)
+            Phase.Rest -> Res.string.phase_rest
+            Phase.SetRest -> if (status.blockRest) Res.string.phase_block_rest else Res.string.phase_set_rest
+            Phase.CoolDown -> Res.string.phase_cool_down
+            Phase.Done -> Res.string.phase_done
+        }
+    }
+
     /** A work interval's word: a round of sparring is rolled. */
     private fun workWord(status: WorkoutStatus) = if (status.sparring) Res.string.phase_roll else Res.string.phase_work
 
     /**
      * The clock as the title, the phase and round under it, and the phase colour, as it is over the screen's
-     * ring and band: the phase reads from across the room there, and from the lock screen here. Before Android
+     * ground: the phase reads from across the room there, and from the lock screen here. Before Android
      * 16 the colour fills the whole notification; from 16 the system promotes only a notification that is not
      * colourised, so the colour is the bar's ([progressStyle]) and the clock is the status bar's chip. Below 16
      * the builder drops the style, the chip and the request, and the notification is as it was.
      */
-
     private suspend fun notification(status: WorkoutStatus): Notification {
-        val phase = getString(
-            if (status.paused) {
-                Res.string.workout_paused
-            } else {
-                when (status.phase) {
-                    Phase.Prep -> Res.string.phase_get_ready
-                    Phase.WarmUp -> Res.string.phase_warm_up
-                    Phase.Work -> workWord(status)
-                    Phase.Rest -> Res.string.phase_rest
-                    Phase.SetRest -> if (status.blockRest) Res.string.phase_block_rest else Res.string.phase_set_rest
-                    Phase.CoolDown -> Res.string.phase_cool_down
-                    Phase.Done -> Res.string.phase_done
-                }
-            },
-        )
+        val phase = getString(phaseWord(status))
         // The warm-up and cool-down are outside the rounds: no "Round 1 of 8" under them.
         val bookend = status.phase == Phase.WarmUp || status.phase == Phase.CoolDown
         val step = status.step
@@ -233,6 +234,7 @@ class WorkoutService :
             else -> getString(Res.string.notification_workout_text, phase, status.round, status.rounds)
         }
         val color = if (status.paused) colors.paused else colors.of(status.phase)
+        val bell = bellPicture(colors.bellKg, asleep = status.paused)?.let { IconCompat.createWithResource(this, it) }
         val pauseLabel = getString(if (status.paused) Res.string.workout_resume else Res.string.workout_pause)
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .common()
@@ -242,7 +244,11 @@ class WorkoutService :
             .setColorized(Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA)
             .setShortCriticalText(status.clock)
             .setRequestPromotedOngoing(true)
-            .apply { StatusBar.of(status.outline)?.let { setStyle(progressStyle(it, color)) } }
+            .apply {
+                StatusBar.of(status.outline)?.let {
+                    setStyle(progressStyle(it, color).setProgressTrackerIcon(bell))
+                }
+            }
             .addAction(0, pauseLabel, togglePauseIntent)
             .addAction(0, getString(Res.string.workout_end), endIntent)
             .build()
@@ -250,7 +256,7 @@ class WorkoutService :
 
     /**
      * The workout end to end, each interval in its phase's colour (or, past what the system draws apart, one
-     * segment in [color]), a point where each round begins, and the tracker at the time gone.
+     * segment in [color]), a point where each round begins, and the tracker, the bell, at the time gone.
      */
     private fun progressStyle(bar: StatusBar, color: Int): NotificationCompat.ProgressStyle =
         NotificationCompat.ProgressStyle()

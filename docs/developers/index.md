@@ -93,14 +93,16 @@ python3 tools/athlete3d/build.py     # cage.py to core's AthleteMesh.kt, and bui
 
 ## Icons & storefront renders
 
-The 3D kettlebell app icon and framed storefront mockups are rendered headlessly in Blender:
+The app icon, the launch screens' bell and the widgets' pictures of it are drawn by the app's own shader and cut to size;
+the framed storefront mockups are rendered headlessly in Blender:
 
 ```sh
-uv run --with pillow tools/render_icon_3d.py     # iOS app icon & Android adaptive foreground
+uv run --with pillow tools/render_icon_3d.py   # icons, launch screens and widget pictures (runs IconArtTest)
+python3 tools/generate_icons.py                # the same bell flat, as vectors
 /Applications/Blender.app/Contents/MacOS/Blender --background \
   --python tools/render_store_frames.py        # transparent device renders, to build/store_frames/
-uv run --with pillow tools/compose_store_frames.py   # those on the studio ground with a headline: docs/assets/store/
-uv run --with pillow tools/render_hero_loop.py       # the landing page's loop over docs/hero.png (needs ffmpeg)
+uv run --with pillow tools/compose_store_frames.py   # those on a bell's colour with a headline: docs/assets/store/
+uv run --with pillow tools/render_hero_loop.py       # the landing page's loop and the banners, drawn by the app's stage (needs ffmpeg)
 ```
 
 ## Version control

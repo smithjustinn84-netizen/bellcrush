@@ -35,6 +35,7 @@ private val workout = FinishedWorkout(
     time = "7:05 AM",
     total = "9:40",
     work = "5:00",
+    rounds = 8,
     calories = 84,
     endedEarly = false,
     planned = true,

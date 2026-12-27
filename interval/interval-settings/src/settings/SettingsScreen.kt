@@ -1,11 +1,11 @@
 package dev.justinsmith.interval.settings
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -71,9 +71,10 @@ import dev.justinsmith.interval.ui.PreviewFormFactors
 import dev.justinsmith.interval.ui.RowDivider
 import dev.justinsmith.interval.ui.ScrollPage
 import dev.justinsmith.interval.ui.Sizes
-import dev.justinsmith.interval.ui.Spacing
 import dev.justinsmith.interval.ui.TabGrid
 import dev.justinsmith.interval.ui.ValueSheet
+import dev.justinsmith.interval.ui.seam
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -256,7 +257,7 @@ fun SettingsScreen(
             modifier = modifier.hairlineAtStart(IntervalTheme.palette.line),
             actions = { IconAction(IntervalIcons.Close, stringResource(Res.string.settings_close_cd), onBack) },
         ) {
-            groups.forEach { group -> group.content() }
+            groups.forEach { group -> Column(Modifier.seam()) { group.content() } }
         }
     } else {
         // Full screen: one column on a phone, the groups side by side as the window widens.
@@ -266,7 +267,7 @@ fun SettingsScreen(
             navigation = { BackAction(onBack) },
         ) {
             groups.forEach { group ->
-                item(key = group.key) { Column(Modifier.padding(horizontal = Spacing.space16)) { group.content() } }
+                item(key = group.key) { Column(Modifier.seam()) { group.content() } }
             }
         }
     }
@@ -371,7 +372,7 @@ private fun SensorChoiceSheet(sensors: List<NearbySensor>, onChoose: (NearbySens
     var picked by remember { mutableStateOf<NearbySensor?>(null) }
     val title = stringResource(Res.string.settings_sensor_choose_title)
     IntervalSheet(title = title, onDismiss = { onChoose(picked) }) { hide ->
-        Text(title, style = IntervalTheme.type.value, color = palette.text)
+        Text(title, style = IntervalTheme.type.title, color = palette.text)
         Text(
             stringResource(Res.string.settings_sensor_choose_note),
             style = IntervalTheme.type.meta,

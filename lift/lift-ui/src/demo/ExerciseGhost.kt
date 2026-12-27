@@ -10,6 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import dev.justinsmith.interval.ui.DemoDisplayMode
 import dev.justinsmith.interval.ui.ExerciseDemoCanvas
@@ -28,7 +31,8 @@ import dev.justinsmith.interval.ui.rememberRepPlayer
  * its own, so it stands on whatever it is laid on (give it [colors] for that ground). It is there to be glanced
  * at, not tapped: the words beside it name the lift, so it is read aloud only when handed a
  * [contentDescription]. [paused] holds it where it is, as a timer that is over does; it stops by itself off
- * screen, and stands still for whoever asks for less motion.
+ * screen, and stands still for whoever asks for less motion. [solid] is for a timer read from across the room, where an
+ * outline is lost: the figure filled in, in plaster white.
  */
 @Composable
 fun ExerciseGhost(
@@ -38,6 +42,7 @@ fun ExerciseGhost(
     paused: Boolean = false,
     colors: ExerciseDemoColors = ExerciseDemoColors.theme(),
     size: Dp = Sizes.figureGhost,
+    solid: Boolean = false,
 ) {
     val player = rememberRepPlayer(rep)
     LaunchedEffect(player, paused) {
@@ -45,14 +50,39 @@ fun ExerciseGhost(
     }
     ExerciseDemoCanvas(
         rep = rep,
-        modifier = modifier.size(size),
+        modifier = modifier.size(size).then(if (solid) Modifier.graphicsLayer { colorFilter = plaster } else Modifier),
         progress = player.heldAt,
-        colors = colors,
+        colors = if (solid) colors.copy(shadow = Color.Transparent) else colors,
         contentDescription = contentDescription,
         position = player.position,
-        mode = DemoDisplayMode.Ghost,
+        mode = if (solid) DemoDisplayMode.Compact else DemoDisplayMode.Ghost,
     )
 }
+
+/** How much of a colour's lightness each channel is. */
+private val LIGHTNESS = floatArrayOf(0.30f, 0.59f, 0.11f)
+
+/** Every colour to its lightness, and that lifted to between a light grey and white. */
+private val plaster = ColorFilter.colorMatrix(
+    ColorMatrix(
+        FloatArray(ColorMatrix().values.size) { cell ->
+            val row = cell / MATRIX_ROW
+            when {
+                row == ALPHA -> if (cell % MATRIX_ROW == ALPHA) 1f else 0f
+                cell % MATRIX_ROW == OFFSET -> PLASTER_LEAST * MAX_CHANNEL
+                cell % MATRIX_ROW == ALPHA -> 0f
+                else -> LIGHTNESS[cell % MATRIX_ROW] * PLASTER_RANGE
+            }
+        },
+    ),
+)
+
+private const val MATRIX_ROW = 5
+private const val ALPHA = 3
+private const val OFFSET = 4
+private const val MAX_CHANNEL = 255f
+private const val PLASTER_LEAST = 0.46f
+private const val PLASTER_RANGE = 0.9f
 
 /** Ghosts held partway through a rep, on a surface and on the workout's ground, each over the figure filled in. */
 @PreviewFormFactors

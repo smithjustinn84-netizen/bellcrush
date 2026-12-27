@@ -1,5 +1,6 @@
 package dev.justinsmith.interval.acceptance
 
+import androidx.compose.ui.test.hasText
 import dev.justinsmith.interval.platform.Speech
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
@@ -33,7 +34,7 @@ class SetsAcceptanceTest {
         heard(Speech.Work(lastRound = false, set = 2))
         letTimePass((3 * 30 + 2 * 15).seconds)
         see("Saved to your log")
-        see("6/6")
+        see(hasText("6 rounds", substring = true))
         workoutKeptWithSets(sets = 2, rounds = 3)
     }
 }

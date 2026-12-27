@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+What the bell says. It speaks as the thing being lifted: six words at most while someone works, twelve at other times,
+and the heavier it is the fewer. It never shouts, praises, scolds or puns, and never claims to have seen a rep.
+Each array is one kind of bell (`Temper`) at one kind of moment (`Moment`); the lines are taken in turn. Work that is
+done is spoken of by what is left of it on the floor: "%1$s" is "8 rounds", "12 sets".
+-->
+<resources>
+    <string-array name="coach_eager_today">
+        <item>I'm light today. Quick as well.</item>
+        <item>Now? I'm up. Are you up?</item>
+        <item>I'm right here. Whenever.</item>
+        <item>The floor is boring. Let's go.</item>
+    </string-array>
+    <string-array name="coach_eager_ready">
+        <item>Ready. I've been ready for ages.</item>
+        <item>Is it now? Is it now?</item>
+    </string-array>
+    <string-array name="coach_eager_work">
+        <item>Off we go.</item>
+        <item>Light feet. Light hands.</item>
+        <item>I could do this all day.</item>
+        <item>Quick, not rushed.</item>
+        <item>Snap the hips.</item>
+        <item>Keep me floating.</item>
+    </string-array>
+    <string-array name="coach_eager_last">
+        <item>Last one already?</item>
+        <item>One more, then I'm off.</item>
+    </string-array>
+    <string-array name="coach_eager_short">
+        <item>Quick shake.</item>
+        <item>Blink and we're back.</item>
+        <item>Stay close.</item>
+    </string-array>
+    <string-array name="coach_eager_rest">
+        <item>A rest? Already?</item>
+        <item>I'll stay right here.</item>
+        <item>Wake me soon.</item>
+        <item>Fine. A little one.</item>
+    </string-array>
+    <string-array name="coach_eager_long">
+        <item>A long one. What do we do now?</item>
+        <item>Ages, this. I'll count the ceiling.</item>
+    </string-array>
+    <string-array name="coach_eager_held">
+        <item>Did we stop?</item>
+        <item>I can wait. A bit.</item>
+    </string-array>
+    <string-array name="coach_eager_done">
+        <item>%1$s? I'm still warm.</item>
+        <item>%1$s, flat. What's next?</item>
+        <item>%1$s. That went quickly.</item>
+    </string-array>
+    <string-array name="coach_dry_today">
+        <item>Pick me up when you're ready.</item>
+        <item>I've been here since last time.</item>
+        <item>Still the same weight. I checked.</item>
+        <item>Nothing fancy. Up, then down.</item>
+    </string-array>
+    <string-array name="coach_dry_ready">
+        <item>Feet set. Then we start.</item>
+        <item>Chalk first. Then me.</item>
+    </string-array>
+    <string-array name="coach_dry_work">
+        <item>Off the floor we go.</item>
+        <item>Smooth beats fast.</item>
+        <item>Stand all the way up.</item>
+        <item>A pace you can keep.</item>
+        <item>Let the hips do it.</item>
+        <item>Long arms. Loose hands.</item>
+    </string-array>
+    <string-array name="coach_dry_last">
+        <item>Last one. Spend it.</item>
+        <item>Last one. Nothing to save.</item>
+    </string-array>
+    <string-array name="coach_dry_short">
+        <item>Shake it out.</item>
+        <item>Loose hands.</item>
+        <item>Don't get comfortable.</item>
+    </string-array>
+    <string-array name="coach_dry_rest">
+        <item>Put me down. Shake your hands.</item>
+        <item>Walk about. I'll be here.</item>
+        <item>Shoulders down. Both of them.</item>
+        <item>Sip. Don't gulp.</item>
+    </string-array>
+    <string-array name="coach_dry_long">
+        <item>A longer one. Use all of it.</item>
+        <item>Walk it off. I'm staying.</item>
+    </string-array>
+    <string-array name="coach_dry_held">
+        <item>Take your time. I weigh the same.</item>
+        <item>Paused. I'm comfortable.</item>
+    </string-array>
+    <string-array name="coach_dry_done">
+        <item>%1$s. All flat.</item>
+        <item>%1$s. That's the lot.</item>
+        <item>%1$s. I'll sleep here.</item>
+    </string-array>
+    <string-array name="coach_steady_today">
+        <item>Same bell. Same floor. Start there.</item>
+        <item>I'll keep count. You lift.</item>
+        <item>One round, then the next.</item>
+        <item>Slow start. Steady after.</item>
+    </string-array>
+    <string-array name="coach_steady_ready">
+        <item>Set your feet. Both of them.</item>
+        <item>Same as last time. Start there.</item>
+    </string-array>
+    <string-array name="coach_steady_work">
+        <item>One round at a time.</item>
+        <item>Hips first.</item>
+        <item>Stand tall at the top.</item>
+        <item>Keep it the same.</item>
+        <item>Arms are only rope.</item>
+    </string-array>
+    <string-array name="coach_steady_last">
+        <item>Last one. Same as the first.</item>
+        <item>One left. Keep it tidy.</item>
+    </string-array>
+    <string-array name="coach_steady_short">
+        <item>Loose hands.</item>
+        <item>Stay on your feet.</item>
+        <item>Nearly time.</item>
+    </string-array>
+    <string-array name="coach_steady_rest">
+        <item>Put me down like you're coming back.</item>
+        <item>Long breaths out.</item>
+        <item>I'll keep count.</item>
+        <item>Feet moving. Slowly.</item>
+    </string-array>
+    <string-array name="coach_steady_long">
+        <item>Walk. Then come back.</item>
+        <item>A long rest is part of it.</item>
+    </string-array>
+    <string-array name="coach_steady_held">
+        <item>I'll hold your place.</item>
+        <item>Your round's still here.</item>
+    </string-array>
+    <string-array name="coach_steady_done">
+        <item>%1$s. I counted.</item>
+        <item>%1$s. Same again next time.</item>
+        <item>%1$s. Written down.</item>
+    </string-array>
+    <string-array name="coach_stern_today">
+        <item>I'm not getting any lighter.</item>
+        <item>Set your feet first.</item>
+        <item>Warm up. Then me.</item>
+    </string-array>
+    <string-array name="coach_stern_ready">
+        <item>Set your feet. Then we'll talk.</item>
+        <item>Belly tight. Then up.</item>
+    </string-array>
+    <string-array name="coach_stern_work">
+        <item>Stand tall.</item>
+        <item>Don't rush me.</item>
+        <item>Grip. Hips. Up.</item>
+        <item>Feet stay put.</item>
+    </string-array>
+    <string-array name="coach_stern_last">
+        <item>Last one. Mean it.</item>
+        <item>Last. All the way up.</item>
+    </string-array>
+    <string-array name="coach_stern_short">
+        <item>Short. Stay close.</item>
+        <item>Don't sit.</item>
+    </string-array>
+    <string-array name="coach_stern_rest">
+        <item>Rest. I am.</item>
+        <item>Down. Slowly.</item>
+        <item>Drink something.</item>
+    </string-array>
+    <string-array name="coach_stern_long">
+        <item>All of it. Take it.</item>
+        <item>Walk. I'll wait.</item>
+    </string-array>
+    <string-array name="coach_stern_held">
+        <item>Waiting.</item>
+        <item>Whenever. Not never.</item>
+    </string-array>
+    <string-array name="coach_stern_done">
+        <item>%1$s. Good.</item>
+        <item>%1$s. Now put me away.</item>
+    </string-array>
+    <string-array name="coach_still_today">
+        <item>Whenever you're ready.</item>
+        <item>Heavy. As usual.</item>
+    </string-array>
+    <string-array name="coach_still_ready">
+        <item>No hurry.</item>
+        <item>Feet first.</item>
+    </string-array>
+    <string-array name="coach_still_work">
+        <item>Up.</item>
+        <item>Again.</item>
+        <item>Tall.</item>
+    </string-array>
+    <string-array name="coach_still_last">
+        <item>Last.</item>
+        <item>One.</item>
+    </string-array>
+    <string-array name="coach_still_short">
+        <item>Hands.</item>
+        <item>Stay.</item>
+    </string-array>
+    <string-array name="coach_still_rest">
+        <item>Still here.</item>
+        <item>Down.</item>
+    </string-array>
+    <string-array name="coach_still_long">
+        <item>No hurry.</item>
+        <item>Long.</item>
+    </string-array>
+    <string-array name="coach_still_held">
+        <item>Still here.</item>
+    </string-array>
+    <string-array name="coach_still_done">
+        <item>%1$s. Hm.</item>
+        <item>%1$s.</item>
+    </string-array>
+</resources>

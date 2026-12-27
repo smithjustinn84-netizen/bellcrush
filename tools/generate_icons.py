@@ -1,105 +1,123 @@
-"""Generates every app icon and launch image from one drawing of the mark.
+"""Generates the app's flat mark as vectors, for wherever Android or the desktop wants one shape in one colour.
 
-    uv run --with pillow tools/generate_icons.py
+    python3 tools/generate_icons.py
 
-Every icon but iOS's primary app icon and the foreground of Android's launcher icon, which
-`tools/render_icon_3d.py` renders in Blender. The flat mark is each platform's other icon, picked in Settings: iOS's
-alternate icon set (`AppIconRing`) and Android's `ic_launcher_ring`, whose foreground is the splash screen's too.
-Settings shows the two as cards: the mark it draws in code, and the bell from a copy of the render's foreground made
-here (`app_icon_kettlebell.png`, interval-settings).
+The mark is the app's bell with no light on it, its two eyes open to the ground, standing on time pressed flat: Android's
+themed icon, its notifications' and the strength shortcut's, the foreground of its other icon (`ic_launcher_ring`, named for the ring it once
+was) and the desktop's. The icon with the light on, and every PNG, are `tools/render_icon_3d.py`'s.
 
-The mark is the workout's phase ring: three round-capped arcs in the phase colours (Get ready, Work,
-Rest), with a clock hand pointing up through the gap at the top. Its geometry lives here and in
-`interval/interval-ui/src/splash/IntervalMark.kt`, which draws the same mark for the animated intro; keep the two
-in step. Everything is laid out on Android's 108-unit adaptive-icon canvas.
+The geometry is the bell's own, in hands, as core draws it: `BellBody` (a 16's girth), `BellPainter` (the handle, the
+ball and the eyes) and `AppMark` (where it stands). Keep them in step.
 """
 
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw
-
 ROOT = Path(__file__).resolve().parent.parent
 
-# Geometry, in units of the 108 x 108 canvas. Angles are degrees clockwise from 12 o'clock.
-CANVAS = 108
+CANVAS = 108  # Android's adaptive icon
 CENTER = CANVAS / 2
-RING_RADIUS = 24
-RING_STROKE = 7
-ARCS = [  # (start, end, colour)
-    (14, 64, "F58A3D"),  # Get ready: PhaseColors.prep
-    (93, 227, "F0583A"),  # Work: PhaseColors.work
-    (256, 346, "34C785"),  # Rest: PhaseColors.rest
-]
-HAND_LENGTH = 15
-HAND_STROKE = 4.5
-HUB_RADIUS = 4.5
-PIN_RADIUS = 1.7  # The hole through the hub
-INK = "F7F3E9"  # PhaseColors.onGround
-GROUND = "0D1814"  # PhaseColors.ground
-GROUND_GLOW = "1C3129"  # The lighter centre of the icon's background
+YELLOW = "F5B21A"  # BellPaint.of(16.0)
+GROUND = "101112"  # PhaseColors.ground
+INK = "151617"  # PhaseColors.ink
 
-# Grey levels for iOS's tinted icon, which tints by luminance: the phases stay tellable apart.
-TINTED_ARCS = ["C8C8C8", "FFFFFF", "9A9A9A"]
+# A 16 kg bell, in hands.
+GIRTH = 0.62 * (16 / 8) ** 0.46
+FOOT = 0.86  # The ball's middle over its flat foot, in balls
+# The right side of its handle from the top down, as BellPainter.shapeHandle has it: out from the middle, and up from
+# where a hand's middle is; each row a curve's two pulls and its end.
+HANDLE_TOP = 0.845
+SHOULDER = (0.34, HANDLE_TOP)
+SIDE = (
+    ((0.62, 0.845), (0.84, 0.63), (0.848, 0.36)),
+    ((0.852, 0.20), (0.96, 0.06), (0.96, -0.16)),
+    ((0.96, -0.46), (0.72, -0.705), (0.42, -0.705)),
+)
+# Its window's half width, head and corners. It runs on down behind the ball, whose eyes are holes to see through.
+WINDOW = (0.48, 0.475, 0.14)
+EYE_APART, EYE_UP, EYE_RADIUS = 0.262, 0.40 * GIRTH - 0.10, 0.215
+LID = 1.04 * (1 - 2 * 0.16)  # How far over an eye's middle its lid comes down to, in its radius
 
-SUPERSAMPLE = 4
+# MarkAt.Adaptive, and the gap under a flat bell.
+HAND, STANDS = 0.232 * CANVAS, 0.76 * CANVAS
+SLIT = 0.022 * CANVAS
 
-LAUNCHER_CROP = 72  # Of the 108 canvas, the middle a launcher shows of an adaptive icon
-SETTINGS_ICON_PX = 288  # Settings' icon card, 96 dp at three pixels a dp
-
-NOTIFICATION_DP = 24  # Android's small-icon size
-NOTIFICATION_MARGIN = 4  # On the 108 canvas: the mark's strokes stay clear of the icon's edge
-
-
-def point(angle, radius):
-    a = math.radians(angle)
-    return CENTER + radius * math.sin(a), CENTER - radius * math.cos(a)
+NOTIFICATION_DP = 24
+SHORTCUT_MARGIN = 31
+NOTIFICATION_MARGIN = 3  # On the 108 canvas: the mark stays clear of the icon's edge
 
 
 def fmt(v):
-    return f"{v:.3f}".rstrip("0").rstrip(".")
+    return f"{v:.3f}".rstrip("0").rstrip(".") or "0"
 
 
-def arc_path(start, end):
-    x0, y0 = point(start, RING_RADIUS)
-    x1, y1 = point(end, RING_RADIUS)
-    large = 1 if end - start > 180 else 0
-    return f"M{fmt(x0)},{fmt(y0)} A{RING_RADIUS},{RING_RADIUS} 0 {large},1 {fmt(x1)},{fmt(y1)}"
+class Bell:
+    """The bell with a hand [hand] units wide, its foot at [foot]."""
+
+    def __init__(self, hand, foot):
+        self.hand, self.foot = hand, foot
+        self.unit = hand * GIRTH
+        self.middle = foot - self.unit * FOOT
+        self.handle = foot - self.unit * 2 * FOOT
+        self.top = self.handle - hand * HANDLE_TOP
+
+    def at(self, point, side=1):
+        return f"{fmt(CENTER + side * point[0] * self.hand)},{fmt(self.handle - point[1] * self.hand)}"
+
+    def handle_path(self):
+        """The handle's frame, down its right side and up its left, and the window in it."""
+        down = " ".join("C" + " ".join(self.at(p) for p in curve) for curve in SIDE)
+        ends = [SHOULDER, *(curve[2] for curve in SIDE)]
+        up = " ".join(
+            "C" + " ".join(self.at(p, -1) for p in (curve[1], curve[0], start))
+            for curve, start in zip(reversed(SIDE), reversed(ends[:-1]))
+        )
+        half, head, corner = (v * self.hand for v in WINDOW)
+        r, bottom = fmt(corner), fmt(self.handle - ends[-1][1] * self.hand)
+        window = (
+            f"M{fmt(CENTER - half + corner)},{fmt(self.handle - head)} h{fmt(2 * (half - corner))} "
+            f"a{r},{r} 0 0,1 {r},{r} V{bottom} H{fmt(CENTER - half)} V{fmt(self.handle - head + corner)} "
+            f"a{r},{r} 0 0,1 {r},-{r} Z"
+        )
+        return f"M{self.at(SHOULDER, -1)} L{self.at(SHOULDER)} {down} L{self.at(ends[-1], -1)} {up} Z {window}"
+
+    def ball_path(self):
+        """The ball, cut flat where it stands."""
+        half = self.unit * math.sqrt(1 - FOOT**2)
+        r = fmt(self.unit)
+        return f"M{fmt(CENTER - half)},{fmt(self.foot)} A{r},{r} 0 1,1 {fmt(CENTER + half)},{fmt(self.foot)} Z"
+
+    def eye_path(self, side):
+        """What is left of a clock with a quarter of it gone, from 3 round to under the lid."""
+        r = EYE_RADIUS * self.hand
+        x, y = CENTER + side * EYE_APART * self.hand, self.middle - EYE_UP * self.hand
+        lid, across = LID * r, math.sqrt(1 - LID**2) * r
+        return (f"M{fmt(x)},{fmt(y)} h{fmt(r)} A{fmt(r)},{fmt(r)} 0 1,1 {fmt(x - across)},{fmt(y - lid)} "
+                f"H{fmt(x)} Z")
+
+    def paths(self, color):
+        """The bell as Android vector paths: the handle, and the ball with the eyes cut out of it."""
+        eyes = f"{self.eye_path(-1)} {self.eye_path(1)}"
+        return (
+            f'    <path android:fillColor="#{color}" android:fillType="evenOdd"\n'
+            f'          android:pathData="{self.handle_path()}"/>\n'
+            f'    <path android:fillColor="#{color}" android:fillType="evenOdd"\n'
+            f'          android:pathData="{self.ball_path()} {eyes}"/>'
+        )
 
 
-# From the hub's rim, so the hole through the hub stays open.
-HAND_PATH = f"M{fmt(CENTER)},{fmt(CENTER - HUB_RADIUS)} V{fmt(CENTER - HAND_LENGTH)}"
+def slab(color):
+    """Time, pressed flat, from edge to edge."""
+    top = STANDS + SLIT
+    return (f'    <path android:fillColor="#{color}" '
+            f'android:pathData="M0,{fmt(top)}h{CANVAS}V{CANVAS}h-{CANVAS}z"/>')
 
 
-def circle_path(r):
-    return f"M{fmt(CENTER - r)},{fmt(CENTER)} a{r},{r} 0 1,0 {fmt(2 * r)},0 a{r},{r} 0 1,0 {fmt(-2 * r)},0 Z"
-
-
-HUB_PATH = circle_path(HUB_RADIUS) + " " + circle_path(PIN_RADIUS)
-
-
-def mark_paths(arc_colors, ink):
-    """The mark as Android vector paths, one stroke per arc, the hand and the hub."""
-    out = []
-    for (start, end, _), color in zip(ARCS, arc_colors):
-        out.append(stroke(arc_path(start, end), color, RING_STROKE))
-    out.append(stroke(HAND_PATH, ink, HAND_STROKE))
-    out.append(f'    <path android:fillColor="#{ink}" android:fillType="evenOdd" android:pathData="{HUB_PATH}"/>')
-    return "\n".join(out)
-
-
-def stroke(path, color, width):
-    return (
-        f'    <path android:pathData="{path}" android:strokeColor="#{color}"\n'
-        f'          android:strokeWidth="{width}" android:strokeLineCap="round"/>'
-    )
-
-
-def vector(body, size_dp=CANVAS, extra_ns=""):
+def vector(body, size_dp=CANVAS):
     return (
         '<?xml version="1.0" encoding="utf-8"?>\n'
         "<!-- Generated by tools/generate_icons.py. Edit the script, not this file. -->\n"
-        f'<vector xmlns:android="http://schemas.android.com/apk/res/android"{extra_ns}\n'
+        '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
         f'        android:width="{size_dp}dp" android:height="{size_dp}dp"\n'
         f'        android:viewportWidth="{CANVAS}" android:viewportHeight="{CANVAS}">\n'
         f"{body}\n"
@@ -107,33 +125,18 @@ def vector(body, size_dp=CANVAS, extra_ns=""):
     )
 
 
-def background_vector():
-    """Ground with a soft glow behind the ring, so the icon has depth on a dark wallpaper."""
-    body = f"""    <path android:pathData="M0,0h{CANVAS}v{CANVAS}h-{CANVAS}z">
-        <aapt:attr name="android:fillColor">
-            <gradient android:type="radial" android:centerX="{fmt(CENTER)}" android:centerY="{fmt(CENTER)}"
-                      android:gradientRadius="{fmt(CENTER)}">
-                <item android:offset="0" android:color="#FF{GROUND_GLOW}"/>
-                <item android:offset="1" android:color="#FF{GROUND}"/>
-            </gradient>
-        </aapt:attr>
-    </path>"""
-    return vector(body, extra_ns='\n        xmlns:aapt="http://schemas.android.com/aapt"')
+def ground_vector(color):
+    return vector(f'    <path android:fillColor="#{color}" android:pathData="M0,0h{CANVAS}v{CANVAS}h-{CANVAS}z"/>')
 
 
-def notification_vector(mark):
-    """The mark alone, grown to fill a notification's small icon, which Android draws as a white alpha mask."""
-    reach = RING_RADIUS + RING_STROKE / 2  # The mark's outer edge, from its centre
-    scale = (CANVAS / 2 - NOTIFICATION_MARGIN) / reach
-    group = (
-        f'    <group android:scaleX="{fmt(scale)}" android:scaleY="{fmt(scale)}"'
-        f' android:pivotX="{fmt(CENTER)}" android:pivotY="{fmt(CENTER)}">\n'
-    )
-    return vector(group + mark + "\n    </group>", size_dp=NOTIFICATION_DP)
+def bell_filling(margin):
+    """The bell alone, as tall as the canvas less a [margin] at its head and its foot."""
+    one = Bell(1, 0)
+    return Bell((CANVAS - 2 * margin) / -one.top, CANVAS - margin)
 
 
-def desktop_vector(mark):
-    """A rounded square, inset as macOS and Windows draw app icons, holding [mark] (vector paths)."""
+def desktop_vector(color):
+    """A rounded square, inset as macOS and Windows draw app icons, holding the bell."""
     inset, corner = 6, 22
     side = CANVAS - 2 * inset
     straight = side - 2 * corner
@@ -143,71 +146,7 @@ def desktop_vector(mark):
         f"a{corner},{corner} 0 0,1 -{corner},-{corner} v-{straight} "
         f"a{corner},{corner} 0 0,1 {corner},-{corner} Z"
     )
-    body = f'    <path android:fillColor="#{GROUND}" android:pathData="{tile}"/>\n'
-    return vector(body + mark)
-
-
-# Raster ----------------------------------------------------------------------------------------
-
-
-def rgba(hex_color, alpha=255):
-    return tuple(int(hex_color[i : i + 2], 16) for i in (0, 2, 4)) + (alpha,)
-
-
-def draw_mark(img, scale, arc_colors, ink):
-    """Draws the mark onto [img] (supersampled), centred, with [scale] pixels per canvas unit."""
-    d = ImageDraw.Draw(img)
-    cx, cy = img.width / 2, img.height / 2
-
-    def px(x, y):
-        return cx + (x - CENTER) * scale, cy + (y - CENTER) * scale
-
-    def dot(x, y, r, color):
-        x, y = px(x, y)
-        d.ellipse([x - r * scale, y - r * scale, x + r * scale, y + r * scale], fill=color)
-
-    for (start, end, _), color in zip(ARCS, arc_colors):
-        c = rgba(color)
-        box = [*px(CENTER - RING_RADIUS - RING_STROKE / 2, CENTER - RING_RADIUS - RING_STROKE / 2),
-               *px(CENTER + RING_RADIUS + RING_STROKE / 2, CENTER + RING_RADIUS + RING_STROKE / 2)]
-        # Pillow's angles run clockwise from 3 o'clock.
-        d.arc(box, start - 90, end - 90, fill=c, width=round(RING_STROKE * scale))
-        for a in (start, end):  # Round caps
-            dot(*point(a, RING_RADIUS), RING_STROKE / 2, c)
-    c = rgba(ink)
-    x0, y0 = px(CENTER, CENTER)
-    x1, y1 = px(CENTER, CENTER - HAND_LENGTH)
-    d.rectangle([x0 - HAND_STROKE / 2 * scale, y1, x0 + HAND_STROKE / 2 * scale, y0], fill=c)
-    dot(CENTER, CENTER - HAND_LENGTH, HAND_STROKE / 2, c)
-    dot(CENTER, CENTER, HUB_RADIUS, c)
-    dot(CENTER, CENTER, PIN_RADIUS, (0, 0, 0, 0))  # Draw replaces pixels, so this punches a hole
-
-
-def ground_image(size):
-    """The ground with the same radial glow as the Android background, across the whole square."""
-    img = Image.new("RGBA", (size, size))
-    inner, outer = rgba(GROUND_GLOW), rgba(GROUND)
-    half = size / 2
-    px = img.load()
-    for y in range(size):
-        for x in range(size):
-            t = min(1.0, math.hypot(x + 0.5 - half, y + 0.5 - half) / half)
-            px[x, y] = tuple(round(inner[i] + (outer[i] - inner[i]) * t) for i in range(4))
-    return img
-
-
-def render(size, mark_scale, arc_colors=None, ink=INK, background=True, draw=draw_mark):
-    """A [size]px square with the mark ([draw]) [mark_scale] times its size on the 108 canvas."""
-    arc_colors = arc_colors or [c for _, _, c in ARCS]
-    big = size * SUPERSAMPLE
-    layer = Image.new("RGBA", (big, big), (0, 0, 0, 0))
-    draw(layer, big / CANVAS * mark_scale, arc_colors, ink)
-    layer = layer.resize((size, size), Image.LANCZOS)
-    if not background:
-        return layer
-    base = ground_image(size)
-    base.alpha_composite(layer)
-    return base
+    return vector(f'    <path android:fillColor="#{GROUND}" android:pathData="{tile}"/>\n{bell_filling(20).paths(color)}')
 
 
 def write(path, text):
@@ -216,59 +155,18 @@ def write(path, text):
     print("wrote", path.relative_to(ROOT))
 
 
-def save(path, img):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path, optimize=True)
-    print("wrote", path.relative_to(ROOT))
-
-
 def main():
-    colors = [c for _, _, c in ARCS]
-    res = ROOT / "apps/androidApp/res"
-    write(res / "drawable/ic_launcher_foreground.xml", vector(mark_paths(colors, INK)))
-    write(res / "drawable/ic_launcher_monochrome.xml", vector(mark_paths([INK] * 3, INK)))
-    write(res / "drawable/ic_launcher_background.xml", background_vector())
-    write(res / "drawable/ic_notification.xml", notification_vector(mark_paths(["FFFFFF"] * 3, "FFFFFF")))
-
-    write(ROOT / "apps/app/composeResources/drawable/app_icon.xml", desktop_vector(mark_paths(colors, INK)))
-
-    # iOS's app icon is the rendered bell, `tools/render_icon_3d.py`'s; the flat mark is its alternate icon, the
-    # one Settings' "App icon" calls Ring. iOS draws icons full bleed and rounds the corners itself, so the mark
-    # can sit larger than on Android, whose launchers crop the 108 canvas to its middle 72.
-    ios_scale = 1.3
-    ios_icons(ROOT / "apps/iosApp/src/Assets.xcassets", ios_scale, draw_mark)
-
-    # The launch screen's mark, matching the first frame of the intro: the 108 canvas at 288 pt,
-    # as Android's splash screen draws its icon.
-    launch = ROOT / "apps/iosApp/src/Assets.xcassets/LaunchMark.imageset"
-    for factor in (1, 2, 3):
-        suffix = "" if factor == 1 else f"@{factor}x"
-        save(launch / f"launch-mark{suffix}.png", render(288 * factor, 1.0, background=False))
-
-    settings_icon(ROOT / "interval/interval-settings/composeResources/drawable")
-
-
-def settings_icon(drawable):
-    """The rendered bell as Settings' "App icon" card shows it: `render_icon_3d.py`'s foreground, the part of it
-    a launcher shows, on no ground (the card draws the icon's own). The Ring's card draws the mark in code."""
-    master = Image.open(ROOT / "tools/icon3d/ic_launcher_foreground_3d.png")
-    edge = round(master.width * (1 - LAUNCHER_CROP / CANVAS) / 2)
-    shown = master.crop((edge, edge, master.width - edge, master.height - edge))
-    # Scaled with its alpha multiplied in, so the bell's edge takes no colour from the clear pixels round it.
-    scaled = shown.convert("RGBa").resize((SETTINGS_ICON_PX, SETTINGS_ICON_PX), Image.LANCZOS).convert("RGBA")
-    save(drawable / "app_icon_kettlebell.png", scaled)
-
-
-def ios_icons(catalog, scale, draw):
-    """The light, dark and tinted 1024 px app icons into [catalog]'s AppIconRing set, the alternate icon."""
-    icons = catalog / "AppIconRing.appiconset"
-    # The same three slots as the primary icon's set, which names its files the same.
-    write(icons / "Contents.json", (catalog / "AppIcon.appiconset/Contents.json").read_text())
-    # The App Store rejects an icon with an alpha channel.
-    save(icons / "app-icon-1024.png", render(1024, scale, draw=draw).convert("RGB"))
-    save(icons / "app-icon-1024-dark.png", render(1024, scale, background=False, draw=draw))
-    save(icons / "app-icon-1024-tinted.png",
-         render(1024, scale, arc_colors=TINTED_ARCS, ink="FFFFFF", background=False, draw=draw))
+    res = ROOT / "apps/androidApp/res/drawable"
+    standing = Bell(HAND, STANDS)
+    write(res / "ic_launcher_background.xml", ground_vector(YELLOW))
+    write(res / "ic_launcher_flat_background.xml", ground_vector(GROUND))
+    write(res / "ic_launcher_monochrome.xml", vector(f'{standing.paths("FFFFFF")}\n{slab("FFFFFF")}'))
+    write(res / "ic_launcher_foreground.xml", vector(f"{standing.paths(YELLOW)}\n{slab(YELLOW)}"))
+    write(res / "ic_notification.xml", vector(bell_filling(NOTIFICATION_MARGIN).paths("FFFFFF"), NOTIFICATION_DP))
+    # The strength shortcut's, in the circle a launcher keeps, and the widget's square button's.
+    write(res / "ic_shortcut_kettlebell_glyph.xml", vector(bell_filling(SHORTCUT_MARGIN).paths(YELLOW)))
+    write(res / "widget_glyph_lift.xml", vector(bell_filling(NOTIFICATION_MARGIN).paths(INK), NOTIFICATION_DP))
+    write(ROOT / "apps/app/composeResources/drawable/app_icon.xml", desktop_vector(YELLOW))
 
 
 if __name__ == "__main__":

@@ -114,9 +114,9 @@ fun NameField(
         modifier = modifier
             .fillMaxWidth()
             .widthIn(min = Sizes.fieldMin)
-            .clip(Corners.radius12)
+            .clip(Corners.control)
             .background(palette.surfaceVariant)
-            .border(Sizes.border, ring, Corners.radius12)
+            .border(Sizes.border, ring, Corners.control)
             .padding(start = Spacing.space16, end = if (showClear) Spacing.space4 else Spacing.space16),
     ) {
         FieldInner(placeholder, multiLine = multiLine, showClear = showClear, onClear = state::clearText)

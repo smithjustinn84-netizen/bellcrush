@@ -1,6 +1,6 @@
 <journey name="Home-screen widget">
   <description>
-    The week widget: this week's workouts against the goal, the streak, and Workout and Lift buttons that start one
+    The week widget: this week's workouts against the goal, the streak, and Workout and Strength buttons that start one
     as the launcher's shortcuts do, a workout already running kept. Run on a fresh install (adb shell pm clear
     dev.justinsmith.interval). The widget is placed from the launcher's widget picker (a long-press on the
     wallpaper, then Widgets, then Interval); the "This week" widget is the only one. Clearing the data leaves a
@@ -10,24 +10,24 @@
     <action>Open the app, tap "Skip to Set up" on the welcome, which a fresh install opens on, then "Skip for now" on "Set up", and on Today tap "Set a weekly goal" beside "This week" and set the goal to 3</action>
     <action>Open the Timer (the "Train" tab, "Conditioning", then "Timer"), start a workout, let a round finish, press the system back button and tap "End workout", then "Close" on the summary</action>
     <action>Press Home, long-press the wallpaper, tap "Widgets" and find "Interval"</action>
-    <action>Verify that its "This week" widget is previewed drawn, with "3/5" in its ring, "2 to go" and "2-week streak" under it, and "Workout" and "Lift" buttons (Android 15 and up; the picker shows the app's icon before)</action>
+    <action>Verify that its "This week" widget is previewed drawn, a yellow kettlebell standing on a "3", with "2 to go" and "2-week streak" beside it, and "Workout" and "Strength" buttons (Android 15 and up; the picker shows the app's icon before)</action>
     <action>Place the widget at its offered size (two cells by two)</action>
-    <action>Verify that the widget shows "1/3" in its ring, "2 to go" under it, and "Workout" and "Lift" buttons</action>
+    <action>Verify that the widget shows the bell on a "1", "2 to go", and "Workout" and "Strength" buttons</action>
     <action>Tap "Workout" on the widget</action>
     <action>Verify that the workout screen shows "Get ready" and "Round 1 of 8"</action>
-    <action>Press Home and tap "Lift" on the widget</action>
+    <action>Press Home and tap "Strength" on the widget</action>
     <action>Verify that the same workout is shown, still counting, and that adb shell dumpsys activity activities lists one activity of the app (named `.AppActivity`, or by the launcher entry its task was opened through, `.MainActivity` or `.MainActivityRing`)</action>
     <action>Press the system back button and tap "End workout" in the dialog; if a round had finished by then, the summary shows first: tap "Close"</action>
     <action>Press Home</action>
-    <action>Verify that the widget still shows "1/3" and "2 to go": the week counts days trained, each day once, and today was one already</action>
-    <action>Tap "Lift" on the widget</action>
+    <action>Verify that the widget still shows the bell on a "1" and "2 to go": the week counts days trained, each day once, and today was one already</action>
+    <action>Tap "Strength" on the widget</action>
     <action>Verify that the session shows "Log set"</action>
     <action>Press the system back button and tap "Leave" in the dialog, then press Home</action>
     <action>End the app's process for a cold start (adb root, then adb shell kill -9 on its pid; not force-stop, after which Android's first tap only lifts the stopped state), then tap "Workout" on the widget</action>
     <action>Verify that the workout screen shows "Get ready": the widget starts the app's container before it opens the workout</action>
     <action>Press the system back button, tap "End workout", press Home, long-press the widget and resize it to two cells by one</action>
-    <action>Verify that the widget shows the ring with its figure and both buttons in one row</action>
+    <action>Verify that the widget shows the bell on its "1", without words, and both buttons beside it as icons, in one row</action>
     <action>Resize it to four cells by two</action>
-    <action>Verify that the widget shows the ring, its words beside it, and the two buttons stacked on the right</action>
+    <action>Verify that the widget shows the bell on its "1" with "2 to go" beside it, and the two buttons, "Workout" and "Strength", stacked on the right</action>
   </actions>
 </journey>
