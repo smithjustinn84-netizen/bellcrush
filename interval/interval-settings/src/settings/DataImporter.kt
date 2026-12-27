@@ -13,7 +13,8 @@ interface DataImporter {
 
     /**
      * Adds what [file] holds that is not here yet, its settings too when [withSettings], and returns what was
-     * added. Nothing stored is changed or removed. Throws when the file can't be imported or a write fails.
+     * added. A resistance band every user starts with, still as it ships, takes the file's version; nothing the user
+     * changed or added is touched. Throws when the file can't be imported or a write fails.
      */
     suspend fun import(file: ShareableFile, withSettings: Boolean): ImportCounts
 }

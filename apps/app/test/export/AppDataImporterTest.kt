@@ -36,7 +36,9 @@ import dev.justinsmith.bellcrush.timer.Move
 import dev.justinsmith.bellcrush.timer.Preset
 import dev.justinsmith.bellcrush.timer.SparringSetup
 import dev.justinsmith.lift.data.LiftRepository
+import dev.justinsmith.lift.domain.Band
 import dev.justinsmith.lift.domain.BandColour
+import dev.justinsmith.lift.domain.BandLevel
 import dev.justinsmith.lift.domain.Block
 import dev.justinsmith.lift.domain.BlockKind
 import dev.justinsmith.lift.domain.BuiltInExercise
@@ -45,6 +47,9 @@ import dev.justinsmith.lift.domain.ExerciseDraft
 import dev.justinsmith.lift.domain.Load
 import dev.justinsmith.lift.domain.ProgramDraft
 import dev.justinsmith.lift.domain.SupersetRest
+import dev.justinsmith.lift.domain.band
+import dev.justinsmith.lift.domain.bands
+import dev.justinsmith.lift.domain.moved
 import dev.justinsmith.lift.domain.withLoad
 import dev.justinsmith.lift.fakes.FakeLiftStorage
 import dev.justinsmith.lift.fakes.logSet
@@ -247,6 +252,68 @@ class AppDataImporterTest {
         target.importer.import(source.file(), withSettings = false)
         assertEquals(ImportCounts(), target.importer.import(source.file(), withSettings = false))
         assertEquals(source.contents(), target.contents())
+    }
+
+    /** A phone whose heavy band, a starting one, is moved down a place, renamed, recoloured and put away. */
+    private fun withBlueLoop(): Phone = Phone(now).apply {
+        val moved = lift.gear.bands.value.moved(BandLevel.Heavy.name, by = -1)
+        lift.gear.saveBands(moved)
+        lift.gear.saveBand(heavyOf(moved).copy(name = "Blue loop", colour = BandColour.Purple, archived = true))
+    }
+
+    private fun heavyOf(bands: List<Band>): Band = bands.single { it.level == BandLevel.Heavy }
+
+    @Test
+    fun `a starting band changed on the phone exported comes in on one that has it as it ships`() = runTest {
+        val source = withBlueLoop()
+        val target = Phone(now + 1)
+        target.importer.import(source.file(), withSettings = false)
+
+        assertEquals(
+            Band("Heavy", "Blue loop", BandColour.Purple, position = 2, archived = true),
+            heavyOf(target.lift.gear.bands.value),
+        )
+        // The band it was moved past has a place of its own to bring, and the file read again changes nothing.
+        assertEquals(source.lift.gear.bands.value, target.lift.gear.bands.value)
+        target.importer.import(source.file(), withSettings = false)
+        assertEquals(source.lift.gear.bands.value, target.lift.gear.bands.value)
+    }
+
+    @Test
+    fun `a starting band changed here stays as it is and only the others take the file's`() = runTest {
+        val source = withBlueLoop().apply {
+            lift.gear.saveBand(Band.of(BandLevel.Light).copy(name = "Red loop"))
+        }
+        val target = Phone(now + 1)
+        val mine = Band.of(BandLevel.Heavy).copy(name = "Door band")
+        target.lift.gear.saveBand(mine)
+        target.importer.import(source.file(), withSettings = false)
+
+        val bands = target.lift.gear.bands.value
+        assertEquals(mine, heavyOf(bands))
+        assertEquals("Red loop", bands.single { it.level == BandLevel.Light }.name)
+    }
+
+    @Test
+    fun `sets and programs in the file have a starting band as the import leaves it`() = runTest {
+        val source = withBlueLoop().apply {
+            val loop = heavyOf(lift.gear.bands.value)
+            lift.sessions.startSession(null)
+            lift.sets.logSet(BuiltInExercise.BandPullApart, bellKg = 0.0, reps = 15, side = null, band = loop)
+            lift.sessions.finishSession("Pull-aparts")
+            val pulls = Block(BuiltInExercise.BandPullApart, rounds = 3, reps = 15).withLoad(Load.Banded(loop))
+            lift.programs.saveProgram(null, ProgramDraft("Pulls", listOf(listOf(pulls)), daysPerWeek = 3, weeks = 4))
+        }
+        val file = source.file().content
+        val mine = Band.of(BandLevel.Heavy).copy(name = "Door band")
+
+        // Read from the plan: what is stored names its band by id alone, whichever band the plan had.
+        val held = mapOf(bands(emptyList()) to heavyOf(source.lift.gear.bands.value), bands(listOf(mine)) to mine)
+        for ((here, expected) in held) {
+            val lift = assertIs<ImportReading.Ready>(readImport(file, Holdings(bands = here))).plan.lift
+            assertEquals(expected, lift.sessions.single().sets.single().load.band)
+            assertEquals(expected, lift.programs.single().days.single().single().load?.band)
+        }
     }
 
     @Test

@@ -130,7 +130,8 @@ private val json = Json { ignoreUnknownKeys = true }
  * the other phone's: workouts by when and what they were, sport days by day and sport, recorded classes by the
  * moment they started, presets by name, plans by
  * day and what they hold,
- * Lift's sessions, exercises and programs by uid, bands by id, bells by weight.
+ * Lift's sessions, exercises and programs by uid, bands by id, bells by weight. The bands every user starts with
+ * are here on any phone, so the file's takes the place of one still as it ships; one changed here stays.
  */
 fun readImport(content: String, holdings: Holdings): ImportReading {
     val tree = runCatching { json.parseToJsonElement(content) as? JsonObject }.getOrNull()
@@ -205,7 +206,7 @@ private fun plan(bundle: ExportBundle, holdings: Holdings): ImportPlan {
     )
 }
 
-/** Lift's side of a file, matched against [holdings]: only what is not here yet. */
+/** Lift's side of a file, matched against [holdings]: only what is not here yet, or here only as it ships. */
 private class LiftPlan(file: LiftExport, holdings: Holdings) {
     private val fileExercises = file.exercises.map { it.toDomain() }
     private val exerciseUids = holdings.exercises.map { it.uid }.toSet()
@@ -214,10 +215,17 @@ private class LiftPlan(file: LiftExport, holdings: Holdings) {
     /** Every exercise a set or block may name: those here and those coming. */
     private val known = holdings.exercises + exercises
 
-    private val bandIds = holdings.bands.map { it.id }.toSet()
+    private val bandsHere = holdings.bands.associateBy { it.id }
     private val fileBands = file.bands.map { it.toDomain() }
-    private val bands = fileBands.filter { it.id !in bandIds }.distinctBy { it.id }
-    private val allBands = holdings.bands + bands
+
+    /** The bands not here yet, and those every user starts with that the file changed and this phone hasn't. */
+    private val bands = fileBands.filter { band ->
+        val here = bandsHere[band.id]
+        here == null || (here.asShipped && here != band)
+    }.distinctBy { it.id }
+
+    /** Every band a set or block may name, each as the import leaves it. */
+    private val allBands = (bandsHere + bands.associateBy { it.id }).values.toList()
 
     private val filePrograms = file.programs.mapNotNull { it.toDomain(known, allBands) }
     val customProgramsInFile = filePrograms.size
@@ -247,6 +255,9 @@ private class LiftPlan(file: LiftExport, holdings: Holdings) {
         following = following,
     )
 }
+
+/** Whether this is a band every user starts with, still as they got it. */
+private val Band.asShipped: Boolean get() = this == level?.let(Band::of)
 
 /** What makes two workouts the same one: when it finished and what it was. */
 private val HistoryEntry.key get() = listOf(finishedAtEpochMillis, config, elapsedSeconds, endedEarly)
