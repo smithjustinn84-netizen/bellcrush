@@ -12,6 +12,8 @@ dependencies:
   - //interval/interval-platform-api
   - //interval/interval-data
   - //interval/interval-ui: exported
+  # Clearing the log clears Lift's sessions too.
+  - //lift/lift-api
 
 test-dependencies:
   - //interval/interval-testing

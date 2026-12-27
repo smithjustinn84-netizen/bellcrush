@@ -1,7 +1,8 @@
 <journey name="The log">
   <description>
     Plan a workout from the first run, end a workout after its first round, find it in Log and
-    open it, then clear the log. Run on a fresh install (adb shell pm clear dev.justinsmith.interval).
+    open it, log a strength session beside it, then clear the log of both. Run on a fresh install
+    (adb shell pm clear dev.justinsmith.interval).
   </description>
   <actions>
     <action>On the welcome, which a fresh install opens on, tap "Skip to Set up", then "Skip for now" on "Set up"</action>
@@ -28,11 +29,15 @@
     <action>Tap the workout on the "Today" row</action>
     <action>Verify that its page shows "ended early", "Repeat now" and "Plan again"</action>
     <action>Tap "Back"</action>
+    <action>Tap the "Train" tab, tap "Strength", then tap "Start session"</action>
+    <action>Tap "Log set", then "Finish", then "Close" on the summary</action>
+    <action>Tap the "Log" tab</action>
+    <action>Verify that "Done this week" has a second row reading "Strength" with the lift logged</action>
     <action>Tap "Month"</action>
     <action>Verify that a calendar of this month shows today marked done</action>
     <action>Tap the "Settings" button in Log's title bar, scroll to "Your data" and tap "Clear the log"</action>
     <action>Verify that a dialog titled "Clear the log?" is shown</action>
     <action>Tap "Clear", then "Back"</action>
-    <action>Verify that Log is back to "Train to a plan": with no workouts and nothing planned, it starts over</action>
+    <action>Verify that Log is back to "Train to a plan": with no workouts, no strength session and nothing planned, it starts over</action>
   </actions>
 </journey>

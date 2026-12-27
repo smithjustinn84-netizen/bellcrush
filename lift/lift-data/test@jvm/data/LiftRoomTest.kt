@@ -121,6 +121,45 @@ class LiftRoomTest {
     }
 
     @Test
+    fun `an import after the sessions are cleared brings them back with their sets once`() = runBlocking {
+        val set = SetLog.of(0, BuiltInExercise.TwoHandSwing, 24.0, 10, null, 500)
+        val import = LiftImport(sessions = listOf(LiftSession("s1", 0, 1_000, "Swings", listOf(set))))
+        val sessions = database.sessionDao()
+        repository.importAll(import)
+        sessions.clear(now = 5_000)
+        assertEquals(emptyList(), sessions.observeSessions().first())
+
+        repository.importAll(import)
+        assertEquals(listOf("s1"), sessions.observeSessions().first().map { it.uid })
+        // The tombstone's own sets went with it: none is left to count twice.
+        assertEquals(listOf("s1"), sessions.allSets().map { it.sessionUid })
+    }
+
+    @Test
+    fun `an import never replaces a session still in the log`() = runBlocking {
+        val sessions = database.sessionDao()
+        sessions.insert(SessionEntity("s1", 0, 1_000, "Mine", updatedAtEpochMillis = 0))
+        assertFailsWith<Exception> {
+            repository.importAll(LiftImport(sessions = listOf(LiftSession("s1", 0, 1_000, "Theirs", emptyList()))))
+        }
+        assertEquals("Mine", sessions.observeSessions().first().single().title)
+    }
+
+    @Test
+    fun `clearing the sessions marks those finished and leaves the one in progress`() = runBlocking {
+        val sessions = database.sessionDao()
+        sessions.insert(SessionEntity("gone", 0, 1_000, "Rows", updatedAtEpochMillis = 0))
+        sessions.markDeleted("gone", now = 2_000)
+        sessions.insert(SessionEntity("done", 3_000, 4_000, "Swings", updatedAtEpochMillis = 0))
+        sessions.insert(SessionEntity("open", 5_000, null, "", updatedAtEpochMillis = 0))
+        sessions.insert(swing("open"))
+        sessions.clear(now = 6_000)
+
+        assertEquals(listOf("open"), sessions.observeSessions().first().map { it.uid })
+        assertEquals(listOf("open"), sessions.observeSets().first().map { it.sessionUid })
+    }
+
+    @Test
     fun `the sets read are those of sessions not deleted`() = runBlocking {
         val sessions = database.sessionDao()
         sessions.insert(SessionEntity("s1", 0, 1_000, "Swings", updatedAtEpochMillis = 0))

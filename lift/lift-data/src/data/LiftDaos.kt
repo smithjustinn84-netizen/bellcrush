@@ -101,6 +101,10 @@ interface SessionDao {
     @Query("UPDATE session SET deleted = 0, updated_at = :now WHERE uid = :uid")
     suspend fun unmarkDeleted(uid: String, now: Long)
 
+    /** Marks every finished session not yet deleted as deleted at [now]; the one in progress stays. */
+    @Query("UPDATE session SET deleted = 1, updated_at = :now WHERE deleted = 0 AND finished_at IS NOT NULL")
+    suspend fun clear(now: Long)
+
     /** Drops a session discarded before it finished, and its sets with it (the foreign key's cascade). */
     @Query("DELETE FROM session WHERE uid = :uid")
     suspend fun discard(uid: String)
@@ -121,8 +125,16 @@ interface SessionDao {
 }
 
 /** What an import adds, all of it or none: one transaction over every table it touches. */
+@Suppress("detekt.TooManyFunctions") // A write for each table, and the one over them all.
 @Dao
 interface LiftImportDao {
+    /**
+     * Drops the sessions of [uids] that were deleted, their sets with them (the foreign key's cascade): the rows an
+     * import of the same sessions takes the place of. One still in the log is left, for the insert to refuse.
+     */
+    @Query("DELETE FROM session WHERE deleted = 1 AND uid IN (:uids)")
+    suspend fun dropDeletedSessions(uids: List<String>)
+
     @Insert
     suspend fun insertSessions(rows: List<SessionEntity>)
 
@@ -153,7 +165,10 @@ interface LiftImportDao {
     @Upsert
     suspend fun upsertRest(rest: RestEntity)
 
-    /** Adds the rows of [rows] together; a [LiftImportRows.bar], following or rest that is null is left as it is. */
+    /**
+     * Adds the rows of [rows] together, a session deleted here coming back as the file has it; a
+     * [LiftImportRows.bar], following or rest that is null is left as it is.
+     */
     @Transaction
     suspend fun importAll(rows: LiftImportRows) {
         insertExercises(rows.exercises)
@@ -161,6 +176,7 @@ interface LiftImportDao {
         upsertBells(rows.bells)
         upsertDumbbells(rows.dumbbells)
         insertPrograms(rows.programs)
+        dropDeletedSessions(rows.sessions.map { it.uid })
         insertSessions(rows.sessions)
         insertSets(rows.sets)
         rows.bar?.let { upsertBar(it) }

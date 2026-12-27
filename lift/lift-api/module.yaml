@@ -1,5 +1,5 @@
 # The ports between the two sides: `LiftActivity` (what the interval side reads of Lift) and `LiftLogging` (a
-# program's day logged after the fact; `lift-data`'s `SessionRepository` is both), `LiftReadiness` and `IntervalActivity` (what Lift reads of the interval side; the app binds it).
+# program's day logged after the fact, and the sessions cleared; `lift-data`'s `SessionRepository` is both), `LiftReadiness` and `IntervalActivity` (what Lift reads of the interval side; the app binds it).
 # History and the workout depend on this, not on Lift's storage.
 description: "Lift's ports to the interval side: LiftActivity, LiftLogging, LiftReadiness and IntervalActivity"
 product:

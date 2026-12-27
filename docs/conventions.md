@@ -135,7 +135,11 @@ itself: that is its next day already); Undo deletes it. It starts no earlier tha
 its days count from (`SessionAsPlanned.within`: moved on, or squeezed in before now).
 Nothing marks it, steps a block or goes to the health store. It is offered on a day from the one the program was
 taken up on (`Followed.startedAtEpochMillis`, which its days count from) or the last a session of it finished,
-whichever is later, to today (`LiftLog`, History's state). A plan moves to another day, one day at a
+whichever is later, to today (`LiftLog`, History's state). Settings' Clear the log empties both sides, each through
+its own store: `HistoryStore.clearHistory`, and `LiftLogging.clearSessions`, which marks every finished session
+deleted, as deleting one does, and leaves the one in progress and the program followed, whose next day is worked out
+from the sessions left. A session keeps its uid in an export, so an import takes the place of a deleted one's row
+(`LiftImportDao.importAll`), where a workout comes in under a uid of its own. A plan moves to another day, one day at a
 time (`PlanStore.movePlanned`, with `unmovePlanned` as Undo): a missed one from its row in the Log ("Move"), today's
 from Today's "Not today", to a day of the week ahead (`plan/MovePlan.kt`'s `moveSheet`, the first free day picked,
 never earlier, never back to the day it first left; `MovePlanSheet`). A weekly plan's day becomes a one-off

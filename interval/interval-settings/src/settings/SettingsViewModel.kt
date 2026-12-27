@@ -33,6 +33,7 @@ import dev.justinsmith.interval.timer.fromKg
 import dev.justinsmith.interval.timer.stepped
 import dev.justinsmith.interval.timer.toKg
 import dev.justinsmith.interval.timer.withValue
+import dev.justinsmith.lift.data.LiftLogging
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
@@ -105,6 +106,7 @@ enum class CueToggle { Sound, Voice, Halfway, Vibrate, HeartRateAlerts }
 class SettingsViewModel(
     private val settingsStore: SettingsStore,
     private val historyStore: HistoryStore,
+    private val liftLogging: LiftLogging,
     private val player: CuePlayer,
     private val backups: Backups,
     private val health: HealthStore,
@@ -229,8 +231,14 @@ class SettingsViewModel(
     private val log = Logger.withTag("SettingsViewModel")
     private var exporting: Job? = null
 
-    /** Empties the log: every finished workout and every sport day logged. The screen asks first. */
-    fun clearLog() = historyStore.clearHistory()
+    /**
+     * Empties the log, both sides of it: every finished workout, sport day and class recorded, and every finished
+     * strength session. The screen asks first.
+     */
+    fun clearLog() {
+        historyStore.clearHistory()
+        liftLogging.clearSessions()
+    }
 
     /**
      * Builds the export of everything stored and offers it to share or save; a second tap while one is under

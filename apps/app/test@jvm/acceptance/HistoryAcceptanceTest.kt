@@ -2,10 +2,10 @@ package dev.justinsmith.interval.acceptance
 
 import kotlin.test.Test
 
-/** `journeys/history.xml`: plan from the first run, end after a round, find it in Log, then clear it. */
+/** `journeys/history.xml`: plan from the first run, end after a round, find it in Log, lift, then clear both. */
 class HistoryAcceptanceTest {
     @Test
-    fun `a workout ended after a round is kept in history until it is cleared`() = acceptanceScenario {
+    fun `a workout and a strength session are kept in the log until it is cleared`() = acceptanceScenario {
         openTab("Log")
         seeLogEmpty()
         openPlanFromEmptyHistory()
@@ -26,11 +26,17 @@ class HistoryAcceptanceTest {
         seeEndedEarly()
         goBack()
 
+        logStrengthSession()
+        openTab("Log")
+        seeStrengthSessionUnderToday("Two-hand swing")
+        savedStrengthSessions(1)
+
         showMonth()
         seeOneDayDoneOnMonth()
         clearHistory()
         seeLogEmpty()
         nothingIsSaved()
+        savedStrengthSessions(0)
     }
 
     @Test

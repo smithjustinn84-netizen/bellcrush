@@ -170,6 +170,16 @@ class FakeSessionDao : SessionDao {
         all.map { if (it.uid == uid) it.copy(deleted = false, updatedAtEpochMillis = now) else it }
     }
 
+    override suspend fun clear(now: Long) = sessions.update { all ->
+        all.map {
+            if (!it.deleted && it.finishedAtEpochMillis != null) {
+                it.copy(deleted = true, updatedAtEpochMillis = now)
+            } else {
+                it
+            }
+        }
+    }
+
     // As the foreign key's cascade: the session's sets go with it.
     override suspend fun discard(uid: String) {
         sessions.update { all -> all.filterNot { it.uid == uid } }
@@ -313,7 +323,14 @@ class FakeLiftImportDao(
     private val exercises: FakeCustomExerciseDao,
     private val bands: FakeBandDao,
 ) : LiftImportDao {
-    override suspend fun insertSessions(rows: List<SessionEntity>) = rows.forEach { sessions.insert(it) }
+    override suspend fun dropDeletedSessions(uids: List<String>) =
+        sessions.sessions.value.filter { it.deleted && it.uid in uids }.forEach { sessions.discard(it.uid) }
+
+    // As the primary key: a session stored under its uid already, deleted or not, is refused.
+    override suspend fun insertSessions(rows: List<SessionEntity>) = rows.forEach { row ->
+        check(sessions.sessions.value.none { it.uid == row.uid }) { "UNIQUE constraint failed: session.uid" }
+        sessions.insert(row)
+    }
 
     override suspend fun insertSets(rows: List<SetEntity>) = rows.forEach { sessions.insert(it) }
 

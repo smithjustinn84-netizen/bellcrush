@@ -80,9 +80,9 @@ class LiftRepository(
 
     /**
      * Adds what an import brings, all of it or none (one transaction), behind every write before it, and returns
-     * once it has landed; a failure is thrown, nothing having been written. Sessions keep their uids, exercises
-     * and programs theirs; sets are stored afresh under their session. The rows are made on the storage scope too,
-     * never on the caller's thread.
+     * once it has landed; a failure is thrown, nothing having been written. Sessions keep their uids, one deleted
+     * here coming back under its own; exercises and programs keep theirs; sets are stored afresh under their
+     * session. The rows are made on the storage scope too, never on the caller's thread.
      */
     suspend fun importAll(import: LiftImport) {
         val now = clock.nowMillis()

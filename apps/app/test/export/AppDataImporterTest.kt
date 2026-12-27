@@ -250,6 +250,20 @@ class AppDataImporterTest {
     }
 
     @Test
+    fun `a log cleared comes back from the file exported before`() = runTest {
+        val phone = stocked()
+        val before = phone.contents()
+        val file = phone.file()
+        phone.intervals.history.clearHistory()
+        phone.lift.sessions.clearSessions()
+        assertTrue(phone.intervals.history.history.value.isEmpty())
+        assertTrue(phone.lift.sessions.sessions.value.isEmpty())
+
+        assertEquals(ImportCounts(workouts = 1, sessions = 1), phone.importer.import(file, withSettings = false))
+        assertEquals(before, phone.contents())
+    }
+
+    @Test
     fun `a class recorded on a sensor comes across with its rounds and is not added twice`() = runTest {
         val source = Phone(now).apply {
             intervals.history.logSport(Sport.Bjj, TODAY)

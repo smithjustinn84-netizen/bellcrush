@@ -17,10 +17,14 @@ import dev.justinsmith.interval.platform.HealthStatus
 import dev.justinsmith.interval.platform.ShareableFile
 import dev.justinsmith.interval.platform.Speech
 import dev.justinsmith.interval.timer.Effort
+import dev.justinsmith.interval.timer.IntervalConfig
 import dev.justinsmith.interval.timer.WeightUnit
 import dev.justinsmith.interval.timer.fromKg
+import dev.justinsmith.lift.data.LiftLogging
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -35,12 +39,14 @@ class SettingsViewModelTest : MainDispatcherTest() {
     private val sharer = RecordingSharer()
     private val health = RecordingHealthStore()
     private val importer = FakeImporter()
+    private val lift = RecordingLiftLogging()
     private val sheet = ShareableFile("interval-log-2026-10-15.csv", "text/csv", "Date")
     private val now = 1_000_000L
 
     private fun settings(exporter: DataExporter = DataExporter { export }) = SettingsViewModel(
         repository.settings,
         repository.history,
+        lift,
         player,
         Backups(exporter, { sheet }, sharer, repository.settings) { now },
         health,
@@ -109,6 +115,14 @@ class SettingsViewModelTest : MainDispatcherTest() {
         viewModel.export()
         built.complete(export)
         assertEquals(listOf(export), sharer.files)
+    }
+
+    @Test
+    fun `clearing the log clears the workouts and the strength sessions`() {
+        repository.history.recordWorkout(IntervalConfig(), elapsedSeconds = 60)
+        viewModel.clearLog()
+        assertTrue(repository.history.history.value.isEmpty())
+        assertEquals(1, lift.clears)
     }
 
     @Test
@@ -293,6 +307,21 @@ class SettingsViewModelTest : MainDispatcherTest() {
         health.weightKg = 400.0
         health.status.value = HealthStatus.Connected
         assertNull(viewModel.state.value.healthWeight)
+    }
+}
+
+/** Lift's log as Settings writes to it: how many times it was cleared. No program is followed. */
+private class RecordingLiftLogging : LiftLogging {
+    var clears = 0
+
+    override val followedSince: Flow<Long?> = flowOf(null)
+
+    override fun logDayAsPlanned(title: String, finishedAtEpochMillis: Long): String? = null
+
+    override fun unlog(uid: String) = Unit
+
+    override fun clearSessions() {
+        clears++
     }
 }
 

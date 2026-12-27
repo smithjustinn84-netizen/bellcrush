@@ -606,6 +606,11 @@ The version is `versionName` in `androidApp/module.yaml`; the iOS marketing vers
   program; the equipment is a row rather than a button, and Change program is All programs.
 
 ### Fixed
+- Clear the log clears strength sessions too. It took out the workouts, sport days and classes and left every strength
+  session on Today and in the Log. A session in progress stays, and so does the program followed, whose next day goes
+  by the sessions left, as it does when one is deleted.
+- Importing a backup brings back a strength session deleted since it was made. The import failed on it, and left out
+  every session, program and exercise in the file, though its workouts came in.
 - The glow round Done at a workout's end is whole; it was cut to a square, plainest in dark theme.
 - Today opens at its top. The day over the title ("Wednesday · strength day") came in once the page had loaded and
   landed under the status bar, faded beside the Dynamic Island.

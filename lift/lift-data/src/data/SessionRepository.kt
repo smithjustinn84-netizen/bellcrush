@@ -218,6 +218,12 @@ class SessionRepository(
         writer.persist { sessionDao.markDeleted(uid, now) }
     }
 
+    /** Deletes every finished session as [deleteSession] does one, leaving each row marked deleted. */
+    override fun clearSessions() {
+        val now = clock.nowMillis()
+        writer.persist { sessionDao.clear(now) }
+    }
+
     /** Brings back a finished session deleted with [deleteSession]. */
     override fun restoreSession(uid: String) {
         val now = clock.nowMillis()

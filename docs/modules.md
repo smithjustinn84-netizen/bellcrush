@@ -160,7 +160,8 @@ lift/                Lift, the strength side (packages `dev.justinsmith.lift.*`)
                      whether the program's day ahead can be eased, and easing the session just started; Today
                      and Train's Strength read it, each saying why and starting the day eased, lift-session's
                      `EasierDay` is it), `LiftLogging` (the followed program's next day logged
-                     done as planned from the Log; `SessionRepository` is it). Over
+                     done as planned from the Log, and every finished session cleared from Settings;
+                     `SessionRepository` is it). Over
                      `lift-domain` alone
   lift-data          `LiftRepository`, the root of a repository per store (`SessionRepository`, `SetRepository`,
                      `ProgramRepository`, `ExerciseRepository`, `GearRepository`, over one `SerialWriter`; the

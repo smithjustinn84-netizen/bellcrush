@@ -104,6 +104,7 @@ graph TD
     intervalSettings --> intervalUi
     intervalSettings --> intervalData
     intervalSettings --> intervalPlatformApi
+    intervalSettings --> liftApi
     intervalTimer --> intervalPresets
     intervalToday --> intervalHistory
     intervalWorkout --> intervalPresets

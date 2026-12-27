@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import dev.justinsmith.interval.model.PlanWorkout
+import dev.justinsmith.lift.data.LiftActivity
 
 // Log's week and the look before Start, beside the driver, which is at its size limit.
 
@@ -26,6 +27,25 @@ fun IntervalAcceptanceDriver.seeComingUpOn(day: String, name: String) = see(hasT
 fun IntervalAcceptanceDriver.openPlanFromLog() {
     tap("Edit plan")
     see("Weekly goal")
+}
+
+/** A free session from Train's Strength pillar: one set logged, then finished. */
+fun IntervalAcceptanceDriver.logStrengthSession() {
+    openTab("Train")
+    pickPillar("Strength")
+    tap("Start session")
+    logASetAndFinish()
+}
+
+/** The strength session in the week's done card, by its [name], on a row marked Today. */
+fun IntervalAcceptanceDriver.seeStrengthSessionUnderToday(name: String) {
+    see("Done this week")
+    see(hasText("Today") and hasText("Strength", substring = true) and hasText(name, substring = true))
+}
+
+/** The finished strength sessions Lift holds, as the Log reads them. */
+fun IntervalAcceptanceDriver.savedStrengthSessions(count: Int) = waitFor("$count strength session(s) kept") {
+    app.koin.koin.get<LiftActivity>().sessions.value.size == count
 }
 
 /** Clearing the log is Settings' (Your data), opened from Log's gear and left again once it is done. */

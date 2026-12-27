@@ -16,7 +16,11 @@ weighs in, reps, minutes, effort, note and heart rate. It's for reading: Import 
 **Import** reads a file from any version of the app, shows what it holds before anything changes, skips what's
 already there, and checks every value is in range.
 
-**Clear the log** is there too, if you want to start over.
+**Clear the log** is there too, if you want to start over. It removes every finished workout, strength session, sport
+day and recorded class, for good, and your records go with them. What you set up stays: presets, flows, the plan,
+settings, your equipment, your own exercises and programs, and a session still in progress. The program you follow
+stays too, back at the day you took it up on. **Export** first if you may want the log back: importing that
+file returns it.
 
 ## Backup
 
